@@ -1,0 +1,144 @@
+using System;
+using System.Collections.Generic;
+using CursedCommerce.Items;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CursedCommerce.Interface
+{
+    /// <summary>
+    /// Interface de la vue vendeur : réplique du client, modes PARLER / EXAMINER, prix, boutons d'action,
+    /// outils d'examen. Simple affichage : les décisions sont prises par CounterService via les callbacks.
+    /// </summary>
+    public class CounterPanel : MonoBehaviour
+    {
+        [Header("Réplique du client")]
+        [SerializeField] private TMP_Text dialogueText;
+
+        [Header("Modes")]
+        [SerializeField] private Button talkModeButton;
+        [SerializeField] private TMP_Text talkModeLabel;
+        [SerializeField] private Button examineModeButton;
+        [SerializeField] private TMP_Text examineModeLabel;
+        [SerializeField] private GameObject talkGroup;
+        [SerializeField] private GameObject examineGroup;
+
+        [Header("PARLER")]
+        [SerializeField] private TMP_Text itemInfoText;
+        [SerializeField] private TMP_Text priceText;
+        [SerializeField] private Button priceMinusLarge;
+        [SerializeField] private TMP_Text priceMinusLargeLabel;
+        [SerializeField] private Button priceMinusSmall;
+        [SerializeField] private TMP_Text priceMinusSmallLabel;
+        [SerializeField] private Button pricePlusSmall;
+        [SerializeField] private TMP_Text pricePlusSmallLabel;
+        [SerializeField] private Button pricePlusLarge;
+        [SerializeField] private TMP_Text pricePlusLargeLabel;
+        [SerializeField] private Button proposeButton;
+        [SerializeField] private TMP_Text proposeLabel;
+        [SerializeField] private Button acceptCounterButton;
+        [SerializeField] private TMP_Text acceptCounterLabel;
+        [SerializeField] private Button dismissButton;
+        [SerializeField] private TMP_Text dismissLabel;
+        [SerializeField] private TMP_Text feedbackText;
+
+        [Header("EXAMINER")]
+        [Tooltip("Rangée qui accueille un bouton par outil.")]
+        [SerializeField] private Transform toolRow;
+
+        [Tooltip("Bouton modèle (désactivé) copié pour chaque outil.")]
+        [SerializeField] private Button toolButtonTemplate;
+
+        [SerializeField] private TMP_Text cluesText;
+
+        // Callbacks branchés par CounterService.
+        public Action<int> PriceChangeRequested;
+        public Action ProposeRequested;
+        public Action AcceptCounterRequested;
+        public Action DismissRequested;
+        public Action<bool> ExamineModeRequested;
+        public Action<ExaminationToolDefinition> ToolSelected;
+
+        private int smallStep = 1;
+        private int largeStep = 10;
+        private readonly List<Button> toolButtons = new List<Button>();
+
+        private void Awake()
+        {
+            priceMinusLarge.onClick.AddListener(() => PriceChangeRequested?.Invoke(-largeStep));
+            priceMinusSmall.onClick.AddListener(() => PriceChangeRequested?.Invoke(-smallStep));
+            pricePlusSmall.onClick.AddListener(() => PriceChangeRequested?.Invoke(smallStep));
+            pricePlusLarge.onClick.AddListener(() => PriceChangeRequested?.Invoke(largeStep));
+            proposeButton.onClick.AddListener(() => ProposeRequested?.Invoke());
+            acceptCounterButton.onClick.AddListener(() => AcceptCounterRequested?.Invoke());
+            dismissButton.onClick.AddListener(() => DismissRequested?.Invoke());
+            talkModeButton.onClick.AddListener(() => ExamineModeRequested?.Invoke(false));
+            examineModeButton.onClick.AddListener(() => ExamineModeRequested?.Invoke(true));
+            toolButtonTemplate.gameObject.SetActive(false);
+        }
+
+        public void Configure(string talkLabel, string examineLabel, int priceStepSmall, int priceStepLarge)
+        {
+            talkModeLabel.text = talkLabel;
+            examineModeLabel.text = examineLabel;
+            smallStep = priceStepSmall;
+            largeStep = priceStepLarge;
+            priceMinusLargeLabel.text = "-" + largeStep;
+            priceMinusSmallLabel.text = "-" + smallStep;
+            pricePlusSmallLabel.text = "+" + smallStep;
+            pricePlusLargeLabel.text = "+" + largeStep;
+        }
+
+        /// <summary>Crée un bouton par outil d'examen.</summary>
+        public void BuildTools(IEnumerable<ExaminationToolDefinition> tools)
+        {
+            foreach (Button button in toolButtons) Destroy(button.gameObject);
+            toolButtons.Clear();
+            foreach (ExaminationToolDefinition tool in tools)
+            {
+                if (tool == null) continue;
+                Button button = Instantiate(toolButtonTemplate, toolRow);
+                button.gameObject.SetActive(true);
+                button.name = "Tool_" + tool.displayName;
+                button.GetComponentInChildren<TMP_Text>().text = tool.displayName;
+                ExaminationToolDefinition captured = tool;
+                button.onClick.AddListener(() => ToolSelected?.Invoke(captured));
+                toolButtons.Add(button);
+            }
+        }
+
+        public void SetDialogue(string text) => dialogueText.text = text;
+        public void SetItemInfo(string text) => itemInfoText.text = text;
+        public void SetPrice(string text) => priceText.text = text;
+        public void SetFeedback(string text) => feedbackText.text = text;
+        public void SetClues(string text) => cluesText.text = text;
+
+        /// <summary>Affiche le mode PARLER ou EXAMINER.</summary>
+        public void ShowMode(bool examine, bool examineAvailable)
+        {
+            talkGroup.SetActive(!examine);
+            examineGroup.SetActive(examine);
+            talkModeButton.interactable = examine;
+            examineModeButton.interactable = !examine && examineAvailable;
+        }
+
+        /// <summary>Active / désactive les commandes de négociation.</summary>
+        public void SetTalkControls(bool canNegotiate, string proposeText, string acceptCounterText, bool canDismiss, string dismissText)
+        {
+            priceMinusLarge.interactable = canNegotiate;
+            priceMinusSmall.interactable = canNegotiate;
+            pricePlusSmall.interactable = canNegotiate;
+            pricePlusLarge.interactable = canNegotiate;
+            proposeButton.gameObject.SetActive(canNegotiate);
+            proposeLabel.text = proposeText;
+            bool hasCounter = !string.IsNullOrEmpty(acceptCounterText);
+            acceptCounterButton.gameObject.SetActive(hasCounter);
+            if (hasCounter) acceptCounterLabel.text = acceptCounterText;
+            dismissButton.gameObject.SetActive(canDismiss);
+            dismissLabel.text = dismissText;
+        }
+
+        public void SetVisible(bool visible) => gameObject.SetActive(visible);
+    }
+}

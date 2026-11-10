@@ -57,6 +57,30 @@ namespace CursedCommerce.Config
         public string resumeAfternoon = "Rouvrir la boutique";
         [Tooltip("{0} = numéro du jour suivant.")] public string sleepFormat = "Dormir jusqu'au jour {0}";
 
+        [Tooltip("{0} = PV perdus à cause des objets maudits en stock.")] public string curseNightFormat = "Les objets maudits du stock t'ont tourmenté : -{0} PV.";
+
+        [Header("Grossiste (la nuit)")]
+        public string wholesalerTitle = "Grossiste";
+        [Tooltip("{0} = objet, {1} = quantité en stock.")] public string wholesalerRowFormat = "{0} (stock : {1})";
+        [Tooltip("{0} = prix.")] public string wholesalerBuyFormat = "Acheter {0} €";
+
+        [Header("Comptoir")]
+        public string counterAlert = "Un client attend au comptoir  [Tab]";
+        public string nobodyAtCounter = "Personne au comptoir.";
+        public string talkMode = "PARLER";
+        public string examineMode = "EXAMINER";
+        [Tooltip("Client acheteur. {0} = objet, {1} = cote, {2} = quantité en stock.")] public string buyerItemFormat = "Veut : {0}\nCote : {1} €  |  En stock : {2}";
+        [Tooltip("Client vendeur. {0} = objet, {1} = cote si authentique, {2} = prix demandé.")] public string sellerItemFormat = "Apporte : {0}\nCote (si authentique) : {1} €\nDemande : {2} €";
+        [Tooltip("{0} = prix.")] public string priceFormat = "{0} €";
+        public string proposeSale = "Proposer ce prix de vente";
+        public string proposePurchase = "Proposer ce prix de rachat";
+        [Tooltip("{0} = prix de la contre-offre.")] public string acceptCounterFormat = "Accepter sa contre-offre ({0} €)";
+        public string dismissCustomer = "Renvoyer le client";
+        public string outOfStockAcknowledge = "Désolé, je n'en ai plus";
+        public string nothingToExamine = "Ce client vient acheter : rien à examiner.";
+        public string noClueWithTool = "Rien de suspect avec cet outil.";
+        public string cannotAffordPurchase = "Tu n'as pas assez d'argent pour ce rachat.";
+
         [Header("Fins")]
         public EndingText noMoneyLeft = new EndingText("NO MONEY LEFT", "Tu n'as plus de quoi payer. La boutique ferme ses portes.");
         public EndingText died = new EndingText("YOU DIED", "Une entité a eu raison de toi.");

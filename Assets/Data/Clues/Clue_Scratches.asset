@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7659671ece6187944a69803ca29e8cd5, type: 3}
+  m_Name: Clue_Scratches
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Items.ClueDefinition
+  revealedBy: {fileID: 11400000, guid: 311faa460216ad6409833b9e51fcb23d, type: 2}
+  overlay: {fileID: 21300000, guid: 1cf42b3f9c56b9a4db94e138e6b1b070, type: 3}
+  description: Rayures et fissures bien visibles.

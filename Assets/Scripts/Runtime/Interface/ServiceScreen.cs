@@ -28,6 +28,16 @@ namespace CursedCommerce.Interface
         [SerializeField] private Button continueButton;
         [SerializeField] private TMP_Text continueLabel;
 
+        [Header("Grossiste (nuit uniquement)")]
+        [Tooltip("Panneau du grossiste, affiché à gauche la nuit.")]
+        [SerializeField] private WholesalerPanel wholesaler;
+
+        [Tooltip("Panneau principal, décalé à droite quand le grossiste est affiché.")]
+        [SerializeField] private RectTransform mainPanel;
+
+        [Tooltip("Décalage horizontal du panneau principal quand le grossiste est affiché (pixels de référence).")]
+        [SerializeField] private float offsetWithWholesaler = 150f;
+
         private RunState state;
         private GameConfig config;
         private Action onContinue;
@@ -38,11 +48,23 @@ namespace CursedCommerce.Interface
             healButton.onClick.AddListener(() => Apply(ShopServices.Heal(state, config.economy), config.texts.healthFull));
             upgradeButton.onClick.AddListener(() => Apply(ShopServices.UpgradeWeapon(state, config.weapon), config.texts.upgradeMaxed));
             continueButton.onClick.AddListener(() => onContinue?.Invoke());
+            if (wholesaler != null) wholesaler.Purchased += RefreshLabels;
         }
 
         /// <summary>Affiche l'écran avec son titre, ses infos et l'action du bouton « continuer ».</summary>
-        public void Open(RunState runState, GameConfig gameConfig, string title, string info, string continueText, Action continueAction)
+        public void Open(RunState runState, GameConfig gameConfig, string title, string info, string continueText,
+            Action continueAction, bool showWholesaler = false)
         {
+            if (wholesaler != null)
+            {
+                if (showWholesaler) wholesaler.Open(runState, gameConfig);
+                else wholesaler.Hide();
+            }
+            if (mainPanel != null)
+            {
+                mainPanel.anchoredPosition = new Vector2(showWholesaler && wholesaler != null ? offsetWithWholesaler : 0f, 0f);
+            }
+
             state = runState;
             config = gameConfig;
             onContinue = continueAction;

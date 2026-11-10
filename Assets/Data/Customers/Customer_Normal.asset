@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c376314e460dae043a527eb7a1ac501f, type: 3}
+  m_Name: Customer_Normal
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.CustomerTypeDefinition
+  displayName: Client normal
+  shopSprite: {fileID: 21300000, guid: ca239d9fb92bbde4aa6c5113c5028e45, type: 3}
+  portraits:
+  - {fileID: 21300000, guid: 9bd7edbb89813ac49b156b1d4cbfd7ac, type: 3}
+  walkSpeed: 3
+  sellerChancePercent: 35
+  browseSeconds: {x: 3, y: 8}
+  queuePatienceSeconds: 60
+  buyGreetings:
+  - Bonjour. Je cherche {0}.
+  - Vous auriez {0} ?
+  outOfStockLines:
+  - "Vous n'avez pas {0} ? Tant pis\u2026"
+  sellGreetings:
+  - "J'aimerais vous vendre {0}. J'en demande {1} \u20AC."
+  - "J'ai {0} \xE0 vendre. {1} \u20AC, \xE7a vous va ?"
+  acceptLines:
+  - "March\xE9 conclu."
+  - Parfait, merci !
+  counterOfferLines:
+  - "Disons plut\xF4t {0} \u20AC."
+  - "{0} \u20AC, c'est mon dernier mot."
+  refuseLines:
+  - Vous vous moquez de moi ?
+  - Hors de question. Au revoir.
+  dismissedLines:
+  - "Bon\u2026 au revoir."
+  impatientLines:
+  - "J'ai pas que \xE7a \xE0 faire !"

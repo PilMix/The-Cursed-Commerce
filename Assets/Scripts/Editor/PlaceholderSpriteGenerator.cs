@@ -64,6 +64,11 @@ namespace CursedCommerce.EditorTools
             new Spec("Props/door.png", 16, 48, c => PaintBox(c, new Color32(110, 70, 40, 255))),
             new Spec("Props/backroom_door.png", 32, 48, c => PaintBox(c, new Color32(80, 50, 35, 255))),
 
+            // Calques d'indices 32×32, alignés sur l'icône de l'objet (agrandis ×4 en mode EXAMINER).
+            new Spec("Clues/clue_damage.png", 32, 32, PaintClueDamage),
+            new Spec("Clues/clue_fake_logo.png", 32, 32, PaintClueFakeLogo),
+            new Spec("Clues/clue_uv_mark.png", 32, 32, PaintClueUvMark),
+
             // Vue vendeur 640×360.
             new Spec("Views/counter_view_background.png", 640, 360, PaintCounterBackground),
             new Spec("Views/counter_view_desk.png", 640, 96, PaintCounterDesk),
@@ -96,7 +101,78 @@ namespace CursedCommerce.EditorTools
                 : $"Sprites temporaires générés ({created.Count}) :\n" + string.Join("\n", created));
         }
 
+        /// <summary>
+        /// Crée une icône temporaire 32×32 pour chaque objet qui n'en a pas (Assets/Art/Items/item_nom.png)
+        /// et l'assigne à l'objet. N'écrase jamais un fichier existant.
+        /// </summary>
+        [MenuItem("Cursed Commerce/Générer les icônes temporaires des objets")]
+        public static void GenerateItemIcons()
+        {
+            int created = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:" + nameof(CursedCommerce.Items.ItemDefinition)))
+            {
+                var item = AssetDatabase.LoadAssetAtPath<CursedCommerce.Items.ItemDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                if (item == null || item.icon != null) continue;
+
+                string slug = item.name.StartsWith("Item_") ? item.name.Substring(5) : item.name;
+                string assetPath = SpriteImportPostprocessor.ArtRoot + "Items/item_" + slug.ToLowerInvariant() + ".png";
+                string fullPath = Path.GetFullPath(assetPath);
+                if (!File.Exists(fullPath))
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(fullPath) ?? throw new InvalidOperationException(fullPath));
+                    var canvas = new Canvas(32, 32);
+                    PaintItemIcon(canvas, item.name.GetHashCode());
+                    File.WriteAllBytes(fullPath, canvas.EncodeToPng());
+                    AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+                    created++;
+                }
+                item.icon = AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+                EditorUtility.SetDirty(item);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"Icônes temporaires d'objets : {created} créée(s).");
+        }
+
         // ---------------------------------------------------------------- Dessins
+
+        private static void PaintItemIcon(Canvas c, int seed)
+        {
+            var random = new System.Random(seed);
+            var main = new Color32((byte)random.Next(70, 230), (byte)random.Next(70, 230), (byte)random.Next(70, 230), 255);
+            var dark = new Color32((byte)(main.r / 2), (byte)(main.g / 2), (byte)(main.b / 2), 255);
+            int w = random.Next(16, 27);
+            int h = random.Next(12, 25);
+            int x = (32 - w) / 2;
+            int y = (32 - h) / 2;
+            c.BoxWithOutline(x, y, w, h, main, Outline);
+            c.Fill(x + 3, y + 3, Mathf.Max(2, w / 3), Mathf.Max(2, h / 3), dark); // détail
+        }
+
+        private static void PaintClueDamage(Canvas c)
+        {
+            var crack = new Color32(20, 15, 15, 255);
+            for (int i = 0; i < 10; i++) c.Fill(8 + i, 22 - i, 1, 1, crack);
+            for (int i = 0; i < 6; i++) c.Fill(18 + i, 12 + (i % 2), 1, 1, crack);
+        }
+
+        private static void PaintClueFakeLogo(Canvas c)
+        {
+            var red = new Color32(230, 40, 40, 255);
+            for (int i = 0; i < 6; i++)
+            {
+                c.Fill(20 + i, 20 + i, 1, 1, red);
+                c.Fill(25 - i, 20 + i, 1, 1, red);
+            }
+        }
+
+        private static void PaintClueUvMark(Canvas c)
+        {
+            var glow = new Color32(120, 255, 200, 255);
+            c.Fill(13, 8, 6, 1, glow);
+            c.Fill(15, 9, 2, 12, glow);
+            c.Fill(12, 14, 8, 1, glow);
+            c.Fill(13, 21, 6, 1, glow);
+        }
 
         private static void PaintCharacter(Canvas c, Color32 body, Color32 head, Color32 eyes)
         {

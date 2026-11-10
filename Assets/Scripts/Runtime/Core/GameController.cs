@@ -2,6 +2,7 @@ using System;
 using CursedCommerce.Config;
 using CursedCommerce.DayCycle;
 using CursedCommerce.Interface;
+using CursedCommerce.Trading;
 using CursedCommerce.Views;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -36,6 +37,9 @@ namespace CursedCommerce.Core
         public DayClock Clock { get; private set; }
 
         public GameConfig Config => config;
+
+        /// <summary>La partie (ou la journée) est-elle terminée (écran de fin affiché) ?</summary>
+        public bool IsRunEnded => runEnded;
 
         /// <summary>
         /// Indique si la boutique est vide (fin de la fermeture de midi / du soir).
@@ -111,6 +115,18 @@ namespace CursedCommerce.Core
                 return;
             }
 
+            // Objets maudits en stock : ils tourmentent le vendeur pendant la nuit.
+            int curseDamage = StockService.NightCurseDamage(State, config.itemCatalog);
+            if (curseDamage > 0)
+            {
+                State.TakeDamage(curseDamage, DamageSource.Attack);
+                if (State.IsDead)
+                {
+                    EndRun(RunEnding.Died);
+                    return;
+                }
+            }
+
             if (State.day >= config.daySchedule.daysToWin)
             {
                 EndRun(RunEnding.Victory);
@@ -123,6 +139,7 @@ namespace CursedCommerce.Core
                 : ShopServices.DaysUntilRent(State.day, config.economy);
             string info = string.Format(texts.rentUpcomingFormat, config.economy.rentAmount, daysUntilNextRent);
             if (rentWasDue) info = string.Format(texts.rentPaidFormat, config.economy.rentAmount) + "\n" + info;
+            if (curseDamage > 0) info += "\n" + string.Format(texts.curseNightFormat, curseDamage);
 
             serviceScreen.Open(State, config, string.Format(texts.nightTitleFormat, State.day), info,
                 string.Format(texts.sleepFormat, State.day + 1), () =>
@@ -130,7 +147,7 @@ namespace CursedCommerce.Core
                     serviceScreen.Hide();
                     State.day++;
                     BeginDay();
-                });
+                }, showWholesaler: true);
         }
 
         private void CheckDefeat()

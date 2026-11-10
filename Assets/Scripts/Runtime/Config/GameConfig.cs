@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using CursedCommerce.Items;
 using UnityEngine;
 
 namespace CursedCommerce.Config
@@ -22,6 +24,19 @@ namespace CursedCommerce.Config
         [Tooltip("Tous les textes de l'interface.")]
         public GameTexts texts;
 
+        [Tooltip("Nombre de clients par jour, effet de la réputation, types de clients.")]
+        public TrafficConfig traffic;
+
+        [Tooltip("Règles de négociation et effets des ventes.")]
+        public NegotiationConfig negotiation;
+
+        [Header("Contenu")]
+        [Tooltip("Catalogue de tous les objets (rempli automatiquement).")]
+        public ItemCatalog itemCatalog;
+
+        [Tooltip("Outils disponibles en mode EXAMINER (œil nu, loupe, lampe UV…).")]
+        public List<ExaminationToolDefinition> examinationTools = new List<ExaminationToolDefinition>();
+
         [Header("Scènes (noms exacts, présentes dans les Build Profiles)")]
         [Tooltip("Scène du menu principal.")]
         public string mainMenuScene = "MainMenu";
@@ -35,6 +50,9 @@ namespace CursedCommerce.Config
             if (economy == null) Debug.LogError($"[{name}] Réglages d'économie manquants.", this);
             if (weapon == null) Debug.LogError($"[{name}] Réglages d'arme manquants.", this);
             if (texts == null) Debug.LogError($"[{name}] Textes de l'interface manquants.", this);
+            if (traffic == null) Debug.LogError($"[{name}] Réglages de fréquentation manquants.", this);
+            if (negotiation == null) Debug.LogError($"[{name}] Réglages de négociation manquants.", this);
+            if (itemCatalog == null) Debug.LogError($"[{name}] Catalogue d'objets manquant.", this);
         }
     }
 }

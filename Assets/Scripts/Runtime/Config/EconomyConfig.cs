@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using CursedCommerce.Items;
 using UnityEngine;
 
 namespace CursedCommerce.Config
@@ -38,5 +40,17 @@ namespace CursedCommerce.Config
 
         [Tooltip("Prix d'un soin (€).")]
         [Min(0)] public int healPrice = 20;
+
+        [Header("Stock")]
+        [Tooltip("État des exemplaires du stock de départ et de ceux achetés au grossiste (normalement « Authentique »).")]
+        public ItemConditionDefinition standardCondition;
+
+        [Tooltip("Stock au début d'une nouvelle partie.")]
+        public List<ItemStack> startingStock = new List<ItemStack>();
+
+        private void OnValidate()
+        {
+            if (standardCondition == null) Debug.LogError($"[{name}] État standard du stock manquant (ex. « Authentique »).", this);
+        }
     }
 }

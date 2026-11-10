@@ -21,3 +21,19 @@ MonoBehaviour:
   maxHealth: 100
   healAmount: 25
   healPrice: 20
+  standardCondition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
+  startingStock:
+  - item: {fileID: 11400000, guid: a9c1684bcefd6884692f476b3ab780e7, type: 2}
+    quantity: 3
+  - item: {fileID: 11400000, guid: a00011aeab7ca2a4d87e8fbb80a876b2, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: e582f850d1d8e034287f65f6c152dbd6, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: c3ab9b5de66629945b38edfbc54b73d7, type: 2}
+    quantity: 2
+  - item: {fileID: 11400000, guid: 5d5e6bcd2e65de648bd0f83d6efacbbb, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: e450a9ee25c2d064c8cfb3904e88c653, type: 2}
+    quantity: 1
+  - item: {fileID: 11400000, guid: 351f5698449a57c488fc29f2d0d1a649, type: 2}
+    quantity: 1

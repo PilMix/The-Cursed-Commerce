@@ -16,5 +16,12 @@ MonoBehaviour:
   economy: {fileID: 11400000, guid: 796002a8bf1ef9a48b06b55759280a16, type: 2}
   weapon: {fileID: 11400000, guid: bea9ad8dcc0956848a206fa4ec4c4068, type: 2}
   texts: {fileID: 11400000, guid: 0ade75721f10b034dbc6d2eb2f45b112, type: 2}
+  traffic: {fileID: 11400000, guid: 90bb38fb3c4173a43bc6375c0452b8c1, type: 2}
+  negotiation: {fileID: 11400000, guid: 3b7fb088eac7be74bb63ef2ff7c27bcf, type: 2}
+  itemCatalog: {fileID: 11400000, guid: 2c5c703d96892044f9a3292092e41f00, type: 2}
+  examinationTools:
+  - {fileID: 11400000, guid: 311faa460216ad6409833b9e51fcb23d, type: 2}
+  - {fileID: 11400000, guid: 78d67d3995d1ed441a575a73cd755794, type: 2}
+  - {fileID: 11400000, guid: e75bf5921c1840c418663ae942290916, type: 2}
   mainMenuScene: MainMenu
   gameScene: Game

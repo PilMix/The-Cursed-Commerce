@@ -91,6 +91,10 @@ namespace CursedCommerce.EditorTools
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = true;
+            // Une rangée ne doit pas s'étirer en hauteur dans une colonne (sinon elle mange toute la place).
+            var element = go.GetComponent<LayoutElement>();
+            if (element == null) element = go.AddComponent<LayoutElement>();
+            element.flexibleHeight = 0f;
             return layout;
         }
 

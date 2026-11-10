@@ -177,8 +177,38 @@ mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dan
   après avoir créé une scène. En Play, si l'éditeur n'a pas le focus, mettre `Application.runInBackground = true`
   pour que les frames avancent.
 
+## Clients et vente (étape 2, 2026-11-10)
+- **Contenu** (tout dans `Assets/Data/`, créé via `Create > Cursed Commerce > …`) :
+  - `Items/Item_*.asset` (`ItemDefinition`) : nom, nom avec article (dialogues FR), icône 32×32, image d'examen
+    optionnelle, cote, prix grossiste (≈55 %), fourchettes acheteur (90–110 %) et vendeur (45–70 %) **par objet**,
+    poids de demande / d'apport, jour d'apparition, vendu par le grossiste, liste d'états (état + % + indices).
+  - `Conditions/` (`ItemConditionDefinition`) : Authentique, Abîmé (50 %), Faux (10 %, invisible pour l'acheteur,
+    −5 confiance à la revente), Maudit (invisible, −10 PV par nuit et par exemplaire en stock, −5 réputation à la
+    revente). **Les effets d'un état (dont la malédiction) sont portés par l'état, pas par l'objet.**
+  - `Clues/` (`ClueDefinition`) : outil révélateur + calque 32×32 + texte. `Tools/` : Œil nu, Loupe, Lampe UV (teinte).
+  - `ItemCatalog.asset` : rempli automatiquement (import d'asset ou menu `Cursed Commerce > Rafraîchir le catalogue`).
+  - Les identifiants de sauvegarde = GUID des assets (`ContentDefinition.Id`), recopiés automatiquement.
+  - `Customers/Customer_Normal.asset` : sprites, vitesse, % de vendeurs (35), patience, toutes les répliques FR.
+  - `Config/Traffic.asset` (12 → 20 clients/jour, ×0,5 à ×1,5 selon la réputation), `Config/Negotiation.asset`.
+  - Stock de départ et état standard (Authentique) dans `Config/Economy.asset`.
+- **Négociation** (`Trading/Negotiation`, pure) : acheteur = max secret = cote × valeur visible × tirage ×
+  (1 + 20 % × confiance/100) ; au-dessus (≤ +25 %) contre-offre (2 max), sinon refus. Vendeur = minimum secret =
+  demande − 20 % ; un peu en dessous → contre-offre à mi-chemin, trop bas → refus.
+- **Effets** : vente ≤ cote → confiance +2 ; > 110 % → −3 ; client satisfait → réputation +1 ; refus → −1/−1 ;
+  rupture de stock, client renvoyé, client impatient → réputation −1. À la vente, l'exemplaire au plus petit
+  `saleOrder` part en premier (authentique avant abîmé, faux, maudit).
+- **Boutique** : `ShopView/Waypoints` (`ShopLayout` + `ShopWaypoint` reliés, plus court chemin) : porte, 4 places
+  d'étagères, 9 places de file (la 0 face au comptoir). `CustomerManager` répartit les arrivées sur les heures
+  d'ouverture, gère la file et la patience. Prefab `Assets/Prefabs/Customer.prefab` (collider prêt pour le tir).
+- **Comptoir** : `CounterService` (logique) + `CounterPanel` (UI) + `CounterViewPresenter` (buste, objet sur le
+  comptoir, objet ×4 en EXAMINER avec calques). Alerte « client au comptoir » en vue boutique.
+- **Nuit** : grossiste (`WholesalerPanel`) à gauche de l'écran de nuit ; dégâts des objets maudits en stock.
+- Placeholders : `Art/Items/item_*.png` (menu `Générer les icônes temporaires des objets`), `Art/Clues/*.png`.
+- Piège MCP : ne jamais modifier un script pendant le Play (recompilation → état perdu, erreurs en cascade).
+
 ## Décisions en attente
-- Structure exacte de `ItemDefinition` (liste des champs) à valider avec l'auteur avant de coder les 13 objets
-  (proposition faite le 2026-11-10, à l'issue de l'étape 0).
+- Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
+  sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.
+- Les clients vendeurs normaux n'apportent jamais d'objet maudit (0 %) : ce seront les mimics (étape 3).
 - Taille des bustes : 128×128 affichés 1:1 occupent ~1/3 de la hauteur en vue vendeur ; à revoir avec l'auteur.
 - Plan du prototype validé le 2026-11-10 ; étape 0 terminée.

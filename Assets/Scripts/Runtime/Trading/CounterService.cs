@@ -1,0 +1,314 @@
+using System.Collections.Generic;
+using CursedCommerce.Config;
+using CursedCommerce.Core;
+using CursedCommerce.Customers;
+using CursedCommerce.Interface;
+using CursedCommerce.Items;
+using CursedCommerce.Views;
+using TMPro;
+using UnityEngine;
+
+namespace CursedCommerce.Trading
+{
+    /// <summary>
+    /// Service au comptoir : accueille le client en tête de file, gère la négociation (PARLER),
+    /// l'examen de l'objet apporté (EXAMINER) et applique les effets de la transaction.
+    /// </summary>
+    public class CounterService : MonoBehaviour
+    {
+        [Header("Références")]
+        [SerializeField] private GameController game;
+        [SerializeField] private CustomerManager customers;
+        [SerializeField] private ViewManager viewManager;
+        [SerializeField] private CounterPanel panel;
+        [SerializeField] private CounterViewPresenter presenter;
+
+        [Tooltip("Alerte affichée en vue boutique quand un client attend au comptoir.")]
+        [SerializeField] private TMP_Text counterAlert;
+
+        private Customer current;
+        private Negotiation negotiation;
+        private ItemConditionDefinition saleCondition; // exemplaire vendu (acheteur) ou apporté (vendeur)
+        private bool outOfStock;
+        private int price;
+        private bool examining;
+        private ExaminationToolDefinition activeTool;
+
+        private GameConfig Config => game.Config;
+        private GameTexts Texts => game.Config.texts;
+        private RunState State => game.State;
+
+        private void Start()
+        {
+            NegotiationConfig rules = Config.negotiation;
+            panel.Configure(Texts.talkMode, Texts.examineMode, rules.priceStepSmall, rules.priceStepLarge);
+            var tools = new List<ExaminationToolDefinition>(Config.examinationTools);
+            tools.Sort((a, b) => a.order.CompareTo(b.order));
+            panel.BuildTools(tools);
+
+            panel.PriceChangeRequested = delta => SetPrice(price + delta);
+            panel.ProposeRequested = Propose;
+            panel.AcceptCounterRequested = AcceptCounterOffer;
+            panel.DismissRequested = Dismiss;
+            panel.ExamineModeRequested = SetExamineMode;
+            panel.ToolSelected = SelectTool;
+
+            viewManager.ViewChanged += OnViewChanged;
+            ShowNobody(Texts.nobodyAtCounter);
+            OnViewChanged(viewManager.CurrentView);
+        }
+
+        private void OnDestroy()
+        {
+            if (viewManager != null) viewManager.ViewChanged -= OnViewChanged;
+        }
+
+        private void Update()
+        {
+            if (game.State == null) return;
+            Customer atCounter = game.IsRunEnded ? null : customers.CustomerAtCounter;
+            if (atCounter != null && atCounter != current) BeginService(atCounter);
+
+            if (counterAlert != null)
+            {
+                counterAlert.gameObject.SetActive(current != null && viewManager.CurrentView == ViewId.Shop);
+            }
+        }
+
+        private void OnViewChanged(ViewId view)
+        {
+            panel.SetVisible(view == ViewId.Counter);
+        }
+
+        // ------------------------------------------------------------ Début / fin de service
+
+        private void BeginService(Customer customer)
+        {
+            current = customer;
+            examining = false;
+            activeTool = null;
+            outOfStock = false;
+            negotiation = null;
+            panel.SetFeedback(string.Empty);
+            ItemDefinition item = customer.Item;
+            NegotiationConfig rules = Config.negotiation;
+
+            if (customer.Kind == TradeKind.CustomerBuys)
+            {
+                saleCondition = StockService.PickConditionToSell(State, item, Config.itemCatalog);
+                if (saleCondition == null)
+                {
+                    outOfStock = true;
+                    panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(customer.Type.outOfStockLines), item.nameWithArticle));
+                }
+                else
+                {
+                    float visibleFactor = saleCondition.visibleToBuyers ? saleCondition.ValueFactor : 1f;
+                    negotiation = Negotiation.ForBuyer(item.basePrice, visibleFactor, customer.PersonalPricePercent, State.trust, rules);
+                    panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(customer.Type.buyGreetings), item.nameWithArticle));
+                }
+                price = item.basePrice;
+            }
+            else
+            {
+                saleCondition = customer.BroughtCondition;
+                negotiation = Negotiation.ForSeller(item.basePrice, customer.PersonalPricePercent, rules);
+                panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(customer.Type.sellGreetings), item.nameWithArticle, negotiation.AskPrice));
+                price = Mathf.RoundToInt(negotiation.AskPrice * rules.defaultBuybackOfferPercent / 100f);
+            }
+
+            presenter.ShowCustomer(customer.Portrait, item.icon);
+            SetPrice(price);
+            RefreshPanel();
+        }
+
+        /// <summary>Le client repart : la dernière réplique reste affichée jusqu'au client suivant.</summary>
+        private void EndService()
+        {
+            customers.SendAway(current);
+            current = null;
+            negotiation = null;
+            examining = false;
+            presenter.ShowCustomer(null, null);
+            panel.SetItemInfo(string.Empty);
+            panel.SetPrice(string.Empty);
+            panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
+            panel.ShowMode(false, false);
+        }
+
+        private void ShowNobody(string line)
+        {
+            panel.SetDialogue(line);
+            presenter.ShowCustomer(null, null);
+            panel.SetItemInfo(string.Empty);
+            panel.SetPrice(string.Empty);
+            panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
+            panel.ShowMode(false, false);
+        }
+
+        // ------------------------------------------------------------ Actions du joueur
+
+        private void SetPrice(int value)
+        {
+            price = Mathf.Max(1, value);
+            panel.SetPrice(string.Format(Texts.priceFormat, price));
+        }
+
+        private void Propose()
+        {
+            if (current == null || negotiation == null || negotiation.IsClosed) return;
+            if (current.Kind == TradeKind.CustomerSells && price > State.money)
+            {
+                panel.SetFeedback(Texts.cannotAffordPurchase);
+                return;
+            }
+
+            panel.SetFeedback(string.Empty);
+            OfferOutcome outcome = negotiation.Propose(price);
+            CustomerTypeDefinition type = current.Type;
+            switch (outcome)
+            {
+                case OfferOutcome.Accepted:
+                    panel.SetDialogue(CustomerTypeDefinition.Pick(type.acceptLines));
+                    Conclude(negotiation.AgreedPrice);
+                    break;
+                case OfferOutcome.CounterOffer:
+                    panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(type.counterOfferLines), negotiation.PendingCounterOffer));
+                    RefreshPanel();
+                    break;
+                default:
+                    panel.SetDialogue(CustomerTypeDefinition.Pick(type.refuseLines));
+                    State.ChangeTrust(-Config.negotiation.trustLossRefused);
+                    State.ChangeReputation(-Config.negotiation.reputationLossRefused);
+                    EndService();
+                    break;
+            }
+        }
+
+        private void AcceptCounterOffer()
+        {
+            if (current == null || negotiation == null || negotiation.PendingCounterOffer <= 0) return;
+            if (current.Kind == TradeKind.CustomerSells && negotiation.PendingCounterOffer > State.money)
+            {
+                panel.SetFeedback(Texts.cannotAffordPurchase);
+                return;
+            }
+            negotiation.AcceptCounterOffer();
+            panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.acceptLines));
+            Conclude(negotiation.AgreedPrice);
+        }
+
+        private void Conclude(int agreedPrice)
+        {
+            NegotiationConfig rules = Config.negotiation;
+            if (current.Kind == TradeKind.CustomerBuys)
+            {
+                StockService.ApplySale(State, current.Item, saleCondition, agreedPrice, rules);
+            }
+            else if (!StockService.ApplyPurchase(State, current.Item, saleCondition, agreedPrice, rules))
+            {
+                panel.SetFeedback(Texts.cannotAffordPurchase);
+            }
+            EndService();
+        }
+
+        private void Dismiss()
+        {
+            if (current == null) return;
+            negotiation?.Abort();
+            if (current.Kind == TradeKind.CustomerBuys)
+            {
+                State.ChangeReputation(outOfStock
+                    ? -Config.negotiation.reputationLossOutOfStock
+                    : -Config.negotiation.reputationLossDismissedBuyer);
+            }
+            if (!outOfStock) panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.dismissedLines));
+            EndService();
+        }
+
+        private void SetExamineMode(bool examine)
+        {
+            if (current == null) return;
+            examining = examine && current.Kind == TradeKind.CustomerSells;
+            if (examining)
+            {
+                if (activeTool == null && Config.examinationTools.Count > 0) activeTool = FirstTool();
+                ShowExamination();
+            }
+            else
+            {
+                presenter.HideExamine();
+            }
+            RefreshPanel();
+        }
+
+        private void SelectTool(ExaminationToolDefinition tool)
+        {
+            activeTool = tool;
+            if (examining) ShowExamination();
+        }
+
+        private void ShowExamination()
+        {
+            ItemDefinition item = current.Item;
+            var overlays = new List<Sprite>();
+            var lines = new List<string>();
+            ItemConditionOption option = item.FindOption(saleCondition);
+            if (option != null)
+            {
+                foreach (ClueDefinition clue in option.clues)
+                {
+                    if (clue == null || clue.revealedBy != activeTool) continue;
+                    overlays.Add(clue.overlay);
+                    lines.Add("• " + clue.description);
+                }
+            }
+
+            Color tint = activeTool != null ? activeTool.objectTint : Color.white;
+            presenter.ShowExamine(item.ExamineSprite, item.examineSprite != null, tint, overlays);
+            string header = activeTool != null ? activeTool.displayName + " :\n" : string.Empty;
+            panel.SetClues(header + (lines.Count > 0 ? string.Join("\n", lines) : Texts.noClueWithTool));
+        }
+
+        private ExaminationToolDefinition FirstTool()
+        {
+            ExaminationToolDefinition first = null;
+            foreach (ExaminationToolDefinition tool in Config.examinationTools)
+            {
+                if (tool != null && (first == null || tool.order < first.order)) first = tool;
+            }
+            return first;
+        }
+
+        // ------------------------------------------------------------ Affichage
+
+        private void RefreshPanel()
+        {
+            if (current == null) return;
+            ItemDefinition item = current.Item;
+            bool isBuyer = current.Kind == TradeKind.CustomerBuys;
+
+            panel.SetItemInfo(isBuyer
+                ? string.Format(Texts.buyerItemFormat, item.displayName, item.basePrice, State.CountStock(item.Id))
+                : string.Format(Texts.sellerItemFormat, item.displayName, item.basePrice, negotiation.AskPrice));
+
+            bool canNegotiate = negotiation != null && !negotiation.IsClosed;
+            string counterText = canNegotiate && negotiation.PendingCounterOffer > 0
+                ? string.Format(Texts.acceptCounterFormat, negotiation.PendingCounterOffer)
+                : null;
+            panel.SetTalkControls(canNegotiate, isBuyer ? Texts.proposeSale : Texts.proposePurchase, counterText, true,
+                outOfStock ? Texts.outOfStockAcknowledge : Texts.dismissCustomer);
+
+            panel.ShowMode(examining, !isBuyer);
+            if (isBuyer) panel.SetClues(Texts.nothingToExamine);
+        }
+
+        private void OnValidate()
+        {
+            if (game == null || customers == null || viewManager == null || panel == null || presenter == null)
+            {
+                Debug.LogWarning($"[{name}] CounterService : une référence de la scène n'est pas assignée.", this);
+            }
+        }
+    }
+}
