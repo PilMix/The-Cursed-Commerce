@@ -1,0 +1,231 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+namespace CursedCommerce.EditorTools
+{
+    /// <summary>
+    /// Génère des sprites TEMPORAIRES (formes simples) aux dimensions finales, sous Assets/Art/.
+    /// Pour mettre ton dessin à la place : exporte ton PNG par-dessus le fichier temporaire, sous le même nom.
+    /// Unity garde le même identifiant (GUID), donc tout ce qui l'utilise se met à jour sans rien relier.
+    /// Ce générateur n'écrase JAMAIS un fichier existant : il ne crée que ceux qui manquent.
+    /// </summary>
+    public static class PlaceholderSpriteGenerator
+    {
+        private const string MenuPath = "Cursed Commerce/Générer les sprites temporaires manquants";
+
+        private delegate void Painter(Canvas canvas);
+
+        private readonly struct Spec
+        {
+            public readonly string Path;
+            public readonly int Width;
+            public readonly int Height;
+            public readonly Painter Paint;
+
+            public Spec(string path, int width, int height, Painter paint)
+            {
+                Path = path;
+                Width = width;
+                Height = height;
+                Paint = paint;
+            }
+        }
+
+        // Palette des formes temporaires.
+        private static readonly Color32 Skin = new Color32(232, 190, 150, 255);
+        private static readonly Color32 ZombieSkin = new Color32(120, 170, 90, 255);
+        private static readonly Color32 Outline = new Color32(25, 20, 30, 255);
+        private static readonly Color32 EyeDark = new Color32(30, 30, 40, 255);
+
+        private static readonly Spec[] Specs =
+        {
+            // Personnages 32×64 (pivot aux pieds).
+            new Spec("Characters/seller.png", 32, 64, c => PaintCharacter(c, new Color32(60, 70, 140, 255), Skin, EyeDark)),
+            new Spec("Characters/customer_normal.png", 32, 64, c => PaintCharacter(c, new Color32(150, 120, 90, 255), Skin, EyeDark)),
+            new Spec("Characters/zombie.png", 32, 64, c => PaintCharacter(c, new Color32(90, 70, 60, 255), ZombieSkin, new Color32(200, 30, 30, 255))),
+
+            // Buste de la vue vendeur 128×128, et calques d'indices alignés dessus.
+            new Spec("Portraits/bust_customer_01.png", 128, 128, PaintBust),
+            new Spec("Tells/tell_sweat.png", 128, 128, PaintTellSweat),
+            new Spec("Tells/tell_yellow_eyes.png", 128, 128, PaintTellYellowEyes),
+            new Spec("Tells/tell_tic.png", 128, 128, PaintTellTic),
+
+            // Tuiles 16×16.
+            new Spec("Tiles/floor.png", 16, 16, c => PaintTile(c, new Color32(150, 110, 75, 255), new Color32(125, 90, 60, 255))),
+            new Spec("Tiles/wall.png", 16, 16, c => PaintTile(c, new Color32(70, 60, 80, 255), new Color32(55, 45, 65, 255))),
+            new Spec("Tiles/backroom_floor.png", 16, 16, c => PaintTile(c, new Color32(60, 50, 45, 255), new Color32(50, 40, 38, 255))),
+
+            // Mobilier de la boutique (pivot en bas).
+            new Spec("Props/shelf_island.png", 96, 48, PaintShelfIsland),
+            new Spec("Props/counter.png", 32, 144, PaintCounter),
+            new Spec("Props/door.png", 16, 48, c => PaintBox(c, new Color32(110, 70, 40, 255))),
+            new Spec("Props/backroom_door.png", 32, 48, c => PaintBox(c, new Color32(80, 50, 35, 255))),
+
+            // Vue vendeur 640×360.
+            new Spec("Views/counter_view_background.png", 640, 360, PaintCounterBackground),
+            new Spec("Views/counter_view_desk.png", 640, 96, PaintCounterDesk),
+        };
+
+        [MenuItem(MenuPath)]
+        public static void GenerateMissing()
+        {
+            var created = new List<string>();
+            foreach (Spec spec in Specs)
+            {
+                string assetPath = SpriteImportPostprocessor.ArtRoot + spec.Path;
+                string fullPath = Path.GetFullPath(assetPath);
+                if (File.Exists(fullPath)) continue;
+
+                Directory.CreateDirectory(Path.GetDirectoryName(fullPath) ?? throw new InvalidOperationException(fullPath));
+                var canvas = new Canvas(spec.Width, spec.Height);
+                spec.Paint(canvas);
+                File.WriteAllBytes(fullPath, canvas.EncodeToPng());
+                created.Add(assetPath);
+            }
+
+            foreach (string assetPath in created)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+            }
+
+            Debug.Log(created.Count == 0
+                ? "Sprites temporaires : rien à générer, tous les fichiers existent déjà."
+                : $"Sprites temporaires générés ({created.Count}) :\n" + string.Join("\n", created));
+        }
+
+        // ---------------------------------------------------------------- Dessins
+
+        private static void PaintCharacter(Canvas c, Color32 body, Color32 head, Color32 eyes)
+        {
+            c.BoxWithOutline(6, 0, 20, 42, body, Outline);   // corps
+            c.BoxWithOutline(9, 41, 14, 19, head, Outline);  // tête
+            c.Fill(12, 50, 2, 3, eyes);                      // yeux
+            c.Fill(18, 50, 2, 3, eyes);
+        }
+
+        private static void PaintBust(Canvas c)
+        {
+            c.BoxWithOutline(14, 0, 100, 40, new Color32(150, 120, 90, 255), Outline); // épaules
+            c.BoxWithOutline(54, 36, 20, 10, Skin, Outline);                            // cou
+            c.BoxWithOutline(36, 44, 56, 72, Skin, Outline);                            // tête
+            c.Fill(46, 82, 10, 6, EyeDark);                                             // yeux
+            c.Fill(72, 82, 10, 6, EyeDark);
+            c.Fill(54, 58, 20, 3, new Color32(150, 80, 70, 255));                       // bouche
+        }
+
+        private static void PaintTellSweat(Canvas c)
+        {
+            var sweat = new Color32(120, 190, 255, 255);
+            c.Fill(40, 96, 3, 6, sweat);
+            c.Fill(86, 92, 3, 6, sweat);
+            c.Fill(62, 104, 3, 5, sweat);
+        }
+
+        private static void PaintTellYellowEyes(Canvas c)
+        {
+            var yellow = new Color32(255, 220, 30, 255);
+            c.Fill(46, 82, 10, 6, yellow);
+            c.Fill(72, 82, 10, 6, yellow);
+            c.Fill(50, 83, 2, 4, EyeDark); // pupilles fendues
+            c.Fill(76, 83, 2, 4, EyeDark);
+        }
+
+        private static void PaintTellTic(Canvas c)
+        {
+            var red = new Color32(220, 50, 50, 255);
+            c.Fill(84, 90, 6, 1, red);
+            c.Fill(86, 93, 6, 1, red);
+            c.Fill(84, 79, 6, 1, red);
+        }
+
+        private static void PaintTile(Canvas c, Color32 main, Color32 line)
+        {
+            c.Fill(0, 0, c.Width, c.Height, main);
+            c.Fill(0, 0, c.Width, 1, line);
+            c.Fill(0, 0, 1, c.Height, line);
+        }
+
+        private static void PaintBox(Canvas c, Color32 main)
+        {
+            c.BoxWithOutline(0, 0, c.Width, c.Height, main, Outline);
+        }
+
+        private static void PaintShelfIsland(Canvas c)
+        {
+            c.BoxWithOutline(0, 0, 96, 32, new Color32(110, 80, 55, 255), Outline);   // face avant
+            c.BoxWithOutline(0, 31, 96, 17, new Color32(150, 115, 80, 255), Outline); // dessus
+            for (int x = 8; x < 88; x += 16)
+            {
+                c.Fill(x, 6, 10, 10, new Color32(190, 190, 200, 255));                 // marchandise
+            }
+        }
+
+        private static void PaintCounter(Canvas c)
+        {
+            c.BoxWithOutline(0, 0, 32, 144, new Color32(120, 85, 55, 255), Outline);
+            c.BoxWithOutline(4, 16, 24, 124, new Color32(160, 120, 80, 255), Outline); // plateau
+        }
+
+        private static void PaintCounterBackground(Canvas c)
+        {
+            c.Fill(0, 0, c.Width, c.Height, new Color32(70, 60, 80, 255));
+            for (int y = 120; y < c.Height; y += 64)
+            {
+                c.Fill(0, y, c.Width, 6, new Color32(110, 80, 55, 255)); // étagères du fond
+            }
+        }
+
+        private static void PaintCounterDesk(Canvas c)
+        {
+            c.BoxWithOutline(0, 0, c.Width, c.Height, new Color32(120, 85, 55, 255), Outline);
+            c.Fill(1, c.Height - 12, c.Width - 2, 11, new Color32(160, 120, 80, 255)); // bord du comptoir
+        }
+
+        // ---------------------------------------------------------------- Toile minimale
+
+        /// <summary>Petite toile de pixels (origine en bas à gauche, comme les textures Unity).</summary>
+        private sealed class Canvas
+        {
+            private readonly Color32[] pixels;
+            public int Width { get; }
+            public int Height { get; }
+
+            public Canvas(int width, int height)
+            {
+                Width = width;
+                Height = height;
+                pixels = new Color32[width * height]; // transparent par défaut
+            }
+
+            public void Fill(int x, int y, int w, int h, Color32 color)
+            {
+                for (int py = Mathf.Max(0, y); py < Mathf.Min(Height, y + h); py++)
+                {
+                    for (int px = Mathf.Max(0, x); px < Mathf.Min(Width, x + w); px++)
+                    {
+                        pixels[py * Width + px] = color;
+                    }
+                }
+            }
+
+            public void BoxWithOutline(int x, int y, int w, int h, Color32 fill, Color32 outline)
+            {
+                Fill(x, y, w, h, outline);
+                Fill(x + 1, y + 1, w - 2, h - 2, fill);
+            }
+
+            public byte[] EncodeToPng()
+            {
+                var texture = new Texture2D(Width, Height, TextureFormat.RGBA32, false);
+                texture.SetPixels32(pixels);
+                texture.Apply();
+                byte[] png = texture.EncodeToPNG();
+                UnityEngine.Object.DestroyImmediate(texture);
+                return png;
+            }
+        }
+    }
+}

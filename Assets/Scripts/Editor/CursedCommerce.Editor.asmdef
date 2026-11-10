@@ -1,0 +1,18 @@
+{
+    "name": "CursedCommerce.Editor",
+    "rootNamespace": "CursedCommerce.EditorTools",
+    "references": [
+        "CursedCommerce"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

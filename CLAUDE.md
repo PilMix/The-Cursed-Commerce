@@ -100,5 +100,60 @@ menus soignés, idées « après avancement » de `idees.txt` (difficultés, mar
   Exception : les titres des fins gardent le libellé choisi par l'auteur (`NO MONEY LEFT`, `YOU DIED`,
   `COMMISSION FAILED`) sauf avis contraire.
 
+## Données modifiables sans code (règle prioritaire)
+L'auteur doit pouvoir modifier le jeu **depuis l'éditeur Unity, sans ouvrir un script**. Le code fournit des
+mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dans des assets.
+
+### Objets
+- **Un objet = un asset `ItemDefinition`** (ScriptableObject), un fichier par objet dans `Assets/Data/Items/`.
+  Créer un objet = `clic droit > Create > Cursed Commerce > Item`, le remplir, c'est tout.
+- Tout ce qui décrit un objet est dans cet asset, jamais dans le code : nom affiché, description, sprite 32×32,
+  prix de base (achat / revente), fourchette de négociation, rareté / fréquence d'apparition, jour d'apparition,
+  probabilités d'état (authentique / faux / abîmé / maudit), indices visibles à la loupe et à la lampe UV
+  (sprites de calques + textes), effet d'un objet maudit, etc.
+- **Aucune liste d'objets en dur** : pas d'`enum ItemType`, pas de `switch` sur un nom ou un identifiant d'objet.
+  Le code ne référence que des `ItemDefinition`. Le catalogue (`ItemCatalog`) se remplit automatiquement
+  (bouton « Rafraîchir » ou recherche des assets du dossier) : ajouter / supprimer un objet ne demande aucune
+  modification de code ni de liste à tenir à jour à la main.
+- Les **états et indices** (faux, abîmé, maudit, marque UV…) sont eux aussi des assets réutilisables
+  (`ItemConditionDefinition`, `ClueDefinition`) qu'on glisse dans un objet, plutôt que des cas codés un par un.
+- Les **outils d'examen** (loupe, lampe UV…) sont des assets ; un objet déclare quels indices chaque outil révèle.
+
+### Ergonomie dans l'Inspector
+- Chaque champ exposé a un `[Tooltip]` **en français** qui explique son effet en jeu et son unité
+  (€, %, secondes réelles, heures de jeu…). Regrouper avec `[Header]`, borner avec `[Range]` / `[Min]`.
+- Noms de champs lisibles dans l'Inspector (en anglais dans le code, mais explicites : `basePrice`, `cursedChance`…).
+- `OnValidate()` signale les erreurs de saisie dans la console (sprite manquant, prix min > max, probabilités
+  dont la somme ≠ 100 %…) au lieu de laisser le jeu planter.
+- Pas de valeurs magiques dans les scripts : toute constante de gameplay passe par un ScriptableObject
+  (objets, clients, journée, économie, difficulté, tir).
+
+### Même principe pour le reste du contenu
+- Clients (bustes, dialogues, comportements, objets recherchés), mimics, zombies, profils de difficulté,
+  textes d'interface et de dialogue : assets éditables, créés via le menu `Create > Cursed Commerce`.
+- Si une demande de l'auteur **exige vraiment du code** (nouvelle mécanique, nouvel outil au comportement
+  inédit), Claude le dit clairement et, si possible, l'expose ensuite sous forme d'asset pour les variantes futures.
+- Quand Claude ajoute un type d'asset, il crée au moins un exemple rempli et indique à l'auteur où le trouver
+  et comment en créer un nouveau.
+
+## Organisation du projet (étape 0, 2026-11-10)
+- `Assets/Art/` : images du jeu (réglages d'import imposés par `SpriteImportPostprocessor`).
+  Sous-dossiers : `Characters` (32×64, pivot aux pieds), `Portraits` (bustes 128×128), `Tells` (calques
+  d'indices 128×128 alignés sur les bustes), `Tiles` (16×16, + `TileAssets/`), `Props` (mobilier, pivot en bas),
+  `Views` (fonds de la vue vendeur 640×360).
+- Formes temporaires : menu `Cursed Commerce > Générer les sprites temporaires manquants`
+  (`PlaceholderSpriteGenerator`, n'écrase jamais un fichier existant).
+- `Assets/Data/` : assets de contenu (ScriptableObjects), ex. `Data/Items/`.
+- `Assets/Input/GameControls.inputactions` : actions du projet (asset « project-wide »).
+  Carte `Gameplay` : Point (souris), Fire (clic gauche), Reload (R), SwitchView (Tab) ; carte `UI` conservée.
+- `Assets/Scripts/Runtime/` (asmdef `CursedCommerce`, espaces de noms `CursedCommerce.*`)
+  et `Assets/Scripts/Editor/` (asmdef `CursedCommerce.Editor`).
+- Scène `Assets/Scenes/Game.unity` : `ShopView` (origine, tilemaps `Floor`/`Walls`, mobilier),
+  `CounterView` (en x = 100), `Main Camera` (Pixel Perfect 640×360, PPU 16, Windowbox), `Systems`
+  (`GameInput`, `ViewManager`). `_TemporaryPreview` = personnages d'aperçu, à supprimer à l'étape 2.
+- Tri de profondeur : Renderer2D en axe personnalisé (0, 1, 0) → plus bas à l'écran = devant.
+- Paquets retirés : Visual Scripting, Unity Version Control, Multiplayer Center.
+
 ## Décisions en attente
+- Structure exacte de `ItemDefinition` (liste des champs) à valider avec l'auteur avant de coder les 13 objets.
 - Validation du plan du prototype proposé le 2026-11-10.
