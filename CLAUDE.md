@@ -350,6 +350,39 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
   (`GameController.ClockPaused`) et aucune arrivée aléatoire pendant le tutoriel ; bulle d'aide en haut à droite
   (texte lettre par lettre, OK, « Passer le tutoriel »). À la fin : `tutorialDone = true`, la journée reprend.
 
+## Vision à long terme (questions/réponses du 2026-11-10, à implémenter plus tard)
+**Prochaine session : commencer par le retour de partie de l'auteur (il joue 2-3 jours), puis équilibrer.**
+
+Structure de jeu
+- **Campagne de 6 mois (saisons)** + **mode infini** débloqué ensuite. Le loyer **augmente chaque mois**.
+- Chaque mois = 30 jours + **événements** : visite de la police (amende si objet maudit/faux en stock),
+  livraison mystère (objet rare ou maudit), panne de courant (indices difficiles à voir, lampe nécessaire),
+  nuit sanglante (beaucoup d'entités, primes doublées).
+- **Boss en fin de chaque semaine** ; les boss ont un **vrai combat type Undertale/Pokémon** (écran dédié).
+  Les entités normales gardent les QTE.
+- Saisons : changent le **décor** de la boutique et apportent des **règles spéciales** (ex. hiver : clients pressés).
+- **Histoire complète** sur 6 mois (pourquoi la boutique est maudite…), le vendeur est un personnage.
+
+Règles à modifier
+- **Réputation à 0** : plus de défaite de journée → simplement presque plus de clients (faillite naturelle).
+- **Objets maudits en stock** : ne blessent plus la nuit → ils **attirent plus d'entités le lendemain**.
+- **QTE** : remplacer les touches par des **cibles à cliquer** qui apparaissent à l'écran.
+- Indices légers en boutique à ajouter : l'entité **fixe le vendeur** (immobile, tournée vers le comptoir),
+  **tourne en rond** autour d'un rayon, **ombre bizarre** (ne correspond pas à la silhouette).
+- Innocent abattu : règle actuelle conservée (150 €, −15 réputation, −10 confiance).
+
+Interface
+- **Menu pause (Échap)**, **police pixel libre de droits avec accents** (à choisir par Claude),
+  **icônes dans le HUD**, **5 emplacements de sauvegarde**.
+- Jeu **uniquement en français**. **Pas de publication prévue** ; faire un **build Windows** (Linux plus tard).
+
+Contenu et art
+- L'auteur dessinera **10 bustes ou plus** (256×256) ; chacun peut servir de zombie / mimic.
+  Claude pourra faire des sprites temporaires plus élaborés si utile.
+- Animations prévues pour les personnages 32×64 : **marche, attente/respiration, mort**.
+- Idées « après avancement » retenues : **arrière-boutique ouverte** (stock, cachette, livraisons) et
+  **améliorations de la boutique** (caméra, détecteur, meilleure lampe UV…). Marché en ligne et garde : non prioritaires.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.
