@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8483d77cf94644f439fdf3fcca565d99, type: 3}
   m_Name: Difficulty_Normal
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.DifficultyProfile
+  id: 1f83ae2a39485824fa7140378b6cf76f
   displayName: Normal
+  description: 'Les indices ne mentent jamais : un client qui transpire cache quelque
+    chose.'
   falseTellChancePercent: 0

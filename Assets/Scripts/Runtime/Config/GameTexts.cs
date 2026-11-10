@@ -121,5 +121,16 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = numéro du jour sauvegardé.")] public string continueFormat = "Continuer (jour {0})";
         public string restart = "Recommencer";
         public string quit = "Quitter";
+        public string newGame = "Nouvelle partie";
+        public string settings = "Paramètres";
+        public string back = "Retour";
+        public string chooseDifficulty = "Choisis ta difficulté";
+        [Tooltip("Avertissement affiché si une sauvegarde va être écrasée.")]
+        public string overwriteWarning = "Attention : ta partie en cours sera effacée.";
+        public string musicVolume = "Musique";
+        public string sfxVolume = "Effets sonores";
+        public string fullscreen = "Plein écran";
+        public string textSpeed = "Vitesse du texte";
+        [Tooltip("{0} = difficulté de la partie sauvegardée.")] public string savedDifficultyFormat = "Difficulté : {0}";
     }
 }

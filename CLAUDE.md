@@ -305,6 +305,15 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
 6. **Bustes dessinés en 256×256, affichés ×1** (placeholders et calques d'indices à passer en 256×256).
 7. **Tutoriel du jour 1** : clients scriptés (normal, faux objet, mimic) avec bulles d'aide.
 
+## Page d'accueil (feuille de route, point 1 — fait le 2026-11-10)
+- Scène `MainMenu` : `MenuRoot` (`MainMenuController`) avec 3 panneaux : principal (Continuer « jour N — difficulté »,
+  Nouvelle partie, Paramètres, Quitter), difficulté (un bouton par profil de `GameConfig.difficulties` + description,
+  avertissement si une sauvegarde va être écrasée), paramètres (musique, effets, vitesse du texte, plein écran).
+- `DifficultyProfile` hérite de `ContentDefinition` (identifiant stable) ; la difficulté choisie est enregistrée dans
+  `RunState.difficultyId` ; `GameController.Difficulty` la retrouve (sinon `GameConfig.difficulty` par défaut).
+- `Core/GameSettings` : paramètres du joueur en PlayerPrefs (volumes, plein écran, vitesse du texte), événement
+  `Changed`. La vitesse du texte multiplie celle de `TypewriterText`.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.

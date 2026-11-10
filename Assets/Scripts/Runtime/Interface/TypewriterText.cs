@@ -56,7 +56,7 @@ namespace CursedCommerce.Interface
             {
                 visible++;
                 label.maxVisibleCharacters = visible;
-                timer += 1f / charactersPerSecond;
+                timer += 1f / (charactersPerSecond * Core.GameSettings.TextSpeed);
                 char last = current[visible - 1];
                 if (last == '.' || last == ',' || last == '!' || last == '?' || last == '…') timer += punctuationPause;
             }

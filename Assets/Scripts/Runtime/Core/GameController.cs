@@ -38,6 +38,9 @@ namespace CursedCommerce.Core
 
         public GameConfig Config => config;
 
+        /// <summary>Difficulté de la partie en cours (choisie sur la page d'accueil).</summary>
+        public DifficultyProfile Difficulty => State != null ? config.FindDifficulty(State.difficultyId) : config.difficulty;
+
         /// <summary>La partie (ou la journée) est-elle terminée (écran de fin affiché) ?</summary>
         public bool IsRunEnded => runEnded;
 

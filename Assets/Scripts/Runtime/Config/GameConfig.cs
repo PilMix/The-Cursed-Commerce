@@ -30,8 +30,21 @@ namespace CursedCommerce.Config
         [Tooltip("Règles de négociation et effets des ventes.")]
         public NegotiationConfig negotiation;
 
-        [Tooltip("Profil de difficulté (Normal, Difficile…). Glisser un autre profil pour changer.")]
+        [Tooltip("Difficulté par défaut (si la sauvegarde n'en précise pas, ou en lançant directement la scène de jeu).")]
         public DifficultyProfile difficulty;
+
+        [Tooltip("Difficultés proposées sur la page d'accueil, dans l'ordre d'affichage.")]
+        public List<DifficultyProfile> difficulties = new List<DifficultyProfile>();
+
+        /// <summary>Retrouve une difficulté par son identifiant (sinon la difficulté par défaut).</summary>
+        public DifficultyProfile FindDifficulty(string id)
+        {
+            foreach (DifficultyProfile profile in difficulties)
+            {
+                if (profile != null && profile.Id == id) return profile;
+            }
+            return difficulty;
+        }
 
         [Tooltip("Réglages communs des combats en QTE.")]
         public QteConfig qte;

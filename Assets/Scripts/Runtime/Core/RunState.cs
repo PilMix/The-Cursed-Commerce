@@ -59,6 +59,9 @@ namespace CursedCommerce.Core
         public int weaponLevel;
         public List<StockEntry> stock = new List<StockEntry>();
 
+        /// <summary>Identifiant de la difficulté choisie pour cette partie.</summary>
+        public string difficultyId;
+
         /// <summary>Origine des derniers dégâts subis (non sauvegardé).</summary>
         [NonSerialized] public DamageSource lastDamageSource;
 

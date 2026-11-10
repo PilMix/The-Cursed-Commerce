@@ -115,6 +115,38 @@ namespace CursedCommerce.EditorTools
             return tmp;
         }
 
+        /// <summary>Curseur (0..1 par défaut) avec les couleurs du jeu.</summary>
+        public static Slider Slider(Transform parent, string name, float height)
+        {
+            GameObject go = DefaultControls.CreateSlider(new DefaultControls.Resources());
+            go.name = name;
+            go.transform.SetParent(parent, false);
+            go.AddComponent<LayoutElement>().preferredHeight = height;
+            foreach (Image image in go.GetComponentsInChildren<Image>())
+            {
+                image.color = image.name == "Fill" ? new Color(0.85f, 0.6f, 0.2f) : image.name == "Handle" ? TextColor : ButtonColor;
+            }
+            return go.GetComponent<Slider>();
+        }
+
+        /// <summary>Case à cocher sans texte (le libellé est un texte à côté).</summary>
+        public static Toggle Toggle(Transform parent, string name, float size)
+        {
+            GameObject go = DefaultControls.CreateToggle(new DefaultControls.Resources());
+            go.name = name;
+            go.transform.SetParent(parent, false);
+            Object.DestroyImmediate(go.transform.Find("Label").gameObject);
+            go.AddComponent<LayoutElement>().preferredHeight = size;
+            var background = (RectTransform)go.transform.Find("Background");
+            background.anchorMin = new Vector2(0f, 0.5f);
+            background.anchorMax = new Vector2(0f, 0.5f);
+            background.sizeDelta = new Vector2(size, size);
+            background.anchoredPosition = new Vector2(size / 2f, 0f);
+            background.GetComponent<Image>().color = ButtonColor;
+            go.transform.Find("Background/Checkmark").GetComponent<Image>().color = new Color(0.85f, 0.6f, 0.2f);
+            return go.GetComponent<Toggle>();
+        }
+
         public static Button Button(Transform parent, string name, string label, float height, out TextMeshProUGUI labelText)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));

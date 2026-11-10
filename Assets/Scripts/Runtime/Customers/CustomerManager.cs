@@ -234,7 +234,7 @@ namespace CursedCommerce.Customers
                 pool.RemoveAt(index);
             }
 
-            DifficultyProfile difficulty = Config.difficulty;
+            DifficultyProfile difficulty = game.Difficulty;
             if (result.Count == 0 && difficulty != null && type.falseTellPool.Count > 0
                 && CombatRules.Roll(difficulty.falseTellChancePercent, Random.value))
             {
