@@ -30,6 +30,9 @@ namespace CursedCommerce.Config
         [Tooltip("Règles de négociation et effets des ventes.")]
         public NegotiationConfig negotiation;
 
+        [Tooltip("Profil de difficulté (Normal, Difficile…). Glisser un autre profil pour changer.")]
+        public DifficultyProfile difficulty;
+
         [Header("Contenu")]
         [Tooltip("Catalogue de tous les objets (rempli automatiquement).")]
         public ItemCatalog itemCatalog;

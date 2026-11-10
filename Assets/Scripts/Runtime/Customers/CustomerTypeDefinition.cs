@@ -1,9 +1,20 @@
 using System.Collections.Generic;
 using CursedCommerce.Config;
+using CursedCommerce.Items;
 using UnityEngine;
 
 namespace CursedCommerce.Customers
 {
+    /// <summary>Comportement de base d'un type de client (mécanique).</summary>
+    public enum CustomerBehaviour
+    {
+        /// <summary>Flâne, fait la queue, négocie (client normal, mimic).</summary>
+        Shopper,
+
+        /// <summary>Fonce vers le comptoir et attaque (zombie).</summary>
+        CounterRusher
+    }
+
     /// <summary>
     /// Un type de client (normal pour l'instant ; zombies et mimics à l'étape 3) : apparence, comportement, répliques.
     /// Dans les répliques, « {0} » et « {1} » sont remplacés en jeu (objet, prix…) : voir l'infobulle de chaque liste.
@@ -11,6 +22,65 @@ namespace CursedCommerce.Customers
     [CreateAssetMenu(menuName = AssetMenuPaths.Root + "Type de client", fileName = "Customer_")]
     public class CustomerTypeDefinition : ScriptableObject
     {
+        [Header("Nature")]
+        [Tooltip("Client : flâne, fait la queue et négocie au comptoir (clients normaux, mimics).\n" +
+                 "Fonceur : entre et fonce vers le comptoir pour attaquer (zombies).")]
+        public CustomerBehaviour behaviour = CustomerBehaviour.Shopper;
+
+        [Tooltip("Points de vie : nombre de dégâts à infliger pour l'abattre.")]
+        [Min(1)] public int maxHealth = 1;
+
+        [Header("Si on l'abat")]
+        [Tooltip("Argent gagné (prime, positif) ou perdu (amende de police, négatif), en €.")]
+        public int moneyOnKill;
+
+        [Tooltip("Confiance gagnée (positif) ou perdue (négatif).")]
+        public int trustOnKill;
+
+        [Tooltip("Réputation gagnée (positif) ou perdue (négatif).")]
+        public int reputationOnKill;
+
+        [Tooltip("Message affiché quand on l'abat. {0} = montant (€, sans signe).")]
+        public string killMessage = "";
+
+        [Header("Attaques")]
+        [Tooltip("Fonceur : dégâts infligés à chaque attaque une fois au comptoir (PV).")]
+        [Min(0)] public int attackDamage;
+
+        [Tooltip("Fonceur : temps entre deux attaques (secondes réelles).")]
+        [Min(0.1f)] public float attackIntervalSeconds = 2f;
+
+        [Tooltip("Probabilité (%) d'attaquer quand une transaction est CONCLUE avec lui (mimic). " +
+                 "Si l'attaque tue le vendeur : « COMMISSION FAILED ».")]
+        [Range(0, 100)] public int attackOnDealChancePercent;
+
+        [Tooltip("Dégâts de l'attaque après une transaction conclue (PV).")]
+        [Min(0)] public int dealAttackDamage;
+
+        [Tooltip("Probabilité (%) d'attaquer quand on le renvoie ou qu'il refuse ton prix. " +
+                 "Si l'attaque tue le vendeur : « YOU DIED ».")]
+        [Range(0, 100)] public int attackOnRefusalChancePercent;
+
+        [Tooltip("Dégâts de l'attaque quand on le renvoie (PV).")]
+        [Min(0)] public int refusalAttackDamage;
+
+        [Tooltip("Message affiché quand il attaque au comptoir. {0} = PV perdus.")]
+        public string attackMessage = "";
+
+        [Header("Indices au comptoir (vue vendeur)")]
+        [Tooltip("Indices qu'il montre TOUJOURS (ex. mimic : sueur, tic, yeux jaunes…). On en tire un nombre au hasard.")]
+        public List<TellDefinition> tellPool = new List<TellDefinition>();
+
+        [Tooltip("Nombre d'indices tirés dans la liste ci-dessus (min / max).")]
+        public Vector2Int tellCount = new Vector2Int(0, 0);
+
+        [Tooltip("Faux indices possibles (client normal en difficulté élevée) : un seul, selon le profil de difficulté.")]
+        public List<TellDefinition> falseTellPool = new List<TellDefinition>();
+
+        [Header("Objet apporté (s'il vient vendre)")]
+        [Tooltip("Si rempli, l'objet apporté est toujours dans cet état (mimic : « Maudit »). Sinon, tirage normal.")]
+        public ItemConditionDefinition forcedBroughtCondition;
+
         [Header("Apparence")]
         [Tooltip("Nom du type (pour l'éditeur et le débogage).")]
         public string displayName = "Client";
@@ -71,7 +141,9 @@ namespace CursedCommerce.Customers
         private void OnValidate()
         {
             if (shopSprite == null) Debug.LogWarning($"[{name}] Sprite de boutique manquant.", this);
-            if (portraits.Count == 0) Debug.LogWarning($"[{name}] Aucun buste pour la vue vendeur.", this);
+            if (behaviour == CustomerBehaviour.Shopper && portraits.Count == 0) Debug.LogWarning($"[{name}] Aucun buste pour la vue vendeur.", this);
+            if (tellCount.x > tellCount.y) Debug.LogError($"[{name}] Nombre d'indices : min > max.", this);
+            if (tellCount.y > 0 && tellPool.Count == 0) Debug.LogError($"[{name}] Des indices sont demandés mais la liste est vide.", this);
             if (browseSeconds.x > browseSeconds.y) Debug.LogError($"[{name}] Temps devant l'étagère : min > max.", this);
         }
     }

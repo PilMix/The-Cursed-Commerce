@@ -1,0 +1,59 @@
+using CursedCommerce.Config;
+using CursedCommerce.Core;
+using CursedCommerce.Customers;
+using UnityEngine;
+
+namespace CursedCommerce.Combat
+{
+    /// <summary>Règles pures du tir et des entités (testables) : munitions, conséquences d'un tir mortel, tirages.</summary>
+    public static class CombatRules
+    {
+        /// <summary>Consomme une balle du barillet. Renvoie false si le barillet est vide.</summary>
+        public static bool TryConsumeBullet(RunState state)
+        {
+            if (state.loadedAmmo <= 0) return false;
+            state.loadedAmmo--;
+            return true;
+        }
+
+        /// <summary>Peut-on recharger (barillet incomplet et balles en réserve) ?</summary>
+        public static bool CanReload(RunState state, WeaponConfig weapon)
+        {
+            return state.loadedAmmo < weapon.magazineSize && state.reserveAmmo > 0;
+        }
+
+        /// <summary>Remplit le barillet depuis la réserve.</summary>
+        public static void Reload(RunState state, WeaponConfig weapon)
+        {
+            int moved = Mathf.Min(weapon.magazineSize - state.loadedAmmo, state.reserveAmmo);
+            if (moved <= 0) return;
+            state.loadedAmmo += moved;
+            state.reserveAmmo -= moved;
+        }
+
+        /// <summary>Applique les conséquences d'un client abattu (prime ou amende, confiance, réputation).</summary>
+        public static void ApplyKill(RunState state, CustomerTypeDefinition type)
+        {
+            state.AddMoney(type.moneyOnKill);
+            state.ChangeTrust(type.trustOnKill);
+            state.ChangeReputation(type.reputationOnKill);
+        }
+
+        /// <summary>Choisit le type d'une arrivée selon les parts du jour (valeur aléatoire entre 0 et 1).</summary>
+        public static CustomerTypeDefinition PickArrivalType(TrafficConfig traffic, int day, int daysToWin, float random01)
+        {
+            float roll = random01 * 100f;
+            float zombie = traffic.zombieCustomer != null ? traffic.ZombiePercent(day, daysToWin) : 0f;
+            if (roll < zombie) return traffic.zombieCustomer;
+            float mimic = traffic.mimicCustomer != null ? traffic.MimicPercent(day, daysToWin) : 0f;
+            if (roll < zombie + mimic) return traffic.mimicCustomer;
+            return traffic.normalCustomer;
+        }
+
+        /// <summary>Tirage d'un pourcentage (valeur aléatoire entre 0 et 1).</summary>
+        public static bool Roll(int percent, float random01)
+        {
+            return random01 * 100f < percent;
+        }
+    }
+}

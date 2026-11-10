@@ -12,6 +12,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c376314e460dae043a527eb7a1ac501f, type: 3}
   m_Name: Customer_Normal
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.CustomerTypeDefinition
+  behaviour: 0
+  maxHealth: 1
+  moneyOnKill: -150
+  trustOnKill: -10
+  reputationOnKill: -15
+  killMessage: "Un innocent ! Amende de la police : {0} \u20AC"
+  attackDamage: 0
+  attackIntervalSeconds: 2
+  attackOnDealChancePercent: 0
+  dealAttackDamage: 0
+  attackOnRefusalChancePercent: 0
+  refusalAttackDamage: 0
+  attackMessage: 
+  tellPool: []
+  tellCount: {x: 0, y: 0}
+  falseTellPool:
+  - {fileID: 11400000, guid: bf29f794721d74f46a9b922c3ba48b8a, type: 2}
+  - {fileID: 11400000, guid: f56919fb33f1c8247bae94938ae40b92, type: 2}
+  forcedBroughtCondition: {fileID: 0}
   displayName: Client normal
   shopSprite: {fileID: 21300000, guid: ca239d9fb92bbde4aa6c5113c5028e45, type: 3}
   portraits:

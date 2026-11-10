@@ -11,6 +11,49 @@ namespace CursedCommerce.Config
         [Tooltip("Client normal (acheteur ou vendeur).")]
         public CustomerTypeDefinition normalCustomer;
 
+        [Tooltip("Zombie : visible, fonce vers le comptoir.")]
+        public CustomerTypeDefinition zombieCustomer;
+
+        [Tooltip("Mimic : ressemble à un client normal, se trahit au comptoir.")]
+        public CustomerTypeDefinition mimicCustomer;
+
+        [Header("Part des entités parmi les arrivées (%, progression linéaire du jour 1 au dernier jour)")]
+        [Range(0, 100)] public int zombiePercentFirstDay = 10;
+        [Range(0, 100)] public int zombiePercentLastDay = 20;
+        [Range(0, 100)] public int mimicPercentFirstDay = 8;
+        [Range(0, 100)] public int mimicPercentLastDay = 15;
+
+        [Header("Vagues de zombies")]
+        [Tooltip("Probabilité (%) qu'abattre un zombie déclenche une vague d'autres zombies.")]
+        [Range(0, 100)] public int waveChancePercent = 25;
+
+        [Tooltip("Nombre de zombies d'une vague (min / max), au jour 1.")]
+        public Vector2Int waveSizeFirstDay = new Vector2Int(2, 3);
+
+        [Tooltip("Nombre de zombies d'une vague (min / max), au dernier jour.")]
+        public Vector2Int waveSizeLastDay = new Vector2Int(3, 5);
+
+        [Tooltip("Intervalle entre deux zombies d'une même vague (secondes réelles).")]
+        [Min(0f)] public float waveSpawnIntervalSeconds = 1.2f;
+
+        /// <summary>Avancement de la partie entre 0 (jour 1) et 1 (dernier jour).</summary>
+        public static float Progress(int day, int daysToWin)
+        {
+            return daysToWin <= 1 ? 0f : Mathf.Clamp01((day - 1f) / (daysToWin - 1f));
+        }
+
+        public float ZombiePercent(int day, int daysToWin) => Mathf.Lerp(zombiePercentFirstDay, zombiePercentLastDay, Progress(day, daysToWin));
+        public float MimicPercent(int day, int daysToWin) => Mathf.Lerp(mimicPercentFirstDay, mimicPercentLastDay, Progress(day, daysToWin));
+
+        /// <summary>Taille de vague tirée au hasard pour ce jour (valeur aléatoire entre 0 et 1).</summary>
+        public int WaveSize(int day, int daysToWin, float random01)
+        {
+            float progress = Progress(day, daysToWin);
+            float min = Mathf.Lerp(waveSizeFirstDay.x, waveSizeLastDay.x, progress);
+            float max = Mathf.Lerp(waveSizeFirstDay.y, waveSizeLastDay.y, progress);
+            return Mathf.Max(1, Mathf.RoundToInt(Mathf.Lerp(min, max, random01)));
+        }
+
         [Header("Nombre de clients par jour (réputation à 50)")]
         [Tooltip("Clients attendus le jour 1.")]
         [Min(0)] public int customersFirstDay = 12;
@@ -35,7 +78,7 @@ namespace CursedCommerce.Config
         /// <summary>Nombre de clients prévus pour ce jour et cette réputation.</summary>
         public int CustomersForDay(int day, int daysToWin, int reputation)
         {
-            float progress = daysToWin <= 1 ? 0f : Mathf.Clamp01((day - 1f) / (daysToWin - 1f));
+            float progress = Progress(day, daysToWin);
             float baseCount = Mathf.Lerp(customersFirstDay, customersLastDay, progress);
             float multiplier = Mathf.Lerp(reputationMultiplierAt0, reputationMultiplierAt100, reputation / 100f);
             return Mathf.Max(0, Mathf.RoundToInt(baseCount * multiplier));
@@ -44,6 +87,8 @@ namespace CursedCommerce.Config
         private void OnValidate()
         {
             if (normalCustomer == null) Debug.LogError($"[{name}] Type de client normal manquant.", this);
+            if (zombieCustomer == null) Debug.LogWarning($"[{name}] Type zombie manquant : aucun zombie n'apparaîtra.", this);
+            if (mimicCustomer == null) Debug.LogWarning($"[{name}] Type mimic manquant : aucun mimic n'apparaîtra.", this);
         }
     }
 }

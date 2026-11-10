@@ -18,6 +18,9 @@ namespace CursedCommerce.Customers
         [Tooltip("Places de la file d'attente, dans l'ordre : la première est face au comptoir.")]
         public List<ShopWaypoint> queueSlots = new List<ShopWaypoint>();
 
+        [Tooltip("Point où les zombies attaquent le vendeur, contre le comptoir.")]
+        public ShopWaypoint counterAttackSpot;
+
         private ShopWaypoint[] allWaypoints;
 
         private void Awake()

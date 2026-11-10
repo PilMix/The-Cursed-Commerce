@@ -13,7 +13,13 @@ namespace CursedCommerce.Customers
         WaitingForQueue,
         Queueing,
         AtCounter,
-        Leaving
+        Leaving,
+
+        /// <summary>Fonceur (zombie) en route vers le comptoir.</summary>
+        Rushing,
+
+        /// <summary>Fonceur arrivé au comptoir : il attaque à intervalles réguliers.</summary>
+        Attacking
     }
 
     /// <summary>
@@ -45,8 +51,39 @@ namespace CursedCommerce.Customers
 
         public bool IsWalking => path.Count > 0;
 
+        /// <summary>Points de vie restants.</summary>
+        public int Health { get; private set; }
+
+        public bool IsDead => Health <= 0;
+
+        /// <summary>Indices visibles sur son visage au comptoir (vrais ou faux).</summary>
+        public IReadOnlyList<TellDefinition> Tells => tells;
+
+        /// <summary>Temps restant avant la prochaine attaque (fonceur au comptoir).</summary>
+        public float AttackTimer { get; set; }
+
         private readonly List<Vector3> path = new List<Vector3>();
+        private readonly List<TellDefinition> tells = new List<TellDefinition>();
         private SpriteRenderer spriteRenderer;
+        private float hitFlashTimer;
+
+        // Couleur du flash quand le client est touché.
+        private static readonly Color HitColor = new Color(1f, 0.35f, 0.35f, 1f);
+        private const float HitFlashSeconds = 0.15f;
+
+        /// <summary>Encaisse un tir. Renvoie true si le client meurt.</summary>
+        public bool TakeHit(int damage)
+        {
+            Health = Mathf.Max(0, Health - Mathf.Max(1, damage));
+            hitFlashTimer = HitFlashSeconds;
+            return IsDead;
+        }
+
+        public void SetTells(IEnumerable<TellDefinition> newTells)
+        {
+            tells.Clear();
+            if (newTells != null) tells.AddRange(newTells);
+        }
 
         private void Awake()
         {
@@ -66,6 +103,9 @@ namespace CursedCommerce.Customers
             Node = spawnNode;
             transform.position = spawnNode.Position;
             Patience = type.queuePatienceSeconds;
+            Health = type.maxHealth;
+            AttackTimer = 0f;
+            tells.Clear();
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (type.shopSprite != null) spriteRenderer.sprite = type.shopSprite;
             State = CustomerState.Entering;
@@ -81,6 +121,12 @@ namespace CursedCommerce.Customers
 
         private void Update()
         {
+            if (hitFlashTimer > 0f)
+            {
+                hitFlashTimer -= Time.deltaTime;
+                spriteRenderer.color = hitFlashTimer > 0f ? HitColor : Color.white;
+            }
+
             if (path.Count == 0 || Type == null) return;
             Vector3 next = path[0];
             transform.position = Vector3.MoveTowards(transform.position, next, Type.walkSpeed * Time.deltaTime);

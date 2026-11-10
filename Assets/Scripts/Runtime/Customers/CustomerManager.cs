@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CursedCommerce.Combat;
 using CursedCommerce.Config;
 using CursedCommerce.Core;
 using CursedCommerce.DayCycle;
@@ -11,8 +12,9 @@ using Random = UnityEngine.Random;
 namespace CursedCommerce.Customers
 {
     /// <summary>
-    /// Fait vivre les clients en vue boutique : arrivées réparties sur la journée, flânerie aux étagères,
-    /// file d'attente, patience, départs. Le client en tête de file, arrivé au comptoir, est servi par CounterService.
+    /// Fait vivre les clients en vue boutique : arrivées réparties sur la journée (clients, zombies, mimics),
+    /// flânerie, file d'attente, patience, zombies qui foncent au comptoir, vagues, morts et départs.
+    /// Le client en tête de file, arrivé au comptoir, est servi par CounterService.
     /// </summary>
     public class CustomerManager : MonoBehaviour
     {
@@ -26,12 +28,17 @@ namespace CursedCommerce.Customers
         [Tooltip("Parent des clients créés (rangement de la hiérarchie).")]
         [SerializeField] private Transform customersRoot;
 
-        /// <summary>Déclenché quand un client quitte la file, lassé d'attendre.</summary>
-        public event Action<Customer> CustomerLostPatience;
+        /// <summary>Déclenché quand un client disparaît (sorti ou abattu).</summary>
+        public event Action<Customer> CustomerRemoved;
+
+        /// <summary>Déclenché quand un zombie entre dans la boutique.</summary>
+        public event Action<Customer> ZombieEntered;
 
         private readonly List<Customer> customers = new List<Customer>();
         private readonly List<Customer> queue = new List<Customer>();
         private readonly List<float> arrivalHours = new List<float>();
+        private int pendingWaveZombies;
+        private float waveTimer;
 
         /// <summary>Client arrivé face au comptoir et prêt à être servi (ou null).</summary>
         public Customer CustomerAtCounter
@@ -46,11 +53,24 @@ namespace CursedCommerce.Customers
 
         public int CustomersInside => customers.Count;
 
+        /// <summary>Y a-t-il un zombie vivant dans la boutique ?</summary>
+        public bool AnyRusherInside
+        {
+            get
+            {
+                foreach (Customer customer in customers)
+                {
+                    if (customer.Type.behaviour == CustomerBehaviour.CounterRusher && !customer.IsDead) return true;
+                }
+                return false;
+            }
+        }
+
         private GameConfig Config => game.Config;
 
         private void Awake()
         {
-            game.IsShopEmpty = () => customers.Count == 0;
+            game.IsShopEmpty = () => customers.Count == 0 && pendingWaveZombies == 0;
             game.DayStarted += PlanDay;
         }
 
@@ -59,10 +79,13 @@ namespace CursedCommerce.Customers
             if (game != null) game.DayStarted -= PlanDay;
         }
 
-        /// <summary>Prévoit les heures d'arrivée des clients de la journée.</summary>
+        // ------------------------------------------------------------ Planning de la journée
+
+        /// <summary>Prévoit les heures d'arrivée des visiteurs de la journée.</summary>
         private void PlanDay()
         {
             arrivalHours.Clear();
+            pendingWaveZombies = 0;
             DayScheduleConfig schedule = Config.daySchedule;
             TrafficConfig traffic = Config.traffic;
             int count = traffic.CustomersForDay(game.State.day, schedule.daysToWin, game.State.reputation);
@@ -90,13 +113,14 @@ namespace CursedCommerce.Customers
         {
             if (game.State == null || game.IsRunEnded) return;
 
-            SpawnDueCustomers();
+            SpawnDueVisitors();
+            SpawnWave();
 
-            // Copie : la liste peut changer pendant la boucle (départs).
+            // Copie : la liste peut changer pendant la boucle (départs, morts).
             foreach (Customer customer in customers.ToArray()) UpdateCustomer(customer);
         }
 
-        private void SpawnDueCustomers()
+        private void SpawnDueVisitors()
         {
             DayClock clock = game.Clock;
             if (!clock.IsDoorOpen)
@@ -110,13 +134,35 @@ namespace CursedCommerce.Customers
             {
                 if (customers.Count >= Config.traffic.maxCustomersInShop) return; // on attend qu'une place se libère
                 arrivalHours.RemoveAt(0);
-                Spawn();
+                DayScheduleConfig schedule = Config.daySchedule;
+                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, schedule.daysToWin, Random.value));
             }
         }
 
-        private void Spawn()
+        private void SpawnWave()
         {
-            CustomerTypeDefinition type = Config.traffic.normalCustomer;
+            if (pendingWaveZombies <= 0 || Config.traffic.zombieCustomer == null) return;
+            waveTimer -= Time.deltaTime;
+            if (waveTimer > 0f) return;
+            waveTimer = Config.traffic.waveSpawnIntervalSeconds;
+            pendingWaveZombies--;
+            Spawn(Config.traffic.zombieCustomer);
+        }
+
+        // ------------------------------------------------------------ Apparition
+
+        private void Spawn(CustomerTypeDefinition type)
+        {
+            if (type == null) return;
+            if (type.behaviour == CustomerBehaviour.CounterRusher)
+            {
+                Customer zombie = CreateCustomer(type, null, TradeKind.CustomerBuys, null, null, 0);
+                zombie.State = CustomerState.Rushing;
+                zombie.WalkTo(layout.counterAttackSpot != null ? layout.counterAttackSpot : layout.queueSlots[0], layout);
+                ZombieEntered?.Invoke(zombie);
+                return;
+            }
+
             ItemCatalog catalog = Config.itemCatalog;
             bool isSeller = Random.Range(0, 100) < type.sellerChancePercent;
             ItemDefinition item = catalog.PickWeighted(game.State.day, isSeller, Random.value);
@@ -126,7 +172,7 @@ namespace CursedCommerce.Customers
             int personalPercent;
             if (isSeller)
             {
-                brought = item.RollCondition(Random.value);
+                brought = type.forcedBroughtCondition != null ? type.forcedBroughtCondition : item.RollCondition(Random.value);
                 personalPercent = Random.Range(item.sellerAskPercent.x, item.sellerAskPercent.y + 1);
             }
             else
@@ -135,11 +181,9 @@ namespace CursedCommerce.Customers
             }
 
             Sprite portrait = type.portraits.Count > 0 ? type.portraits[Random.Range(0, type.portraits.Count)] : null;
-            Customer customer = Instantiate(customerPrefab, customersRoot);
-            customer.name = $"Customer_{(isSeller ? "Seller" : "Buyer")}_{item.displayName}";
-            customer.Setup(type, portrait, isSeller ? TradeKind.CustomerSells : TradeKind.CustomerBuys, item, brought,
-                personalPercent, layout.door);
-            customers.Add(customer);
+            Customer customer = CreateCustomer(type, portrait, isSeller ? TradeKind.CustomerSells : TradeKind.CustomerBuys,
+                item, brought, personalPercent);
+            customer.SetTells(RollTells(type));
 
             if (isSeller || layout.shelfSpots.Count == 0)
             {
@@ -152,6 +196,42 @@ namespace CursedCommerce.Customers
                 customer.WalkTo(layout.shelfSpots[Random.Range(0, layout.shelfSpots.Count)], layout);
             }
         }
+
+        private Customer CreateCustomer(CustomerTypeDefinition type, Sprite portrait, TradeKind kind, ItemDefinition item,
+            ItemConditionDefinition brought, int personalPercent)
+        {
+            Customer customer = Instantiate(customerPrefab, customersRoot);
+            customer.name = item != null
+                ? $"{type.name}_{(kind == TradeKind.CustomerSells ? "Seller" : "Buyer")}_{item.displayName}"
+                : type.name;
+            customer.Setup(type, portrait, kind, item, brought, personalPercent, layout.door);
+            customers.Add(customer);
+            return customer;
+        }
+
+        /// <summary>Indices de visage : ceux du type (mimic), ou un faux indice selon la difficulté.</summary>
+        private List<TellDefinition> RollTells(CustomerTypeDefinition type)
+        {
+            var result = new List<TellDefinition>();
+            int count = Random.Range(type.tellCount.x, type.tellCount.y + 1);
+            var pool = new List<TellDefinition>(type.tellPool);
+            for (int i = 0; i < count && pool.Count > 0; i++)
+            {
+                int index = Random.Range(0, pool.Count);
+                result.Add(pool[index]);
+                pool.RemoveAt(index);
+            }
+
+            DifficultyProfile difficulty = Config.difficulty;
+            if (result.Count == 0 && difficulty != null && type.falseTellPool.Count > 0
+                && CombatRules.Roll(difficulty.falseTellChancePercent, Random.value))
+            {
+                result.Add(type.falseTellPool[Random.Range(0, type.falseTellPool.Count)]);
+            }
+            return result;
+        }
+
+        // ------------------------------------------------------------ Comportements
 
         private void UpdateCustomer(Customer customer)
         {
@@ -177,8 +257,22 @@ namespace CursedCommerce.Customers
                     LosePatience(customer);
                     break;
 
+                case CustomerState.Rushing:
+                    if (customer.IsWalking) return;
+                    customer.State = CustomerState.Attacking;
+                    customer.AttackTimer = 0.5f; // court temps de réaction avant la première morsure
+                    break;
+
+                case CustomerState.Attacking:
+                    customer.AttackTimer -= Time.deltaTime;
+                    if (customer.AttackTimer > 0f) return;
+                    customer.AttackTimer = customer.Type.attackIntervalSeconds;
+                    game.State.TakeDamage(customer.Type.attackDamage, DamageSource.Attack);
+                    game.ShowMessage(string.Format(customer.Type.attackMessage, customer.Type.attackDamage));
+                    break;
+
                 case CustomerState.Leaving:
-                    if (!customer.IsWalking) Despawn(customer);
+                    if (!customer.IsWalking) Remove(customer);
                     break;
             }
         }
@@ -200,33 +294,63 @@ namespace CursedCommerce.Customers
             customer.Patience -= Time.deltaTime;
             if (customer.Patience > 0f) return;
             game.State.ChangeReputation(-Config.negotiation.reputationLossImpatient);
-            CustomerLostPatience?.Invoke(customer);
             SendAway(customer);
         }
+
+        // ------------------------------------------------------------ Départs et morts
 
         /// <summary>Le client quitte la boutique (après une transaction, un refus, ou par impatience).</summary>
         public void SendAway(Customer customer)
         {
-            if (customer == null || customer.State == CustomerState.Leaving) return;
-            int index = queue.IndexOf(customer);
-            if (index >= 0)
-            {
-                queue.RemoveAt(index);
-                // Les suivants avancent d'une place.
-                for (int i = index; i < queue.Count; i++)
-                {
-                    queue[i].WalkTo(layout.queueSlots[i], layout);
-                    if (queue[i].State == CustomerState.AtCounter) queue[i].State = CustomerState.Queueing;
-                }
-            }
+            if (customer == null || customer.State == CustomerState.Leaving || customer.IsDead) return;
+            LeaveQueue(customer);
             customer.State = CustomerState.Leaving;
             customer.WalkTo(layout.door, layout);
         }
 
-        private void Despawn(Customer customer)
+        /// <summary>
+        /// Un tir touche ce client. S'il meurt : conséquences (amende, prime…), éventuelle vague, disparition.
+        /// Renvoie true si le client est abattu.
+        /// </summary>
+        public bool Shoot(Customer customer, int damage)
         {
+            if (customer == null || customer.IsDead || !customers.Contains(customer)) return false;
+            if (!customer.TakeHit(damage)) return false;
+
+            CustomerTypeDefinition type = customer.Type;
+            CombatRules.ApplyKill(game.State, type);
+            game.ShowMessage(string.Format(type.killMessage, Mathf.Abs(type.moneyOnKill)));
+
+            if (type.behaviour == CustomerBehaviour.CounterRusher
+                && CombatRules.Roll(Config.traffic.waveChancePercent, Random.value))
+            {
+                pendingWaveZombies += Config.traffic.WaveSize(game.State.day, Config.daySchedule.daysToWin, Random.value);
+                waveTimer = Config.traffic.waveSpawnIntervalSeconds;
+                game.ShowMessage(Config.texts.waveMessage);
+            }
+
+            Remove(customer);
+            return true;
+        }
+
+        private void LeaveQueue(Customer customer)
+        {
+            int index = queue.IndexOf(customer);
+            if (index < 0) return;
+            queue.RemoveAt(index);
+            // Les suivants avancent d'une place.
+            for (int i = index; i < queue.Count; i++)
+            {
+                queue[i].WalkTo(layout.queueSlots[i], layout);
+                if (queue[i].State == CustomerState.AtCounter) queue[i].State = CustomerState.Queueing;
+            }
+        }
+
+        private void Remove(Customer customer)
+        {
+            LeaveQueue(customer);
             customers.Remove(customer);
-            queue.Remove(customer);
+            CustomerRemoved?.Invoke(customer);
             Destroy(customer.gameObject);
         }
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CursedCommerce.Customers;
 using UnityEngine;
 
 namespace CursedCommerce.Views
@@ -25,15 +26,33 @@ namespace CursedCommerce.Views
         [Range(1, 8)] [SerializeField] private int iconExamineScale = 4;
 
         private readonly List<SpriteRenderer> overlays = new List<SpriteRenderer>();
+        private readonly List<TellBlinker> tellOverlays = new List<TellBlinker>();
 
-        /// <summary>Affiche le client (buste) et l'objet sur le comptoir. Null = personne.</summary>
-        public void ShowCustomer(Sprite portrait, Sprite itemIcon)
+        /// <summary>Affiche le client (buste + indices de visage) et l'objet sur le comptoir. Null = personne.</summary>
+        public void ShowCustomer(Sprite portrait, Sprite itemIcon, IReadOnlyList<TellDefinition> tells = null)
         {
             bust.sprite = portrait;
             bust.gameObject.SetActive(portrait != null);
             deskItem.sprite = itemIcon;
             deskItem.gameObject.SetActive(itemIcon != null);
+
+            int count = tells?.Count ?? 0;
+            for (int i = 0; i < count; i++)
+            {
+                if (i >= tellOverlays.Count) tellOverlays.Add(CreateTellOverlay(i));
+                tellOverlays[i].Show(tells[i]);
+            }
+            for (int i = count; i < tellOverlays.Count; i++) tellOverlays[i].Show(null);
             HideExamine();
+        }
+
+        private TellBlinker CreateTellOverlay(int index)
+        {
+            var go = new GameObject($"TellOverlay_{index}");
+            go.transform.SetParent(bust.transform, false);
+            var overlay = go.AddComponent<SpriteRenderer>();
+            overlay.sortingOrder = bust.sortingOrder + 1 + index;
+            return go.AddComponent<TellBlinker>();
         }
 
         /// <summary>Affiche l'objet agrandi, teinté selon l'outil, avec les calques d'indices révélés.</summary>

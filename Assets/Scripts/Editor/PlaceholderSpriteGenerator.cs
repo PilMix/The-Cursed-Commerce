@@ -69,6 +69,9 @@ namespace CursedCommerce.EditorTools
             new Spec("Clues/clue_fake_logo.png", 32, 32, PaintClueFakeLogo),
             new Spec("Clues/clue_uv_mark.png", 32, 32, PaintClueUvMark),
 
+            // Interface : viseur 16×16.
+            new Spec("UI/crosshair.png", 16, 16, PaintCrosshair),
+
             // Vue vendeur 640×360.
             new Spec("Views/counter_view_background.png", 640, 360, PaintCounterBackground),
             new Spec("Views/counter_view_desk.png", 640, 96, PaintCounterDesk),
@@ -146,6 +149,16 @@ namespace CursedCommerce.EditorTools
             int y = (32 - h) / 2;
             c.BoxWithOutline(x, y, w, h, main, Outline);
             c.Fill(x + 3, y + 3, Mathf.Max(2, w / 3), Mathf.Max(2, h / 3), dark); // détail
+        }
+
+        private static void PaintCrosshair(Canvas c)
+        {
+            var red = new Color32(240, 40, 40, 255);
+            c.Fill(7, 0, 2, 5, red);
+            c.Fill(7, 11, 2, 5, red);
+            c.Fill(0, 7, 5, 2, red);
+            c.Fill(11, 7, 5, 2, red);
+            c.Fill(7, 7, 2, 2, red);
         }
 
         private static void PaintClueDamage(Canvas c)

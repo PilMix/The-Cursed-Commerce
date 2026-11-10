@@ -19,6 +19,54 @@ namespace CursedCommerce.Interface
         [SerializeField] private TMP_Text healthText;
         [SerializeField] private TMP_Text ammoText;
 
+        [Header("Messages d'événement")]
+        [Tooltip("Texte des messages temporaires (amende, prime, attaque…).")]
+        [SerializeField] private TMP_Text messageText;
+
+        [Tooltip("Durée d'affichage d'un message (secondes réelles).")]
+        [Min(0.5f)] [SerializeField] private float messageSeconds = 2.5f;
+
+        [Tooltip("Voile rouge qui clignote quand le vendeur est blessé.")]
+        [SerializeField] private UnityEngine.UI.Image damageFlash;
+
+        [Tooltip("Durée du voile rouge (secondes réelles).")]
+        [Min(0.05f)] [SerializeField] private float damageFlashSeconds = 0.35f;
+
+        private float messageTimer;
+        private float flashTimer;
+
+        /// <summary>Affiche un message temporaire au centre haut de l'écran.</summary>
+        public void ShowMessage(string text)
+        {
+            if (messageText == null || string.IsNullOrEmpty(text)) return;
+            messageText.text = text;
+            messageText.gameObject.SetActive(true);
+            messageTimer = messageSeconds;
+        }
+
+        /// <summary>Fait clignoter l'écran en rouge (vendeur blessé).</summary>
+        public void FlashDamage()
+        {
+            flashTimer = damageFlashSeconds;
+        }
+
+        private void Update()
+        {
+            if (messageText != null && messageTimer > 0f)
+            {
+                messageTimer -= Time.deltaTime;
+                if (messageTimer <= 0f) messageText.gameObject.SetActive(false);
+            }
+            if (damageFlash != null)
+            {
+                flashTimer = Mathf.Max(0f, flashTimer - Time.deltaTime);
+                Color color = damageFlash.color;
+                color.a = 0.45f * flashTimer / damageFlashSeconds;
+                damageFlash.color = color;
+                damageFlash.enabled = color.a > 0f;
+            }
+        }
+
         /// <summary>Met à jour l'affichage à partir de l'état de la partie.</summary>
         public void Refresh(RunState state, DayClock clock, GameTexts texts)
         {

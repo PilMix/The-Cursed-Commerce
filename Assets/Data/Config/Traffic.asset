@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: Traffic
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.TrafficConfig
   normalCustomer: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+  zombieCustomer: {fileID: 11400000, guid: f0dae06d7d520be45b4ed28e129fe26b, type: 2}
+  mimicCustomer: {fileID: 11400000, guid: 394db22a92c2e3c4bb6432ced471bd23, type: 2}
+  zombiePercentFirstDay: 10
+  zombiePercentLastDay: 20
+  mimicPercentFirstDay: 8
+  mimicPercentLastDay: 15
+  waveChancePercent: 25
+  waveSizeFirstDay: {x: 2, y: 3}
+  waveSizeLastDay: {x: 3, y: 5}
+  waveSpawnIntervalSeconds: 1.2
   customersFirstDay: 12
   customersLastDay: 20
   reputationMultiplierAt0: 0.5

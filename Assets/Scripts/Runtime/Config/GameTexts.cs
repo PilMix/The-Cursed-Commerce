@@ -81,6 +81,15 @@ namespace CursedCommerce.Config
         public string noClueWithTool = "Rien de suspect avec cet outil.";
         public string cannotAffordPurchase = "Tu n'as pas assez d'argent pour ce rachat.";
 
+        [Header("Tir et entités")]
+        public string zombieAlert = "Un zombie est entré !  [Tab]";
+        public string noAmmo = "Barillet vide ! [R] pour recharger";
+        public string noReserve = "Plus aucune balle en réserve.";
+        public string reloading = "Rechargement…";
+        public string waveMessage = "Une vague de zombies déboule !";
+        [Tooltip("{0} = PV perdus.")] public string dealAttackFormat = "Le client se jette sur toi ! -{0} PV";
+        [Tooltip("{0} = PV perdus.")] public string refusalAttackFormat = "Furieux, le client t'attaque ! -{0} PV";
+
         [Header("Fins")]
         public EndingText noMoneyLeft = new EndingText("NO MONEY LEFT", "Tu n'as plus de quoi payer. La boutique ferme ses portes.");
         public EndingText died = new EndingText("YOU DIED", "Une entité a eu raison de toi.");

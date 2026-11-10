@@ -51,10 +51,12 @@ namespace CursedCommerce.Core
         public event Action DayStarted;
 
         private bool runEnded;
+        private int lastHealth;
 
         private void Start()
         {
             State = GameSession.CreateStartState(config);
+            lastHealth = State.health;
             GameSession.RequestContinue(); // un « Reprendre » ultérieur rechargera la sauvegarde du jour
 
             Clock = new DayClock(config.daySchedule);
@@ -70,9 +72,22 @@ namespace CursedCommerce.Core
             if (runEnded) return;
 
             Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
+            if (State.health < lastHealth) hud.FlashDamage();
+            lastHealth = State.health;
             CheckDefeat();
             hud.Refresh(State, Clock, config.texts);
         }
+
+        /// <summary>Message temporaire à l'écran (amende, prime, attaque…).</summary>
+        public void ShowMessage(string text)
+        {
+            hud.ShowMessage(text);
+        }
+
+        /// <summary>
+        /// La boutique est-elle « active » (ouverte ou en fermeture) ? Faux pendant la pause, la nuit et après la fin.
+        /// </summary>
+        public bool IsShopActive => !runEnded && Clock != null && Clock.Phase != DayPhase.LunchBreak && Clock.Phase != DayPhase.Night;
 
         /// <summary>Début de journée : sauvegarde puis ouverture à 8h.</summary>
         private void BeginDay()

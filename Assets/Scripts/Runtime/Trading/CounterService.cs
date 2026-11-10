@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CursedCommerce.Combat;
 using CursedCommerce.Config;
 using CursedCommerce.Core;
 using CursedCommerce.Customers;
@@ -25,6 +26,12 @@ namespace CursedCommerce.Trading
 
         [Tooltip("Alerte affichée en vue boutique quand un client attend au comptoir.")]
         [SerializeField] private TMP_Text counterAlert;
+
+        [Tooltip("Alerte affichée en vue vendeur quand un zombie est dans la boutique.")]
+        [SerializeField] private TMP_Text zombieAlert;
+
+        /// <summary>Client actuellement servi au comptoir (ou null).</summary>
+        public Customer CurrentCustomer => current;
 
         private Customer current;
         private Negotiation negotiation;
@@ -54,13 +61,26 @@ namespace CursedCommerce.Trading
             panel.ToolSelected = SelectTool;
 
             viewManager.ViewChanged += OnViewChanged;
+            customers.CustomerRemoved += OnCustomerRemoved;
             ShowNobody(Texts.nobodyAtCounter);
             OnViewChanged(viewManager.CurrentView);
+            if (zombieAlert != null) zombieAlert.text = Texts.zombieAlert;
         }
 
         private void OnDestroy()
         {
             if (viewManager != null) viewManager.ViewChanged -= OnViewChanged;
+            if (customers != null) customers.CustomerRemoved -= OnCustomerRemoved;
+        }
+
+        /// <summary>Client disparu (abattu au comptoir, par exemple) : le comptoir se vide.</summary>
+        private void OnCustomerRemoved(Customer customer)
+        {
+            if (customer != current) return;
+            current = null;
+            negotiation = null;
+            examining = false;
+            ShowNobody(Texts.nobodyAtCounter);
         }
 
         private void Update()
@@ -72,6 +92,10 @@ namespace CursedCommerce.Trading
             if (counterAlert != null)
             {
                 counterAlert.gameObject.SetActive(current != null && viewManager.CurrentView == ViewId.Shop);
+            }
+            if (zombieAlert != null)
+            {
+                zombieAlert.gameObject.SetActive(viewManager.CurrentView == ViewId.Counter && customers.AnyRusherInside);
             }
         }
 
@@ -117,7 +141,7 @@ namespace CursedCommerce.Trading
                 price = Mathf.RoundToInt(negotiation.AskPrice * rules.defaultBuybackOfferPercent / 100f);
             }
 
-            presenter.ShowCustomer(customer.Portrait, item.icon);
+            presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells);
             SetPrice(price);
             RefreshPanel();
         }
@@ -180,6 +204,7 @@ namespace CursedCommerce.Trading
                     panel.SetDialogue(CustomerTypeDefinition.Pick(type.refuseLines));
                     State.ChangeTrust(-Config.negotiation.trustLossRefused);
                     State.ChangeReputation(-Config.negotiation.reputationLossRefused);
+                    MaybeAttackOnRefusal();
                     EndService();
                     break;
             }
@@ -209,7 +234,24 @@ namespace CursedCommerce.Trading
             {
                 panel.SetFeedback(Texts.cannotAffordPurchase);
             }
+
+            // Une transaction conclue avec un mimic : il attaque (« COMMISSION FAILED » si c'est mortel).
+            CustomerTypeDefinition type = current.Type;
+            if (CombatRules.Roll(type.attackOnDealChancePercent, Random.value))
+            {
+                State.TakeDamage(type.dealAttackDamage, DamageSource.Commission);
+                game.ShowMessage(string.Format(Texts.dealAttackFormat, type.dealAttackDamage));
+            }
             EndService();
+        }
+
+        /// <summary>Un client renvoyé ou vexé peut attaquer (mimic).</summary>
+        private void MaybeAttackOnRefusal()
+        {
+            CustomerTypeDefinition type = current.Type;
+            if (!CombatRules.Roll(type.attackOnRefusalChancePercent, Random.value)) return;
+            State.TakeDamage(type.refusalAttackDamage, DamageSource.Attack);
+            game.ShowMessage(string.Format(Texts.refusalAttackFormat, type.refusalAttackDamage));
         }
 
         private void Dismiss()
@@ -223,6 +265,7 @@ namespace CursedCommerce.Trading
                     : -Config.negotiation.reputationLossDismissedBuyer);
             }
             if (!outOfStock) panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.dismissedLines));
+            MaybeAttackOnRefusal();
             EndService();
         }
 

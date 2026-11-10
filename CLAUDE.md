@@ -206,6 +206,29 @@ mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dan
 - Placeholders : `Art/Items/item_*.png` (menu `Générer les icônes temporaires des objets`), `Art/Clues/*.png`.
 - Piège MCP : ne jamais modifier un script pendant le Play (recompilation → état perdu, erreurs en cascade).
 
+## Tir, zombies et mimics (étape 3, 2026-11-10)
+- **Tir** (`Combat/Gun`) : viseur UI (`TopUI/Crosshair`, sprite `Art/UI/crosshair.png`, curseur système masqué),
+  clic gauche = tir (jamais sur un bouton d'interface), R = recharger (`Weapon.reloadSeconds`).
+  Vue boutique : client le plus « devant » sous le viseur (collider du prefab). Vue vendeur : clic sur le buste
+  (collider de `CounterView/CustomerBust`) = tir à bout portant. Pas de tir pendant la pause, la nuit, la fin.
+  Règles pures dans `Combat/CombatRules` (munitions, conséquences d'un tir mortel, tirage du type d'arrivée).
+- **Types de clients** (`Data/Customers/`) — tout est réglable par type : comportement (Client / Fonceur), PV,
+  argent / confiance / réputation si on l'abat (+ message), attaques, indices de visage, état forcé de l'objet apporté.
+  - Normal : −150 € (police), confiance −10, réputation −15 ; faux indices possibles (sueur, tic) selon la difficulté.
+  - Zombie (Fonceur) : visible, 2 PV, fonce vers `Waypoints/CounterAttack`, mord 10 PV toutes les 2 s ;
+    abattu : +40 €, réputation +3, 25 % de chance de vague (2–3 zombies au jour 1, 3–5 au dernier jour).
+  - Mimic : apparence d'un client normal, 2–3 indices (sueur, tic, yeux jaunes clignotants), apporte toujours un
+    objet « Maudit » ; transaction conclue → attaque 35 PV (`COMMISSION FAILED` si mortelle) ; renvoyé ou vexé →
+    30 % d'attaque à 20 PV (`YOU DIED`) ; abattu : +80 €, réputation +5.
+- Part des arrivées (`Config/Traffic`) : zombies 10 % → 20 %, mimics 8 % → 15 % du jour 1 au dernier jour.
+- **Indices de visage** (`Data/Tells/`, `TellDefinition`) : calque 128×128 aligné sur les bustes, clignotant ou non
+  (`Views/TellBlinker`).
+- **Difficulté** (`Data/Difficulty/`) : `Difficulty_Normal` (0 % de faux indices) et `Difficulty_Hard` (25 %).
+  Changer = glisser l'autre profil dans `GameConfig.difficulty` (pas encore de choix dans le menu).
+- Interface : messages temporaires (`HudView.ShowMessage`), voile rouge quand le vendeur perd des PV, alerte
+  « zombie entré » en vue vendeur. Un zombie présent empêche la fin de la fermeture (il faut l'abattre).
+- Les erreurs « PlayerLoop called recursively » viennent des captures d'écran MCP en Play, pas du jeu.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.
