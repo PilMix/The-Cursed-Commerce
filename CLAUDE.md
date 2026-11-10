@@ -239,6 +239,21 @@ mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dan
 - **Vue vendeur** : le client est affiché en grand (buste ×2 = 256×256 à l'écran), au centre droit ; c'est là que
   les anomalies se voient. Commandes dans une colonne à gauche, réplique du client en bas, sur le comptoir.
 
+## Refonte du tir et des entités (décidée le 2026-11-10, à implémenter) — PRIORITAIRE sur les sections précédentes
+- **En boutique, tout le monde a l'air normal**, zombies compris. Zombies et mimics se promènent et **font la
+  queue** comme les clients. La vue boutique sert à observer (avec de **légers indices** : démarche bizarre,
+  client figé…) et à appuyer sur PARLER pour le client au comptoir. **On n'y tire plus.**
+- **Le tir se fait uniquement en vue vendeur**, avec un **bouton TIRER** dans les commandes (à côté de
+  PARLER / EXAMINER).
+- **Indices différents en vue vendeur** : zombie = peau verdâtre, yeux vitreux, plaies ; mimic = sueur, tics,
+  yeux jaunes. Les deux se tuent pareil.
+- **Entité non abattue = chance d'attaque, à deux moments** : petit risque régulier pendant la discussion
+  (plus on traîne, plus c'est dangereux) et gros risque à la fin de l'échange (vente, refus, renvoi).
+  Mort pendant/après une vente conclue avec l'entité → `COMMISSION FAILED` ; sinon → `YOU DIED`.
+- **Tuer un zombie augmente le taux d'apparition des zombies** (pour le reste de la journée) : d'autres zombies
+  déguisés entrent et rejoignent la file. Plus de ruée visible vers le comptoir.
+- Tuer un client normal : amende, confiance et réputation en baisse (inchangé).
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.
