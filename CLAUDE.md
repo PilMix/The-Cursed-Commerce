@@ -239,7 +239,15 @@ mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dan
 - **Vue vendeur** : le client est affiché en grand (buste ×2 = 256×256 à l'écran), au centre droit ; c'est là que
   les anomalies se voient. Commandes dans une colonne à gauche, réplique du client en bas, sur le comptoir.
 
-## Refonte du tir et des entités (décidée le 2026-11-10, à implémenter) — PRIORITAIRE sur les sections précédentes
+## Refonte du tir et des entités (décidée et implémentée le 2026-11-10) — PRIORITAIRE sur les sections précédentes
+Implémentation : `Gun.ShootAt` appelé par le bouton TIRER (`CounterPanel.shootButton`) ; zombie = type « Client »
+(Shopper) avec indices `Tell_GreenSkin`, `Tell_GlassyEyes`, `Tell_Wounds` ; risque d'attaque pendant la discussion
+= `talkAttackChancePercent` / `talkAttackIntervalSeconds` / `talkAttackDamage` (zombie 15 % / 4 s / 15 PV,
+mimic 10 % / 4 s / 15 PV) ; fin d'échange = `attackOnDealChancePercent` (zombie 60 %, mimic 100 %) et
+`attackOnRefusalChancePercent` (zombie 40 %, mimic 30 %) ; indices légers en boutique = arrêts brusques
+(`oddPauseIntervalSeconds`) ; chaque zombie abattu ajoute `Traffic.zombiePercentBonusPerKill` (5 %) jusqu'au soir,
+et 25 % de chance d'une vague de zombies déguisés qui rejoignent la file. Les comportements « Fonceur » et
+l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
 - **En boutique, tout le monde a l'air normal**, zombies compris. Zombies et mimics se promènent et **font la
   queue** comme les clients. La vue boutique sert à observer (avec de **légers indices** : démarche bizarre,
   client figé…) et à appuyer sur PARLER pour le client au comptoir. **On n'y tire plus.**

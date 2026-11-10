@@ -24,6 +24,9 @@ namespace CursedCommerce.Trading
         [SerializeField] private CounterPanel panel;
         [SerializeField] private CounterViewPresenter presenter;
 
+        [Tooltip("Arme du vendeur (bouton TIRER).")]
+        [SerializeField] private Combat.Gun gun;
+
         [Tooltip("Bouton « PARLER » affiché en vue boutique quand un client attend au comptoir : passe en vue vendeur.")]
         [SerializeField] private UnityEngine.UI.Button talkButton;
 
@@ -59,7 +62,8 @@ namespace CursedCommerce.Trading
         private void Start()
         {
             NegotiationConfig rules = Config.negotiation;
-            panel.Configure(Texts.talkMode, Texts.examineMode, Texts.backToShop, rules.priceStepSmall, rules.priceStepLarge);
+            panel.Configure(Texts.talkMode, Texts.examineMode, Texts.backToShop, Texts.shoot, rules.priceStepSmall, rules.priceStepLarge);
+            panel.ShootRequested = () => { if (current != null) gun.ShootAt(current); };
             var tools = new List<ExaminationToolDefinition>(Config.examinationTools);
             tools.Sort((a, b) => a.order.CompareTo(b.order));
             panel.BuildTools(tools);
@@ -109,6 +113,8 @@ namespace CursedCommerce.Trading
             if (game.State == null) return;
             Customer atCounter = game.IsRunEnded ? null : customers.CustomerAtCounter;
             if (atCounter != null && atCounter != current) BeginService(atCounter);
+            panel.SetShootAvailable(current != null && game.IsShopActive);
+            UpdateTalkAttack();
 
             if (talkButton != null)
             {
@@ -279,6 +285,23 @@ namespace CursedCommerce.Trading
                 game.ShowMessage(string.Format(Texts.dealAttackFormat, type.dealAttackDamage));
             }
             EndService();
+        }
+
+        /// <summary>
+        /// Entité au comptoir : à chaque intervalle, elle peut attaquer (plus le joueur traîne, plus c'est risqué).
+        /// Le risque court dès qu'elle est au comptoir, que le joueur soit en train de lui parler ou non.
+        /// </summary>
+        private void UpdateTalkAttack()
+        {
+            if (current == null || game.IsRunEnded || !game.IsShopActive) return;
+            CustomerTypeDefinition type = current.Type;
+            if (type.talkAttackChancePercent <= 0) return;
+            current.TalkAttackTimer += Time.deltaTime;
+            if (current.TalkAttackTimer < type.talkAttackIntervalSeconds) return;
+            current.TalkAttackTimer = 0f;
+            if (!CombatRules.Roll(type.talkAttackChancePercent, Random.value)) return;
+            State.TakeDamage(type.talkAttackDamage, DamageSource.Attack);
+            game.ShowMessage(string.Format(Texts.talkAttackFormat, type.talkAttackDamage));
         }
 
         /// <summary>Un client renvoyé ou vexé peut attaquer (mimic).</summary>

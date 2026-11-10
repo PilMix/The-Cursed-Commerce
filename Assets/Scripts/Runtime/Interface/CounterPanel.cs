@@ -43,6 +43,10 @@ namespace CursedCommerce.Interface
         [SerializeField] private TMP_Text dismissLabel;
         [SerializeField] private TMP_Text feedbackText;
 
+        [Header("Tir")]
+        [SerializeField] private Button shootButton;
+        [SerializeField] private TMP_Text shootLabel;
+
         [Header("Retour")]
         [SerializeField] private Button backButton;
         [SerializeField] private TMP_Text backLabel;
@@ -64,6 +68,7 @@ namespace CursedCommerce.Interface
         public Action<bool> ExamineModeRequested;
         public Action<ExaminationToolDefinition> ToolSelected;
         public Action BackRequested;
+        public Action ShootRequested;
 
         private int smallStep = 1;
         private int largeStep = 10;
@@ -81,12 +86,14 @@ namespace CursedCommerce.Interface
             talkModeButton.onClick.AddListener(() => ExamineModeRequested?.Invoke(false));
             examineModeButton.onClick.AddListener(() => ExamineModeRequested?.Invoke(true));
             backButton.onClick.AddListener(() => BackRequested?.Invoke());
+            shootButton.onClick.AddListener(() => ShootRequested?.Invoke());
             toolButtonTemplate.gameObject.SetActive(false);
         }
 
-        public void Configure(string talkLabel, string examineLabel, string backText, int priceStepSmall, int priceStepLarge)
+        public void Configure(string talkLabel, string examineLabel, string backText, string shootText, int priceStepSmall, int priceStepLarge)
         {
             backLabel.text = backText;
+            shootLabel.text = shootText;
             talkModeLabel.text = talkLabel;
             examineModeLabel.text = examineLabel;
             smallStep = priceStepSmall;
@@ -147,5 +154,8 @@ namespace CursedCommerce.Interface
         }
 
         public void SetVisible(bool visible) => gameObject.SetActive(visible);
+
+        /// <summary>Le bouton TIRER n'est utilisable que face à un client.</summary>
+        public void SetShootAvailable(bool available) => shootButton.interactable = available;
     }
 }

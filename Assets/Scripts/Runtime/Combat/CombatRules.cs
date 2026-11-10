@@ -40,17 +40,18 @@ namespace CursedCommerce.Combat
         }
 
         /// <summary>Choisit le type d'une arrivée selon les parts du jour (valeur aléatoire entre 0 et 1).</summary>
-        public static CustomerTypeDefinition PickArrivalType(TrafficConfig traffic, int day, int daysToWin, float random01)
+        public static CustomerTypeDefinition PickArrivalType(TrafficConfig traffic, int day, int daysToWin, float random01,
+            float zombieBonusPercent = 0f)
         {
             float roll = random01 * 100f;
-            float zombie = traffic.zombieCustomer != null ? traffic.ZombiePercent(day, daysToWin) : 0f;
+            float zombie = traffic.zombieCustomer != null ? traffic.ZombiePercent(day, daysToWin) + zombieBonusPercent : 0f;
             if (roll < zombie) return traffic.zombieCustomer;
             float mimic = traffic.mimicCustomer != null ? traffic.MimicPercent(day, daysToWin) : 0f;
             if (roll < zombie + mimic) return traffic.mimicCustomer;
             return traffic.normalCustomer;
         }
 
-        /// <summary>Tirage d'un pourcentage (valeur aléatoire entre 0 et 1).</summary>
+        /// <summary>Tirage d'un pourcentage (valeur aléatoire entre 0 et 1). 0 % ne réussit jamais.</summary>
         public static bool Roll(int percent, float random01)
         {
             return random01 * 100f < percent;

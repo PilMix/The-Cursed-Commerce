@@ -52,6 +52,9 @@ namespace CursedCommerce.EditorTools
             new Spec("Tells/tell_sweat.png", 128, 128, PaintTellSweat),
             new Spec("Tells/tell_yellow_eyes.png", 128, 128, PaintTellYellowEyes),
             new Spec("Tells/tell_tic.png", 128, 128, PaintTellTic),
+            new Spec("Tells/tell_green_skin.png", 128, 128, PaintTellGreenSkin),
+            new Spec("Tells/tell_glassy_eyes.png", 128, 128, PaintTellGlassyEyes),
+            new Spec("Tells/tell_wounds.png", 128, 128, PaintTellWounds),
 
             // Tuiles 16×16.
             new Spec("Tiles/floor.png", 16, 16, c => PaintTile(c, new Color32(150, 110, 75, 255), new Color32(125, 90, 60, 255))),
@@ -234,6 +237,27 @@ namespace CursedCommerce.EditorTools
             c.Fill(84, 90, 6, 1, red);
             c.Fill(86, 93, 6, 1, red);
             c.Fill(84, 79, 6, 1, red);
+        }
+
+        private static void PaintTellGreenSkin(Canvas c)
+        {
+            c.Fill(37, 45, 54, 70, new Color32(90, 160, 70, 110)); // voile verdâtre sur le visage
+        }
+
+        private static void PaintTellGlassyEyes(Canvas c)
+        {
+            var pale = new Color32(205, 215, 220, 255);
+            c.Fill(46, 82, 10, 6, pale);
+            c.Fill(72, 82, 10, 6, pale);
+        }
+
+        private static void PaintTellWounds(Canvas c)
+        {
+            var blood = new Color32(120, 20, 25, 255);
+            c.Fill(42, 64, 6, 3, blood);
+            c.Fill(44, 61, 3, 3, blood);
+            c.Fill(80, 100, 4, 7, blood);
+            c.Fill(30, 20, 12, 4, blood);
         }
 
         private static void PaintTile(Canvas c, Color32 main, Color32 line)

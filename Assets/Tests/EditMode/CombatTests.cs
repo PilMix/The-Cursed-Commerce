@@ -90,6 +90,15 @@ namespace CursedCommerce.Tests
         }
 
         [Test]
+        public void KilledZombies_RaiseZombieShare()
+        {
+            traffic.zombiePercentFirstDay = 10;
+            traffic.mimicPercentFirstDay = 0;
+            Assert.AreEqual(normal, CombatRules.PickArrivalType(traffic, 1, 30, 0.15f));
+            Assert.AreEqual(zombie, CombatRules.PickArrivalType(traffic, 1, 30, 0.15f, 10f));
+        }
+
+        [Test]
         public void WaveSize_GrowsOverTheMonth()
         {
             traffic.waveSizeFirstDay = new Vector2Int(2, 3);

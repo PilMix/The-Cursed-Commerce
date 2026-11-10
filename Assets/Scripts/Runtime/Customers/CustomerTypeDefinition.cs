@@ -50,6 +50,16 @@ namespace CursedCommerce.Customers
         [Tooltip("Fonceur : temps entre deux attaques (secondes réelles).")]
         [Min(0.1f)] public float attackIntervalSeconds = 2f;
 
+        [Tooltip("Pendant la discussion au comptoir : probabilité (%) d'attaquer à chaque intervalle ci-dessous " +
+                 "(plus le joueur traîne, plus c'est risqué). 0 = jamais. Si l'attaque tue : « YOU DIED ».")]
+        [Range(0, 100)] public int talkAttackChancePercent;
+
+        [Tooltip("Intervalle entre deux tirages d'attaque pendant la discussion (secondes réelles).")]
+        [Min(0.5f)] public float talkAttackIntervalSeconds = 4f;
+
+        [Tooltip("Dégâts d'une attaque pendant la discussion (PV).")]
+        [Min(0)] public int talkAttackDamage;
+
         [Tooltip("Probabilité (%) d'attaquer quand une transaction est CONCLUE avec lui (mimic). " +
                  "Si l'attaque tue le vendeur : « COMMISSION FAILED ».")]
         [Range(0, 100)] public int attackOnDealChancePercent;
@@ -103,6 +113,14 @@ namespace CursedCommerce.Customers
 
         [Tooltip("Patience dans la file d'attente (secondes réelles). Au-delà, le client repart mécontent.")]
         [Min(1f)] public float queuePatienceSeconds = 60f;
+
+        [Header("Indices légers en vue boutique")]
+        [Tooltip("Temps entre deux arrêts brusques pendant qu'il marche (secondes réelles, min / max). " +
+                 "0 / 0 = jamais (client normal). Un léger indice pour les entités.")]
+        public Vector2 oddPauseIntervalSeconds = Vector2.zero;
+
+        [Tooltip("Durée d'un arrêt brusque (secondes réelles).")]
+        [Min(0f)] public float oddPauseDurationSeconds = 0.8f;
 
         [Header("Répliques — acheteur")]
         [Tooltip("{0} = objet avec article (ex. « une montre »).")]

@@ -20,6 +20,9 @@ MonoBehaviour:
   killMessage: "C'\xE9tait un mimic ! Prime de {0} \u20AC"
   attackDamage: 0
   attackIntervalSeconds: 2
+  talkAttackChancePercent: 10
+  talkAttackIntervalSeconds: 4
+  talkAttackDamage: 15
   attackOnDealChancePercent: 100
   dealAttackDamage: 35
   attackOnRefusalChancePercent: 30
@@ -40,6 +43,8 @@ MonoBehaviour:
   sellerChancePercent: 40
   browseSeconds: {x: 3, y: 8}
   queuePatienceSeconds: 60
+  oddPauseIntervalSeconds: {x: 5, y: 9}
+  oddPauseDurationSeconds: 0.6
   buyGreetings:
   - Bonjour. Je cherche {0}.
   - Vous auriez {0} ?

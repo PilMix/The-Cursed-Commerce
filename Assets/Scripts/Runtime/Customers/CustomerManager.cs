@@ -39,6 +39,7 @@ namespace CursedCommerce.Customers
         private readonly List<float> arrivalHours = new List<float>();
         private int pendingWaveZombies;
         private float waveTimer;
+        private float zombieBonusPercent; // augmente à chaque zombie abattu, remis à zéro chaque matin
 
         /// <summary>Client arrivé face au comptoir et prêt à être servi (ou null).</summary>
         public Customer CustomerAtCounter
@@ -86,6 +87,7 @@ namespace CursedCommerce.Customers
         {
             arrivalHours.Clear();
             pendingWaveZombies = 0;
+            zombieBonusPercent = 0f;
             DayScheduleConfig schedule = Config.daySchedule;
             TrafficConfig traffic = Config.traffic;
             int count = traffic.CustomersForDay(game.State.day, schedule.daysToWin, game.State.reputation);
@@ -135,13 +137,19 @@ namespace CursedCommerce.Customers
                 if (customers.Count >= Config.traffic.maxCustomersInShop) return; // on attend qu'une place se libère
                 arrivalHours.RemoveAt(0);
                 DayScheduleConfig schedule = Config.daySchedule;
-                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, schedule.daysToWin, Random.value));
+                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, schedule.daysToWin, Random.value, zombieBonusPercent));
             }
         }
 
         private void SpawnWave()
         {
             if (pendingWaveZombies <= 0 || Config.traffic.zombieCustomer == null) return;
+            if (!game.Clock.IsDoorOpen)
+            {
+                pendingWaveZombies = 0; // porte fermée : la vague n'entre plus
+                return;
+            }
+            if (customers.Count >= Config.traffic.maxCustomersInShop) return;
             waveTimer -= Time.deltaTime;
             if (waveTimer > 0f) return;
             waveTimer = Config.traffic.waveSpawnIntervalSeconds;
@@ -321,7 +329,9 @@ namespace CursedCommerce.Customers
             CombatRules.ApplyKill(game.State, type);
             game.ShowMessage(string.Format(type.killMessage, Mathf.Abs(type.moneyOnKill)));
 
-            if (type.behaviour == CustomerBehaviour.CounterRusher
+            if (type == Config.traffic.zombieCustomer) zombieBonusPercent += Config.traffic.zombiePercentBonusPerKill;
+
+            if (type == Config.traffic.zombieCustomer && game.Clock.IsDoorOpen
                 && CombatRules.Roll(Config.traffic.waveChancePercent, Random.value))
             {
                 pendingWaveZombies += Config.traffic.WaveSize(game.State.day, Config.daySchedule.daysToWin, Random.value);

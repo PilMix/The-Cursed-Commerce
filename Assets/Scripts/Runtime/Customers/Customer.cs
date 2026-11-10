@@ -66,6 +66,11 @@ namespace CursedCommerce.Customers
         private readonly List<TellDefinition> tells = new List<TellDefinition>();
         private SpriteRenderer spriteRenderer;
         private float hitFlashTimer;
+        private float oddPauseTimer;
+        private float nextOddPause = 2f;
+
+        /// <summary>Temps passé face au comptoir depuis le début de la discussion (secondes réelles).</summary>
+        public float TalkAttackTimer { get; set; }
 
         // Couleur du flash quand le client est touché.
         private static readonly Color HitColor = new Color(1f, 0.35f, 0.35f, 1f);
@@ -128,6 +133,24 @@ namespace CursedCommerce.Customers
             }
 
             if (path.Count == 0 || Type == null) return;
+
+            // Léger indice en boutique : certaines entités s'arrêtent brusquement en marchant.
+            if (Type.oddPauseIntervalSeconds.y > 0f)
+            {
+                if (oddPauseTimer > 0f)
+                {
+                    oddPauseTimer -= Time.deltaTime;
+                    return;
+                }
+                nextOddPause -= Time.deltaTime;
+                if (nextOddPause <= 0f)
+                {
+                    oddPauseTimer = Type.oddPauseDurationSeconds;
+                    nextOddPause = Random.Range(Type.oddPauseIntervalSeconds.x, Type.oddPauseIntervalSeconds.y);
+                    return;
+                }
+            }
+
             Vector3 next = path[0];
             transform.position = Vector3.MoveTowards(transform.position, next, Type.walkSpeed * Time.deltaTime);
             if ((transform.position - next).sqrMagnitude < 0.0001f)

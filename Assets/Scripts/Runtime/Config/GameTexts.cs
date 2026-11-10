@@ -90,6 +90,8 @@ namespace CursedCommerce.Config
         public string noReserve = "Plus aucune balle en réserve.";
         public string reloading = "Rechargement…";
         public string waveMessage = "Une vague de zombies déboule !";
+        [Tooltip("Bouton de tir en vue vendeur.")] public string shoot = "TIRER";
+        [Tooltip("Attaque pendant la discussion. {0} = PV perdus.")] public string talkAttackFormat = "Le client se jette soudain sur toi ! -{0} PV";
         [Tooltip("{0} = PV perdus.")] public string dealAttackFormat = "Le client se jette sur toi ! -{0} PV";
         [Tooltip("{0} = PV perdus.")] public string refusalAttackFormat = "Furieux, le client t'attaque ! -{0} PV";
 

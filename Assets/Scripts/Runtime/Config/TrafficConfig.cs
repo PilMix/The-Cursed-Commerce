@@ -23,7 +23,11 @@ namespace CursedCommerce.Config
         [Range(0, 100)] public int mimicPercentFirstDay = 8;
         [Range(0, 100)] public int mimicPercentLastDay = 15;
 
-        [Header("Vagues de zombies")]
+        [Header("Zombies abattus")]
+        [Tooltip("Chaque zombie abattu ajoute ce % à la part de zombies parmi les arrivées, jusqu'à la fin de la journée.")]
+        [Range(0, 50)] public int zombiePercentBonusPerKill = 5;
+
+        [Header("Vagues de zombies (déguisés, ils rejoignent la file)")]
         [Tooltip("Probabilité (%) qu'abattre un zombie déclenche une vague d'autres zombies.")]
         [Range(0, 100)] public int waveChancePercent = 25;
 

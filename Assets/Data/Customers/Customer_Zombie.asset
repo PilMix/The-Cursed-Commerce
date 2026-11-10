@@ -12,48 +12,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c376314e460dae043a527eb7a1ac501f, type: 3}
   m_Name: Customer_Zombie
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.CustomerTypeDefinition
-  behaviour: 1
+  behaviour: 0
   maxHealth: 2
   moneyOnKill: 40
   trustOnKill: 0
   reputationOnKill: 3
   killMessage: "Zombie abattu : prime de {0} \u20AC"
-  attackDamage: 10
+  attackDamage: 0
   attackIntervalSeconds: 2
-  attackOnDealChancePercent: 0
-  dealAttackDamage: 0
-  attackOnRefusalChancePercent: 0
-  refusalAttackDamage: 0
+  talkAttackChancePercent: 15
+  talkAttackIntervalSeconds: 4
+  talkAttackDamage: 15
+  attackOnDealChancePercent: 60
+  dealAttackDamage: 30
+  attackOnRefusalChancePercent: 40
+  refusalAttackDamage: 25
   attackMessage: Un zombie te mord ! -{0} PV
-  tellPool: []
-  tellCount: {x: 0, y: 0}
+  tellPool:
+  - {fileID: 11400000, guid: ac15d246af5c0864aad6eaad8ed39452, type: 2}
+  - {fileID: 11400000, guid: c0406ec5c92edc449a257c5a9ced8260, type: 2}
+  - {fileID: 11400000, guid: 5293d08689b4bbe4a9438cafd0cae0ea, type: 2}
+  tellCount: {x: 2, y: 3}
   falseTellPool: []
   forcedBroughtCondition: {fileID: 0}
   displayName: Zombie
-  shopSprite: {fileID: 21300000, guid: 3e70cc4c603d51b41b7acf90d0d44b93, type: 3}
-  portraits: []
-  walkSpeed: 2
+  shopSprite: {fileID: 21300000, guid: ca239d9fb92bbde4aa6c5113c5028e45, type: 3}
+  portraits:
+  - {fileID: 21300000, guid: 9bd7edbb89813ac49b156b1d4cbfd7ac, type: 3}
+  walkSpeed: 2.6
   sellerChancePercent: 0
   browseSeconds: {x: 3, y: 8}
-  queuePatienceSeconds: 60
+  queuePatienceSeconds: 90
+  oddPauseIntervalSeconds: {x: 3, y: 6}
+  oddPauseDurationSeconds: 0.8
   buyGreetings:
-  - Bonjour. Je cherche {0}.
-  - Vous auriez {0} ?
+  - "Je\u2026 cherche\u2026 {0}\u2026"
+  - "Bon\u2026jour. {0}. Vous avez ?"
   outOfStockLines:
-  - "Vous n'avez pas {0} ? Tant pis\u2026"
+  - "{0}\u2026 pas l\xE0 ? Grrr."
   sellGreetings:
   - "J'aimerais vous vendre {0}. J'en demande {1} \u20AC."
   - "J'ai {0} \xE0 vendre. {1} \u20AC, \xE7a vous va ?"
   acceptLines:
-  - "March\xE9 conclu."
-  - Parfait, merci !
+  - "Hhh\u2026 d'accord\u2026"
   counterOfferLines:
-  - "Disons plut\xF4t {0} \u20AC."
-  - "{0} \u20AC, c'est mon dernier mot."
+  - "{0}\u2026 \u20AC\u2026"
   refuseLines:
-  - Vous vous moquez de moi ?
-  - Hors de question. Au revoir.
+  - "Grrraaah\u2026"
   dismissedLines:
-  - "Bon\u2026 au revoir."
+  - "Hhhh\u2026"
   impatientLines:
   - "J'ai pas que \xE7a \xE0 faire !"
