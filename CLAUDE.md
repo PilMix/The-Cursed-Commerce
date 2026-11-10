@@ -154,6 +154,29 @@ mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dan
 - Tri de profondeur : Renderer2D en axe personnalisé (0, 1, 0) → plus bas à l'écran = devant.
 - Paquets retirés : Visual Scripting, Unity Version Control, Multiplayer Center.
 
+## Boucle de journée (étape 1, 2026-11-10)
+- Réglages dans `Assets/Data/Config/` : `GameConfig` (point d'entrée, référencé par les scènes) →
+  `DaySchedule`, `Economy`, `Weapon`, `GameTexts` (tous les textes FR de l'interface, avec `{0}` à conserver).
+  Menu de création : `Create > Cursed Commerce > Réglages > …`.
+- Code : `Core/RunState` (état sauvegardé, données pures), `Core/ShopServices` (munitions, soins, amélioration,
+  loyer), `Core/SaveSystem` (JSON dans `Application.persistentDataPath/save.json`), `Core/GameSession`
+  (choix du menu), `Core/GameController` (orchestration de la scène Game), `DayCycle/DayClock` (horloge pure),
+  `Interface/*` (HUD, écran pause/nuit, écran de fin, menu).
+- Phases : Matin → Fermeture (porte close, on attend que la boutique soit vide via `GameController.IsShopEmpty`,
+  à brancher à l'étape 2) → Pause (temps arrêté, écran de services) → Après-midi → Fermeture → Nuit.
+- Nuit : faillite si argent < 0 ou loyer impayable ; loyer prélevé automatiquement les nuits des jours multiples
+  de `rentIntervalDays` ; victoire à la nuit du jour `daysToWin`.
+- Sauvegarde au début de chaque journée ; une défaite propose « Reprendre au début du jour N ».
+  « Recommencer » efface la sauvegarde. Lancer directement la scène Game reprend la sauvegarde si elle existe.
+- `GameController.debugClockSpeed` (Inspector, objet `Systems`) accélère l'horloge pour les tests.
+- Build : `MainMenu` (index 0) puis `Game` (index 1).
+- Interface uGUI + TMP (Canvas Overlay, référence 640×360) ; `Editor/UiBuilder` sert à Claude pour monter
+  les écrans via MCP. Police temporaire LiberationSans (police pixel à prévoir).
+- Tests EditMode : `Assets/Tests/EditMode` (horloge, économie, sauvegarde).
+- Piège MCP : `EditorSceneManager.NewScene` décharge les assets chargés avant → recharger les références
+  après avoir créé une scène. En Play, si l'éditeur n'a pas le focus, mettre `Application.runInBackground = true`
+  pour que les frames avancent.
+
 ## Décisions en attente
 - Structure exacte de `ItemDefinition` (liste des champs) à valider avec l'auteur avant de coder les 13 objets
   (proposition faite le 2026-11-10, à l'issue de l'étape 0).

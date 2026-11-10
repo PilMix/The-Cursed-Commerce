@@ -1,0 +1,204 @@
+using System;
+using CursedCommerce.Config;
+using CursedCommerce.DayCycle;
+using CursedCommerce.Interface;
+using CursedCommerce.Views;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace CursedCommerce.Core
+{
+    /// <summary>
+    /// Chef d'orchestre de la scène de jeu : état de la partie, horloge, sauvegarde en début de journée,
+    /// écrans de pause / nuit / fin, conditions de défaite et de victoire.
+    /// </summary>
+    public class GameController : MonoBehaviour
+    {
+        [Header("Réglages")]
+        [Tooltip("Configuration du jeu (pointe vers tous les réglages et les textes).")]
+        [SerializeField] private GameConfig config;
+
+        [Header("Références de la scène")]
+        [SerializeField] private ViewManager viewManager;
+        [SerializeField] private HudView hud;
+        [SerializeField] private ServiceScreen serviceScreen;
+        [SerializeField] private EndScreen endScreen;
+
+        [Header("Tests")]
+        [Tooltip("Multiplie la vitesse de l'horloge pour tester plus vite (1 = vitesse normale). " +
+                 "Remettre à 1 avant de juger le rythme du jeu.")]
+        [Range(1f, 60f)] [SerializeField] private float debugClockSpeed = 1f;
+
+        /// <summary>État de la partie en cours.</summary>
+        public RunState State { get; private set; }
+
+        /// <summary>Horloge de la journée en cours.</summary>
+        public DayClock Clock { get; private set; }
+
+        public GameConfig Config => config;
+
+        /// <summary>
+        /// Indique si la boutique est vide (fin de la fermeture de midi / du soir).
+        /// Branché par le système de clients ; vide par défaut tant qu'il n'existe pas.
+        /// </summary>
+        public Func<bool> IsShopEmpty { get; set; } = () => true;
+
+        /// <summary>Déclenché au début de chaque journée (après la sauvegarde).</summary>
+        public event Action DayStarted;
+
+        private bool runEnded;
+
+        private void Start()
+        {
+            State = GameSession.CreateStartState(config);
+            GameSession.RequestContinue(); // un « Reprendre » ultérieur rechargera la sauvegarde du jour
+
+            Clock = new DayClock(config.daySchedule);
+            Clock.PhaseChanged += OnPhaseChanged;
+
+            serviceScreen.Hide();
+            endScreen.Hide();
+            BeginDay();
+        }
+
+        private void Update()
+        {
+            if (runEnded) return;
+
+            Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
+            CheckDefeat();
+            hud.Refresh(State, Clock, config.texts);
+        }
+
+        /// <summary>Début de journée : sauvegarde puis ouverture à 8h.</summary>
+        private void BeginDay()
+        {
+            SaveSystem.Save(State);
+            viewManager.AllowManualSwitch = true;
+            Clock.StartDay();
+            DayStarted?.Invoke();
+        }
+
+        private void OnPhaseChanged(DayPhase phase)
+        {
+            if (runEnded) return;
+            if (phase == DayPhase.LunchBreak) EnterLunchBreak();
+            else if (phase == DayPhase.Night) EnterNight();
+        }
+
+        private void EnterLunchBreak()
+        {
+            LockOnShopView();
+            GameTexts texts = config.texts;
+            string info = string.Format(texts.rentUpcomingFormat, config.economy.rentAmount,
+                ShopServices.DaysUntilRent(State.day, config.economy));
+            serviceScreen.Open(State, config, texts.lunchBreakTitle, info, texts.resumeAfternoon, () =>
+            {
+                serviceScreen.Hide();
+                viewManager.AllowManualSwitch = true;
+                Clock.ResumeAfternoon();
+            });
+        }
+
+        private void EnterNight()
+        {
+            LockOnShopView();
+
+            // Amendes impayées ou loyer impossible à régler : faillite.
+            if (State.money < 0 || !ShopServices.TryPayRentIfDue(State, config.economy, out bool rentWasDue))
+            {
+                EndRun(RunEnding.NoMoneyLeft);
+                return;
+            }
+
+            if (State.day >= config.daySchedule.daysToWin)
+            {
+                EndRun(RunEnding.Victory);
+                return;
+            }
+
+            GameTexts texts = config.texts;
+            int daysUntilNextRent = rentWasDue
+                ? config.economy.rentIntervalDays
+                : ShopServices.DaysUntilRent(State.day, config.economy);
+            string info = string.Format(texts.rentUpcomingFormat, config.economy.rentAmount, daysUntilNextRent);
+            if (rentWasDue) info = string.Format(texts.rentPaidFormat, config.economy.rentAmount) + "\n" + info;
+
+            serviceScreen.Open(State, config, string.Format(texts.nightTitleFormat, State.day), info,
+                string.Format(texts.sleepFormat, State.day + 1), () =>
+                {
+                    serviceScreen.Hide();
+                    State.day++;
+                    BeginDay();
+                });
+        }
+
+        private void CheckDefeat()
+        {
+            if (State.IsDead)
+            {
+                EndRun(State.lastDamageSource == DamageSource.Commission ? RunEnding.CommissionFailed : RunEnding.Died);
+            }
+            else if (State.reputation <= config.economy.reputationDefeatThreshold)
+            {
+                EndRun(RunEnding.ShopDeserted);
+            }
+        }
+
+        /// <summary>Termine la partie (ou la journée) et affiche l'écran de fin correspondant.</summary>
+        public void EndRun(RunEnding ending)
+        {
+            if (runEnded) return;
+            runEnded = true;
+            LockOnShopView();
+            serviceScreen.Hide();
+            hud.Refresh(State, Clock, config.texts);
+
+            GameTexts texts = config.texts;
+            if (ending == RunEnding.Victory)
+            {
+                SaveSystem.Delete();
+                endScreen.Show(texts.victory, texts.backToMenu, LoadMainMenu);
+                return;
+            }
+
+            // Défaite : on peut reprendre au début de la journée en cours (sauvegarde du matin).
+            endScreen.Show(EndingFor(ending, texts), string.Format(texts.retryDayFormat, State.day), RetryDay,
+                texts.backToMenu, LoadMainMenu);
+        }
+
+        private static EndingText EndingFor(RunEnding ending, GameTexts texts)
+        {
+            switch (ending)
+            {
+                case RunEnding.NoMoneyLeft: return texts.noMoneyLeft;
+                case RunEnding.CommissionFailed: return texts.commissionFailed;
+                case RunEnding.ShopDeserted: return texts.shopDeserted;
+                case RunEnding.Victory: return texts.victory;
+                default: return texts.died;
+            }
+        }
+
+        private void LockOnShopView()
+        {
+            viewManager.SwitchTo(ViewId.Shop);
+            viewManager.AllowManualSwitch = false;
+        }
+
+        private void RetryDay()
+        {
+            GameSession.RequestContinue();
+            SceneManager.LoadScene(config.gameScene);
+        }
+
+        private void LoadMainMenu()
+        {
+            SceneManager.LoadScene(config.mainMenuScene);
+        }
+
+        private void OnValidate()
+        {
+            if (config == null) Debug.LogWarning($"[{name}] GameController : configuration du jeu non assignée.", this);
+        }
+    }
+}

@@ -2,7 +2,10 @@
     "name": "CursedCommerce.Editor",
     "rootNamespace": "CursedCommerce.EditorTools",
     "references": [
-        "CursedCommerce"
+        "CursedCommerce",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [
         "Editor"

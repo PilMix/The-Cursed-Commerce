@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4282762d9a7f04b96442905aec6962, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.GameConfig
+  daySchedule: {fileID: 11400000, guid: 9e54b798dcc909f4db762cad06ac6ab9, type: 2}
+  economy: {fileID: 11400000, guid: 796002a8bf1ef9a48b06b55759280a16, type: 2}
+  weapon: {fileID: 11400000, guid: bea9ad8dcc0956848a206fa4ec4c4068, type: 2}
+  texts: {fileID: 11400000, guid: 0ade75721f10b034dbc6d2eb2f45b112, type: 2}
+  mainMenuScene: MainMenu
+  gameScene: Game

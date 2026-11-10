@@ -1,0 +1,42 @@
+using UnityEngine;
+
+namespace CursedCommerce.Config
+{
+    /// <summary>Argent, loyer, confiance, réputation, santé et soins.</summary>
+    [CreateAssetMenu(menuName = AssetMenuPaths.Settings + "Économie", fileName = "Economy")]
+    public class EconomyConfig : ScriptableObject
+    {
+        [Header("Argent")]
+        [Tooltip("Argent au début d'une nouvelle partie (€).")]
+        [Min(0)] public int startingMoney = 300;
+
+        [Header("Loyer")]
+        [Tooltip("Montant du loyer (€), prélevé automatiquement au début de la nuit. " +
+                 "Si tu ne peux pas le payer : fin « NO MONEY LEFT ».")]
+        [Min(0)] public int rentAmount = 250;
+
+        [Tooltip("Le loyer tombe tous les N jours (7 → nuits des jours 7, 14, 21, 28).")]
+        [Min(1)] public int rentIntervalDays = 7;
+
+        [Header("Confiance et réputation (de 0 à 100)")]
+        [Tooltip("Confiance des clients au début de la partie. Élevée = tu peux vendre plus cher.")]
+        [Range(0, 100)] public int startingTrust = 50;
+
+        [Tooltip("Réputation au début de la partie. Elle fait varier le nombre de clients.")]
+        [Range(0, 100)] public int startingReputation = 50;
+
+        [Tooltip("Si la réputation descend à cette valeur ou en dessous, la boutique est désertée : " +
+                 "la journée est perdue et doit être rejouée.")]
+        [Range(0, 100)] public int reputationDefeatThreshold = 0;
+
+        [Header("Santé du vendeur")]
+        [Tooltip("Points de vie maximum (et au début de la partie).")]
+        [Min(1)] public int maxHealth = 100;
+
+        [Tooltip("Points de vie rendus par un soin.")]
+        [Min(1)] public int healAmount = 25;
+
+        [Tooltip("Prix d'un soin (€).")]
+        [Min(0)] public int healPrice = 20;
+    }
+}

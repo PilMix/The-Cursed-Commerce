@@ -1,0 +1,84 @@
+using CursedCommerce.Config;
+
+namespace CursedCommerce.Core
+{
+    /// <summary>Résultat d'un achat de service (munitions, soin, amélioration).</summary>
+    public enum ServiceResult
+    {
+        Done,
+        NotEnoughMoney,
+        NotNeeded
+    }
+
+    /// <summary>
+    /// Règles des achats de la pause et de la nuit, et du loyer.
+    /// Fonctions pures : les valeurs viennent des réglages, l'état est modifié en place.
+    /// </summary>
+    public static class ShopServices
+    {
+        public static ServiceResult BuyAmmo(RunState state, WeaponConfig weapon)
+        {
+            if (!state.TrySpend(weapon.ammoBundlePrice)) return ServiceResult.NotEnoughMoney;
+            state.reserveAmmo += weapon.ammoBundleSize;
+            return ServiceResult.Done;
+        }
+
+        public static ServiceResult Heal(RunState state, EconomyConfig economy)
+        {
+            if (state.health >= state.maxHealth) return ServiceResult.NotNeeded;
+            if (!state.TrySpend(economy.healPrice)) return ServiceResult.NotEnoughMoney;
+            state.Heal(economy.healAmount);
+            return ServiceResult.Done;
+        }
+
+        /// <summary>Prochain palier d'amélioration, ou null si l'arme est au maximum.</summary>
+        public static WeaponUpgrade NextUpgrade(RunState state, WeaponConfig weapon)
+        {
+            return state.weaponLevel < weapon.upgrades.Count ? weapon.upgrades[state.weaponLevel] : null;
+        }
+
+        public static ServiceResult UpgradeWeapon(RunState state, WeaponConfig weapon)
+        {
+            WeaponUpgrade next = NextUpgrade(state, weapon);
+            if (next == null) return ServiceResult.NotNeeded;
+            if (!state.TrySpend(next.price)) return ServiceResult.NotEnoughMoney;
+            state.weaponLevel++;
+            return ServiceResult.Done;
+        }
+
+        /// <summary>Dégâts actuels d'un tir (base + paliers achetés).</summary>
+        public static int CurrentDamage(RunState state, WeaponConfig weapon)
+        {
+            int damage = weapon.baseDamage;
+            for (int i = 0; i < state.weaponLevel && i < weapon.upgrades.Count; i++)
+            {
+                damage += weapon.upgrades[i].damageBonus;
+            }
+            return damage;
+        }
+
+        /// <summary>Le loyer est-il dû la nuit de ce jour ?</summary>
+        public static bool IsRentDue(int day, EconomyConfig economy)
+        {
+            return day % economy.rentIntervalDays == 0;
+        }
+
+        /// <summary>Nombre de jours avant la prochaine nuit de loyer (0 = ce soir).</summary>
+        public static int DaysUntilRent(int day, EconomyConfig economy)
+        {
+            int remainder = day % economy.rentIntervalDays;
+            return remainder == 0 ? 0 : economy.rentIntervalDays - remainder;
+        }
+
+        /// <summary>
+        /// Prélève le loyer s'il est dû ce soir. Renvoie false si l'argent ne suffit pas (faillite) :
+        /// l'argent n'est alors pas modifié.
+        /// </summary>
+        public static bool TryPayRentIfDue(RunState state, EconomyConfig economy, out bool wasDue)
+        {
+            wasDue = IsRentDue(state.day, economy);
+            if (!wasDue) return true;
+            return state.TrySpend(economy.rentAmount);
+        }
+    }
+}
