@@ -95,6 +95,10 @@ menus soignés, idées « après avancement » de `idees.txt` (difficultés, mar
   aux dimensions finales : l'auteur écrase le PNG par son export (même nom) → GUID conservé, rien à relier.
 - Un `AssetPostprocessor` impose les réglages d'import (Point, None, PPU 16) dans le dossier d'art.
 
+- **Langue du jeu : français** pour tous les textes visibles (dialogues, objets, UI, menus).
+  Les textes restent stockés hors du code (ScriptableObjects) pour une éventuelle traduction plus tard.
+  Exception : les titres des fins gardent le libellé choisi par l'auteur (`NO MONEY LEFT`, `YOU DIED`,
+  `COMMISSION FAILED`) sauf avis contraire.
+
 ## Décisions en attente
-- Langue des textes du jeu (anglais par défaut dans le prototype, textes stockés hors du code).
 - Validation du plan du prototype proposé le 2026-11-10.
