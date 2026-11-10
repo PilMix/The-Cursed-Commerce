@@ -17,12 +17,12 @@ MonoBehaviour:
   nightMusic: {fileID: 0}
   combatMusic: {fileID: 0}
   musicFadeSeconds: 1
-  doorBell: {fileID: 8300000, guid: ac22d64f76884274f9e1b566253328ff, type: 3}
-  gunshot: {fileID: 8300000, guid: 7139f0e624c891a4f9e3a7751153423f, type: 3}
-  hurt: {fileID: 8300000, guid: 1bb6724474831a442ac1d2620cc81b3a, type: 3}
-  coins: {fileID: 8300000, guid: 16bd4b925bec9804e827129df20d96a4, type: 3}
-  dialogueBlip: {fileID: 8300000, guid: 08de137571a9945489e0be247f289106, type: 3}
-  qteSuccess: {fileID: 8300000, guid: d7ca2bd707524954782d3ca884b5a5e1, type: 3}
-  qteFail: {fileID: 8300000, guid: e55cd9438705e2042acdfe00db1c643e, type: 3}
+  doorBell: {fileID: 0}
+  gunshot: {fileID: 0}
+  hurt: {fileID: 0}
+  coins: {fileID: 0}
+  dialogueBlip: {fileID: 0}
+  qteSuccess: {fileID: 0}
+  qteFail: {fileID: 0}
   blipEveryCharacters: 3
   blipPitchVariation: 0.15

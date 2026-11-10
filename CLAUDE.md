@@ -317,8 +317,9 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
 ## Audio (feuille de route, point 2 — fait le 2026-11-10)
 - `Config/Audio.asset` (`AudioConfig`) : **musiques vides** (menu, journée, nuit, combat) que l'auteur remplira avec
   ses morceaux ; effets : cloche de porte, tir, blessure, pièces, voix du dialogue, QTE réussi / raté.
-- Sons temporaires dans `Assets/Audio/Sfx/*.wav` (menu `Cursed Commerce > Générer les sons temporaires manquants`) :
-  à écraser par les vrais sons, même nom.
+- **Sons temporaires retirés à la demande de l'auteur (2026-11-10)** : `Audio.asset` n'a plus aucun effet assigné
+  et `Assets/Audio/` est supprimé. Le système reste en place ; pour remettre des sons : glisser des clips dans
+  `Audio.asset` (ou menu `Cursed Commerce > Générer les sons temporaires manquants`, puis les réassigner).
 - `Core/AudioManager` (objet `Audio` dans chaque scène) : musique avec fondu, effets, volumes de `GameSettings`.
   API : `AudioManager.Play(a => a.gunshot)`, `AudioManager.Music(a => a.dayMusic)`. Musique de jour pendant
   l'ouverture, de nuit en pause et la nuit, de combat pendant les QTE.
