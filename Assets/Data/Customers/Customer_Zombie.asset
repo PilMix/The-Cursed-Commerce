@@ -46,6 +46,11 @@ MonoBehaviour:
   sellerChancePercent: 0
   browseSeconds: {x: 3, y: 8}
   queuePatienceSeconds: 90
+  personalities:
+  - {fileID: 11400000, guid: c775c07470614e249843552af2c743a0, type: 2}
+  - {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
+  - {fileID: 11400000, guid: 38f3e72986c5f51409424eb3cefbd783, type: 2}
+  - {fileID: 11400000, guid: 4bd015f964f2f014ba9066016384848e, type: 2}
   oddPauseIntervalSeconds: {x: 3, y: 6}
   oddPauseDurationSeconds: 0.8
   buyGreetings:

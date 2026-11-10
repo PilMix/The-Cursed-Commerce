@@ -48,7 +48,8 @@ namespace CursedCommerce.Trading
         /// <summary>
         /// Applique les effets d'une vente conclue à un acheteur : argent, stock, confiance, réputation.
         /// </summary>
-        public static void ApplySale(RunState state, ItemDefinition item, ItemConditionDefinition condition, int price, NegotiationConfig rules)
+        public static void ApplySale(RunState state, ItemDefinition item, ItemConditionDefinition condition, int price,
+            NegotiationConfig rules, bool customerSatisfied = true)
         {
             state.RemoveStock(item.Id, condition.Id);
             state.AddMoney(price);
@@ -58,15 +59,16 @@ namespace CursedCommerce.Trading
             else if (pricePercent > rules.overpricedPercent) state.ChangeTrust(-rules.trustLossOverpriced);
 
             state.ChangeTrust(-condition.trustPenaltyOnSale);
-            state.ChangeReputation(rules.reputationGainSatisfied - condition.reputationPenaltyOnSale);
+            state.ChangeReputation((customerSatisfied ? rules.reputationGainSatisfied : 0) - condition.reputationPenaltyOnSale);
         }
 
         /// <summary>Applique les effets d'un rachat conclu à un client vendeur. Renvoie false si l'argent manque.</summary>
-        public static bool ApplyPurchase(RunState state, ItemDefinition item, ItemConditionDefinition condition, int price, NegotiationConfig rules)
+        public static bool ApplyPurchase(RunState state, ItemDefinition item, ItemConditionDefinition condition, int price,
+            NegotiationConfig rules, bool customerSatisfied = true)
         {
             if (!state.TrySpend(price)) return false;
             state.AddStock(item.Id, condition.Id, 1, price);
-            state.ChangeReputation(rules.reputationGainSatisfied);
+            if (customerSatisfied) state.ChangeReputation(rules.reputationGainSatisfied);
             return true;
         }
     }

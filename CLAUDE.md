@@ -279,6 +279,21 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
   ÷ nombre de QTE ; tout réussir = créature abattue (prime). Sinon elle s'enfuit. Le temps de la boutique est
   suspendu pendant le combat (`GameController.InCombat`).
 
+## Retours de l'auteur, 3e série (2026-11-10)
+- Tapis rouge uniquement sous les places d'arrêt (2×2 tuiles par place). Places de file : 0 en (−10, −6),
+  puis tous les 3 tuiles de x = −7 à 14 (y = −8). Point d'attaque (−10, −3).
+- La porte (point d'apparition / disparition des clients) est à l'intérieur, en (18, −1) : les clients apparaissent
+  et disparaissent en touchant la porte, sans traverser le mur.
+- Le jeu remplit la fenêtre : Pixel Perfect Camera en **Stretch Fill** (échelle non entière, proportions gardées).
+- « Cote » renommée **« Prix conseillé »** dans l'interface (= prix de revente juste d'occasion, `basePrice`).
+- **Négociation par humeur** (remplace le nombre fixe de contre-offres) : chaque client a une humeur 0–100
+  affichée par une **barre « Humeur »** à droite du buste. Prix refusé → humeur perdue
+  (`moodLossPerRefusedOffer` + `moodLossPerPercentGap` × écart %) × sensibilité ; bonne affaire → humeur gagnée ;
+  à 0, il part (refus). Réputation + seulement si l'humeur finale ≥ `satisfiedMoodThreshold` (50).
+- **Personnalités** (`Data/Personalities/`, `CustomerPersonality`, tirées selon leur poids par type de client) :
+  Facile (30 %, humeur 75–95, sensibilité 0,5, paie +10 %), Normal (40 %), Coriace (20 %, sensibilité 1,5, −10 %,
+  vend difficilement), Pressé (10 %, perd 1,5 d'humeur par seconde au comptoir).
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.

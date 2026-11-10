@@ -178,6 +178,28 @@ namespace CursedCommerce.Interface
 
         public void SetVisible(bool visible) => gameObject.SetActive(visible);
 
+        [Header("Humeur du client")]
+        [Tooltip("Groupe de la barre d'humeur (affiché seulement pendant une négociation).")]
+        [SerializeField] private GameObject moodGroup;
+
+        [Tooltip("Remplissage de la barre : sa hauteur suit l'humeur (pivot en bas).")]
+        [SerializeField] private RectTransform moodFill;
+
+        [SerializeField] private Image moodFillImage;
+        [SerializeField] private Color unhappyColor = new Color(0.9f, 0.25f, 0.2f);
+        [SerializeField] private Color happyColor = new Color(0.3f, 0.85f, 0.35f);
+
+        /// <summary>Humeur du client entre 0 (mécontent) et 1 (content).</summary>
+        public void SetMood(float mood01, bool visible)
+        {
+            if (moodGroup == null) return;
+            if (moodGroup.activeSelf != visible) moodGroup.SetActive(visible);
+            if (!visible) return;
+            mood01 = Mathf.Clamp01(mood01);
+            moodFill.localScale = new Vector3(1f, mood01, 1f);
+            moodFillImage.color = Color.Lerp(unhappyColor, happyColor, mood01);
+        }
+
         /// <summary>Le bouton TIRER n'est utilisable que face à un client.</summary>
         public void SetShootAvailable(bool available) => shootButton.interactable = available;
     }

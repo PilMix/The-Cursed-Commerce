@@ -176,22 +176,26 @@ namespace CursedCommerce.Customers
             ItemDefinition item = catalog.PickWeighted(game.State.day, isSeller, Random.value);
             if (item == null) return;
 
+            CustomerPersonality personality = type.PickPersonality(Random.value);
+            int offset = personality != null ? personality.pricePercentOffset : 0;
             ItemConditionDefinition brought = null;
             int personalPercent;
             if (isSeller)
             {
                 brought = type.forcedBroughtCondition != null ? type.forcedBroughtCondition : item.RollCondition(Random.value);
-                personalPercent = Random.Range(item.sellerAskPercent.x, item.sellerAskPercent.y + 1);
+                personalPercent = Random.Range(item.sellerAskPercent.x, item.sellerAskPercent.y + 1) + offset;
             }
             else
             {
-                personalPercent = Random.Range(item.buyerMaxPricePercent.x, item.buyerMaxPricePercent.y + 1);
+                personalPercent = Random.Range(item.buyerMaxPricePercent.x, item.buyerMaxPricePercent.y + 1) + offset;
             }
+            personalPercent = Mathf.Max(5, personalPercent);
 
             Sprite portrait = type.portraits.Count > 0 ? type.portraits[Random.Range(0, type.portraits.Count)] : null;
             Customer customer = CreateCustomer(type, portrait, isSeller ? TradeKind.CustomerSells : TradeKind.CustomerBuys,
                 item, brought, personalPercent);
             customer.SetTells(RollTells(type));
+            customer.Personality = personality;
 
             if (isSeller || layout.shelfSpots.Count == 0)
             {

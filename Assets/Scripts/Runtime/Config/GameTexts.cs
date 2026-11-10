@@ -73,9 +73,9 @@ namespace CursedCommerce.Config
         public string talkMode = "PARLER";
         public string examineMode = "EXAMINER";
         [Tooltip("Client acheteur. {0} = objet, {1} = prix neuf, {2} = cote (revente), {3} = prix payé pour l'exemplaire, {4} = quantité en stock.")]
-        public string buyerInfoFormat = "Veut : {0}\nPrix neuf : {1} €  |  Cote : {2} €\nPayé : {3} €  |  En stock : {4}";
+        public string buyerInfoFormat = "Veut : {0}\nPrix neuf : {1} €  |  Prix conseillé : {2} €\nPayé : {3} €  |  En stock : {4}";
         [Tooltip("Client vendeur. {0} = objet, {1} = prix neuf, {2} = prix de revente si authentique, {3} = prix demandé.")]
-        public string sellerInfoFormat = "Apporte : {0}\nPrix neuf : {1} €\nRevente (si authentique) : {2} €\nDemande : {3} €";
+        public string sellerInfoFormat = "Apporte : {0}\nPrix neuf : {1} €\nPrix conseillé (si authentique) : {2} €\nDemande : {3} €";
         [Tooltip("Marge sous le prix (vert si positive, rouge si négative). {0} = marge signée, ex. +5.")]
         public string marginFormat = "{0} €";
         [Tooltip("{0} = prix.")] public string priceFormat = "{0} €";

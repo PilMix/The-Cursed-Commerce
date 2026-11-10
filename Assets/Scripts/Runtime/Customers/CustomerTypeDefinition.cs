@@ -125,6 +125,28 @@ namespace CursedCommerce.Customers
         [Tooltip("Patience dans la file d'attente (secondes réelles). Au-delà, le client repart mécontent.")]
         [Min(1f)] public float queuePatienceSeconds = 60f;
 
+        [Header("Personnalités possibles (négociation)")]
+        [Tooltip("Caractères tirés au hasard (selon leur poids) pour chaque client de ce type.")]
+        public List<CustomerPersonality> personalities = new List<CustomerPersonality>();
+
+        /// <summary>Tire une personnalité selon les poids (null si la liste est vide).</summary>
+        public CustomerPersonality PickPersonality(float random01)
+        {
+            float total = 0f;
+            foreach (CustomerPersonality p in personalities) if (p != null) total += p.weight;
+            if (total <= 0f) return null;
+            float roll = random01 * total;
+            CustomerPersonality last = null;
+            foreach (CustomerPersonality p in personalities)
+            {
+                if (p == null) continue;
+                last = p;
+                roll -= p.weight;
+                if (roll < 0f) return p;
+            }
+            return last;
+        }
+
         [Header("Indices légers en vue boutique")]
         [Tooltip("Temps entre deux arrêts brusques pendant qu'il marche (secondes réelles, min / max). " +
                  "0 / 0 = jamais (client normal). Un léger indice pour les entités.")]

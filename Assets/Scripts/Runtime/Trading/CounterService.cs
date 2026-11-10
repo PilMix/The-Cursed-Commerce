@@ -118,6 +118,7 @@ namespace CursedCommerce.Trading
             if (atCounter != null && atCounter != current) BeginService(atCounter);
             panel.SetShootAvailable(current != null && game.IsShopActive);
             UpdateTalkAttack();
+            UpdateMood();
 
             if (talkButton != null)
             {
@@ -172,7 +173,7 @@ namespace CursedCommerce.Trading
                 else
                 {
                     float visibleFactor = saleCondition.visibleToBuyers ? saleCondition.ValueFactor : 1f;
-                    negotiation = Negotiation.ForBuyer(item.basePrice, visibleFactor, customer.PersonalPricePercent, State.trust, rules);
+                    negotiation = Negotiation.ForBuyer(item.basePrice, visibleFactor, customer.PersonalPricePercent, State.trust, rules, ProfileOf(customer));
                     panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(customer.Type.buyGreetings), item.nameWithArticle));
                 }
                 price = item.basePrice;
@@ -180,7 +181,7 @@ namespace CursedCommerce.Trading
             else
             {
                 saleCondition = customer.BroughtCondition;
-                negotiation = Negotiation.ForSeller(item.basePrice, customer.PersonalPricePercent, rules);
+                negotiation = Negotiation.ForSeller(item.basePrice, customer.PersonalPricePercent, rules, ProfileOf(customer));
                 panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(customer.Type.sellGreetings), item.nameWithArticle, negotiation.AskPrice));
                 price = Mathf.RoundToInt(negotiation.AskPrice * rules.defaultBuybackOfferPercent / 100f);
             }
@@ -292,9 +293,9 @@ namespace CursedCommerce.Trading
             NegotiationConfig rules = Config.negotiation;
             if (current.Kind == TradeKind.CustomerBuys)
             {
-                StockService.ApplySale(State, current.Item, saleCondition, agreedPrice, rules);
+                StockService.ApplySale(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied);
             }
-            else if (!StockService.ApplyPurchase(State, current.Item, saleCondition, agreedPrice, rules))
+            else if (!StockService.ApplyPurchase(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied))
             {
                 panel.SetFeedback(Texts.cannotAffordPurchase);
             }
@@ -422,6 +423,40 @@ namespace CursedCommerce.Trading
         }
 
         // ------------------------------------------------------------ Affichage
+
+        /// <summary>Caractère du client pour la négociation (profil neutre s'il n'a pas de personnalité).</summary>
+        private static NegotiatorProfile ProfileOf(Customer customer)
+        {
+            CustomerPersonality p = customer.Personality;
+            if (p == null)
+            {
+                return new NegotiatorProfile { startMood = 70f, sensitivity = 1f, sellerFlexPercent = 20, buyerCounterDiscountPercent = 5 };
+            }
+            return new NegotiatorProfile
+            {
+                startMood = Random.Range(p.startMood.x, p.startMood.y + 1),
+                sensitivity = p.sensitivity,
+                sellerFlexPercent = p.sellerFlexPercent,
+                buyerCounterDiscountPercent = p.buyerCounterDiscountPercent
+            };
+        }
+
+        /// <summary>Humeur : baisse avec le temps pour un client pressé ; barre affichée à côté du client.</summary>
+        private void UpdateMood()
+        {
+            bool open = current != null && negotiation != null && !negotiation.IsClosed;
+            panel.SetMood(open ? negotiation.Mood / 100f : 0f, open);
+            if (!open || !game.IsShopActive || current.Personality == null) return;
+
+            if (negotiation.LoseMood(current.Personality.moodLossPerSecond * Time.deltaTime))
+            {
+                // Le client pressé craque et s'en va.
+                panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.impatientLines));
+                State.ChangeTrust(-Config.negotiation.trustLossRefused);
+                State.ChangeReputation(-Config.negotiation.reputationLossRefused);
+                EndAfterRefusal();
+            }
+        }
 
         private void RefreshPanel()
         {

@@ -20,11 +20,17 @@ MonoBehaviour:
   killMessage: "Un innocent ! Amende de la police : {0} \u20AC"
   attackDamage: 0
   attackIntervalSeconds: 2
+  talkAttackChancePercent: 0
+  talkAttackIntervalSeconds: 4
+  talkAttackDamage: 0
   attackOnDealChancePercent: 0
   dealAttackDamage: 0
   attackOnRefusalChancePercent: 0
   refusalAttackDamage: 0
   attackMessage: 
+  qteCount: 3
+  qteFirstWindowSeconds: 6
+  qteSpeedupFactor: 0.7
   tellPool: []
   tellCount: {x: 0, y: 0}
   falseTellPool:
@@ -39,6 +45,13 @@ MonoBehaviour:
   sellerChancePercent: 35
   browseSeconds: {x: 3, y: 8}
   queuePatienceSeconds: 60
+  personalities:
+  - {fileID: 11400000, guid: c775c07470614e249843552af2c743a0, type: 2}
+  - {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
+  - {fileID: 11400000, guid: 38f3e72986c5f51409424eb3cefbd783, type: 2}
+  - {fileID: 11400000, guid: 4bd015f964f2f014ba9066016384848e, type: 2}
+  oddPauseIntervalSeconds: {x: 0, y: 0}
+  oddPauseDurationSeconds: 0.8
   buyGreetings:
   - Bonjour. Je cherche {0}.
   - Vous auriez {0} ?

@@ -68,55 +68,68 @@ namespace CursedCommerce.Tests
             Object.DestroyImmediate(catalog);
         }
 
+        private static NegotiatorProfile Profile(float mood = 50f, float sensitivity = 1f)
+        {
+            return new NegotiatorProfile { startMood = mood, sensitivity = sensitivity, sellerFlexPercent = 20, buyerCounterDiscountPercent = 5 };
+        }
+
         [Test]
         public void Buyer_TrustRaisesMaximumUpTo20Percent()
         {
-            var lowTrust = Negotiation.ForBuyer(100, 1f, 100, 0, rules);
-            var fullTrust = Negotiation.ForBuyer(100, 1f, 100, 100, rules);
+            var lowTrust = Negotiation.ForBuyer(100, 1f, 100, 0, rules, Profile());
+            var fullTrust = Negotiation.ForBuyer(100, 1f, 100, 100, rules, Profile());
             Assert.AreEqual(100, lowTrust.SecretLimit);
             Assert.AreEqual(120, fullTrust.SecretLimit);
         }
 
         [Test]
-        public void Buyer_AcceptsCountersOrRefuses()
+        public void Buyer_AcceptsOrCountersAndLosesMood()
         {
-            var accept = Negotiation.ForBuyer(100, 1f, 100, 0, rules);
-            Assert.AreEqual(OfferOutcome.Accepted, accept.Propose(100));
-            Assert.AreEqual(100, accept.AgreedPrice);
+            var accept = Negotiation.ForBuyer(100, 1f, 100, 0, rules, Profile());
+            Assert.AreEqual(OfferOutcome.Accepted, accept.Propose(90));
+            Assert.AreEqual(90, accept.AgreedPrice);
+            Assert.AreEqual(60f, accept.Mood, 0.01f); // bonne affaire : +10
 
-            var counter = Negotiation.ForBuyer(100, 1f, 100, 0, rules);
+            var counter = Negotiation.ForBuyer(100, 1f, 100, 0, rules, Profile());
             Assert.AreEqual(OfferOutcome.CounterOffer, counter.Propose(110));
             Assert.AreEqual(95, counter.PendingCounterOffer);
+            Assert.AreEqual(50f - 8f - 10f, counter.Mood, 0.01f);
             counter.AcceptCounterOffer();
             Assert.AreEqual(95, counter.AgreedPrice);
             Assert.IsTrue(counter.IsClosed);
-
-            var refuse = Negotiation.ForBuyer(100, 1f, 100, 0, rules);
-            Assert.AreEqual(OfferOutcome.Refused, refuse.Propose(200));
-            Assert.IsTrue(refuse.IsClosed);
         }
 
         [Test]
-        public void Buyer_RefusesWhenCounterOffersAreExhausted()
+        public void Buyer_TouchyCustomerLeavesSooner()
         {
-            rules.maxCounterOffers = 1;
-            var negotiation = Negotiation.ForBuyer(100, 1f, 100, 0, rules);
-            Assert.AreEqual(OfferOutcome.CounterOffer, negotiation.Propose(110));
-            Assert.AreEqual(OfferOutcome.Refused, negotiation.Propose(110));
+            var calm = Negotiation.ForBuyer(100, 1f, 100, 0, rules, Profile(50f, 0.5f));
+            var touchy = Negotiation.ForBuyer(100, 1f, 100, 0, rules, Profile(50f, 2f));
+            Assert.AreEqual(OfferOutcome.CounterOffer, calm.Propose(130));
+            Assert.AreEqual(OfferOutcome.Refused, touchy.Propose(130));
+            Assert.IsTrue(touchy.IsClosed);
         }
 
         [Test]
-        public void Seller_AcceptsAboveMinimum_CountersSlightlyBelow()
+        public void Seller_AcceptsAboveMinimum_CountersBelow()
         {
-            var negotiation = Negotiation.ForSeller(100, 50, rules); // demande 50, minimum 40
+            var negotiation = Negotiation.ForSeller(100, 50, rules, Profile()); // demande 50, minimum 40
             Assert.AreEqual(50, negotiation.AskPrice);
             Assert.AreEqual(40, negotiation.SecretLimit);
             Assert.AreEqual(OfferOutcome.CounterOffer, negotiation.Propose(35));
             Assert.AreEqual(45, negotiation.PendingCounterOffer);
             Assert.AreEqual(OfferOutcome.Accepted, negotiation.Propose(40));
 
-            var lowball = Negotiation.ForSeller(100, 50, rules);
+            var lowball = Negotiation.ForSeller(100, 50, rules, Profile());
             Assert.AreEqual(OfferOutcome.Refused, lowball.Propose(5));
+        }
+
+        [Test]
+        public void HurriedCustomer_LeavesWhenMoodRunsOut()
+        {
+            var negotiation = Negotiation.ForBuyer(100, 1f, 100, 0, rules, Profile(10f));
+            Assert.IsFalse(negotiation.LoseMood(5f));
+            Assert.IsTrue(negotiation.LoseMood(6f));
+            Assert.IsTrue(negotiation.IsClosed);
         }
 
         [Test]

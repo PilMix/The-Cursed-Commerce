@@ -36,6 +36,44 @@ MonoBehaviour:
   notEnoughMoney: Pas assez d'argent.
   resumeAfternoon: Rouvrir la boutique
   sleepFormat: Dormir jusqu'au jour {0}
+  curseNightFormat: "Les objets maudits du stock t'ont tourment\xE9 : -{0} PV."
+  wholesalerTitle: Grossiste
+  wholesalerRowFormat: '{0} (stock : {1})'
+  wholesalerBuyFormat: "Acheter {0} \u20AC"
+  talkToCustomer: PARLER
+  backToShop: 'Retour boutique  [Tab]'
+  nobodyAtCounter: Personne au comptoir.
+  talkMode: PARLER
+  examineMode: EXAMINER
+  buyerInfoFormat: "Veut : {0}\nPrix neuf : {1} \u20AC  |  Prix conseill\xE9 : {2}
+    \u20AC\nPay\xE9 : {3} \u20AC  |  En stock : {4}"
+  sellerInfoFormat: "Apporte : {0}\nPrix neuf : {1} \u20AC\nPrix conseill\xE9 (si
+    authentique) : {2} \u20AC\nDemande : {3} \u20AC"
+  marginFormat: "{0} \u20AC"
+  priceFormat: "{0} \u20AC"
+  proposeSale: Proposer ce prix de vente
+  proposePurchase: Proposer ce prix de rachat
+  acceptCounterFormat: "Accepter sa contre-offre ({0} \u20AC)"
+  dismissCustomer: Renvoyer le client
+  outOfStockAcknowledge: "D\xE9sol\xE9, je n'en ai plus"
+  nothingToExamine: "Ce client vient acheter : rien \xE0 examiner."
+  noClueWithTool: Rien de suspect avec cet outil.
+  cannotAffordPurchase: Tu n'as pas assez d'argent pour ce rachat.
+  zombieAlert: "Un zombie est entr\xE9 !  [Tab]"
+  noAmmo: Barillet vide ! [R] pour recharger
+  noReserve: "Plus aucune balle en r\xE9serve."
+  reloading: "Rechargement\u2026"
+  waveMessage: "Une vague de zombies d\xE9boule !"
+  shoot: TIRER
+  talkAttackAnnounce: Le client se jette soudain sur toi !
+  dealAttackAnnounce: Le client se jette sur toi !
+  refusalAttackAnnounce: Furieux, le client t'attaque !
+  combatTitle: COMBAT !
+  qteProgressFormat: Coup {0} / {1}
+  qteHit: "Touch\xE9 !"
+  qteMiss: "Rat\xE9 !"
+  combatWon: "Tu as terrass\xE9 la cr\xE9ature !"
+  combatSurvived: "La cr\xE9ature s'enfuit\u2026 (-{0} PV)"
   noMoneyLeft:
     title: NO MONEY LEFT
     message: Tu n'as plus de quoi payer. La boutique ferme ses portes.

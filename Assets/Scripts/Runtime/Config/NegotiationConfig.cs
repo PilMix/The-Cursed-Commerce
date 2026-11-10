@@ -11,17 +11,19 @@ namespace CursedCommerce.Config
                  "À confiance 50 : la moitié.")]
         [Range(0, 100)] public int maxTrustMarkupPercent = 20;
 
-        [Tooltip("Nombre de contre-offres qu'un client accepte de faire avant de partir.")]
-        [Min(0)] public int maxCounterOffers = 2;
+        [Header("Humeur pendant la négociation (le caractère du client vient de sa personnalité)")]
+        [Tooltip("Humeur perdue à chaque prix refusé, quel que soit l'écart (× sensibilité du client).")]
+        [Min(0f)] public float moodLossPerRefusedOffer = 8f;
 
-        [Tooltip("Écart toléré (%) au-delà duquel le client refuse net au lieu de faire une contre-offre.")]
-        [Range(0, 100)] public int counterOfferTolerancePercent = 25;
+        [Tooltip("Humeur perdue en plus par point de % d'écart avec ce qu'il accepterait (× sensibilité). " +
+                 "1 → un prix 20 % trop haut coûte 20 points d'humeur de plus.")]
+        [Min(0f)] public float moodLossPerPercentGap = 1f;
 
-        [Tooltip("Un acheteur contre-propose ce % en dessous de son vrai maximum.")]
-        [Range(0, 50)] public int buyerCounterDiscountPercent = 5;
+        [Tooltip("Humeur gagnée au maximum quand ton prix est une bonne affaire pour lui.")]
+        [Min(0f)] public float moodGainGoodDeal = 15f;
 
-        [Tooltip("Un client vendeur accepte de descendre jusqu'à ce % sous son prix demandé.")]
-        [Range(0, 90)] public int sellerFlexPercent = 20;
+        [Tooltip("Humeur minimale à la fin d'une transaction pour que le client reparte satisfait (réputation +).")]
+        [Range(0, 100)] public int satisfiedMoodThreshold = 50;
 
         [Header("Boutons de prix")]
         [Tooltip("Petit pas des boutons de prix (€).")]

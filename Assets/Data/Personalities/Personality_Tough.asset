@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1294a2c5e7ac10f45a8af92b7789031f, type: 3}
+  m_Name: Personality_Tough
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.CustomerPersonality
+  displayName: Coriace
+  weight: 20
+  startMood: {x: 45, y: 65}
+  sensitivity: 1.5
+  moodLossPerSecond: 0
+  pricePercentOffset: -10
+  sellerFlexPercent: 10
+  buyerCounterDiscountPercent: 10

@@ -22,14 +22,26 @@ namespace CursedCommerce.Trading
         Refused
     }
 
+    /// <summary>Caractère du client pour une négociation (tiré de sa personnalité).</summary>
+    public struct NegotiatorProfile
+    {
+        public float startMood;
+        public float sensitivity;
+        public int sellerFlexPercent;
+        public int buyerCounterDiscountPercent;
+    }
+
     /// <summary>
-    /// Négociation d'un prix avec un client. Classe pure (testable) : tous les seuils viennent des réglages.
-    /// Acheteur : accepte tout prix ≤ son maximum secret ; un peu au-dessus, il contre-propose ; trop haut, il part.
-    /// Vendeur : accepte toute offre ≥ son minimum secret ; un peu en dessous, il contre-propose ; trop bas, il part.
+    /// Négociation d'un prix avec un client, pilotée par son HUMEUR (0 = part furieux, 100 = ravi).
+    /// Acheteur : accepte tout prix ≤ son maximum secret. Au-dessus, il contre-propose mais perd de l'humeur,
+    /// d'autant plus que l'écart est grand et qu'il est susceptible. À 0, il part.
+    /// Vendeur : symétrique (minimum secret sous son prix demandé).
+    /// Classe pure (testable) : seuils dans NegotiationConfig, caractère dans NegotiatorProfile.
     /// </summary>
     public class Negotiation
     {
         private readonly NegotiationConfig config;
+        private readonly NegotiatorProfile profile;
 
         public TradeKind Kind { get; }
 
@@ -39,7 +51,8 @@ namespace CursedCommerce.Trading
         /// <summary>Prix annoncé par un client vendeur (0 pour un acheteur).</summary>
         public int AskPrice { get; }
 
-        public int CounterOffersLeft { get; private set; }
+        /// <summary>Humeur actuelle (0..100).</summary>
+        public float Mood { get; private set; }
 
         /// <summary>Dernière contre-offre du client (0 s'il n'y en a pas en cours).</summary>
         public int PendingCounterOffer { get; private set; }
@@ -49,32 +62,38 @@ namespace CursedCommerce.Trading
 
         public bool IsClosed { get; private set; }
 
-        private Negotiation(TradeKind kind, int secretLimit, int askPrice, NegotiationConfig config)
+        /// <summary>Le client repart-il content (humeur au-dessus du seuil) ?</summary>
+        public bool IsSatisfied => Mood >= config.satisfiedMoodThreshold;
+
+        private Negotiation(TradeKind kind, int secretLimit, int askPrice, NegotiationConfig config, NegotiatorProfile profile)
         {
             this.config = config ?? throw new ArgumentNullException(nameof(config));
+            this.profile = profile;
             Kind = kind;
             SecretLimit = Mathf.Max(1, secretLimit);
             AskPrice = askPrice;
-            CounterOffersLeft = config.maxCounterOffers;
+            Mood = Mathf.Clamp(profile.startMood, 1f, 100f);
         }
 
         /// <summary>
-        /// Client acheteur. <paramref name="valueFactor"/> = valeur de l'exemplaire si l'acheteur la voit (1 sinon),
-        /// <paramref name="personalPercent"/> = tirage dans la fourchette de l'objet, <paramref name="trust"/> = 0..100.
+        /// Client acheteur. <paramref name="valueFactor"/> = valeur de l'exemplaire s'il la voit (1 sinon),
+        /// <paramref name="personalPercent"/> = tirage dans la fourchette de l'objet (déjà décalé par la personnalité),
+        /// <paramref name="trust"/> = 0..100.
         /// </summary>
-        public static Negotiation ForBuyer(int basePrice, float valueFactor, int personalPercent, int trust, NegotiationConfig config)
+        public static Negotiation ForBuyer(int basePrice, float valueFactor, int personalPercent, int trust,
+            NegotiationConfig config, NegotiatorProfile profile)
         {
             float trustBonus = 1f + config.maxTrustMarkupPercent / 100f * Mathf.Clamp(trust, 0, 100) / 100f;
             int limit = Mathf.RoundToInt(basePrice * valueFactor * personalPercent / 100f * trustBonus);
-            return new Negotiation(TradeKind.CustomerBuys, limit, 0, config);
+            return new Negotiation(TradeKind.CustomerBuys, limit, 0, config, profile);
         }
 
         /// <summary>Client vendeur. <paramref name="askPercent"/> = tirage dans la fourchette de l'objet.</summary>
-        public static Negotiation ForSeller(int basePrice, int askPercent, NegotiationConfig config)
+        public static Negotiation ForSeller(int basePrice, int askPercent, NegotiationConfig config, NegotiatorProfile profile)
         {
             int ask = Mathf.Max(1, Mathf.RoundToInt(basePrice * askPercent / 100f));
-            int limit = Mathf.Max(1, Mathf.RoundToInt(ask * (1f - config.sellerFlexPercent / 100f)));
-            return new Negotiation(TradeKind.CustomerSells, limit, ask, config);
+            int limit = Mathf.Max(1, Mathf.RoundToInt(ask * (1f - profile.sellerFlexPercent / 100f)));
+            return new Negotiation(TradeKind.CustomerSells, limit, ask, config, profile);
         }
 
         /// <summary>Le joueur propose un prix.</summary>
@@ -82,30 +101,31 @@ namespace CursedCommerce.Trading
         {
             if (IsClosed) throw new InvalidOperationException("Négociation déjà terminée.");
             PendingCounterOffer = 0;
-            float tolerance = config.counterOfferTolerancePercent / 100f;
 
-            if (Kind == TradeKind.CustomerBuys)
+            // Écart en % entre ton prix et ce qu'il accepterait (positif = pas assez bien pour lui).
+            float gapPercent = Kind == TradeKind.CustomerBuys
+                ? 100f * (price - SecretLimit) / SecretLimit
+                : 100f * (SecretLimit - price) / SecretLimit;
+
+            if (gapPercent <= 0f)
             {
-                if (price <= SecretLimit) return Close(price);
-                if (CounterOffersLeft > 0 && price <= SecretLimit * (1f + tolerance))
-                {
-                    int counter = Mathf.RoundToInt(SecretLimit * (1f - config.buyerCounterDiscountPercent / 100f));
-                    return Counter(Mathf.Max(1, counter));
-                }
-            }
-            else
-            {
-                if (price >= SecretLimit) return Close(price);
-                if (CounterOffersLeft > 0 && price >= SecretLimit * (1f - tolerance))
-                {
-                    // Le vendeur coupe la poire en deux entre son minimum et son prix demandé.
-                    int counter = Mathf.RoundToInt((SecretLimit + Mathf.Max(SecretLimit, AskPrice)) / 2f);
-                    return Counter(counter);
-                }
+                // Bonne affaire pour lui : il est d'autant plus content que l'écart est grand.
+                Mood = Mathf.Min(100f, Mood + Mathf.Min(config.moodGainGoodDeal, -gapPercent));
+                return Close(price);
             }
 
-            IsClosed = true;
-            return OfferOutcome.Refused;
+            Mood -= (config.moodLossPerRefusedOffer + gapPercent * config.moodLossPerPercentGap) * profile.sensitivity;
+            if (Mood <= 0f)
+            {
+                Mood = 0f;
+                IsClosed = true;
+                return OfferOutcome.Refused;
+            }
+
+            PendingCounterOffer = Kind == TradeKind.CustomerBuys
+                ? Mathf.Max(1, Mathf.RoundToInt(SecretLimit * (1f - profile.buyerCounterDiscountPercent / 100f)))
+                : Mathf.RoundToInt((SecretLimit + Mathf.Max(SecretLimit, AskPrice)) / 2f); // le vendeur coupe la poire en deux
+            return OfferOutcome.CounterOffer;
         }
 
         /// <summary>Le joueur accepte la contre-offre en cours.</summary>
@@ -113,6 +133,16 @@ namespace CursedCommerce.Trading
         {
             if (IsClosed || PendingCounterOffer <= 0) throw new InvalidOperationException("Aucune contre-offre en cours.");
             Close(PendingCounterOffer);
+        }
+
+        /// <summary>Le temps passe (client pressé) : l'humeur baisse. Renvoie true s'il craque et part.</summary>
+        public bool LoseMood(float amount)
+        {
+            if (IsClosed || amount <= 0f) return false;
+            Mood = Mathf.Max(0f, Mood - amount);
+            if (Mood > 0f) return false;
+            IsClosed = true;
+            return true;
         }
 
         /// <summary>Le joueur met fin à la discussion.</summary>
@@ -128,13 +158,6 @@ namespace CursedCommerce.Trading
             IsClosed = true;
             PendingCounterOffer = 0;
             return OfferOutcome.Accepted;
-        }
-
-        private OfferOutcome Counter(int counterPrice)
-        {
-            CounterOffersLeft--;
-            PendingCounterOffer = counterPrice;
-            return OfferOutcome.CounterOffer;
         }
     }
 }

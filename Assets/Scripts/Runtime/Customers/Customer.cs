@@ -40,6 +40,9 @@ namespace CursedCommerce.Customers
         /// <summary>Tirage du client dans la fourchette de prix de l'objet (%).</summary>
         public int PersonalPricePercent { get; private set; }
 
+        /// <summary>Caractère du client pour la négociation (peut être null : profil neutre).</summary>
+        public CustomerPersonality Personality { get; set; }
+
         public CustomerState State { get; set; }
         public ShopWaypoint Node { get; private set; }
 
