@@ -270,6 +270,7 @@ namespace CursedCommerce.Trading
                     panel.SetDialogue(CustomerTypeDefinition.Pick(type.refuseLines));
                     State.ChangeTrust(-Config.negotiation.trustLossRefused);
                     State.ChangeReputation(-Config.negotiation.reputationLossRefused);
+                    game.Report.RecordLostCustomer();
                     EndAfterRefusal();
                     break;
             }
@@ -294,9 +295,14 @@ namespace CursedCommerce.Trading
             AudioManager.Play(a => a.coins);
             if (current.Kind == TradeKind.CustomerBuys)
             {
+                game.Report.RecordSale(agreedPrice, State.StockUnitCost(current.Item.Id, saleCondition.Id));
                 StockService.ApplySale(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied);
             }
-            else if (!StockService.ApplyPurchase(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied))
+            else if (StockService.ApplyPurchase(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied))
+            {
+                game.Report.RecordPurchase(agreedPrice);
+            }
+            else
             {
                 panel.SetFeedback(Texts.cannotAffordPurchase);
             }
@@ -359,6 +365,7 @@ namespace CursedCommerce.Trading
             negotiation?.Abort();
             if (current.Kind == TradeKind.CustomerBuys)
             {
+                game.Report.RecordLostCustomer();
                 State.ChangeReputation(outOfStock
                     ? -Config.negotiation.reputationLossOutOfStock
                     : -Config.negotiation.reputationLossDismissedBuyer);
@@ -455,6 +462,7 @@ namespace CursedCommerce.Trading
                 panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.impatientLines));
                 State.ChangeTrust(-Config.negotiation.trustLossRefused);
                 State.ChangeReputation(-Config.negotiation.reputationLossRefused);
+                game.Report.RecordLostCustomer();
                 EndAfterRefusal();
             }
         }

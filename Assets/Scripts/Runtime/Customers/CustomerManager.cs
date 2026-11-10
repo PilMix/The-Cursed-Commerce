@@ -196,6 +196,7 @@ namespace CursedCommerce.Customers
                 item, brought, personalPercent);
             customer.SetTells(RollTells(type));
             customer.Personality = personality;
+            if (!isSeller) game.Report.RecordDemand(item.Id);
 
             if (isSeller || layout.shelfSpots.Count == 0)
             {
@@ -307,6 +308,7 @@ namespace CursedCommerce.Customers
             customer.Patience -= Time.deltaTime;
             if (customer.Patience > 0f) return;
             game.State.ChangeReputation(-Config.negotiation.reputationLossImpatient);
+            game.Report.RecordLostCustomer();
             SendAway(customer);
         }
 
@@ -332,6 +334,7 @@ namespace CursedCommerce.Customers
 
             CustomerTypeDefinition type = customer.Type;
             CombatRules.ApplyKill(game.State, type);
+            game.Report.RecordKill(type.moneyOnKill, type != Config.traffic.normalCustomer);
             game.ShowMessage(string.Format(type.killMessage, Mathf.Abs(type.moneyOnKill)));
 
             if (type == Config.traffic.zombieCustomer) zombieBonusPercent += Config.traffic.zombiePercentBonusPerKill;

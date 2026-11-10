@@ -323,6 +323,14 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
   API : `AudioManager.Play(a => a.gunshot)`, `AudioManager.Music(a => a.dayMusic)`. Musique de jour pendant
   l'ouverture, de nuit en pause et la nuit, de combat pendant les QTE.
 
+## Bilan et stock (feuille de route, points 3 et 4 — faits le 2026-11-10)
+- `Core/DayReport` (pur, remis à zéro chaque matin, non sauvegardé) : ventes (recette, marge), rachats, primes,
+  amendes, entités / innocents abattus, clients perdus, loyer, demande par objet. Alimenté par `CounterService`,
+  `CustomerManager` et `GameController`.
+- `Interface/DayReportScreen` : bilan affiché le soir, avant l'écran de nuit (gain net en vert / rouge).
+- `Interface/StockPanel` : touche **I** (action `Gameplay/Inventory`) pour voir le stock en journée : quantité,
+  prix payé moyen, nombre de demandes du jour. Le jeu continue pendant qu'il est ouvert.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.

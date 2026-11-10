@@ -59,6 +59,25 @@ namespace CursedCommerce.Config
 
         [Tooltip("{0} = PV perdus à cause des objets maudits en stock.")] public string curseNightFormat = "Les objets maudits du stock t'ont tourmenté : -{0} PV.";
 
+        [Header("Bilan de fin de journée")]
+        [Tooltip("{0} = numéro du jour.")] public string reportTitleFormat = "Bilan du jour {0}";
+        [Tooltip("{0} = nombre, {1} = recette (€), {2} = marge (€).")] public string reportSalesFormat = "Ventes : {0}  ({1} €, marge {2} €)";
+        [Tooltip("{0} = nombre, {1} = dépensé (€).")] public string reportPurchasesFormat = "Rachats : {0}  (-{1} €)";
+        [Tooltip("{0} = primes (€).")] public string reportBountiesFormat = "Primes : +{0} €";
+        [Tooltip("{0} = amendes (€).")] public string reportFinesFormat = "Amendes : -{0} €";
+        [Tooltip("{0} = entités abattues, {1} = innocents abattus.")] public string reportKillsFormat = "Entités abattues : {0}   |   Innocents abattus : {1}";
+        [Tooltip("{0} = clients repartis sans rien (refus, impatience, rupture).")] public string reportLostFormat = "Clients perdus : {0}";
+        [Tooltip("{0} = loyer payé ce soir (€).")] public string reportRentFormat = "Loyer : -{0} €";
+        [Tooltip("{0} = gain net signé (€).")] public string reportNetFormat = "Bilan net : {0} €";
+        public string reportContinue = "Passer à la nuit";
+
+        [Header("Stock (touche I en journée)")]
+        public string stockTitle = "Stock";
+        [Tooltip("{0} = objet, {1} = quantité, {2} = prix payé moyen (€), {3} = demandes du jour.")]
+        public string stockRowFormat = "{0} ×{1}   payé ~{2} €   demandé {3}×";
+        public string stockEmpty = "Le stock est vide.";
+        public string stockHint = "[I] fermer";
+
         [Header("Grossiste (la nuit)")]
         public string wholesalerTitle = "Grossiste";
         [Tooltip("{0} = objet, {1} = quantité en stock.")] public string wholesalerRowFormat = "{0} (stock : {1})";

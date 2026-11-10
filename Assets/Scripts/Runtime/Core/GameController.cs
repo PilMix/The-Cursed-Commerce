@@ -24,6 +24,7 @@ namespace CursedCommerce.Core
         [SerializeField] private HudView hud;
         [SerializeField] private ServiceScreen serviceScreen;
         [SerializeField] private EndScreen endScreen;
+        [SerializeField] private DayReportScreen dayReportScreen;
 
         [Header("Tests")]
         [Tooltip("Multiplie la vitesse de l'horloge pour tester plus vite (1 = vitesse normale). " +
@@ -37,6 +38,9 @@ namespace CursedCommerce.Core
         public DayClock Clock { get; private set; }
 
         public GameConfig Config => config;
+
+        /// <summary>Ce qui s'est passé aujourd'hui (bilan du soir, demande observée).</summary>
+        public DayReport Report { get; } = new DayReport();
 
         /// <summary>Difficulté de la partie en cours (choisie sur la page d'accueil).</summary>
         public DifficultyProfile Difficulty => State != null ? config.FindDifficulty(State.difficultyId) : config.difficulty;
@@ -67,6 +71,7 @@ namespace CursedCommerce.Core
 
             serviceScreen.Hide();
             endScreen.Hide();
+            if (dayReportScreen != null) dayReportScreen.Hide();
             BeginDay();
         }
 
@@ -103,6 +108,7 @@ namespace CursedCommerce.Core
         private void BeginDay()
         {
             SaveSystem.Save(State);
+            Report.Reset(State.money);
             viewManager.AllowManualSwitch = true;
             Clock.StartDay();
             RefreshMusic();
@@ -149,6 +155,7 @@ namespace CursedCommerce.Core
                 EndRun(RunEnding.NoMoneyLeft);
                 return;
             }
+            if (rentWasDue) Report.RecordRent(config.economy.rentAmount);
 
             // Objets maudits en stock : ils tourmentent le vendeur pendant la nuit.
             int curseDamage = StockService.NightCurseDamage(State, config.itemCatalog);
@@ -176,13 +183,25 @@ namespace CursedCommerce.Core
             if (rentWasDue) info = string.Format(texts.rentPaidFormat, config.economy.rentAmount) + "\n" + info;
             if (curseDamage > 0) info += "\n" + string.Format(texts.curseNightFormat, curseDamage);
 
-            serviceScreen.Open(State, config, string.Format(texts.nightTitleFormat, State.day), info,
+            System.Action openNight = () => serviceScreen.Open(State, config, string.Format(texts.nightTitleFormat, State.day), info,
                 string.Format(texts.sleepFormat, State.day + 1), () =>
                 {
                     serviceScreen.Hide();
                     State.day++;
                     BeginDay();
                 }, showWholesaler: true);
+
+            // D'abord le bilan de la journée, puis l'écran de nuit.
+            if (dayReportScreen == null)
+            {
+                openNight();
+                return;
+            }
+            dayReportScreen.Show(Report, State, texts, () =>
+            {
+                dayReportScreen.Hide();
+                openNight();
+            });
         }
 
         private void CheckDefeat()
@@ -204,6 +223,7 @@ namespace CursedCommerce.Core
             runEnded = true;
             LockOnShopView();
             serviceScreen.Hide();
+            if (dayReportScreen != null) dayReportScreen.Hide();
             hud.Refresh(State, Clock, config.texts);
 
             GameTexts texts = config.texts;
