@@ -40,7 +40,9 @@ Notes de conception brutes de l'auteur : `idees.txt` (notes en vrac, pas un docu
 - Résolution de référence **640×360** (16:9), rendu pixel-perfect.
 - Personnages (vendeur, clients, zombies, mimics) : **32 px de large × 64 px de haut**.
 - Objets : **32×32 px**. Tuiles de la boutique : **16×16 px**.
-- Import des sprites : Filter Mode **Point**, Compression **None**, PPU **à confirmer** (voir « Décisions en attente »).
+- Import des sprites : Filter Mode **Point**, Compression **None**, **PPU 16** pour tous les sprites
+  (1 unité = 1 tuile ; personnage = 2×4 unités ; objet = 2×2 ; écran = 40×22,5 unités).
+- Attention : 360 px = 22,5 tuiles de 16 → la boutique tient sur 22 rangées + 8 px (ou un fond unique 640×360).
 - Code : classes / variables **en anglais**, commentaires **en français**.
 - **Tout l'équilibrage est réglable dans l'Inspector** (ScriptableObjects), jamais en dur dans le code.
 - Les formes temporaires doivent pouvoir être remplacées facilement par les sprites finaux.
@@ -52,8 +54,8 @@ Notes de conception brutes de l'auteur : `idees.txt` (notes en vrac, pas un docu
 - Les captures MCP vont dans `Assets/Screenshots/` (ignoré par Git).
 
 ## Git
-- Dépôt GitHub de l'auteur, seul contributeur. Commits réguliers sur `main`, à chaque étape qui fonctionne ;
-  push quand c'est pertinent.
+- Dépôt GitHub `PilMix/The-Cursed-Commerce`, l'auteur est seul contributeur. Commits réguliers sur `main`,
+  à chaque étape qui fonctionne ; push quand c'est pertinent.
 - `.gitignore` Unity standard (+ `Assets/Screenshots/`, `.claude/settings.local.json`, `.idea/`, `.vscode/`).
 - `.gitattributes` : Unity YAML en `eol=lf`, Git LFS pour images / audio / polices (Git LFS est installé).
   Sources `.aseprite` / `.ase` / `.kra` marquées binaires.
@@ -67,11 +69,32 @@ Notes de conception brutes de l'auteur : `idees.txt` (notes en vrac, pas un docu
 **Hors périmètre pour l'instant** : combat Undertale-like (une attaque retire simplement des PV), vrais graphismes,
 menus soignés, idées « après avancement » de `idees.txt` (difficultés, marché en ligne, arrière-boutique ouverte…).
 
-## Décisions prises
-- 2026-11-10 : pas de paquet Pixel Perfect séparé (composant URP). TMP Essential Resources importées.
+## Décisions prises (2026-11-10)
+- **Dépôt** : `origin` = `https://github.com/PilMix/The-Cursed-Commerce.git` (l'autre dépôt daté est abandonné).
+- **Pixel Perfect** : composant URP, pas de paquet séparé. TMP Essential Resources importées.
+- **PPU 16** pour tous les sprites.
+- **Zombie visible, mimic caché** : le zombie se reconnaît en vue boutique (démarche, teint), fonce vers le comptoir
+  et attaque s'il l'atteint. Le mimic ressemble à un client normal, fait la queue, et se trahit en vue vendeur
+  (sueur, tics, yeux jaunes, marque sous UV sur son objet). Conclure une transaction avec un mimic → il attaque
+  (`COMMISSION FAILED` si c'est mortel).
+- **Faux indices selon la difficulté** : en *Normal*, un client normal ne montre jamais d'indice ;
+  en *Difficile*, il peut en montrer un (sueur, tic). → profil de difficulté en ScriptableObject.
+- **Achat ET vente au comptoir** : clients acheteurs (veulent un objet du stock, le joueur fixe le prix)
+  et clients vendeurs (apportent un objet : on l'EXAMINE — faux, abîmé, maudit — puis on propose un prix de rachat).
+- **Le temps continue en vue vendeur** : la boutique vit pendant la vente ; alerte quand un zombie entre ;
+  bascule de vue à tout moment ; **tir possible dans les deux vues** (à bout portant en vue vendeur).
+- **Portraits** : buste dédié en vue vendeur (≈128×128) + calques d'indices réutilisables
+  (sueur, yeux jaunes, tic). Les mimics réutilisent les bustes des clients normaux + calques.
+- **Rythme** : 1 heure de jeu ≈ 45 s réelles (journée de boutique ≈ 7 min 30) ; ~12 clients au jour 1,
+  ~20 au jour 30. Réglable dans l'Inspector.
+
+## Décisions techniques (Claude)
+- Une seule scène Unity de jeu contenant les deux vues (boutique + vendeur), puisque le temps continue
+  pendant la vente. Scène de menu séparée.
+- Les sprites ne sont référencés que via les ScriptableObjects ; les formes temporaires sont de vrais PNG
+  aux dimensions finales : l'auteur écrase le PNG par son export (même nom) → GUID conservé, rien à relier.
+- Un `AssetPostprocessor` impose les réglages d'import (Point, None, PPU 16) dans le dossier d'art.
 
 ## Décisions en attente
-- Dépôt distant : `origin` pointe vers `PilMix/The-Cursed-Commerce-2026-11-10_17-51-07`,
-  alors que l'auteur parle de `PilMix/The-Cursed-Commerce`. À trancher avant le premier push.
-- PPU (32 demandé, 16 envisagé), distinction zombie / mimic, déroulé d'une vente, nombre de clients par jour,
-  portraits de la vue vendeur… → voir les questions de la session du 2026-11-10.
+- Langue des textes du jeu (anglais par défaut dans le prototype, textes stockés hors du code).
+- Validation du plan du prototype proposé le 2026-11-10.
