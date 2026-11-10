@@ -1,0 +1,127 @@
+Nom du jeu : The Cursed Commerce
+Genre : Gestion / Horreur / Pression / Action / Survie
+Inspiration : Papa Louie / Papers, please / FNAF / Undertale / Pokémon
+Moteurs & Outils : Unity 6.2 / Aseprite / Krita
+
+Projet : 
+	- GitHub 
+	- Itch.io (à faire)
+
+
+Description : The Cursed Commerce, un jeu en 2D, immersif, dans lequel vous gérez une boutique accueillant des clients... étranges. Arrivez-vous à acheter / vendre tous les objets aux clients, ou mourriez-vous avant ? Bienvenue dans The Cursed Commerce.
+
+
+Taille des éléments : 
+	- Personnages clients & vendeur : 64x32 px
+	- Items : 32x32 px
+	- Boutique : 640x360 px
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+A faire :
+	- Description du gameplay précis (pour une journée)
+	- Lister tout les prix achats / ventes des objets, système de confiance etc...
+	- Lister les personnages / objets dispo in game
+	- Taux de spawn des mimics, leur caractéristique, etc...
+	- Faire une maquette du menu / paramètres
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Gameplay :
+	- Alterne entre vision global de la boutique (scène 1) / Vu du vendeur face au client (scène 2)
+	- Gestion des stocks
+	- Gestion des clients (normaux / non normaux (zombies / bourrés / énervés))
+	- Gestion de la barre de vie
+
+	- Système de confiance (si élevé, alors le joueur pourra vendre l'objet plus cher que le prix de base (+20% max par exemple))
+	- Système de réputation (change la fréquentation de clients si le % est plus ou moins élevé, si trop peu de clients, le joueurs perds et doit recommencer sa journée / save).
+	- Système de police / amendes (si le joueur tue des clients normaux)
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Liste des éléments :
+	- Clients non-normaux / mimics :
+		- Zombies
+		- Mimics (sueur, yeux jaunes)
+		
+	- Objets dispos en jeu :
+		- Montre
+		- Radio
+		- Appareil Photo
+		- Gameboy
+		- Bague 
+		- Miroir
+		- Sac 
+		- Boîte à musique
+		- Casque
+		- Piano
+		- Clavier
+		- Souris
+		- Ordinateur (Laptop / Tour)
+		
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Scène 1 : Vision global de la boutique, porte d'entrée au milieu à droite, comptoir à gauche, arrière-boutique en haut à gauche derrière le comptoir du vendeur (fermé au joueur), allées avec des rayons dans le magasin, fil d'attente pour les clients.
+
+Scène 2 : Point de vue du vendeur, vision sur le client, 2 modes (PARLER (avec le client, dialogue, négociation, observation du visage (sueurs, tics, énervements, etc..)) / EXAMINER (l'objet en vente, avec lampe UV, Loupe, etc...)).
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Système de combat : Principalement sur la vue boutique (scène 1), tirer sur les clients "non normaux", gestion de l'énervement de la clientèle, possibilité d'acheter un garde, etc... Pour le combat de la vue du vendeur (scène 2), combat aux poings contre les clients non-normaux si nécessaire (attaque surprise avec QTE par exemple).
+
+Fonctionnement : Le joueur se balade avec son curseur de souris sur la boutique, s'il fait clique gauche sur un client, cela tire. Soit le client est "normal", le joueur perds donc en confiance, réputation, amence etc... si le joueur tue un zombie, cela peut soit provoquer une vague d'autres zombies (nombre à déterminer en fonction de la difficultée de la journée), soit améliorer sa réputation, confiance et peut même être récompensé.
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Mécanique principal : Le joueur joue une journée, qui dure de 8 heures du matin (8 AM) jusqu'au soir, 20h (8 PM) avec une pause le midi de 12h à 14h (12 PM - 2PM) durant laquelle le joueur pourra faire des améliorations sur ses armes (dégâts).
+Le cliens "non-normaux" ont un % de chance d'attaquer le vendeur (s'il n'a plus de balles par exemple, il devra se baser sur cette chance et attendre la pause du midi ou la nuit pour racheter des balles / soin). Le joueur aura donc des objets de base à vendre, ses stocks changeront en fonction de la demande des clients (si par exemple 7 clients / 10 veulent un certain objet, cela fera comprendre au joueur qu'il devra investir sur ce dernier) etc...
+Chaque objet aura un prix choisi par le joueur, si le prix est trop faible, le joueur vendra en perte, si le prix est trop haut, les clients ne l'achèteront pas et seront mécontents (baisse de réputation / confiance possible).
+Le joueur doit survivre 1 mois pour gagner.
+
+Timeline : 
+	- 8 AM -> 12 PM / 2 PM -> 8 PM : le joueur joue
+	- 8 PM -> 8 AM / 12 PM -> 2PM : le joueur gère ses stocks, range son inventaire, se soigne, etc...
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Système de combat : Quand une mimic / Zombie attaquera le joueur, cela ouvrira une interface de combat (à la Undertale / Pokémon) et se battra contre l'entité. Le joueur aura donc un système de barre de vie qui descendra en fonction de la puissance de l'entité.
+Plus le joueur avance dans le jours, plus il pourra acheter des armes de défense puissantes / du soin
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Système de Gestion : 
+	- Argent (gestion des stocks, loyer à payer, balles pour tirer sur les clients non-normaux, amendes, etc...) 
+	- Réputation (tuer des clients normaux la baisse, tuer un certain nombre de clients non-normaux l'augmente, faire de bonnes ventes l'augmente, etc...)
+	- Confiance (le joueur doit bien adapter ses prix afin de ne pas "arnaquer" ses clients et donc garder une bonne relation de confiance entre eux)
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Système de sauvegarde :
+	- Le joueur peut rejouer à partir de sa dernière journée compléter à 100% (si le joueur à finit la journée 3 et s'arrête au milieu de sa journée 4, il reprendra au début de la journée 4)
+	- Le joueur aura 2 options au menu, soit continue sa save (journée 4 par exemple) ou recommencer (donc journée 1)
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Fins : 
+	- Le joueur n'a plus d'argent, message de fin : NO MONEY LEFT
+	- Le joueur meurt par une mimic hors d'une vente : YOU DIED
+	- Le joueur meurt par une mimic à cause d'une mauvaise vente : COMMISSION FAILED
+
+------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Idées d'ajouts après avancement du jeu :
+	- Plusieurs difficultées
+	- Ajouts de mimcs / mécaniques de défense et détection
+	- Système de marché en ligne, le joueur pourra vendre des objets sur un "faux internet", au lieu de le vendre sur place, ce qui engendre des frais de livraisons, réputations si mauvaise livraison, etc..
+	- % de chance de rater la balle tirée (difficulté en +)
+	- Système de détection d'anomalies sur les clients
+	- Ouvrir l'arrière boutique pour le joueur (+ de stock, système de livraison, cachette, etc...)
+
+
+
+
+
+
+
+
+
