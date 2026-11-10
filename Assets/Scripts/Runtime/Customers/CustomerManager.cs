@@ -124,6 +124,7 @@ namespace CursedCommerce.Customers
 
         private void SpawnDueVisitors()
         {
+            if (game.ClockPaused) return; // tutoriel : seuls les visiteurs préparés entrent
             DayClock clock = game.Clock;
             if (!clock.IsDoorOpen)
             {
@@ -210,6 +211,47 @@ namespace CursedCommerce.Customers
                 customer.BrowseTimer = Random.Range(type.browseSeconds.x, type.browseSeconds.y);
                 customer.WalkTo(layout.shelfSpots[Random.Range(0, layout.shelfSpots.Count)], layout);
             }
+        }
+
+        /// <summary>
+        /// Fait entrer un visiteur préparé à l'avance (tutoriel) : type, objet, état, caractère et indices imposés.
+        /// </summary>
+        public Customer SpawnScripted(CustomerTypeDefinition type, ItemDefinition item, bool isSeller,
+            ItemConditionDefinition condition, CustomerPersonality personality, List<TellDefinition> tells, bool noTalkAttack)
+        {
+            if (type == null || item == null) return null;
+            ItemConditionDefinition brought = null;
+            int personalPercent;
+            if (isSeller)
+            {
+                brought = condition != null ? condition : Config.economy.standardCondition;
+                personalPercent = (item.sellerAskPercent.x + item.sellerAskPercent.y) / 2;
+            }
+            else
+            {
+                personalPercent = (item.buyerMaxPricePercent.x + item.buyerMaxPricePercent.y) / 2;
+            }
+            if (personality != null) personalPercent += personality.pricePercentOffset;
+
+            Sprite portrait = type.portraits.Count > 0 ? type.portraits[0] : null;
+            Customer customer = CreateCustomer(type, portrait, isSeller ? TradeKind.CustomerSells : TradeKind.CustomerBuys,
+                item, brought, Mathf.Max(5, personalPercent));
+            customer.SetTells(tells);
+            customer.Personality = personality;
+            customer.NoTalkAttack = noTalkAttack;
+            if (!isSeller) game.Report.RecordDemand(item.Id);
+
+            if (isSeller || layout.shelfSpots.Count == 0)
+            {
+                TryJoinQueue(customer);
+            }
+            else
+            {
+                customer.State = CustomerState.Browsing;
+                customer.BrowseTimer = type.browseSeconds.x;
+                customer.WalkTo(layout.shelfSpots[0], layout);
+            }
+            return customer;
         }
 
         private Customer CreateCustomer(CustomerTypeDefinition type, Sprite portrait, TradeKind kind, ItemDefinition item,

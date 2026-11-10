@@ -1,0 +1,161 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6fdf647bf1468646ae7aa207f2562e1, type: 3}
+  m_Name: Tutorial
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Tutorial.TutorialDefinition
+  steps:
+  - message: "Bienvenue dans ta boutique ! Les clients entrent par la porte, fl\xE2nent
+      dans les rayons, puis attendent sur le tapis rouge devant le comptoir. Pendant
+      ce tutoriel, l'horloge est arr\xEAt\xE9e."
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 0
+  - message: Voici un premier client. Attends qu'il arrive sur le tapis rouge.
+    spawnVisitor: 1
+    visitor:
+      type: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+      item: {fileID: 11400000, guid: c3ab9b5de66629945b38edfbc54b73d7, type: 2}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 11400000, guid: c775c07470614e249843552af2c743a0, type: 2}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 1
+  - message: "Clique sur le bouton PARLER au-dessus de sa t\xEAte pour lui faire
+      face."
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 2
+  - message: "Il veut une montre. Le \xAB prix conseill\xE9 \xBB est le prix juste
+      ; la marge en vert sous ton prix indique ton gain. Surveille sa barre d'humeur
+      : un prix trop haut l'\xE9nerve. R\xE8gle ton prix et propose-le !"
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 4
+  - message: Ce client-ci vient te VENDRE un objet. Attends-le au comptoir.
+    spawnVisitor: 1
+    visitor:
+      type: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+      item: {fileID: 11400000, guid: e582f850d1d8e034287f65f6c152dbd6, type: 2}
+      sells: 1
+      condition: {fileID: 11400000, guid: ed817d5a6ecb5e8488da13f35a1938ea, type: 2}
+      personality: {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 1
+  - message: Clique sur PARLER.
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 2
+  - message: "Avant d'acheter, v\xE9rifie toujours l'objet : clique sur EXAMINER."
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 3
+  - message: "Essaie la loupe : un logo mal imprim\xE9 trahit un faux ! Un faux ne
+      vaut presque rien : renvoie le client, ou propose un prix ridicule."
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 4
+  - message: "Un autre client approche\u2026 En boutique, tout le monde a l'air normal.
+      Attends-le au comptoir."
+    spawnVisitor: 1
+    visitor:
+      type: {fileID: 11400000, guid: 394db22a92c2e3c4bb6432ced471bd23, type: 2}
+      item: {fileID: 11400000, guid: a9c1684bcefd6884692f476b3ab780e7, type: 2}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
+      tells:
+      - {fileID: 11400000, guid: bf29f794721d74f46a9b922c3ba48b8a, type: 2}
+      - {fileID: 11400000, guid: f56919fb33f1c8247bae94938ae40b92, type: 2}
+      - {fileID: 11400000, guid: 39a5238eca56fc8499b88c0ac01b864e, type: 2}
+      noTalkAttack: 1
+    waitFor: 1
+  - message: Parle-lui (PARLER).
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 2
+  - message: "Regarde bien son visage : sueur, tic, yeux jaunes qui clignotent\u2026
+      ce n'est pas un humain ! Appuie sur TIRER (deux fois si besoin). Attention
+      : abattre un innocent te co\xFBterait une amende."
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 4
+  - message: "Bien jou\xE9 ! Touche I : ton stock. Le soir, le grossiste te r\xE9approvisionne.
+      Si une cr\xE9ature t'attaque, appuie vite sur les touches affich\xE9es pour
+      te d\xE9fendre. Tiens un mois. Bonne chance\u2026"
+    spawnVisitor: 0
+    visitor:
+      type: {fileID: 0}
+      item: {fileID: 0}
+      sells: 0
+      condition: {fileID: 0}
+      personality: {fileID: 0}
+      tells: []
+      noTalkAttack: 1
+    waitFor: 0

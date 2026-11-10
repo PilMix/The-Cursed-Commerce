@@ -50,6 +50,9 @@ namespace CursedCommerce.Trading
         /// <summary>Client actuellement servi au comptoir (ou null).</summary>
         public Customer CurrentCustomer => current;
 
+        /// <summary>Le joueur est-il en mode EXAMINER ?</summary>
+        public bool IsExamining => examining;
+
         private Customer current;
         private Negotiation negotiation;
         private ItemConditionDefinition saleCondition; // exemplaire vendu (acheteur) ou apporté (vendeur)
@@ -323,7 +326,7 @@ namespace CursedCommerce.Trading
         {
             if (current == null || game.IsRunEnded || !game.IsShopActive) return;
             CustomerTypeDefinition type = current.Type;
-            if (type.talkAttackChancePercent <= 0) return;
+            if (type.talkAttackChancePercent <= 0 || current.NoTalkAttack) return;
             current.TalkAttackTimer += Time.deltaTime;
             if (current.TalkAttackTimer < type.talkAttackIntervalSeconds) return;
             current.TalkAttackTimer = 0f;

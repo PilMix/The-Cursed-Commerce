@@ -59,6 +59,9 @@ namespace CursedCommerce.Customers
 
         public bool IsDead => Health <= 0;
 
+        /// <summary>N'attaque jamais pendant la discussion (visiteur du tutoriel).</summary>
+        public bool NoTalkAttack { get; set; }
+
         /// <summary>Fin de mois : tous ses indices ne s'affichent que par intermittence.</summary>
         public bool TellsAlwaysBlink { get; set; }
 

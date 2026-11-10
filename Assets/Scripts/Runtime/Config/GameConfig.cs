@@ -49,6 +49,9 @@ namespace CursedCommerce.Config
         [Tooltip("Réglages communs des combats en QTE.")]
         public QteConfig qte;
 
+        [Tooltip("Tutoriel joué au jour 1 d'une nouvelle partie (vide = pas de tutoriel).")]
+        public Tutorial.TutorialDefinition tutorial;
+
         [Header("Contenu")]
         [Tooltip("Catalogue de tous les objets (rempli automatiquement).")]
         public ItemCatalog itemCatalog;

@@ -1,0 +1,135 @@
+using CursedCommerce.Core;
+using CursedCommerce.Customers;
+using CursedCommerce.Interface;
+using CursedCommerce.Trading;
+using CursedCommerce.Views;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CursedCommerce.Tutorial
+{
+    /// <summary>
+    /// Déroule le tutoriel du jour 1 d'une nouvelle partie : bulle d'aide, visiteurs préparés, attente des actions
+    /// du joueur. L'horloge reste arrêtée jusqu'à la fin (ou « Passer le tutoriel »).
+    /// </summary>
+    public class TutorialDirector : MonoBehaviour
+    {
+        [Header("Références")]
+        [SerializeField] private GameController game;
+        [SerializeField] private CustomerManager customers;
+        [SerializeField] private CounterService counter;
+        [SerializeField] private ViewManager viewManager;
+
+        [Header("Bulle d'aide")]
+        [SerializeField] private GameObject bubble;
+        [SerializeField] private TMP_Text messageText;
+        [SerializeField] private Button okButton;
+        [SerializeField] private TMP_Text okLabel;
+        [SerializeField] private Button skipButton;
+        [SerializeField] private TMP_Text skipLabel;
+
+        private TutorialDefinition tutorial;
+        private int stepIndex = -1;
+        private Customer visitor;
+        private bool running;
+
+        public bool IsRunning => running;
+
+        private void Start()
+        {
+            bubble.SetActive(false);
+            okButton.onClick.AddListener(() => { if (CurrentStep != null && CurrentStep.waitFor == TutorialTrigger.ClickOk) NextStep(); });
+            skipButton.onClick.AddListener(Finish);
+            okLabel.text = game.Config.texts.tutorialOk;
+            skipLabel.text = game.Config.texts.tutorialSkip;
+            game.DayStarted += OnDayStarted;
+            if (game.State != null) OnDayStarted();
+        }
+
+        private void OnDestroy()
+        {
+            if (game != null) game.DayStarted -= OnDayStarted;
+        }
+
+        private TutorialStep CurrentStep => tutorial != null && stepIndex >= 0 && stepIndex < tutorial.steps.Count ? tutorial.steps[stepIndex] : null;
+
+        private void OnDayStarted()
+        {
+            if (running) return;
+            tutorial = game.Config.tutorial;
+            if (tutorial == null || tutorial.steps.Count == 0 || game.State.day != 1 || game.State.tutorialDone) return;
+            running = true;
+            game.ClockPaused = true;
+            bubble.SetActive(true);
+            stepIndex = -1;
+            NextStep();
+        }
+
+        private void NextStep()
+        {
+            stepIndex++;
+            TutorialStep step = CurrentStep;
+            if (step == null)
+            {
+                Finish();
+                return;
+            }
+
+            var typewriter = messageText.GetComponent<TypewriterText>();
+            if (typewriter != null) typewriter.Play(step.message);
+            else messageText.text = step.message;
+            okButton.gameObject.SetActive(step.waitFor == TutorialTrigger.ClickOk);
+
+            if (step.spawnVisitor)
+            {
+                TutorialVisitor v = step.visitor;
+                visitor = customers.SpawnScripted(v.type, v.item, v.sells, v.condition, v.personality, v.tells, v.noTalkAttack);
+            }
+        }
+
+        private void Update()
+        {
+            if (!running) return;
+            if (game.IsRunEnded)
+            {
+                running = false;
+                bubble.SetActive(false);
+                return;
+            }
+
+            TutorialStep step = CurrentStep;
+            if (step == null) return;
+            bool done;
+            switch (step.waitFor)
+            {
+                case TutorialTrigger.CustomerAtCounter:
+                    done = counter.CurrentCustomer != null && (visitor == null || counter.CurrentCustomer == visitor);
+                    break;
+                case TutorialTrigger.CounterViewOpened:
+                    done = viewManager.CurrentView == ViewId.Counter;
+                    break;
+                case TutorialTrigger.ExamineModeOpened:
+                    done = counter.IsExamining;
+                    break;
+                case TutorialTrigger.CustomerGone:
+                    done = visitor == null || visitor.IsDead || visitor.State == CustomerState.Leaving;
+                    break;
+                default:
+                    done = false;
+                    break;
+            }
+            if (done && !game.InCombat) NextStep();
+        }
+
+        /// <summary>Fin (ou abandon) du tutoriel : la journée reprend normalement.</summary>
+        private void Finish()
+        {
+            running = false;
+            stepIndex = -1;
+            bubble.SetActive(false);
+            game.ClockPaused = false;
+            if (game.State != null) game.State.tutorialDone = true;
+        }
+    }
+}

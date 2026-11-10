@@ -338,6 +338,17 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
 - **Bustes et calques d'indices en 256×256, affichés ×1** (`CustomerBust` à l'échelle 1, collider 14×15 unités).
   Placeholders dessinés en 128 puis agrandis ×2 (`Spec.Scale`) : l'auteur dessine directement en 256×256.
 
+## Tutoriel du jour 1 (feuille de route, point 7 — fait le 2026-11-10)
+- Tapis rouge : **seulement devant le comptoir** (place 0), à la demande de l'auteur.
+- `Data/Tutorial.asset` (`TutorialDefinition`, référencé par `GameConfig.tutorial`) : liste d'étapes éditables
+  (message, visiteur préparé optionnel — type, objet, achat/vente, état, caractère, indices, sans attaque — et
+  déclencheur : OK, client au comptoir, vue vendeur ouverte, mode EXAMINER, client parti).
+- 12 étapes : accueil → client acheteur (montre) → PARLER → vente → client vendeur d'un **faux** (radio) →
+  EXAMINER + loupe → renvoi → **mimic** aux 3 indices → TIRER → conclusion.
+- `Tutorial/TutorialDirector` : se lance au jour 1 si `RunState.tutorialDone` est faux ; **horloge arrêtée**
+  (`GameController.ClockPaused`) et aucune arrivée aléatoire pendant le tutoriel ; bulle d'aide en haut à droite
+  (texte lettre par lettre, OK, « Passer le tutoriel »). À la fin : `tutorialDone = true`, la journée reprend.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.

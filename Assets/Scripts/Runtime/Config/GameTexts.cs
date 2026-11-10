@@ -126,6 +126,10 @@ namespace CursedCommerce.Config
         public string combatWon = "Tu as terrassé la créature !";
         [Tooltip("{0} = PV perdus pendant le combat.")] public string combatSurvived = "La créature s'enfuit… (-{0} PV)";
 
+        [Header("Tutoriel")]
+        public string tutorialOk = "OK";
+        public string tutorialSkip = "Passer le tutoriel";
+
         [Header("Fins")]
         public EndingText noMoneyLeft = new EndingText("NO MONEY LEFT", "Tu n'as plus de quoi payer. La boutique ferme ses portes.");
         public EndingText died = new EndingText("YOU DIED", "Une entité a eu raison de toi.");

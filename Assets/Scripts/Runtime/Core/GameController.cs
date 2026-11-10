@@ -79,7 +79,7 @@ namespace CursedCommerce.Core
         {
             if (runEnded) return;
 
-            if (!InCombat) Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
+            if (!InCombat && !ClockPaused) Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
             if (State.health < lastHealth)
             {
                 hud.FlashDamage();
@@ -103,6 +103,9 @@ namespace CursedCommerce.Core
 
         /// <summary>Un combat en QTE est en cours : le temps de la boutique est suspendu.</summary>
         public bool InCombat { get; set; }
+
+        /// <summary>Horloge arrêtée (tutoriel) : les clients bougent, mais l'heure n'avance pas.</summary>
+        public bool ClockPaused { get; set; }
 
         /// <summary>Début de journée : sauvegarde puis ouverture à 8h.</summary>
         private void BeginDay()

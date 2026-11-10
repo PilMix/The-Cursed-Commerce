@@ -62,6 +62,9 @@ namespace CursedCommerce.Core
         /// <summary>Identifiant de la difficulté choisie pour cette partie.</summary>
         public string difficultyId;
 
+        /// <summary>Le tutoriel du jour 1 a-t-il été terminé (ou passé) ?</summary>
+        public bool tutorialDone;
+
         /// <summary>Origine des derniers dégâts subis (non sauvegardé).</summary>
         [NonSerialized] public DamageSource lastDamageSource;
 
