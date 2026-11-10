@@ -218,6 +218,7 @@ namespace CursedCommerce.Customers
                 : type.name;
             customer.Setup(type, portrait, kind, item, brought, personalPercent, layout.door);
             customers.Add(customer);
+            AudioManager.Play(a => a.doorBell);
             return customer;
         }
 

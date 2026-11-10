@@ -58,6 +58,7 @@ namespace CursedCommerce.Combat
             sequence = new QteSequence(type.qteCount, type.qteFirstWindowSeconds, type.qteSpeedupFactor, totalDamage);
 
             game.InCombat = true;
+            AudioManager.Music(a => a.combatMusic);
             viewManager.SwitchTo(ViewId.Counter);
             panel.Show(Texts.combatTitle);
             NextPrompt();
@@ -125,7 +126,11 @@ namespace CursedCommerce.Combat
         private void Resolve(bool success)
         {
             sequence.Resolve(success);
-            if (success) panel.SetResult(Texts.qteHit);
+            if (success)
+            {
+                panel.SetResult(Texts.qteHit);
+                AudioManager.Play(a => a.qteSuccess);
+            }
             else OnFailure();
             stepTimer = Qte.pauseBetweenSeconds;
             step = Step.Pause;
@@ -134,6 +139,7 @@ namespace CursedCommerce.Combat
         private void OnFailure()
         {
             panel.SetResult(Texts.qteMiss);
+            AudioManager.Play(a => a.qteFail);
             damageTaken += sequence.DamagePerFailure;
             game.State.TakeDamage(sequence.DamagePerFailure, source);
             stepTimer = Qte.pauseBetweenSeconds;
@@ -153,6 +159,7 @@ namespace CursedCommerce.Combat
             step = Step.Idle;
             panel.Hide();
             game.InCombat = false;
+            game.RefreshMusic();
             Customer fought = target;
             target = null;
 

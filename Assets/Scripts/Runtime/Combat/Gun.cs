@@ -40,6 +40,7 @@ namespace CursedCommerce.Combat
                 game.ShowMessage(state.reserveAmmo > 0 ? game.Config.texts.noAmmo : game.Config.texts.noReserve);
                 return false;
             }
+            AudioManager.Play(a => a.gunshot);
             customers.Shoot(target, ShopServices.CurrentDamage(state, Weapon));
             return true;
         }

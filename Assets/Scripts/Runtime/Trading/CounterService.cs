@@ -291,6 +291,7 @@ namespace CursedCommerce.Trading
         private void Conclude(int agreedPrice)
         {
             NegotiationConfig rules = Config.negotiation;
+            AudioManager.Play(a => a.coins);
             if (current.Kind == TradeKind.CustomerBuys)
             {
                 StockService.ApplySale(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied);

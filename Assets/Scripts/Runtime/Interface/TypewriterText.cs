@@ -41,6 +41,14 @@ namespace CursedCommerce.Interface
             label.maxVisibleCharacters = 0;
         }
 
+        /// <summary>Petit son de voix toutes les N lettres (pas sur les espaces).</summary>
+        private void PlayVoice(char letter)
+        {
+            Core.AudioManager audio = Core.AudioManager.Instance;
+            if (audio == null || audio.Config == null || char.IsWhiteSpace(letter)) return;
+            if (visible % Mathf.Max(1, audio.Config.blipEveryCharacters) == 0) audio.PlayBlip();
+        }
+
         /// <summary>Affiche tout le texte immédiatement.</summary>
         public void Complete()
         {
@@ -58,6 +66,7 @@ namespace CursedCommerce.Interface
                 label.maxVisibleCharacters = visible;
                 timer += 1f / (charactersPerSecond * Core.GameSettings.TextSpeed);
                 char last = current[visible - 1];
+                PlayVoice(last);
                 if (last == '.' || last == ',' || last == '!' || last == '?' || last == '…') timer += punctuationPause;
             }
             if (!IsTyping) label.maxVisibleCharacters = int.MaxValue;

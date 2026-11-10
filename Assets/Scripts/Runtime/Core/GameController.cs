@@ -75,7 +75,11 @@ namespace CursedCommerce.Core
             if (runEnded) return;
 
             if (!InCombat) Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
-            if (State.health < lastHealth) hud.FlashDamage();
+            if (State.health < lastHealth)
+            {
+                hud.FlashDamage();
+                AudioManager.Play(a => a.hurt);
+            }
             lastHealth = State.health;
             CheckDefeat();
             hud.Refresh(State, Clock, config.texts);
@@ -101,11 +105,21 @@ namespace CursedCommerce.Core
             SaveSystem.Save(State);
             viewManager.AllowManualSwitch = true;
             Clock.StartDay();
+            RefreshMusic();
             DayStarted?.Invoke();
+        }
+
+        /// <summary>Musique selon le moment de la journée (boutique ouverte = jour, pause et nuit = nuit).</summary>
+        public void RefreshMusic()
+        {
+            bool open = Clock != null && (Clock.Phase == DayPhase.Morning || Clock.Phase == DayPhase.Afternoon
+                                          || Clock.Phase == DayPhase.MorningClosing || Clock.Phase == DayPhase.AfternoonClosing);
+            AudioManager.Music(a => open ? a.dayMusic : a.nightMusic);
         }
 
         private void OnPhaseChanged(DayPhase phase)
         {
+            RefreshMusic();
             if (runEnded) return;
             if (phase == DayPhase.LunchBreak) EnterLunchBreak();
             else if (phase == DayPhase.Night) EnterNight();

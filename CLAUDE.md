@@ -314,6 +314,15 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
 - `Core/GameSettings` : paramètres du joueur en PlayerPrefs (volumes, plein écran, vitesse du texte), événement
   `Changed`. La vitesse du texte multiplie celle de `TypewriterText`.
 
+## Audio (feuille de route, point 2 — fait le 2026-11-10)
+- `Config/Audio.asset` (`AudioConfig`) : **musiques vides** (menu, journée, nuit, combat) que l'auteur remplira avec
+  ses morceaux ; effets : cloche de porte, tir, blessure, pièces, voix du dialogue, QTE réussi / raté.
+- Sons temporaires dans `Assets/Audio/Sfx/*.wav` (menu `Cursed Commerce > Générer les sons temporaires manquants`) :
+  à écraser par les vrais sons, même nom.
+- `Core/AudioManager` (objet `Audio` dans chaque scène) : musique avec fondu, effets, volumes de `GameSettings`.
+  API : `AudioManager.Play(a => a.gunshot)`, `AudioManager.Music(a => a.dayMusic)`. Musique de jour pendant
+  l'ouverture, de nuit en pause et la nuit, de combat pendant les QTE.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.

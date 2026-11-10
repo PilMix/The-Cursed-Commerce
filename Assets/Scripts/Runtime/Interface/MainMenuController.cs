@@ -59,6 +59,7 @@ namespace CursedCommerce.Interface
         private void Start()
         {
             GameSettings.ApplyDisplay();
+            AudioManager.Music(a => a.menuMusic);
             GameTexts texts = config.texts;
 
             titleText.text = texts.gameTitle;
