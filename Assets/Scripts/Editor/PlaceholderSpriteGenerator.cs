@@ -60,6 +60,7 @@ namespace CursedCommerce.EditorTools
             new Spec("Tiles/floor.png", 16, 16, c => PaintTile(c, new Color32(150, 110, 75, 255), new Color32(125, 90, 60, 255))),
             new Spec("Tiles/wall.png", 16, 16, c => PaintTile(c, new Color32(70, 60, 80, 255), new Color32(55, 45, 65, 255))),
             new Spec("Tiles/backroom_floor.png", 16, 16, c => PaintTile(c, new Color32(60, 50, 45, 255), new Color32(50, 40, 38, 255))),
+            new Spec("Tiles/carpet.png", 16, 16, c => PaintTile(c, new Color32(150, 30, 35, 255), new Color32(120, 20, 28, 255))),
 
             // Mobilier de la boutique (pivot en bas).
             new Spec("Props/shelf_island.png", 96, 48, PaintShelfIsland),

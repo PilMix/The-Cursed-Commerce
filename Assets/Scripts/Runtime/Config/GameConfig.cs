@@ -33,6 +33,9 @@ namespace CursedCommerce.Config
         [Tooltip("Profil de difficulté (Normal, Difficile…). Glisser un autre profil pour changer.")]
         public DifficultyProfile difficulty;
 
+        [Tooltip("Réglages communs des combats en QTE.")]
+        public QteConfig qte;
+
         [Header("Contenu")]
         [Tooltip("Catalogue de tous les objets (rempli automatiquement).")]
         public ItemCatalog itemCatalog;

@@ -44,7 +44,10 @@ namespace CursedCommerce.Items
         public Sprite examineSprite;
 
         [Header("Prix (€)")]
-        [Tooltip("Cote de l'objet : son prix « juste » à la revente quand il est authentique.")]
+        [Tooltip("Prix de l'objet neuf en magasin (information affichée au comptoir, sert de repère).")]
+        [Min(1)] public int newPrice = 80;
+
+        [Tooltip("Cote de l'objet : son prix de revente « juste » d'occasion quand il est authentique.")]
         [Min(1)] public int basePrice = 50;
 
         [Tooltip("Prix d'achat d'un exemplaire authentique chez le grossiste, la nuit.")]

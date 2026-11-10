@@ -27,6 +27,9 @@ namespace CursedCommerce.Trading
         [Tooltip("Arme du vendeur (bouton TIRER).")]
         [SerializeField] private Combat.Gun gun;
 
+        [Tooltip("Combats en QTE déclenchés par les attaques des entités.")]
+        [SerializeField] private CombatController combat;
+
         [Tooltip("Bouton « PARLER » affiché en vue boutique quand un client attend au comptoir : passe en vue vendeur.")]
         [SerializeField] private UnityEngine.UI.Button talkButton;
 
@@ -129,7 +132,7 @@ namespace CursedCommerce.Trading
             }
 
             // Retour automatique à la boutique quand le client est parti.
-            if (returnTimer >= 0f)
+            if (returnTimer >= 0f && !game.InCombat)
             {
                 returnTimer -= Time.deltaTime;
                 if (returnTimer < 0f) viewManager.SwitchTo(ViewId.Shop);
@@ -198,6 +201,7 @@ namespace CursedCommerce.Trading
             presenter.ShowCustomer(null, null);
             panel.SetItemInfo(string.Empty);
             panel.SetPrice(string.Empty);
+            panel.SetMargin(0, Texts.marginFormat, false);
             panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
             panel.ShowMode(false, false);
         }
@@ -208,6 +212,7 @@ namespace CursedCommerce.Trading
             presenter.ShowCustomer(null, null);
             panel.SetItemInfo(string.Empty);
             panel.SetPrice(string.Empty);
+            panel.SetMargin(0, Texts.marginFormat, false);
             panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
             panel.ShowMode(false, false);
         }
@@ -218,6 +223,24 @@ namespace CursedCommerce.Trading
         {
             price = Mathf.Max(1, value);
             panel.SetPrice(string.Format(Texts.priceFormat, price));
+            RefreshMargin();
+        }
+
+        /// <summary>
+        /// Marge estimée : vente = prix proposé − prix payé pour l'exemplaire ;
+        /// rachat = prix de revente (cote, si authentique) − prix proposé.
+        /// </summary>
+        private void RefreshMargin()
+        {
+            bool visible = current != null && negotiation != null && !negotiation.IsClosed;
+            int margin = 0;
+            if (visible)
+            {
+                margin = current.Kind == TradeKind.CustomerBuys
+                    ? price - State.StockUnitCost(current.Item.Id, saleCondition.Id)
+                    : current.Item.basePrice - price;
+            }
+            panel.SetMargin(margin, Texts.marginFormat, visible);
         }
 
         private void Propose()
@@ -246,8 +269,7 @@ namespace CursedCommerce.Trading
                     panel.SetDialogue(CustomerTypeDefinition.Pick(type.refuseLines));
                     State.ChangeTrust(-Config.negotiation.trustLossRefused);
                     State.ChangeReputation(-Config.negotiation.reputationLossRefused);
-                    MaybeAttackOnRefusal();
-                    EndService();
+                    EndAfterRefusal();
                     break;
             }
         }
@@ -279,12 +301,10 @@ namespace CursedCommerce.Trading
 
             // Une transaction conclue avec un mimic : il attaque (« COMMISSION FAILED » si c'est mortel).
             CustomerTypeDefinition type = current.Type;
-            if (CombatRules.Roll(type.attackOnDealChancePercent, Random.value))
-            {
-                State.TakeDamage(type.dealAttackDamage, DamageSource.Commission);
-                game.ShowMessage(string.Format(Texts.dealAttackFormat, type.dealAttackDamage));
-            }
-            EndService();
+            negotiation = null; // transaction terminée : plus de négociation possible pendant un éventuel combat
+            RefreshMargin();
+            panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
+            EndOrFight(type.attackOnDealChancePercent, type.dealAttackDamage, DamageSource.Commission, Texts.dealAttackAnnounce);
         }
 
         /// <summary>
@@ -300,17 +320,35 @@ namespace CursedCommerce.Trading
             if (current.TalkAttackTimer < type.talkAttackIntervalSeconds) return;
             current.TalkAttackTimer = 0f;
             if (!CombatRules.Roll(type.talkAttackChancePercent, Random.value)) return;
-            State.TakeDamage(type.talkAttackDamage, DamageSource.Attack);
-            game.ShowMessage(string.Format(Texts.talkAttackFormat, type.talkAttackDamage));
+            StartFight(type.talkAttackDamage, DamageSource.Attack, Texts.talkAttackAnnounce);
         }
 
-        /// <summary>Un client renvoyé ou vexé peut attaquer (mimic).</summary>
-        private void MaybeAttackOnRefusal()
+        /// <summary>
+        /// Fin d'échange : l'entité peut attaquer (combat en QTE, le client part ensuite s'il survit),
+        /// sinon le client s'en va tout de suite.
+        /// </summary>
+        private void EndOrFight(int attackChance, int damage, DamageSource source, string announce)
+        {
+            if (CombatRules.Roll(attackChance, Random.value)) StartFight(damage, source, announce);
+            else EndService();
+        }
+
+        private void StartFight(int damage, DamageSource source, string announce)
+        {
+            game.ShowMessage(announce);
+            Customer attacker = current;
+            combat.StartCombat(attacker, damage, source, won =>
+            {
+                // Si elle s'est enfuie, le comptoir se libère (si elle est morte, OnCustomerRemoved s'en charge).
+                if (!won && current == attacker) EndService();
+            });
+        }
+
+        /// <summary>Fin d'échange par un refus ou un renvoi.</summary>
+        private void EndAfterRefusal()
         {
             CustomerTypeDefinition type = current.Type;
-            if (!CombatRules.Roll(type.attackOnRefusalChancePercent, Random.value)) return;
-            State.TakeDamage(type.refusalAttackDamage, DamageSource.Attack);
-            game.ShowMessage(string.Format(Texts.refusalAttackFormat, type.refusalAttackDamage));
+            EndOrFight(type.attackOnRefusalChancePercent, type.refusalAttackDamage, DamageSource.Attack, Texts.refusalAttackAnnounce);
         }
 
         private void Dismiss()
@@ -324,8 +362,9 @@ namespace CursedCommerce.Trading
                     : -Config.negotiation.reputationLossDismissedBuyer);
             }
             if (!outOfStock) panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.dismissedLines));
-            MaybeAttackOnRefusal();
-            EndService();
+            negotiation = null;
+            panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
+            EndAfterRefusal();
         }
 
         private void SetExamineMode(bool examine)
@@ -390,9 +429,11 @@ namespace CursedCommerce.Trading
             ItemDefinition item = current.Item;
             bool isBuyer = current.Kind == TradeKind.CustomerBuys;
 
+            int paid = saleCondition != null ? State.StockUnitCost(item.Id, saleCondition.Id) : 0;
             panel.SetItemInfo(isBuyer
-                ? string.Format(Texts.buyerItemFormat, item.displayName, item.basePrice, State.CountStock(item.Id))
-                : string.Format(Texts.sellerItemFormat, item.displayName, item.basePrice, negotiation.AskPrice));
+                ? string.Format(Texts.buyerInfoFormat, item.displayName, item.newPrice, item.basePrice, paid, State.CountStock(item.Id))
+                : string.Format(Texts.sellerInfoFormat, item.displayName, item.newPrice, item.basePrice, negotiation.AskPrice));
+            RefreshMargin();
 
             bool canNegotiate = negotiation != null && !negotiation.IsClosed;
             string counterText = canNegotiate && negotiation.PendingCounterOffer > 0

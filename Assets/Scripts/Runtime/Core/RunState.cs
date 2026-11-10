@@ -33,6 +33,12 @@ namespace CursedCommerce.Core
         public string itemId;
         public string conditionId;
         public int quantity;
+
+        /// <summary>Somme payée pour les exemplaires de cette ligne (€), pour calculer la marge à la revente.</summary>
+        public int totalCost;
+
+        /// <summary>Coût moyen d'un exemplaire (€).</summary>
+        public int AverageCost => quantity > 0 ? UnityEngine.Mathf.RoundToInt((float)totalCost / quantity) : 0;
     }
 
     /// <summary>
@@ -76,7 +82,7 @@ namespace CursedCommerce.Core
             {
                 foreach (ItemStack stack in economy.startingStock)
                 {
-                    if (stack.item != null) state.AddStock(stack.item.Id, economy.standardCondition.Id, stack.quantity);
+                    if (stack.item != null) state.AddStock(stack.item.Id, economy.standardCondition.Id, stack.quantity, stack.item.wholesalePrice);
                 }
             }
             return state;
@@ -84,33 +90,45 @@ namespace CursedCommerce.Core
 
         // ------------------------------------------------------------ Stock
 
-        /// <summary>Ajoute des exemplaires d'un objet dans un état donné.</summary>
-        public void AddStock(string itemId, string conditionId, int quantity)
+        /// <summary>Ajoute des exemplaires d'un objet dans un état donné, payés <paramref name="unitCost"/> € pièce.</summary>
+        public void AddStock(string itemId, string conditionId, int quantity, int unitCost = 0)
         {
             if (quantity <= 0) return;
-            foreach (StockEntry entry in stock)
+            StockEntry entry = FindEntry(itemId, conditionId);
+            if (entry == null)
             {
-                if (entry.itemId == itemId && entry.conditionId == conditionId)
-                {
-                    entry.quantity += quantity;
-                    return;
-                }
+                entry = new StockEntry { itemId = itemId, conditionId = conditionId };
+                stock.Add(entry);
             }
-            stock.Add(new StockEntry { itemId = itemId, conditionId = conditionId, quantity = quantity });
+            entry.quantity += quantity;
+            entry.totalCost += unitCost * quantity;
         }
 
         /// <summary>Retire un exemplaire. Renvoie false s'il n'y en a pas.</summary>
         public bool RemoveStock(string itemId, string conditionId)
         {
-            for (int i = 0; i < stock.Count; i++)
+            StockEntry entry = FindEntry(itemId, conditionId);
+            if (entry == null) return false;
+            entry.totalCost -= entry.AverageCost;
+            entry.quantity--;
+            if (entry.quantity <= 0) stock.Remove(entry);
+            return true;
+        }
+
+        /// <summary>Coût moyen d'un exemplaire en stock (0 s'il n'y en a pas).</summary>
+        public int StockUnitCost(string itemId, string conditionId)
+        {
+            StockEntry entry = FindEntry(itemId, conditionId);
+            return entry != null ? entry.AverageCost : 0;
+        }
+
+        private StockEntry FindEntry(string itemId, string conditionId)
+        {
+            foreach (StockEntry entry in stock)
             {
-                StockEntry entry = stock[i];
-                if (entry.itemId != itemId || entry.conditionId != conditionId) continue;
-                entry.quantity--;
-                if (entry.quantity <= 0) stock.RemoveAt(i);
-                return true;
+                if (entry.itemId == itemId && entry.conditionId == conditionId) return entry;
             }
-            return false;
+            return null;
         }
 
         /// <summary>Nombre d'exemplaires d'un objet, tous états confondus.</summary>

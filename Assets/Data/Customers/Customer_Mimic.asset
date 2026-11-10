@@ -28,6 +28,9 @@ MonoBehaviour:
   attackOnRefusalChancePercent: 30
   refusalAttackDamage: 20
   attackMessage: 
+  qteCount: 3
+  qteFirstWindowSeconds: 6
+  qteSpeedupFactor: 0.7
   tellPool:
   - {fileID: 11400000, guid: bf29f794721d74f46a9b922c3ba48b8a, type: 2}
   - {fileID: 11400000, guid: f56919fb33f1c8247bae94938ae40b92, type: 2}

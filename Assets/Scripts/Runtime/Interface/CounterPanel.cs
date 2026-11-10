@@ -27,6 +27,12 @@ namespace CursedCommerce.Interface
         [Header("PARLER")]
         [SerializeField] private TMP_Text itemInfoText;
         [SerializeField] private TMP_Text priceText;
+
+        [Tooltip("Marge estimée de la transaction (vert = gain, rouge = perte).")]
+        [SerializeField] private TMP_Text marginText;
+
+        [SerializeField] private Color gainColor = new Color(0.35f, 0.9f, 0.4f);
+        [SerializeField] private Color lossColor = new Color(0.95f, 0.3f, 0.3f);
         [SerializeField] private Button priceMinusLarge;
         [SerializeField] private TMP_Text priceMinusLargeLabel;
         [SerializeField] private Button priceMinusSmall;
@@ -122,9 +128,26 @@ namespace CursedCommerce.Interface
             }
         }
 
-        public void SetDialogue(string text) => dialogueText.text = text;
+        /// <summary>Réplique du client, écrite lettre par lettre si un TypewriterText est présent.</summary>
+        public void SetDialogue(string text)
+        {
+            var typewriter = dialogueText.GetComponent<TypewriterText>();
+            if (typewriter != null) typewriter.Play(text);
+            else dialogueText.text = text;
+        }
         public void SetItemInfo(string text) => itemInfoText.text = text;
         public void SetPrice(string text) => priceText.text = text;
+
+        /// <summary>Affiche la marge (vert si &gt; 0, rouge si &lt; 0). Format : « {0} € » avec {0} signé.</summary>
+        public void SetMargin(int margin, string format, bool visible)
+        {
+            if (marginText == null) return;
+            marginText.gameObject.SetActive(visible);
+            if (!visible) return;
+            string signed = margin > 0 ? "+" + margin : margin.ToString();
+            marginText.text = string.Format(format, signed);
+            marginText.color = margin >= 0 ? gainColor : lossColor;
+        }
         public void SetFeedback(string text) => feedbackText.text = text;
         public void SetClues(string text) => cluesText.text = text;
 

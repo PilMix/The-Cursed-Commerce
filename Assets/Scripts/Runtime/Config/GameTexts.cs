@@ -72,8 +72,12 @@ namespace CursedCommerce.Config
         public string nobodyAtCounter = "Personne au comptoir.";
         public string talkMode = "PARLER";
         public string examineMode = "EXAMINER";
-        [Tooltip("Client acheteur. {0} = objet, {1} = cote, {2} = quantité en stock.")] public string buyerItemFormat = "Veut : {0}\nCote : {1} €  |  En stock : {2}";
-        [Tooltip("Client vendeur. {0} = objet, {1} = cote si authentique, {2} = prix demandé.")] public string sellerItemFormat = "Apporte : {0}\nCote (si authentique) : {1} €\nDemande : {2} €";
+        [Tooltip("Client acheteur. {0} = objet, {1} = prix neuf, {2} = cote (revente), {3} = prix payé pour l'exemplaire, {4} = quantité en stock.")]
+        public string buyerInfoFormat = "Veut : {0}\nPrix neuf : {1} €  |  Cote : {2} €\nPayé : {3} €  |  En stock : {4}";
+        [Tooltip("Client vendeur. {0} = objet, {1} = prix neuf, {2} = prix de revente si authentique, {3} = prix demandé.")]
+        public string sellerInfoFormat = "Apporte : {0}\nPrix neuf : {1} €\nRevente (si authentique) : {2} €\nDemande : {3} €";
+        [Tooltip("Marge sous le prix (vert si positive, rouge si négative). {0} = marge signée, ex. +5.")]
+        public string marginFormat = "{0} €";
         [Tooltip("{0} = prix.")] public string priceFormat = "{0} €";
         public string proposeSale = "Proposer ce prix de vente";
         public string proposePurchase = "Proposer ce prix de rachat";
@@ -91,9 +95,17 @@ namespace CursedCommerce.Config
         public string reloading = "Rechargement…";
         public string waveMessage = "Une vague de zombies déboule !";
         [Tooltip("Bouton de tir en vue vendeur.")] public string shoot = "TIRER";
-        [Tooltip("Attaque pendant la discussion. {0} = PV perdus.")] public string talkAttackFormat = "Le client se jette soudain sur toi ! -{0} PV";
-        [Tooltip("{0} = PV perdus.")] public string dealAttackFormat = "Le client se jette sur toi ! -{0} PV";
-        [Tooltip("{0} = PV perdus.")] public string refusalAttackFormat = "Furieux, le client t'attaque ! -{0} PV";
+        [Tooltip("Attaque pendant la discussion (annonce du combat).")] public string talkAttackAnnounce = "Le client se jette soudain sur toi !";
+        [Tooltip("Attaque après une transaction conclue (annonce du combat).")] public string dealAttackAnnounce = "Le client se jette sur toi !";
+        [Tooltip("Attaque après un refus ou un renvoi (annonce du combat).")] public string refusalAttackAnnounce = "Furieux, le client t'attaque !";
+
+        [Header("Combat (QTE)")]
+        public string combatTitle = "COMBAT !";
+        [Tooltip("{0} = numéro du QTE, {1} = nombre total.")] public string qteProgressFormat = "Coup {0} / {1}";
+        public string qteHit = "Touché !";
+        public string qteMiss = "Raté !";
+        public string combatWon = "Tu as terrassé la créature !";
+        [Tooltip("{0} = PV perdus pendant le combat.")] public string combatSurvived = "La créature s'enfuit… (-{0} PV)";
 
         [Header("Fins")]
         public EndingText noMoneyLeft = new EndingText("NO MONEY LEFT", "Tu n'as plus de quoi payer. La boutique ferme ses portes.");

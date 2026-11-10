@@ -77,6 +77,17 @@ namespace CursedCommerce.Customers
         [Tooltip("Message affiché quand il attaque au comptoir. {0} = PV perdus.")]
         public string attackMessage = "";
 
+        [Header("Combat (QTE) quand il attaque")]
+        [Tooltip("Nombre de QTE du combat. Tout réussir = la créature est abattue ; " +
+                 "chaque QTE raté inflige une part des dégâts de l'attaque (dégâts ÷ nombre de QTE).")]
+        [Min(1)] public int qteCount = 3;
+
+        [Tooltip("Temps pour réussir le premier QTE (secondes réelles).")]
+        [Min(0.3f)] public float qteFirstWindowSeconds = 6f;
+
+        [Tooltip("Chaque QTE suivant dure ce facteur × le précédent (0,7 → de plus en plus vite).")]
+        [Range(0.2f, 1f)] public float qteSpeedupFactor = 0.7f;
+
         [Header("Indices au comptoir (vue vendeur)")]
         [Tooltip("Indices qu'il montre TOUJOURS (ex. mimic : sueur, tic, yeux jaunes…). On en tire un nombre au hasard.")]
         public List<TellDefinition> tellPool = new List<TellDefinition>();

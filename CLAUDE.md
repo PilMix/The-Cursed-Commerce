@@ -262,6 +262,23 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
   déguisés entrent et rejoignent la file. Plus de ruée visible vers le comptoir.
 - Tuer un client normal : amende, confiance et réputation en baisse (inchangé).
 
+## Retours de l'auteur, 2e série (2026-11-10)
+- Comptoir reculé à x = −12 : son bord droit est aligné avec le mur de l'arrière-boutique. Vendeur x = −15,
+  place de file 0 et point d'attaque à x = −9,5.
+- **1 heure de jeu = 60 s réelles** (`DaySchedule`).
+- **Tapis rouge** sous la file d'attente : tilemap `ShopView/Grid/Carpet` (tuile `Art/Tiles/carpet.png`).
+- **Prix** : `ItemDefinition.newPrice` (prix neuf, repère) en plus de la cote. Au comptoir : prix neuf, cote,
+  prix payé pour l'exemplaire (le stock mémorise le coût, `StockEntry.totalCost`) et **marge colorée** sous le prix
+  (vert = gain, rouge = perte) : vente = prix − payé ; rachat = cote − prix proposé.
+- **Dialogue lettre par lettre** (`Interface/TypewriterText`, vitesse et pause de ponctuation réglables).
+- **Combat en QTE** (remplace la simple perte de PV) : quand une entité attaque (pendant la discussion, après une
+  vente, après un refus/renvoi), `Combat/CombatController` lance une suite de QTE (`QteSequence`) : touche affichée
+  (selon la disposition du clavier) + barre de temps qui raccourcit. Réglages par type (`qteCount`,
+  `qteFirstWindowSeconds`, `qteSpeedupFactor` ; mimic 3 QTE 6 s ×0,7 ≈ 13 s, zombie 3 QTE 5 s ×0,7) et communs
+  (`Config/Qte` : touches Espace/E/F/G, mauvaise touche = raté, pauses). Chaque QTE raté = dégâts de l'attaque
+  ÷ nombre de QTE ; tout réussir = créature abattue (prime). Sinon elle s'enfuit. Le temps de la boutique est
+  suspendu pendant le combat (`GameController.InCombat`).
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.

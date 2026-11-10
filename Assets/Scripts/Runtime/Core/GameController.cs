@@ -71,7 +71,7 @@ namespace CursedCommerce.Core
         {
             if (runEnded) return;
 
-            Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
+            if (!InCombat) Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
             if (State.health < lastHealth) hud.FlashDamage();
             lastHealth = State.health;
             CheckDefeat();
@@ -87,7 +87,10 @@ namespace CursedCommerce.Core
         /// <summary>
         /// La boutique est-elle « active » (ouverte ou en fermeture) ? Faux pendant la pause, la nuit et après la fin.
         /// </summary>
-        public bool IsShopActive => !runEnded && Clock != null && Clock.Phase != DayPhase.LunchBreak && Clock.Phase != DayPhase.Night;
+        public bool IsShopActive => !runEnded && !InCombat && Clock != null && Clock.Phase != DayPhase.LunchBreak && Clock.Phase != DayPhase.Night;
+
+        /// <summary>Un combat en QTE est en cours : le temps de la boutique est suspendu.</summary>
+        public bool InCombat { get; set; }
 
         /// <summary>Début de journée : sauvegarde puis ouverture à 8h.</summary>
         private void BeginDay()

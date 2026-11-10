@@ -18,6 +18,7 @@ MonoBehaviour:
   description: 
   icon: {fileID: 21300000, guid: d2ea2f1cb7d726b4a97803db46a74bbd, type: 3}
   examineSprite: {fileID: 0}
+  newPrice: 320
   basePrice: 200
   wholesalePrice: 110
   buyerMaxPricePercent: {x: 90, y: 110}

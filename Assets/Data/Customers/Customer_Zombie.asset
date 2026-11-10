@@ -28,6 +28,9 @@ MonoBehaviour:
   attackOnRefusalChancePercent: 40
   refusalAttackDamage: 25
   attackMessage: Un zombie te mord ! -{0} PV
+  qteCount: 3
+  qteFirstWindowSeconds: 5
+  qteSpeedupFactor: 0.7
   tellPool:
   - {fileID: 11400000, guid: ac15d246af5c0864aad6eaad8ed39452, type: 2}
   - {fileID: 11400000, guid: c0406ec5c92edc449a257c5a9ced8260, type: 2}

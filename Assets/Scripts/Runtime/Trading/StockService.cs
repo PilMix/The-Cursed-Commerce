@@ -29,7 +29,7 @@ namespace CursedCommerce.Trading
         {
             if (!item.soldByWholesaler || !item.IsUnlocked(state.day) || economy.standardCondition == null) return ServiceResult.NotNeeded;
             if (!state.TrySpend(item.wholesalePrice)) return ServiceResult.NotEnoughMoney;
-            state.AddStock(item.Id, economy.standardCondition.Id, 1);
+            state.AddStock(item.Id, economy.standardCondition.Id, 1, item.wholesalePrice);
             return ServiceResult.Done;
         }
 
@@ -65,7 +65,7 @@ namespace CursedCommerce.Trading
         public static bool ApplyPurchase(RunState state, ItemDefinition item, ItemConditionDefinition condition, int price, NegotiationConfig rules)
         {
             if (!state.TrySpend(price)) return false;
-            state.AddStock(item.Id, condition.Id, 1);
+            state.AddStock(item.Id, condition.Id, 1, price);
             state.ChangeReputation(rules.reputationGainSatisfied);
             return true;
         }

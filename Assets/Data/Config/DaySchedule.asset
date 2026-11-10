@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 057f7fc60c10d6048a621d271a40913f, type: 3}
   m_Name: DaySchedule
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.DayScheduleConfig
-  realSecondsPerGameHour: 45
+  realSecondsPerGameHour: 60
   clockDisplayStepMinutes: 10
   morningOpeningHour: 8
   morningClosingHour: 12

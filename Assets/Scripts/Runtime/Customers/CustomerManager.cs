@@ -113,7 +113,7 @@ namespace CursedCommerce.Customers
 
         private void Update()
         {
-            if (game.State == null || game.IsRunEnded) return;
+            if (game.State == null || game.IsRunEnded || game.InCombat) return;
 
             SpawnDueVisitors();
             SpawnWave();
