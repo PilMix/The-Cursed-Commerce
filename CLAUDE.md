@@ -155,5 +155,7 @@ mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dan
 - Paquets retirés : Visual Scripting, Unity Version Control, Multiplayer Center.
 
 ## Décisions en attente
-- Structure exacte de `ItemDefinition` (liste des champs) à valider avec l'auteur avant de coder les 13 objets.
-- Validation du plan du prototype proposé le 2026-11-10.
+- Structure exacte de `ItemDefinition` (liste des champs) à valider avec l'auteur avant de coder les 13 objets
+  (proposition faite le 2026-11-10, à l'issue de l'étape 0).
+- Taille des bustes : 128×128 affichés 1:1 occupent ~1/3 de la hauteur en vue vendeur ; à revoir avec l'auteur.
+- Plan du prototype validé le 2026-11-10 ; étape 0 terminée.
