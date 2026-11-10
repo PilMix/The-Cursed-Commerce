@@ -184,7 +184,10 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      tell_wounds_0: -7666121218821868032
+      tell_wounds_1: 68089687654334300
+      tell_wounds_2: 7728429451641635129
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

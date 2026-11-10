@@ -25,12 +25,16 @@ namespace CursedCommerce.EditorTools
             public readonly int Height;
             public readonly Painter Paint;
 
-            public Spec(string path, int width, int height, Painter paint)
+            /// <summary>Le dessin est fait à (taille / Scale) puis agrandi pixel par pixel.</summary>
+            public readonly int Scale;
+
+            public Spec(string path, int width, int height, Painter paint, int scale = 1)
             {
                 Path = path;
                 Width = width;
                 Height = height;
                 Paint = paint;
+                Scale = scale;
             }
         }
 
@@ -47,14 +51,14 @@ namespace CursedCommerce.EditorTools
             new Spec("Characters/customer_normal.png", 32, 64, c => PaintCharacter(c, new Color32(150, 120, 90, 255), Skin, EyeDark)),
             new Spec("Characters/zombie.png", 32, 64, c => PaintCharacter(c, new Color32(90, 70, 60, 255), ZombieSkin, new Color32(200, 30, 30, 255))),
 
-            // Buste de la vue vendeur 128×128, et calques d'indices alignés dessus.
-            new Spec("Portraits/bust_customer_01.png", 128, 128, PaintBust),
-            new Spec("Tells/tell_sweat.png", 128, 128, PaintTellSweat),
-            new Spec("Tells/tell_yellow_eyes.png", 128, 128, PaintTellYellowEyes),
-            new Spec("Tells/tell_tic.png", 128, 128, PaintTellTic),
-            new Spec("Tells/tell_green_skin.png", 128, 128, PaintTellGreenSkin),
-            new Spec("Tells/tell_glassy_eyes.png", 128, 128, PaintTellGlassyEyes),
-            new Spec("Tells/tell_wounds.png", 128, 128, PaintTellWounds),
+            // Buste de la vue vendeur 256×256 (affiché ×1), et calques d'indices alignés dessus.
+            new Spec("Portraits/bust_customer_01.png", 256, 256, PaintBust, 2),
+            new Spec("Tells/tell_sweat.png", 256, 256, PaintTellSweat, 2),
+            new Spec("Tells/tell_yellow_eyes.png", 256, 256, PaintTellYellowEyes, 2),
+            new Spec("Tells/tell_tic.png", 256, 256, PaintTellTic, 2),
+            new Spec("Tells/tell_green_skin.png", 256, 256, PaintTellGreenSkin, 2),
+            new Spec("Tells/tell_glassy_eyes.png", 256, 256, PaintTellGlassyEyes, 2),
+            new Spec("Tells/tell_wounds.png", 256, 256, PaintTellWounds, 2),
 
             // Tuiles 16×16.
             new Spec("Tiles/floor.png", 16, 16, c => PaintTile(c, new Color32(150, 110, 75, 255), new Color32(125, 90, 60, 255))),
@@ -89,9 +93,7 @@ namespace CursedCommerce.EditorTools
                 if (File.Exists(fullPath)) continue;
 
                 Directory.CreateDirectory(Path.GetDirectoryName(fullPath) ?? throw new InvalidOperationException(fullPath));
-                var canvas = new Canvas(spec.Width, spec.Height);
-                spec.Paint(canvas);
-                File.WriteAllBytes(fullPath, canvas.EncodeToPng());
+                File.WriteAllBytes(fullPath, Render(spec).EncodeToPng());
                 created.Add(assetPath);
             }
 
@@ -115,9 +117,7 @@ namespace CursedCommerce.EditorTools
             {
                 if (spec.Path != relativePath) continue;
                 string assetPath = SpriteImportPostprocessor.ArtRoot + spec.Path;
-                var canvas = new Canvas(spec.Width, spec.Height);
-                spec.Paint(canvas);
-                File.WriteAllBytes(Path.GetFullPath(assetPath), canvas.EncodeToPng());
+                File.WriteAllBytes(Path.GetFullPath(assetPath), Render(spec).EncodeToPng());
                 AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
                 return;
             }
@@ -154,6 +154,13 @@ namespace CursedCommerce.EditorTools
             }
             AssetDatabase.SaveAssets();
             Debug.Log($"Icônes temporaires d'objets : {created} créée(s).");
+        }
+
+        private static Canvas Render(Spec spec)
+        {
+            var canvas = new Canvas(spec.Width / spec.Scale, spec.Height / spec.Scale);
+            spec.Paint(canvas);
+            return spec.Scale > 1 ? canvas.Upscale(spec.Scale) : canvas;
         }
 
         // ---------------------------------------------------------------- Dessins
@@ -335,6 +342,20 @@ namespace CursedCommerce.EditorTools
             {
                 Fill(x, y, w, h, outline);
                 Fill(x + 1, y + 1, w - 2, h - 2, fill);
+            }
+
+            /// <summary>Agrandit la toile pixel par pixel (×factor).</summary>
+            public Canvas Upscale(int factor)
+            {
+                var result = new Canvas(Width * factor, Height * factor);
+                for (int y = 0; y < result.Height; y++)
+                {
+                    for (int x = 0; x < result.Width; x++)
+                    {
+                        result.pixels[y * result.Width + x] = pixels[(y / factor) * Width + x / factor];
+                    }
+                }
+                return result;
             }
 
             public byte[] EncodeToPng()

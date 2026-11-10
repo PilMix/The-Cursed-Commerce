@@ -29,7 +29,7 @@ namespace CursedCommerce.Views
         private readonly List<TellBlinker> tellOverlays = new List<TellBlinker>();
 
         /// <summary>Affiche le client (buste + indices de visage) et l'objet sur le comptoir. Null = personne.</summary>
-        public void ShowCustomer(Sprite portrait, Sprite itemIcon, IReadOnlyList<TellDefinition> tells = null)
+        public void ShowCustomer(Sprite portrait, Sprite itemIcon, IReadOnlyList<TellDefinition> tells = null, bool tellsAlwaysBlink = false)
         {
             bust.sprite = portrait;
             bust.gameObject.SetActive(portrait != null);
@@ -40,7 +40,7 @@ namespace CursedCommerce.Views
             for (int i = 0; i < count; i++)
             {
                 if (i >= tellOverlays.Count) tellOverlays.Add(CreateTellOverlay(i));
-                tellOverlays[i].Show(tells[i]);
+                tellOverlays[i].Show(tells[i], tellsAlwaysBlink);
             }
             for (int i = count; i < tellOverlays.Count; i++) tellOverlays[i].Show(null);
             HideExamine();

@@ -195,6 +195,8 @@ namespace CursedCommerce.Customers
             Customer customer = CreateCustomer(type, portrait, isSeller ? TradeKind.CustomerSells : TradeKind.CustomerBuys,
                 item, brought, personalPercent);
             customer.SetTells(RollTells(type));
+            customer.TellsAlwaysBlink = TrafficConfig.Progress(game.State.day, Config.daySchedule.daysToWin) >= type.allTellsBlinkFromProgress
+                                        && type.allTellsBlinkFromProgress < 1f;
             customer.Personality = personality;
             if (!isSeller) game.Report.RecordDemand(item.Id);
 
@@ -227,7 +229,8 @@ namespace CursedCommerce.Customers
         private List<TellDefinition> RollTells(CustomerTypeDefinition type)
         {
             var result = new List<TellDefinition>();
-            int count = Random.Range(type.tellCount.x, type.tellCount.y + 1);
+            float progress = TrafficConfig.Progress(game.State.day, Config.daySchedule.daysToWin);
+            int count = type.RollTellCount(progress, Random.value);
             var pool = new List<TellDefinition>(type.tellPool);
             for (int i = 0; i < count && pool.Count > 0; i++)
             {

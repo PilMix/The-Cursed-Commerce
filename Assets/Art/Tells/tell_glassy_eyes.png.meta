@@ -159,7 +159,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      tell_glassy_eyes_0: -2210250993804839263
+      tell_glassy_eyes_1: 2560368243273970368
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

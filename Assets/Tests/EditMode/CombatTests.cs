@@ -90,6 +90,17 @@ namespace CursedCommerce.Tests
         }
 
         [Test]
+        public void Tells_GetFewerOverTheMonth()
+        {
+            mimic.tellCount = new Vector2Int(2, 3);
+            mimic.tellCountLastDay = new Vector2Int(1, 1);
+            Assert.AreEqual(2, mimic.RollTellCount(0f, 0f));
+            Assert.AreEqual(3, mimic.RollTellCount(0f, 1f));
+            Assert.AreEqual(1, mimic.RollTellCount(1f, 0f));
+            Assert.AreEqual(1, mimic.RollTellCount(1f, 1f));
+        }
+
+        [Test]
         public void KilledZombies_RaiseZombieShare()
         {
             traffic.zombiePercentFirstDay = 10;

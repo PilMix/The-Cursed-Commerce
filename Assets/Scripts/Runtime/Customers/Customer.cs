@@ -59,6 +59,9 @@ namespace CursedCommerce.Customers
 
         public bool IsDead => Health <= 0;
 
+        /// <summary>Fin de mois : tous ses indices ne s'affichent que par intermittence.</summary>
+        public bool TellsAlwaysBlink { get; set; }
+
         /// <summary>Indices visibles sur son visage au comptoir (vrais ou faux).</summary>
         public IReadOnlyList<TellDefinition> Tells => tells;
 

@@ -36,6 +36,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f56919fb33f1c8247bae94938ae40b92, type: 2}
   - {fileID: 11400000, guid: 39a5238eca56fc8499b88c0ac01b864e, type: 2}
   tellCount: {x: 2, y: 3}
+  tellCountLastDay: {x: 1, y: 1}
+  allTellsBlinkFromProgress: 0.66
   falseTellPool: []
   forcedBroughtCondition: {fileID: 11400000, guid: f6d7feaaf9c35ad42a10bf5ad7b7dfe5, type: 2}
   displayName: Mimic

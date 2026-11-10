@@ -36,6 +36,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c0406ec5c92edc449a257c5a9ced8260, type: 2}
   - {fileID: 11400000, guid: 5293d08689b4bbe4a9438cafd0cae0ea, type: 2}
   tellCount: {x: 2, y: 3}
+  tellCountLastDay: {x: 1, y: 2}
+  allTellsBlinkFromProgress: 0.66
   falseTellPool: []
   forcedBroughtCondition: {fileID: 0}
   displayName: Zombie

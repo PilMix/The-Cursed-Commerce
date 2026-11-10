@@ -186,7 +186,7 @@ namespace CursedCommerce.Trading
                 price = Mathf.RoundToInt(negotiation.AskPrice * rules.defaultBuybackOfferPercent / 100f);
             }
 
-            presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells);
+            presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells, customer.TellsAlwaysBlink);
             SetPrice(price);
             RefreshPanel();
         }

@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      tell_green_skin_0: 6847634232320704115
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

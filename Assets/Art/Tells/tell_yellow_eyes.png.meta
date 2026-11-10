@@ -159,7 +159,9 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      tell_yellow_eyes_0: -3498718271734848189
+      tell_yellow_eyes_1: 4258533415614325648
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

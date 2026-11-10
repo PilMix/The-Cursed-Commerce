@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      tell_sweat_0: -6689870151033796808
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

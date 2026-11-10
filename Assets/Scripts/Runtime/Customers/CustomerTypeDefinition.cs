@@ -92,8 +92,24 @@ namespace CursedCommerce.Customers
         [Tooltip("Indices qu'il montre TOUJOURS (ex. mimic : sueur, tic, yeux jaunes…). On en tire un nombre au hasard.")]
         public List<TellDefinition> tellPool = new List<TellDefinition>();
 
-        [Tooltip("Nombre d'indices tirés dans la liste ci-dessus (min / max).")]
+        [Tooltip("Nombre d'indices tirés dans la liste ci-dessus (min / max), au jour 1.")]
         public Vector2Int tellCount = new Vector2Int(0, 0);
+
+        [Tooltip("Nombre d'indices (min / max) au dernier jour : moins d'indices = plus dur à repérer. " +
+                 "Progression linéaire entre le jour 1 et le dernier jour.")]
+        public Vector2Int tellCountLastDay = new Vector2Int(0, 0);
+
+        [Tooltip("À partir de cet avancement du mois (0 = jour 1, 1 = dernier jour), TOUS ses indices ne s'affichent " +
+                 "plus que par intermittence. 1 = jamais.")]
+        [Range(0f, 1f)] public float allTellsBlinkFromProgress = 1f;
+
+        /// <summary>Nombre d'indices à tirer selon l'avancement du mois (0..1).</summary>
+        public int RollTellCount(float progress, float random01)
+        {
+            float min = Mathf.Lerp(tellCount.x, tellCountLastDay.x, progress);
+            float max = Mathf.Lerp(tellCount.y, tellCountLastDay.y, progress);
+            return Mathf.RoundToInt(Mathf.Lerp(min, max, random01));
+        }
 
         [Tooltip("Faux indices possibles (client normal en difficulté élevée) : un seul, selon le profil de difficulté.")]
         public List<TellDefinition> falseTellPool = new List<TellDefinition>();

@@ -11,33 +11,47 @@ namespace CursedCommerce.Views
         private TellDefinition tell;
         private float timer;
         private bool visible;
+        private bool blinks;
+
+        // Rythme imposé aux indices qui ne clignotent pas d'habitude, quand le client « cache mieux son jeu ».
+        private const float ForcedVisibleSeconds = 0.4f;
+        private static readonly Vector2 ForcedHiddenSeconds = new Vector2(1.5f, 3f);
 
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        /// <summary>Affiche cet indice (null = rien).</summary>
-        public void Show(TellDefinition newTell)
+        /// <summary>Affiche cet indice (null = rien). <paramref name="forceBlink"/> : intermittent même s'il ne l'est pas d'habitude.</summary>
+        public void Show(TellDefinition newTell, bool forceBlink = false)
         {
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             tell = newTell;
             gameObject.SetActive(tell != null);
             if (tell == null) return;
             spriteRenderer.sprite = tell.overlay;
-            visible = !tell.blinks;
+            blinks = tell.blinks || forceBlink;
+            visible = !blinks;
             spriteRenderer.enabled = visible;
-            timer = tell.blinks ? Random.Range(tell.hiddenSeconds.x, tell.hiddenSeconds.y) * 0.5f : 0f;
+            timer = blinks ? HiddenDuration() * 0.5f : 0f;
+        }
+
+        private float VisibleDuration() => tell.blinks ? tell.visibleSeconds : ForcedVisibleSeconds;
+
+        private float HiddenDuration()
+        {
+            Vector2 range = tell.blinks ? tell.hiddenSeconds : ForcedHiddenSeconds;
+            return Random.Range(range.x, range.y);
         }
 
         private void Update()
         {
-            if (tell == null || !tell.blinks) return;
+            if (tell == null || !blinks) return;
             timer -= Time.deltaTime;
             if (timer > 0f) return;
             visible = !visible;
             spriteRenderer.enabled = visible;
-            timer = visible ? tell.visibleSeconds : Random.Range(tell.hiddenSeconds.x, tell.hiddenSeconds.y);
+            timer = visible ? VisibleDuration() : HiddenDuration();
         }
     }
 }

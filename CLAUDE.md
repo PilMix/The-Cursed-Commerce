@@ -331,6 +331,13 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
 - `Interface/StockPanel` : touche **I** (action `Gameplay/Inventory`) pour voir le stock en journée : quantité,
   prix payé moyen, nombre de demandes du jour. Le jeu continue pendant qu'il est ouvert.
 
+## Indices et bustes (feuille de route, points 5 et 6 — faits le 2026-11-10)
+- `CustomerTypeDefinition.tellCount` (jour 1) → `tellCountLastDay` (dernier jour), progression linéaire ;
+  `allTellsBlinkFromProgress` : passé cet avancement du mois, tous ses indices clignotent (`TellBlinker`).
+  Mimic : 2–3 indices → 1 ; zombie : 2–3 → 1–2 ; clignotement forcé à partir de 66 % du mois.
+- **Bustes et calques d'indices en 256×256, affichés ×1** (`CustomerBust` à l'échelle 1, collider 14×15 unités).
+  Placeholders dessinés en 128 puis agrandis ×2 (`Spec.Scale`) : l'auteur dessine directement en 256×256.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.
