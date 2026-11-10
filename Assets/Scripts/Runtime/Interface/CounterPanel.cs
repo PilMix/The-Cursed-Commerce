@@ -43,6 +43,10 @@ namespace CursedCommerce.Interface
         [SerializeField] private TMP_Text dismissLabel;
         [SerializeField] private TMP_Text feedbackText;
 
+        [Header("Retour")]
+        [SerializeField] private Button backButton;
+        [SerializeField] private TMP_Text backLabel;
+
         [Header("EXAMINER")]
         [Tooltip("Rangée qui accueille un bouton par outil.")]
         [SerializeField] private Transform toolRow;
@@ -59,6 +63,7 @@ namespace CursedCommerce.Interface
         public Action DismissRequested;
         public Action<bool> ExamineModeRequested;
         public Action<ExaminationToolDefinition> ToolSelected;
+        public Action BackRequested;
 
         private int smallStep = 1;
         private int largeStep = 10;
@@ -75,11 +80,13 @@ namespace CursedCommerce.Interface
             dismissButton.onClick.AddListener(() => DismissRequested?.Invoke());
             talkModeButton.onClick.AddListener(() => ExamineModeRequested?.Invoke(false));
             examineModeButton.onClick.AddListener(() => ExamineModeRequested?.Invoke(true));
+            backButton.onClick.AddListener(() => BackRequested?.Invoke());
             toolButtonTemplate.gameObject.SetActive(false);
         }
 
-        public void Configure(string talkLabel, string examineLabel, int priceStepSmall, int priceStepLarge)
+        public void Configure(string talkLabel, string examineLabel, string backText, int priceStepSmall, int priceStepLarge)
         {
+            backLabel.text = backText;
             talkModeLabel.text = talkLabel;
             examineModeLabel.text = examineLabel;
             smallStep = priceStepSmall;

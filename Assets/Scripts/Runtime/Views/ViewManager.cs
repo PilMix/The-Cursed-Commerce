@@ -54,6 +54,12 @@ namespace CursedCommerce.Views
 
         public Camera TargetCamera => targetCamera;
 
+        /// <summary>
+        /// La vue vendeur est-elle accessible avec la touche de bascule ? (Branché par CounterService :
+        /// seulement quand un client attend au comptoir.) Revenir à la boutique est toujours possible.
+        /// </summary>
+        public Func<bool> CounterViewAvailable { get; set; } = () => true;
+
         private void Start()
         {
             SwitchTo(startView, true);
@@ -63,7 +69,7 @@ namespace CursedCommerce.Views
         {
             if (allowManualSwitch && input != null && input.SwitchViewPressedThisFrame)
             {
-                Toggle();
+                if (CurrentView == ViewId.Counter || CounterViewAvailable()) Toggle();
             }
         }
 

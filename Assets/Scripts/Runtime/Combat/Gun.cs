@@ -10,7 +10,7 @@ using UnityEngine.EventSystems;
 namespace CursedCommerce.Combat
 {
     /// <summary>
-    /// Arme du vendeur : viseur qui suit la souris, tir au clic gauche, rechargement avec R.
+    /// Arme du vendeur : tir au clic gauche avec le curseur normal (pas de viseur), rechargement avec R.
     /// Vue boutique : touche le client sous le viseur. Vue vendeur : tir à bout portant sur le client au comptoir
     /// (en cliquant sur son buste). Un clic sur un bouton d'interface ne tire jamais.
     /// </summary>
@@ -23,16 +23,8 @@ namespace CursedCommerce.Combat
         [SerializeField] private CustomerManager customers;
         [SerializeField] private CounterService counter;
 
-        [Tooltip("Viseur (image d'interface, au-dessus de tout) qui suit la souris. " +
-                 "Remplaçable par ton dessin (Assets/Art/UI/crosshair.png).")]
-        [SerializeField] private RectTransform crosshair;
-
         [Tooltip("Collision du buste en vue vendeur : cliquer dessus = tirer sur le client au comptoir.")]
         [SerializeField] private Collider2D counterBustCollider;
-
-        [Header("Réglages")]
-        [Tooltip("Masquer le curseur système pendant la partie (le viseur le remplace).")]
-        [SerializeField] private bool hideSystemCursor = true;
 
         private float reloadTimer;
         private Camera cam;
@@ -46,17 +38,10 @@ namespace CursedCommerce.Combat
             cam = viewManager.TargetCamera;
         }
 
-        private void OnDisable()
-        {
-            Cursor.visible = true;
-        }
-
         private void Update()
         {
-            Vector3 aim = AimWorldPosition();
-            if (crosshair != null) crosshair.position = input.PointerScreenPosition;
-            Cursor.visible = !hideSystemCursor;
             if (game.State == null) return;
+            Vector3 aim = AimWorldPosition();
 
             UpdateReload();
             if (!game.IsShopActive) return;

@@ -60,7 +60,7 @@ namespace CursedCommerce.EditorTools
 
             // Mobilier de la boutique (pivot en bas).
             new Spec("Props/shelf_island.png", 96, 48, PaintShelfIsland),
-            new Spec("Props/counter.png", 32, 144, PaintCounter),
+            new Spec("Props/counter.png", 32, 224, PaintCounter),
             new Spec("Props/door.png", 16, 48, c => PaintBox(c, new Color32(110, 70, 40, 255))),
             new Spec("Props/backroom_door.png", 32, 48, c => PaintBox(c, new Color32(80, 50, 35, 255))),
 
@@ -68,9 +68,6 @@ namespace CursedCommerce.EditorTools
             new Spec("Clues/clue_damage.png", 32, 32, PaintClueDamage),
             new Spec("Clues/clue_fake_logo.png", 32, 32, PaintClueFakeLogo),
             new Spec("Clues/clue_uv_mark.png", 32, 32, PaintClueUvMark),
-
-            // Interface : viseur 16×16.
-            new Spec("UI/crosshair.png", 16, 16, PaintCrosshair),
 
             // Vue vendeur 640×360.
             new Spec("Views/counter_view_background.png", 640, 360, PaintCounterBackground),
@@ -102,6 +99,25 @@ namespace CursedCommerce.EditorTools
             Debug.Log(created.Count == 0
                 ? "Sprites temporaires : rien à générer, tous les fichiers existent déjà."
                 : $"Sprites temporaires générés ({created.Count}) :\n" + string.Join("\n", created));
+        }
+
+        /// <summary>
+        /// (Claude) Redessine un sprite TEMPORAIRE existant (ex. après un changement de taille), en gardant son GUID.
+        /// À n'utiliser que sur un fichier encore temporaire, jamais sur un dessin de l'auteur.
+        /// </summary>
+        public static void RegeneratePlaceholder(string relativePath)
+        {
+            foreach (Spec spec in Specs)
+            {
+                if (spec.Path != relativePath) continue;
+                string assetPath = SpriteImportPostprocessor.ArtRoot + spec.Path;
+                var canvas = new Canvas(spec.Width, spec.Height);
+                spec.Paint(canvas);
+                File.WriteAllBytes(Path.GetFullPath(assetPath), canvas.EncodeToPng());
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+                return;
+            }
+            Debug.LogError($"Sprite temporaire inconnu : {relativePath}");
         }
 
         /// <summary>
@@ -149,16 +165,6 @@ namespace CursedCommerce.EditorTools
             int y = (32 - h) / 2;
             c.BoxWithOutline(x, y, w, h, main, Outline);
             c.Fill(x + 3, y + 3, Mathf.Max(2, w / 3), Mathf.Max(2, h / 3), dark); // détail
-        }
-
-        private static void PaintCrosshair(Canvas c)
-        {
-            var red = new Color32(240, 40, 40, 255);
-            c.Fill(7, 0, 2, 5, red);
-            c.Fill(7, 11, 2, 5, red);
-            c.Fill(0, 7, 5, 2, red);
-            c.Fill(11, 7, 5, 2, red);
-            c.Fill(7, 7, 2, 2, red);
         }
 
         private static void PaintClueDamage(Canvas c)
@@ -254,8 +260,8 @@ namespace CursedCommerce.EditorTools
 
         private static void PaintCounter(Canvas c)
         {
-            c.BoxWithOutline(0, 0, 32, 144, new Color32(120, 85, 55, 255), Outline);
-            c.BoxWithOutline(4, 16, 24, 124, new Color32(160, 120, 80, 255), Outline); // plateau
+            c.BoxWithOutline(0, 0, c.Width, c.Height, new Color32(120, 85, 55, 255), Outline);
+            c.BoxWithOutline(4, 16, c.Width - 8, c.Height - 20, new Color32(160, 120, 80, 255), Outline); // plateau
         }
 
         private static void PaintCounterBackground(Canvas c)

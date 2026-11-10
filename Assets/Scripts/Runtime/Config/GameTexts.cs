@@ -65,7 +65,10 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = prix.")] public string wholesalerBuyFormat = "Acheter {0} €";
 
         [Header("Comptoir")]
-        public string counterAlert = "Un client attend au comptoir  [Tab]";
+        [Tooltip("Bouton affiché en vue boutique quand un client attend au comptoir : passe en vue vendeur.")]
+        public string talkToCustomer = "PARLER";
+        [Tooltip("Bouton de la vue vendeur pour revenir à la boutique.")]
+        public string backToShop = "Retour boutique  [Tab]";
         public string nobodyAtCounter = "Personne au comptoir.";
         public string talkMode = "PARLER";
         public string examineMode = "EXAMINER";

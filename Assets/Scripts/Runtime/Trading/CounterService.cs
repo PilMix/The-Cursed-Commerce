@@ -24,8 +24,19 @@ namespace CursedCommerce.Trading
         [SerializeField] private CounterPanel panel;
         [SerializeField] private CounterViewPresenter presenter;
 
-        [Tooltip("Alerte affichée en vue boutique quand un client attend au comptoir.")]
-        [SerializeField] private TMP_Text counterAlert;
+        [Tooltip("Bouton « PARLER » affiché en vue boutique quand un client attend au comptoir : passe en vue vendeur.")]
+        [SerializeField] private UnityEngine.UI.Button talkButton;
+
+        [SerializeField] private TMP_Text talkButtonLabel;
+
+        [Tooltip("Hauteur du bouton « PARLER » au-dessus des pieds du client, en tuiles (un personnage en mesure 4).")]
+        [SerializeField] private float talkButtonHeightAboveFeet = 5f;
+
+        [Tooltip("Délai avant le retour automatique à la boutique quand le client s'en va (secondes réelles), " +
+                 "le temps de lire sa dernière réplique.")]
+        [Min(0f)] [SerializeField] private float returnToShopDelay = 1.5f;
+
+        private float returnTimer = -1f;
 
         [Tooltip("Alerte affichée en vue vendeur quand un zombie est dans la boutique.")]
         [SerializeField] private TMP_Text zombieAlert;
@@ -48,7 +59,7 @@ namespace CursedCommerce.Trading
         private void Start()
         {
             NegotiationConfig rules = Config.negotiation;
-            panel.Configure(Texts.talkMode, Texts.examineMode, rules.priceStepSmall, rules.priceStepLarge);
+            panel.Configure(Texts.talkMode, Texts.examineMode, Texts.backToShop, rules.priceStepSmall, rules.priceStepLarge);
             var tools = new List<ExaminationToolDefinition>(Config.examinationTools);
             tools.Sort((a, b) => a.order.CompareTo(b.order));
             panel.BuildTools(tools);
@@ -59,6 +70,15 @@ namespace CursedCommerce.Trading
             panel.DismissRequested = Dismiss;
             panel.ExamineModeRequested = SetExamineMode;
             panel.ToolSelected = SelectTool;
+            panel.BackRequested = () => viewManager.SwitchTo(ViewId.Shop);
+
+            // On n'entre en vue vendeur qu'en « parlant » à un client présent au comptoir.
+            viewManager.CounterViewAvailable = () => current != null;
+            if (talkButton != null)
+            {
+                talkButtonLabel.text = Texts.talkToCustomer;
+                talkButton.onClick.AddListener(() => { if (current != null) viewManager.SwitchTo(ViewId.Counter); });
+            }
 
             viewManager.ViewChanged += OnViewChanged;
             customers.CustomerRemoved += OnCustomerRemoved;
@@ -81,6 +101,7 @@ namespace CursedCommerce.Trading
             negotiation = null;
             examining = false;
             ShowNobody(Texts.nobodyAtCounter);
+            returnTimer = returnToShopDelay;
         }
 
         private void Update()
@@ -89,9 +110,23 @@ namespace CursedCommerce.Trading
             Customer atCounter = game.IsRunEnded ? null : customers.CustomerAtCounter;
             if (atCounter != null && atCounter != current) BeginService(atCounter);
 
-            if (counterAlert != null)
+            if (talkButton != null)
             {
-                counterAlert.gameObject.SetActive(current != null && viewManager.CurrentView == ViewId.Shop);
+                bool showTalk = current != null && viewManager.CurrentView == ViewId.Shop && game.IsShopActive;
+                talkButton.gameObject.SetActive(showTalk);
+                if (showTalk)
+                {
+                    // Le bouton flotte au-dessus de la tête du client au comptoir.
+                    Vector3 above = current.transform.position + Vector3.up * talkButtonHeightAboveFeet;
+                    talkButton.transform.position = viewManager.TargetCamera.WorldToScreenPoint(above);
+                }
+            }
+
+            // Retour automatique à la boutique quand le client est parti.
+            if (returnTimer >= 0f)
+            {
+                returnTimer -= Time.deltaTime;
+                if (returnTimer < 0f) viewManager.SwitchTo(ViewId.Shop);
             }
             if (zombieAlert != null)
             {
@@ -150,6 +185,7 @@ namespace CursedCommerce.Trading
         private void EndService()
         {
             customers.SendAway(current);
+            returnTimer = returnToShopDelay;
             current = null;
             negotiation = null;
             examining = false;

@@ -207,7 +207,7 @@ mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dan
 - Piège MCP : ne jamais modifier un script pendant le Play (recompilation → état perdu, erreurs en cascade).
 
 ## Tir, zombies et mimics (étape 3, 2026-11-10)
-- **Tir** (`Combat/Gun`) : viseur UI (`TopUI/Crosshair`, sprite `Art/UI/crosshair.png`, curseur système masqué),
+- **Tir** (`Combat/Gun`) : curseur normal (le viseur a été retiré à la demande de l'auteur),
   clic gauche = tir (jamais sur un bouton d'interface), R = recharger (`Weapon.reloadSeconds`).
   Vue boutique : client le plus « devant » sous le viseur (collider du prefab). Vue vendeur : clic sur le buste
   (collider de `CounterView/CustomerBust`) = tir à bout portant. Pas de tir pendant la pause, la nuit, la fin.
@@ -229,9 +229,20 @@ mécanismes génériques ; le contenu (objets, valeurs, textes, sprites) vit dan
   « zombie entré » en vue vendeur. Un zombie présent empêche la fin de la fermeture (il faut l'abattre).
 - Les erreurs « PlayerLoop called recursively » viennent des captures d'écran MCP en Play, pas du jeu.
 
+## Retours de l'auteur (2026-11-10, après l'étape 3)
+- **Comptoir pleine hauteur** : de la cloison de l'arrière-boutique (y = 2) jusqu'en bas de l'écran, reculé
+  d'une tuile (x = −11, sprite 32×224). Vendeur à x = −14,5 ; place de file 0 et point d'attaque des zombies à x = −8,5.
+- **Pas de viseur** : curseur système normal, on tire en cliquant sur un client.
+- **Entrée en vue vendeur uniquement via « PARLER »** : bouton flottant au-dessus de la tête du client au comptoir
+  (vue boutique). Tab ne mène à la vue vendeur que si un client attend. Retour à la boutique : bouton
+  « Retour boutique » / Tab, et **automatique** 1,5 s après le départ du client (`CounterService.returnToShopDelay`).
+- **Vue vendeur** : le client est affiché en grand (buste ×2 = 256×256 à l'écran), au centre droit ; c'est là que
+  les anomalies se voient. Commandes dans une colonne à gauche, réplique du client en bas, sur le comptoir.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.
 - Les clients vendeurs normaux n'apportent jamais d'objet maudit (0 %) : ce seront les mimics (étape 3).
-- Taille des bustes : 128×128 affichés 1:1 occupent ~1/3 de la hauteur en vue vendeur ; à revoir avec l'auteur.
+- Bustes dessinés en 128×128, affichés ×2 (pixels plus gros que le reste du jeu) : à confirmer, sinon les dessiner
+  en 256×256 et repasser l'échelle de `CustomerBust` à 1.
 - Plan du prototype validé le 2026-11-10 ; étape 0 terminée.
