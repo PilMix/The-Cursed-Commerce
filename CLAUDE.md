@@ -294,10 +294,20 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
   Facile (30 %, humeur 75–95, sensibilité 0,5, paie +10 %), Normal (40 %), Coriace (20 %, sensibilité 1,5, −10 %,
   vend difficilement), Pressé (10 %, perd 1,5 d'humeur par seconde au comptoir).
 
+## Feuille de route décidée le 2026-11-10 (dans l'ordre)
+1. **Page d'accueil** : Continuer / Nouvelle partie (choix Normal ou Difficile, gardé dans la sauvegarde) /
+   Paramètres (volumes musique et effets, plein écran, vitesse du texte… sauvegardés sur le PC) / Quitter.
+2. **Audio** : sons temporaires (cloche de porte, tir, morsure, pièces, « blabla » du dialogue) remplaçables, et
+   **emplacements de musique prêts mais vides** (menu, journée, nuit, combat) : l'auteur composera ses musiques.
+3. **Bilan de fin de journée** : ventes, achats, amendes, primes, entités abattues, gain net.
+4. **Stock visible en journée** (touche dédiée) : quantités, prix payé, demande observée.
+5. **Indices de plus en plus subtils au fil du mois** (moins d'indices, plus de clignotement en fin de mois).
+6. **Bustes dessinés en 256×256, affichés ×1** (placeholders et calques d'indices à passer en 256×256).
+7. **Tutoriel du jour 1** : clients scriptés (normal, faux objet, mimic) avec bulles d'aide.
+
 ## Décisions en attente
 - Structure d'`ItemDefinition` : implémentée selon la proposition du 2026-11-10 (l'auteur a lancé l'étape 2
   sans objection) ; effet de malédiction porté par l'état « Maudit ». À confirmer à l'usage.
 - Les clients vendeurs normaux n'apportent jamais d'objet maudit (0 %) : ce seront les mimics (étape 3).
-- Bustes dessinés en 128×128, affichés ×2 (pixels plus gros que le reste du jeu) : à confirmer, sinon les dessiner
-  en 256×256 et repasser l'échelle de `CustomerBust` à 1.
+- (Tranché) Bustes en 256×256 affichés ×1 : voir la feuille de route, point 6.
 - Plan du prototype validé le 2026-11-10 ; étape 0 terminée.
