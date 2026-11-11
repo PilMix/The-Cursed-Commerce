@@ -458,6 +458,20 @@ Build — **bloc E FAIT le 2026-11-11**
 - Refaire un build : menu `File > Build Profiles` (Windows) ou via MCP `manage_build` (action build, target windows64).
 - Les sauvegardes du build sont dans `%USERPROFILE%\AppData\LocalLow\PilMix\The Cursed Commerce\`.
 
+Animations des personnages (2026-11-11)
+- `Visuals/CharacterAnimationSet` (asset, `Create > Cursed Commerce > Animations de personnage`) : images d'attente,
+  de marche et de mort + vitesses (images/s) + `corpseSeconds` (temps au sol). `Visuals/CharacterAnimator` (composant
+  sur le prefab `Customer` et sur `ShopView/.../Seller`) change le sprite : marche pendant les déplacements, attente
+  sinon (aussi pendant les arrêts brusques), suspendu quand le client fixe le vendeur (`stareSprite`), désactivé si
+  un boss a un `shopSprite`. Client abattu (`CustomerManager.Shoot`) : retiré de la file puis `Customer.Die` joue la
+  mort, et l'objet est détruit à la fin.
+- Assets `Data/Animations/` : `Anim_Customer` (clients normaux et mimics), `Anim_DisguisedZombie` (zombie : marche
+  comme un client, mais meurt en zombie vert), `Anim_Zombie` (non utilisé), `Anim_Seller` (attente seulement).
+  Champ `animations` de chaque type de client.
+- Images temporaires `Art/Characters/Anim/<perso>_idle_0..1`, `_walk_0..3`, `_death_0..3`
+  (`DetailedPlaceholderArt.RedrawCharacterAnimations()`). Mort = effondrement sur place (la toile fait 32 px de large).
+  Pour mettre les siennes : écraser les PNG (même nom), ou changer le nombre d'images dans l'asset d'animation.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

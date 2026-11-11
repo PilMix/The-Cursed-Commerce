@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4a82b390ac0bc94396454ae5f39a028, type: 3}
+  m_Name: Anim_Zombie
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Visuals.CharacterAnimationSet
+  idleFrames:
+  - {fileID: 21300000, guid: 962ab92fe5490874db9ef356a6fd530a, type: 3}
+  - {fileID: 21300000, guid: 43d4c81731330124885a8d8a8e2e0677, type: 3}
+  idleFps: 2
+  walkFrames:
+  - {fileID: 21300000, guid: 411356ec40876dc4b93a5f45e685df19, type: 3}
+  - {fileID: 21300000, guid: 72d0cf55e2976c646b87cec2e321b156, type: 3}
+  - {fileID: 21300000, guid: b9376fa9ec590f2419326dc1c4df7531, type: 3}
+  - {fileID: 21300000, guid: 8797a32f224732b48a327ea12836facd, type: 3}
+  walkFps: 8
+  deathFrames:
+  - {fileID: 21300000, guid: 973af792647a48e4a8d2645f3ee4498f, type: 3}
+  - {fileID: 21300000, guid: ee794130d3d94b74f995a71b0bf82311, type: 3}
+  - {fileID: 21300000, guid: 873525b42f42a3349b4c13d8710c66f3, type: 3}
+  - {fileID: 21300000, guid: fec93c01284bd6e419c39a7caf05d951, type: 3}
+  deathFps: 6
+  corpseSeconds: 1.5

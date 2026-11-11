@@ -125,6 +125,9 @@ namespace CursedCommerce.Customers
         [Tooltip("Sprite 32×64 en vue boutique (pivot aux pieds).")]
         public Sprite shopSprite;
 
+        [Tooltip("Animations en vue boutique (attente, marche, mort). Vide = sprite fixe.")]
+        public Visuals.CharacterAnimationSet animations;
+
         [Tooltip("Bustes possibles en vue vendeur (128×128). Un buste est tiré au hasard pour chaque client.")]
         public List<Sprite> portraits = new List<Sprite>();
 

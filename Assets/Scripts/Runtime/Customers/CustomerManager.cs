@@ -485,7 +485,7 @@ namespace CursedCommerce.Customers
                 game.ShowMessage(Config.texts.waveMessage);
             }
 
-            Remove(customer);
+            RemoveWithDeath(customer);
             return true;
         }
 
@@ -500,6 +500,15 @@ namespace CursedCommerce.Customers
                 queue[i].WalkTo(layout.queueSlots[i], layout);
                 if (queue[i].State == CustomerState.AtCounter) queue[i].State = CustomerState.Queueing;
             }
+        }
+
+        /// <summary>Retire le client de la boutique et le laisse jouer son animation de mort avant de disparaître.</summary>
+        private void RemoveWithDeath(Customer customer)
+        {
+            LeaveQueue(customer);
+            customers.Remove(customer);
+            CustomerRemoved?.Invoke(customer);
+            customer.Die(() => { if (customer != null) Destroy(customer.gameObject); });
         }
 
         private void Remove(Customer customer)

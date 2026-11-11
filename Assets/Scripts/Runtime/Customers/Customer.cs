@@ -72,6 +72,20 @@ namespace CursedCommerce.Customers
         public float StareTimer { get; set; }
 
         private Sprite normalSprite;
+        private Visuals.CharacterAnimator animator;
+        private bool dying;
+
+        /// <summary>Le client est en train de mourir (animation) : il ne bouge plus.</summary>
+        public bool IsDying => dying;
+
+        /// <summary>Joue l'animation de mort puis appelle <paramref name="finished"/> (destruction).</summary>
+        public void Die(System.Action finished)
+        {
+            dying = true;
+            path.Clear();
+            if (animator != null) animator.PlayDeath(finished);
+            else finished?.Invoke();
+        }
 
         /// <summary>Remplace l'ombre normale par une ombre bizarre (indice discret).</summary>
         public void SetOddShadow(Sprite oddShadow)
@@ -85,6 +99,7 @@ namespace CursedCommerce.Customers
             if (spriteRenderer == null) return;
             if (normalSprite == null) normalSprite = spriteRenderer.sprite;
             spriteRenderer.sprite = staring && Type.stareSprite != null ? Type.stareSprite : normalSprite;
+            if (animator != null) animator.Frozen = staring && Type.stareSprite != null;
         }
 
         /// <summary>Boss déguisé (ou null pour un client ordinaire).</summary>
@@ -99,6 +114,7 @@ namespace CursedCommerce.Customers
             if (spriteRenderer == null || sprite == null) return;
             spriteRenderer.sprite = sprite;
             normalSprite = sprite;
+            if (animator != null) animator.Animations = null; // sprite fixe imposé (boss)
         }
 
         /// <summary>N'attaque jamais pendant la discussion (visiteur du tutoriel).</summary>
@@ -144,6 +160,7 @@ namespace CursedCommerce.Customers
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
+            animator = GetComponent<Visuals.CharacterAnimator>();
         }
 
         /// <summary>Initialise le client à son arrivée sur un point (la porte).</summary>
@@ -165,6 +182,8 @@ namespace CursedCommerce.Customers
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (type.shopSprite != null) spriteRenderer.sprite = type.shopSprite;
             normalSprite = spriteRenderer.sprite;
+            if (animator == null) animator = GetComponent<Visuals.CharacterAnimator>();
+            if (animator != null) animator.Animations = type.animations;
             State = CustomerState.Entering;
         }
 
@@ -184,7 +203,8 @@ namespace CursedCommerce.Customers
                 spriteRenderer.color = hitFlashTimer > 0f ? HitColor : Color.white;
             }
 
-            if (path.Count == 0 || Type == null) return;
+            if (animator != null) animator.Moving = path.Count > 0 && oddPauseTimer <= 0f && !dying;
+            if (path.Count == 0 || Type == null || dying) return;
 
             // Léger indice en boutique : certaines entités s'arrêtent brusquement en marchant.
             if (Type.oddPauseIntervalSeconds.y > 0f)

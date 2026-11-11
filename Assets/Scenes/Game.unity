@@ -11880,6 +11880,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1080103950}
   - component: {fileID: 1080103951}
+  - component: {fileID: 1080103952}
   m_Layer: 0
   m_Name: Seller
   m_TagString: Untagged
@@ -11960,6 +11961,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1080103952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1080103949}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e831a56237f424a9c922abf2fd9c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Visuals.CharacterAnimator
+  animations: {fileID: 11400000, guid: 5cfd498105e66a842a0f7bffb7005308, type: 2}
 --- !u!1 &1081256299
 GameObject:
   m_ObjectHideFlags: 0

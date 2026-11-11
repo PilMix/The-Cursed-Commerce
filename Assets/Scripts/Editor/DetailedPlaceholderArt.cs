@@ -1135,12 +1135,13 @@ namespace CursedCommerce.EditorTools
         // ================================================================ Personnages (32×64)
 
         /// <summary>Personnage en pied : jambes, buste, bras, tête, cheveux. lookOffset décale les yeux (regard).</summary>
-        private static void Person(Pix c, Color32 shirt, Color32 pants, Color32 skin, Color32 hair, int lookOffset, bool apron, bool zombie)
+        private static void Person(Pix c, Color32 shirt, Color32 pants, Color32 skin, Color32 hair, int lookOffset, bool apron, bool zombie,
+            int leftLift = 0, int rightLift = 0, int armSwing = 0)
         {
             Color32 shoes = Rgb(40, 32, 30);
-            c.Rect(11, 0, 5, 3, shoes); c.Rect(17, 0, 5, 3, shoes);
-            c.Rect(11, 3, 5, 16, pants); c.Rect(17, 3, 5, 16, pants);
-            c.Rect(19, 3, 3, 16, Shade(pants, 0.8f));
+            c.Rect(11, leftLift, 5, 3, shoes); c.Rect(17, rightLift, 5, 3, shoes);
+            c.Rect(11, 3 + leftLift, 5, 16 - leftLift, pants); c.Rect(17, 3 + rightLift, 5, 16 - rightLift, pants);
+            c.Rect(19, 3 + rightLift, 3, 16 - rightLift, Shade(pants, 0.8f));
             c.Rect(9, 18, 15, 22, shirt);
             c.Rect(20, 18, 4, 22, Shade(shirt, 0.82f));
             if (zombie)
@@ -1153,8 +1154,8 @@ namespace CursedCommerce.EditorTools
             }
             else
             {
-                c.Rect(6, 21, 3, 18, shirt); c.Rect(24, 21, 3, 18, Shade(shirt, 0.8f));
-                c.Rect(6, 18, 3, 3, skin); c.Rect(24, 18, 3, 3, Shade(skin, 0.85f));
+                c.Rect(6, 21 + armSwing, 3, 18, shirt); c.Rect(24, 21 - armSwing, 3, 18, Shade(shirt, 0.8f));
+                c.Rect(6, 18 + armSwing, 3, 3, skin); c.Rect(24, 18 - armSwing, 3, 3, Shade(skin, 0.85f));
             }
             if (apron)
             {
@@ -1172,6 +1173,78 @@ namespace CursedCommerce.EditorTools
             c.Rect(18 + lookOffset, 49, 2, 2, eyes);
             c.Rect(14 + lookOffset / 2, 45, 4, 1, zombie ? Rgb(90, 30, 30) : Shade(skin, 0.6f));
             c.Outline(Ink);
+        }
+
+        // ================================================================ Animations (32×64)
+
+        private delegate void PersonPainter(Pix c, int leftLift, int rightLift, int armSwing);
+
+        /// <summary>
+        /// Images d'animation des personnages dans Art/Characters/Anim/ : attente (2), marche (4), mort (4).
+        /// Renvoie rien : les jeux d'animations (assets) sont remplis par Claude via MCP.
+        /// </summary>
+        public static void RedrawCharacterAnimations()
+        {
+            Directory.CreateDirectory(Path.GetFullPath(Root + "Characters/Anim"));
+            PersonPainter customer = (c, l, r, a) => Person(c, Rgb(150, 110, 80), Rgb(60, 70, 100), Skin, Rgb(60, 40, 25), 0, false, false, l, r, a);
+            PersonPainter seller = (c, l, r, a) => Person(c, Rgb(70, 90, 160), Rgb(60, 50, 45), Skin, Rgb(80, 50, 30), 0, true, false, l, r, a);
+            PersonPainter zombie = (c, l, r, a) => Person(c, Rgb(90, 80, 70), Rgb(50, 55, 50), Rgb(125, 165, 95), Rgb(40, 45, 35), 0, false, true, l, r, a);
+            Frames("customer", customer, true);
+            Frames("zombie", zombie, true);
+            Frames("seller", seller, false);
+        }
+
+        private static void Frames(string prefix, PersonPainter paint, bool withWalkAndDeath)
+        {
+            string dir = "Characters/Anim/" + prefix + "_";
+            Save(dir + "idle_0.png", 32, 64, 1, c => paint(c, 0, 0, 0));
+            Save(dir + "idle_1.png", 32, 64, 1, c => Bob(c, p => paint(p, 0, 0, 0), 1));
+            if (!withWalkAndDeath) return;
+            Save(dir + "walk_0.png", 32, 64, 1, c => paint(c, 2, 0, 1));
+            Save(dir + "walk_1.png", 32, 64, 1, c => Bob(c, p => paint(p, 0, 0, 0), 1));
+            Save(dir + "walk_2.png", 32, 64, 1, c => paint(c, 0, 2, -1));
+            Save(dir + "walk_3.png", 32, 64, 1, c => Bob(c, p => paint(p, 0, 0, 0), 1));
+            // Mort : le personnage s'effondre sur lui-même (la toile fait 32 px de large : pas de place pour l'allonger).
+            Save(dir + "death_0.png", 32, 64, 1, c => { Squash(c, p => paint(p, 0, 0, 0), 1f, 2); Blood(c, 3); });
+            Save(dir + "death_1.png", 32, 64, 1, c => { Squash(c, p => paint(p, 0, 0, 0), 0.72f, 3); Blood(c, 6); });
+            Save(dir + "death_2.png", 32, 64, 1, c => { Blood(c, 9); Squash(c, p => paint(p, 0, 0, 0), 0.45f, 5); });
+            Save(dir + "death_3.png", 32, 64, 1, c => { Blood(c, 12); Squash(c, p => paint(p, 0, 0, 0), 0.25f, 6); });
+        }
+
+        /// <summary>Respiration : le haut du corps (au-dessus des jambes) descend d'un ou deux pixels.</summary>
+        private static void Bob(Pix c, Action<Pix> paint, int down)
+        {
+            var src = new Pix(c.W, c.H);
+            paint(src);
+            for (int y = 0; y < c.H; y++)
+                for (int x = 0; x < c.W; x++)
+                {
+                    int from = y < 18 ? y : y + down;
+                    Color32 p = src.Get(x, from);
+                    if (p.a > 0) c.Set(x, y, p);
+                }
+        }
+
+        /// <summary>Effondrement : le personnage est écrasé vers le sol et penche sur le côté.</summary>
+        private static void Squash(Pix c, Action<Pix> paint, float heightFactor, int lean)
+        {
+            var src = new Pix(c.W, c.H);
+            paint(src);
+            for (int y = 0; y < c.H; y++)
+                for (int x = 0; x < c.W; x++)
+                {
+                    int sy = Mathf.FloorToInt(y / heightFactor);
+                    if (sy >= c.H) continue;
+                    int sx = x + Mathf.RoundToInt(lean * (float)y / (c.H * heightFactor));
+                    Color32 p = src.Get(sx, sy);
+                    if (p.a > 0) c.Set(x, y, p);
+                }
+        }
+
+        private static void Blood(Pix c, int size)
+        {
+            c.Ellipse(16, 1.5f, size, Mathf.Max(1.5f, size / 4f), Rgb(120, 15, 22));
+            c.Ellipse(15, 2, size * 0.6f, Mathf.Max(1f, size / 6f), Rgb(160, 25, 32));
         }
 
         // ================================================================ Bustes (128×128, agrandis ×2)

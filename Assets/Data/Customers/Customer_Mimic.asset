@@ -42,6 +42,7 @@ MonoBehaviour:
   forcedBroughtCondition: {fileID: 11400000, guid: f6d7feaaf9c35ad42a10bf5ad7b7dfe5, type: 2}
   displayName: Mimic
   shopSprite: {fileID: 21300000, guid: ca239d9fb92bbde4aa6c5113c5028e45, type: 3}
+  animations: {fileID: 11400000, guid: dfb97df887ef96849949f3378553269d, type: 2}
   portraits:
   - {fileID: 21300000, guid: 9bd7edbb89813ac49b156b1d4cbfd7ac, type: 3}
   - {fileID: 21300000, guid: 02e2b83358bfca54399224187c345ba1, type: 3}

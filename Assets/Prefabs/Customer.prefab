@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 7146693031219780585}
   - component: {fileID: 3106374053273566769}
   - component: {fileID: 5970599857395044174}
+  - component: {fileID: 76584098902250966}
   m_Layer: 0
   m_Name: Customer
   m_TagString: Untagged
@@ -242,3 +243,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.Customer
   shadow: {fileID: 1805364714153462676}
+--- !u!114 &76584098902250966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2481210901479654442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91e831a56237f424a9c922abf2fd9c79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Visuals.CharacterAnimator
+  animations: {fileID: 0}
