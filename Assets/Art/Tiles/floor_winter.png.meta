@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      floor_winter_0: -6718897896002494526
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

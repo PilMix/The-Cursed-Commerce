@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      backroom_door_0: -1517478255079987230
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

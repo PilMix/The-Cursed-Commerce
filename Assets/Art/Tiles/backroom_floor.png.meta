@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      backroom_floor_0: -5137691594926480968
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

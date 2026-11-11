@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      floor_summer_0: 940348475065112905
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

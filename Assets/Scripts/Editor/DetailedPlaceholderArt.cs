@@ -65,6 +65,246 @@ namespace CursedCommerce.EditorTools
             Save("Portraits/bust_customer_10.png", 256, 256, 2, c => Bust(c, Rgb(225, 190, 155), Rgb(60, 130, 140), Rgb(110, 60, 30), HairLong, true));
         }
 
+        /// <summary>Décor de la boutique : sols (et sols des saisons), mur, tapis, arrière-boutique, mobilier, vue vendeur.</summary>
+        public static void RedrawShopDecor()
+        {
+            Save("Tiles/floor.png", 16, 16, 1, c => Planks(c, Rgb(150, 110, 75), false));
+            Save("Tiles/floor_autumn.png", 16, 16, 1, c => Planks(c, Rgb(160, 100, 60), false));
+            Save("Tiles/floor_late_autumn.png", 16, 16, 1, c => Planks(c, Rgb(120, 90, 75), false));
+            Save("Tiles/floor_winter.png", 16, 16, 1, c => Flagstones(c, Rgb(140, 140, 152)));
+            Save("Tiles/floor_spring.png", 16, 16, 1, c => Planks(c, Rgb(140, 115, 80), true));
+            Save("Tiles/floor_summer.png", 16, 16, 1, c => Planks(c, Rgb(190, 150, 95), false));
+            Save("Tiles/wall.png", 16, 16, 1, Bricks);
+            Save("Tiles/backroom_floor.png", 16, 16, 1, Concrete);
+            Save("Tiles/carpet.png", 16, 16, 1, Carpet);
+            Save("Props/counter.png", 32, 224, 1, Counter);
+            Save("Props/shelf_island.png", 96, 48, 1, ShelfIsland);
+            Save("Props/door.png", 16, 48, 1, EntranceDoor);
+            Save("Props/backroom_door.png", 32, 48, 1, BackroomDoor);
+            Save("Views/counter_view_background.png", 640, 360, 2, CounterBackground);
+            Save("Views/counter_view_desk.png", 640, 96, 2, CounterDesk);
+        }
+
+        // ---------------------------------------------------------------- Tuiles 16×16 (raccord sans couture)
+
+        /// <summary>Parquet : 4 lames de 4 px, joints décalés, veinage. moss = touffes vertes (printemps).</summary>
+        private static void Planks(Pix c, Color32 wood, bool moss)
+        {
+            Color32 light = Shade(wood, 1.08f), dark = Shade(wood, 0.82f), seam = Shade(wood, 0.6f);
+            int[] joints = { 3, 11, 7, 14 };
+            for (int row = 0; row < 4; row++)
+            {
+                int y = row * 4;
+                c.Rect(0, y, 16, 4, row % 2 == 0 ? wood : light);
+                c.Rect(0, y, 16, 1, seam);                                  // joint entre lames
+                c.Rect(joints[row], y, 1, 4, seam);                         // bout de lame
+                c.Rect((joints[row] + 5) % 16, y + 2, 3, 1, dark);          // veine
+                c.Set((joints[row] + 11) % 16, y + 1, dark);                // nœud
+            }
+            if (!moss) return;
+            Color32 green = Rgb(90, 130, 60);
+            c.Set(5, 4, green); c.Set(6, 4, green); c.Set(5, 5, Shade(green, 1.2f));
+            c.Set(12, 12, green); c.Set(13, 12, green);
+        }
+
+        private static void Flagstones(Pix c, Color32 stone)
+        {
+            Color32 joint = Shade(stone, 0.65f), light = Shade(stone, 1.1f), dark = Shade(stone, 0.88f);
+            c.Rect(0, 0, 16, 16, stone);
+            c.Rect(0, 8, 8, 8, light); c.Rect(8, 0, 8, 8, dark);
+            c.Rect(0, 0, 16, 1, joint); c.Rect(0, 8, 16, 1, joint);
+            c.Rect(0, 0, 1, 16, joint); c.Rect(8, 0, 1, 16, joint);
+            c.Set(4, 3, Rgb(235, 240, 250)); c.Set(12, 12, Rgb(235, 240, 250)); c.Set(13, 12, Rgb(235, 240, 250)); // givre
+            c.Set(3, 12, dark); c.Set(11, 5, light);
+        }
+
+        private static void Bricks(Pix c)
+        {
+            Color32 brick = Rgb(72, 60, 84), light = Rgb(84, 70, 96), mortar = Rgb(48, 40, 56);
+            c.Rect(0, 0, 16, 16, mortar);
+            for (int row = 0; row < 4; row++)
+            {
+                int y = row * 4 + 1, offset = row % 2 == 0 ? 0 : 4;
+                for (int x = -8 + offset; x < 16; x += 8)
+                {
+                    c.Rect(x + 1, y, 7, 3, (row + x / 8) % 2 == 0 ? brick : light);
+                    c.Set(x + 2, y + 2, Shade(brick, 1.25f));
+                }
+            }
+        }
+
+        private static void Concrete(Pix c)
+        {
+            Color32 baseColor = Rgb(60, 52, 48);
+            c.Rect(0, 0, 16, 16, baseColor);
+            int[] specks = { 2, 3, 7, 1, 12, 5, 4, 10, 9, 13, 14, 8, 1, 14, 11, 11 };
+            for (int i = 0; i < specks.Length; i += 2) c.Set(specks[i], specks[i + 1], Shade(baseColor, i % 4 == 0 ? 1.25f : 0.8f));
+            c.Line(3, 6, 6, 8, Shade(baseColor, 0.7f)); c.Line(6, 8, 7, 11, Shade(baseColor, 0.7f));
+        }
+
+        private static void Carpet(Pix c)
+        {
+            Color32 red = Rgb(150, 30, 35), dark = Rgb(115, 20, 28), gold = Rgb(200, 150, 60);
+            c.Rect(0, 0, 16, 16, red);
+            for (int i = 0; i < 8; i++)
+            {
+                c.Set(8 + i, i, dark); c.Set(8 - i, i, dark);
+                c.Set(i, 8 + i, dark); c.Set(15 - i, 8 + i, dark);
+            }
+            c.Rect(7, 7, 2, 2, gold);
+            c.Set(0, 0, gold); c.Set(15, 0, gold); c.Set(0, 15, gold); c.Set(15, 15, gold);
+        }
+
+        // ---------------------------------------------------------------- Mobilier
+
+        /// <summary>Comptoir vu de dessus (3/4) : plateau en bois clair, caisse enregistreuse, sonnette, carnet.</summary>
+        private static void Counter(Pix c)
+        {
+            Color32 frame = Rgb(100, 68, 45), top = Rgb(165, 125, 85), face = Rgb(120, 85, 55);
+            c.Rect(0, 0, 32, 224, frame);
+            c.Rect(0, 0, 32, 14, face);                                    // face avant (bas)
+            for (int x = 3; x < 32; x += 7) c.Rect(x, 2, 1, 10, Shade(face, 0.75f));
+            c.Rect(3, 16, 26, 205, top);                                   // plateau
+            for (int x = 3; x < 29; x += 6) c.Rect(x, 16, 1, 205, Shade(top, 0.88f));
+            for (int y = 30; y < 220; y += 23) c.Set(9 + (y % 3) * 6, y, Shade(top, 0.8f));
+            c.Rect(3, 219, 26, 2, Shade(top, 1.12f));
+            // Caisse enregistreuse
+            c.Rect(6, 140, 20, 24, Rgb(70, 70, 80));
+            c.Rect(8, 154, 16, 8, Rgb(40, 60, 50));
+            c.Rect(10, 156, 8, 2, Rgb(120, 230, 140));
+            for (int y = 143; y < 152; y += 3) for (int x = 9; x < 24; x += 4) c.Rect(x, y, 2, 2, Rgb(200, 200, 205));
+            c.Rect(6, 136, 20, 4, Rgb(150, 150, 160));
+            // Sonnette
+            c.Ellipse(16, 106, 4, 3, Gold); c.Set(16, 110, Gold); c.Rect(12, 103, 9, 1, Shade(Gold, 0.7f));
+            // Carnet et crayon
+            c.Rect(8, 60, 14, 18, White); for (int y = 63; y < 76; y += 3) c.Rect(10, y, 10, 1, Rgb(150, 160, 190));
+            c.Line(20, 58, 26, 70, Rgb(220, 180, 50));
+            c.Outline(Ink);
+        }
+
+        /// <summary>Îlot d'étagères : dessus avec quelques objets, face avant à deux rayons garnis.</summary>
+        private static void ShelfIsland(Pix c)
+        {
+            Color32 wood = Rgb(110, 78, 52), top = Rgb(150, 112, 78), shelf = Rgb(80, 56, 38);
+            c.Rect(0, 0, 96, 31, wood);
+            c.Rect(0, 31, 96, 17, top);
+            c.Rect(0, 31, 96, 1, Shade(top, 1.15f));
+            for (int x = 0; x < 96; x += 12) c.Rect(x, 32, 1, 16, Shade(top, 0.9f));
+            // Objets posés sur le dessus
+            c.Rect(8, 36, 10, 7, Rgb(170, 130, 90)); c.Rect(8, 42, 10, 1, Shade(Rgb(170, 130, 90), 1.2f));   // carton
+            c.Ellipse(34, 40, 4, 3, Rgb(90, 140, 190));                                                     // globe
+            c.Rect(50, 36, 6, 9, Rgb(200, 60, 60)); c.Rect(57, 36, 6, 7, Rgb(60, 120, 80));                   // livres
+            c.Ellipse(78, 40, 5, 3, Gold);                                                                  // plateau doré
+            // Face avant : deux rayons
+            c.Rect(2, 2, 92, 27, shelf);
+            c.Rect(2, 15, 92, 2, wood);
+            Color32[] goods = { Rgb(200, 200, 210), Rgb(190, 80, 70), Rgb(90, 140, 200), Rgb(220, 190, 80), Rgb(120, 170, 100), Rgb(160, 110, 170) };
+            int k = 0;
+            for (int x = 5; x < 92; x += 8)
+            {
+                Color32 g = goods[k++ % goods.Length];
+                int h1 = 6 + (x % 3) * 2, h2 = 5 + (x % 4);
+                c.Rect(x, 17, 6, h1, g); c.Rect(x, 17 + h1 - 1, 6, 1, Shade(g, 1.2f));
+                c.Rect(x + 1, 3, 5, h2, Shade(goods[(k + 2) % goods.Length], 0.95f));
+            }
+            c.Rect(0, 0, 3, 31, Shade(wood, 0.8f)); c.Rect(93, 0, 3, 31, Shade(wood, 0.8f));
+            c.Outline(Ink);
+        }
+
+        private static void EntranceDoor(Pix c)
+        {
+            Color32 frame = Rgb(70, 45, 30), door = Rgb(120, 75, 45);
+            c.Rect(0, 0, 16, 48, frame);
+            c.Rect(2, 0, 12, 46, door);
+            c.Rect(4, 26, 8, 14, Rgb(150, 190, 210));                       // vitre
+            c.Rect(7, 26, 1, 14, Rgb(90, 70, 50)); c.Rect(4, 33, 8, 1, Rgb(90, 70, 50));
+            c.Rect(5, 37, 2, 2, White);
+            c.Rect(4, 6, 8, 14, Shade(door, 0.85f));                         // panneau
+            c.Rect(11, 22, 2, 3, Gold);                                     // poignée
+            c.Rect(5, 42, 6, 3, Rgb(230, 220, 170)); c.Rect(6, 43, 4, 1, Rgb(60, 120, 60)); // pancarte « ouvert »
+        }
+
+        private static void BackroomDoor(Pix c)
+        {
+            Color32 frame = Rgb(55, 40, 32), door = Rgb(85, 55, 40);
+            c.Rect(0, 0, 32, 48, frame);
+            c.Rect(3, 0, 26, 45, door);
+            for (int x = 3; x < 29; x += 5) c.Rect(x, 0, 1, 45, Shade(door, 0.8f));
+            c.Rect(3, 12, 26, 2, Rgb(90, 90, 95)); c.Rect(3, 34, 26, 2, Rgb(90, 90, 95)); // renforts métalliques
+            c.Rect(9, 22, 14, 7, Rgb(200, 190, 160));                        // plaque « privé »
+            c.Rect(11, 25, 10, 1, Rgb(150, 30, 30));
+            c.Rect(24, 18, 3, 3, Rgb(150, 150, 155));                        // serrure
+            c.Set(25, 19, Ink);
+            c.Outline(Ink);
+        }
+
+        // ---------------------------------------------------------------- Vue vendeur (dessinées en 320×180 et 320×48)
+
+        private static void CounterBackground(Pix c)
+        {
+            Color32 paper = Rgb(62, 50, 70), stripe = Rgb(55, 44, 62), wain = Rgb(80, 55, 40);
+            c.Rect(0, 0, 320, 180, paper);
+            for (int x = 0; x < 320; x += 12)
+            {
+                c.Rect(x, 0, 3, 180, stripe);
+                for (int y = 70; y < 180; y += 18) c.Set(x + 7, y + (x / 12 % 2) * 9, Rgb(78, 64, 86)); // motif
+            }
+            // Lambris
+            c.Rect(0, 0, 320, 64, wain);
+            c.Rect(0, 62, 320, 3, Shade(wain, 1.3f));
+            for (int x = 6; x < 320; x += 40) { c.Rect(x, 8, 32, 46, Shade(wain, 0.85f)); c.Rect(x + 2, 10, 28, 42, Shade(wain, 0.95f)); }
+            // Étagères du fond (à gauche, derrière les commandes, et à droite)
+            Color32 board = Rgb(110, 78, 52);
+            int[] shelfY = { 92, 124, 156 };
+            Color32[] goods = { Rgb(150, 140, 160), Rgb(140, 70, 65), Rgb(80, 110, 150), Rgb(170, 150, 80), Rgb(100, 130, 90) };
+            foreach (int y in shelfY)
+            {
+                foreach (int x0 in new[] { 8, 230 })
+                {
+                    c.Rect(x0, y, 82, 3, board);
+                    c.Rect(x0, y - 2, 82, 2, Shade(board, 0.6f));
+                    for (int x = x0 + 3; x < x0 + 78; x += 9)
+                    {
+                        Color32 g = goods[(x + y) % goods.Length];
+                        int h = 8 + (x * 7 + y) % 9;
+                        if ((x + y) % 4 == 0) { c.Ellipse(x + 3, y + 3 + h / 3f, 3.5f, h / 3f, g); c.Rect(x + 2, y + 3 + h * 2 / 3, 3, 3, Shade(g, 0.7f)); }
+                        else { c.Rect(x, y + 3, 7, h, g); c.Rect(x, y + 2 + h, 7, 1, Shade(g, 1.25f)); c.Rect(x + 5, y + 3, 2, h, Shade(g, 0.8f)); }
+                    }
+                }
+            }
+            // Horloge au mur
+            c.Ellipse(160, 150, 13, 13, Rgb(120, 85, 55));
+            c.Ellipse(160, 150, 10, 10, Rgb(225, 215, 190));
+            c.Line(160, 150, 160, 157, Ink); c.Line(160, 150, 165, 147, Ink);
+            c.Rect(158, 128, 4, 10, Rgb(120, 85, 55)); c.Ellipse(160, 126, 3, 3, Gold);
+            // Cadre (portrait inquiétant)
+            c.Rect(120, 96, 24, 30, Gold); c.Rect(122, 98, 20, 26, Rgb(40, 35, 45));
+            c.Ellipse(132, 112, 6, 8, Rgb(90, 80, 85)); c.Rect(129, 113, 2, 2, Rgb(220, 200, 60)); c.Rect(134, 113, 2, 2, Rgb(220, 200, 60));
+            // Lampe suspendue
+            c.Rect(196, 150, 1, 30, Ink);
+            c.Ellipse(196, 148, 9, 5, Rgb(60, 80, 60));
+            c.Rect(187, 143, 19, 4, Rgb(60, 80, 60));
+            c.Ellipse(196, 140, 4, 3, Rgb(255, 230, 150));
+        }
+
+        private static void CounterDesk(Pix c)
+        {
+            Color32 wood = Rgb(120, 85, 55), top = Rgb(165, 125, 85);
+            c.Rect(0, 0, 320, 48, wood);
+            c.Rect(0, 38, 320, 10, top);
+            c.Rect(0, 47, 320, 1, Shade(top, 1.2f));
+            c.Rect(0, 37, 320, 1, Shade(wood, 0.6f));
+            for (int x = 0; x < 320; x += 24) c.Rect(x, 38, 1, 9, Shade(top, 0.88f));
+            // Panneaux de la façade
+            for (int x = 6; x < 320; x += 52)
+            {
+                c.Rect(x, 6, 44, 26, Shade(wood, 0.8f));
+                c.Rect(x + 2, 8, 40, 22, Shade(wood, 0.95f));
+                c.Rect(x + 2, 29, 40, 1, Shade(wood, 1.15f));
+            }
+            c.Rect(0, 0, 320, 3, Shade(wood, 0.6f));
+        }
+
         /// <summary>Ombres, calques d'indices (sueur, peau verte) et indices sur les objets (abîmé, faux logo, marque UV).</summary>
         public static void RedrawOverlays()
         {

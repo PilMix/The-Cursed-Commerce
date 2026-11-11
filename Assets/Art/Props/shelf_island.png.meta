@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      shelf_island_0: 1855832902679713878
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
