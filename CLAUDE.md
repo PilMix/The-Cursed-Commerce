@@ -441,7 +441,8 @@ Sprites temporaires détaillés (2026-11-11, à la demande de l'auteur)
   (`bust_customer_01..10`, `RedrawCustomerBusts()`, utilisés par les types Normal, Mimic et Zombie) et les 6 boss ; `RedrawOverlays()` : ombres (normale / bizarre), calques `tell_sweat` et `tell_green_skin`,
   indices d'objets `clue_damage`, `clue_fake_logo`, `clue_uv_mark` ; `RedrawShopDecor()` : sols (parquet, dalles givrées
   l'hiver, mousse au printemps), mur en briques, tapis, sol de l'arrière-boutique, comptoir (caisse, sonnette, carnet),
-  îlots d'étagères garnis, portes, fond et comptoir de la vue vendeur. **Écrase les fichiers** (GUID
+  îlots d'étagères garnis, portes, fond et comptoir de la vue vendeur ; `RedrawInterface()` : icônes du HUD, cible des
+  QTE, cœur et projectile du combat de boss. **Écrase les fichiers** (GUID
   gardés) : ne plus le lancer une fois que l'auteur a mis ses dessins. Les bustes gardent visage et yeux alignés sur
   les calques d'indices.
 

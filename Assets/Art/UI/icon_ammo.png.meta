@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      icon_ammo_0: -1208270948803356757
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -65,6 +65,144 @@ namespace CursedCommerce.EditorTools
             Save("Portraits/bust_customer_10.png", 256, 256, 2, c => Bust(c, Rgb(225, 190, 155), Rgb(60, 130, 140), Rgb(110, 60, 30), HairLong, true));
         }
 
+        /// <summary>Interface : icônes du HUD (12×12), cible des QTE, cœur et projectile du combat de boss.</summary>
+        public static void RedrawInterface()
+        {
+            Save("UI/icon_day.png", 12, 12, 1, IconDay);
+            Save("UI/icon_clock.png", 12, 12, 1, IconClock);
+            Save("UI/icon_money.png", 12, 12, 1, IconMoney);
+            Save("UI/icon_trust.png", 12, 12, 1, IconTrust);
+            Save("UI/icon_reputation.png", 12, 12, 1, IconReputation);
+            Save("UI/icon_health.png", 12, 12, 1, c => HeartShape(c, 12, Rgb(220, 50, 60)));
+            Save("UI/icon_ammo.png", 12, 12, 1, IconAmmo);
+            Save("UI/qte_target.png", 32, 32, 1, QteTarget);
+            Save("UI/boss_heart.png", 16, 16, 1, c => HeartShape(c, 16, Rgb(230, 40, 60)));
+            Save("UI/boss_projectile.png", 16, 16, 1, Orb);
+        }
+
+        private static void IconDay(Pix c)
+        {
+            c.Rect(1, 1, 10, 8, White);
+            c.Rect(1, 7, 10, 3, Rgb(200, 50, 50));
+            c.Rect(3, 9, 1, 2, Rgb(90, 90, 100)); c.Rect(8, 9, 1, 2, Rgb(90, 90, 100));
+            for (int y = 2; y <= 5; y += 3) for (int x = 2; x <= 8; x += 2) c.Set(x, y, Rgb(120, 120, 130));
+            c.Set(6, 2, Rgb(200, 50, 50));
+            c.Outline(Ink);
+        }
+
+        private static void IconClock(Pix c)
+        {
+            c.Ellipse(6, 6, 5.5f, 5.5f, Rgb(200, 200, 210));
+            c.Ellipse(6, 6, 4.5f, 4.5f, White);
+            c.Rect(6, 6, 1, 4, Ink); c.Rect(6, 6, 3, 1, Ink);
+            c.Set(6, 1, Rgb(150, 150, 160)); c.Set(10, 6, Rgb(150, 150, 160)); c.Set(1, 6, Rgb(150, 150, 160));
+            c.Outline(Ink);
+        }
+
+        private static void IconMoney(Pix c)
+        {
+            c.Ellipse(6, 6, 5.5f, 5.5f, Shade(Gold, 0.75f));
+            c.Ellipse(5.5f, 6.5f, 5f, 5f, Gold);
+            c.Ellipse(6, 6, 3.5f, 3.5f, Shade(Gold, 1.12f));
+            Color32 mark = Shade(Gold, 0.6f);                     // « € » gravé
+            c.Rect(5, 4, 1, 5, mark); c.Rect(6, 8, 2, 1, mark); c.Rect(6, 3, 2, 1, mark); c.Rect(4, 5, 3, 1, mark); c.Rect(4, 7, 3, 1, mark);
+            c.Set(3, 8, White);
+            c.Outline(Ink);
+        }
+
+        private static void IconTrust(Pix c)
+        {
+            Color32 blue = Rgb(80, 150, 230);
+            c.Rect(1, 5, 10, 6, blue);
+            for (int i = 0; i < 5; i++) c.Rect(1 + i, 5 - i, 10 - i * 2, 1, blue);
+            c.Rect(6, 1, 5, 10, Shade(blue, 0.85f));
+            for (int i = 0; i < 5; i++) c.Rect(6, 5 - i, 5 - i, 1, Shade(blue, 0.85f));
+            c.Set(3, 6, White); c.Set(4, 5, White); c.Set(5, 4, White); c.Set(6, 5, White); c.Set(7, 6, White); c.Set(8, 7, White); c.Set(9, 8, White);
+            c.Outline(Ink);
+        }
+
+        private static void IconReputation(Pix c)
+        {
+            Color32 star = Rgb(250, 210, 70);
+            string[] rows =
+            {
+                "............", // y = 0 (bas)
+                "..##....##..",
+                "..###..###..",
+                "...######...",
+                "...######...",
+                "..########..",
+                ".##########.",
+                ".##########.",
+                "....####....",
+                "....####....",
+                ".....##.....",
+                "............", // y = 11 (haut)
+            };
+            for (int y = 0; y < 12; y++)
+                for (int x = 0; x < 12; x++)
+                    if (rows[y][x] == '#') c.Set(x, y, x >= 6 ? Shade(star, 0.85f) : star);
+            c.Set(4, 6, White);
+            c.Outline(Ink);
+        }
+
+        /// <summary>Cœur (PV du HUD, cœur du combat de boss) avec reflet et contour.</summary>
+        private static void HeartShape(Pix c, int size, Color32 red)
+        {
+            float s = size / 16f;
+            for (int y = 0; y < size; y++)
+                for (int x = 0; x < size; x++)
+                {
+                    float fx = (x + 0.5f) / s, fy = (y + 0.5f) / s;
+                    bool lobes = (fx - 5f) * (fx - 5f) + (fy - 10f) * (fy - 10f) <= 13f || (fx - 11f) * (fx - 11f) + (fy - 10f) * (fy - 10f) <= 13f;
+                    bool point = fy <= 10.5f && fy >= 2f && Mathf.Abs(fx - 8f) <= (fy - 1.5f) * 0.78f;
+                    if (lobes || point) c.Set(x, y, fx > 9f && fy < 10f ? Shade(red, 0.78f) : red);
+                }
+            int hx = Mathf.RoundToInt(4 * s), hy = Mathf.RoundToInt(10 * s);
+            c.Set(hx, hy, White); c.Set(hx, hy + 1, Shade(White, 0.9f)); if (size >= 16) c.Set(hx + 1, hy + 1, White);
+            c.Outline(Ink);
+        }
+
+        private static void IconAmmo(Pix c)
+        {
+            Color32 brass = Rgb(210, 165, 70), copper = Rgb(190, 100, 60);
+            c.Rect(4, 0, 4, 7, brass); c.Rect(6, 0, 2, 7, Shade(brass, 0.8f));
+            c.Rect(3, 0, 6, 1, Shade(brass, 0.7f));
+            c.Rect(4, 7, 4, 2, copper); c.Rect(5, 9, 2, 2, copper); c.Set(5, 11, copper);
+            c.Set(5, 2, Shade(brass, 1.2f)); c.Set(5, 3, Shade(brass, 1.2f)); c.Set(5, 8, Shade(copper, 1.3f));
+            c.Outline(Ink);
+        }
+
+        private static void QteTarget(Pix c)
+        {
+            Color32 red = Rgb(215, 40, 45), white = White;
+            for (int y = 0; y < 32; y++)
+                for (int x = 0; x < 32; x++)
+                {
+                    float d = Mathf.Sqrt((x + 0.5f - 16) * (x + 0.5f - 16) + (y + 0.5f - 16) * (y + 0.5f - 16));
+                    if (d > 14.5f) continue;
+                    int band = (int)(d / 3f);
+                    Color32 col = band % 2 == 0 ? red : white;
+                    if (x + y > 34) col = Shade(col, 0.85f); // ombrage bas-droite
+                    c.Set(x, y, col);
+                }
+            c.Ellipse(16, 16, 2, 2, Rgb(255, 220, 80));
+            // Repères de visée
+            c.Rect(15, 0, 2, 4, Ink); c.Rect(15, 28, 2, 4, Ink); c.Rect(0, 15, 4, 2, Ink); c.Rect(28, 15, 4, 2, Ink);
+            c.Rect(11, 21, 3, 2, Rgba(255, 255, 255, 170));
+            c.Outline(Ink);
+        }
+
+        /// <summary>Projectile : boule lumineuse blanche (teintée par la couleur du boss), halo transparent.</summary>
+        private static void Orb(Pix c)
+        {
+            c.Ellipse(8, 8, 8, 8, Rgba(255, 255, 255, 60));
+            c.Ellipse(8, 8, 6.5f, 6.5f, Rgba(255, 255, 255, 130));
+            c.Ellipse(8, 8, 5, 5, Rgb(215, 215, 215));
+            c.Ellipse(7.5f, 8.5f, 3.5f, 3.5f, Rgb(250, 250, 250));
+            c.Rect(6, 9, 2, 2, Rgb(255, 255, 255));
+        }
+
         /// <summary>Décor de la boutique : sols (et sols des saisons), mur, tapis, arrière-boutique, mobilier, vue vendeur.</summary>
         public static void RedrawShopDecor()
         {
