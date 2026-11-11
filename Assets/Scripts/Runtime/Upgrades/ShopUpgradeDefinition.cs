@@ -45,6 +45,9 @@ namespace CursedCommerce.Upgrades
         [Tooltip("Ce que fait l'amélioration (affiché sous le nom).")]
         [TextArea(1, 3)] public string description = "";
 
+        [Tooltip("Icône 32×32 de la carte dans l'atelier (écran de nuit).")]
+        public Sprite icon;
+
         [Tooltip("Effet de l'amélioration.")]
         public ShopUpgradeKind kind;
 

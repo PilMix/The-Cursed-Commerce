@@ -15,6 +15,7 @@ MonoBehaviour:
   id: 859487d301f0c99409e762c628596e18
   displayName: Loupe
   description: "fouille l'objet pour trouver les d\xE9fauts et les faux"
+  icon: {fileID: 21300000, guid: ad5dccd877635e14981913db99782b03, type: 3}
   kind: 4
   price: 180
   minDay: 15

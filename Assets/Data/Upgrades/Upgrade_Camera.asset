@@ -15,6 +15,7 @@ MonoBehaviour:
   id: d78bd01c311d2824f961b61f1efb7b8e
   displayName: "Cam\xE9ra"
   description: "un \u0153il rouge marque parfois une entit\xE9 en boutique"
+  icon: {fileID: 21300000, guid: 5cae0bbe19e4ba347b3e53d0fcf1efa6, type: 3}
   kind: 0
   price: 350
   minDay: 22

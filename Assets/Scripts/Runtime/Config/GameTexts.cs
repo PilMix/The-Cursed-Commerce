@@ -57,6 +57,25 @@ namespace CursedCommerce.Config
         public string resumeAfternoon = "Rouvrir la boutique";
         [Tooltip("{0} = numéro du jour suivant.")] public string sleepFormat = "Dormir jusqu'au jour {0}";
 
+        [Header("Boutique de nuit (onglets et cartes)")]
+        public string tabServices = "Services";
+        public string tabWholesaler = "Grossiste";
+        public string tabWorkshop = "Atelier";
+        [Tooltip("Bouton d'une carte. {0} = prix.")] public string cardPriceFormat = "{0} €";
+        [Tooltip("{0} = balles chargées, {1} = réserve.")] public string ammoCardDescFormat = "Arme : {0} + {1} balles";
+        [Tooltip("{0} = PV, {1} = PV max.")] public string healCardDescFormat = "Tes PV : {0} / {1}";
+        public string weaponCardDesc = "Chargeur plus grand, frappe plus forte contre les boss.";
+        [Tooltip("{0} = en stock, {1} = prix conseillé de revente.")] public string wholesalerCardDescFormat = "En stock : {0} · se revend ~{1} €";
+        [Tooltip("{0} = pellicules en stock.")] public string filmCardDescFormat = "Tu en as {0}.";
+        [Tooltip("{0} = état, {1} = quantité.")] public string repairCardDescFormat = "{0} ×{1} » Authentique";
+        public string rivalCardTitle = "Givre & Fils";
+        [Tooltip("{0} = semaine, {1} = mois.")] public string lockedCardFormat = "Semaine {0} (mois {1})";
+        public string ownedBadge = "Installé";
+        public string inCartBadge = "Au panier";
+        [Tooltip("{0} = quantité au panier.")] public string inCartCountBadge = "+{0} au panier";
+        [Tooltip("Ligne d'argent sous le total. {0} = argent, {1} = après le panier.")] public string cartMoneyFormat = "Argent : {0} € » {1} €";
+        [Tooltip("{0} = total du panier.")] public string cartTotalOnlyFormat = "Total : -{0} €";
+
         [Header("Panier (pause et nuit)")]
         public string cartTitle = "Panier";
         public string cartEmpty = "Panier vide : clique sur un achat pour l'ajouter.";
@@ -158,6 +177,8 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = numéro du QTE, {1} = nombre total.")] public string qteProgressFormat = "Coup {0} / {1}";
         public string qteHit = "Touché !";
         public string qteMiss = "Raté !";
+        [Tooltip("Tutoriel : le joueur a fini avec le client avant l'étape demandée.")]
+        public string tutorialSkippedAhead = "Tu as été plus rapide que le tutoriel : on passe à la suite.";
         public string combatWon = "Tu as terrassé la créature !";
         [Tooltip("Combat. {0} = PV, {1} = PV max.")] public string combatHealthFormat = "PV {0} / {1}";
         [Tooltip("{0} = PV perdus pendant le combat.")] public string combatSurvived = "La créature s'enfuit… (-{0} PV)";
@@ -253,8 +274,8 @@ namespace CursedCommerce.Config
         public string trustLabel = "Confiance";
         public string reputationLabel = "Réputation";
         public string impatientLeftMessage = "Un client est parti, lassé d'attendre (réputation -1).";
-        [Tooltip("{0} = valeur du matin, {1} = valeur du soir, {2} = écart signé.")] public string reportTrustFormat = "Confiance : {0} → {1} ({2})";
-        [Tooltip("{0} = valeur du matin, {1} = valeur du soir, {2} = écart signé.")] public string reportReputationFormat = "Réputation : {0} → {1} ({2})";
+        [Tooltip("{0} = valeur du matin, {1} = valeur du soir, {2} = écart signé.")] public string reportTrustFormat = "Confiance : {0} » {1} ({2})";
+        [Tooltip("{0} = valeur du matin, {1} = valeur du soir, {2} = écart signé.")] public string reportReputationFormat = "Réputation : {0} » {1} ({2})";
 
         [Header("Nouveautés")]
         [Tooltip("{0} = nom de l'amélioration.")] public string newInWorkshopFormat = "Nouveau à l'atelier ce soir : {0}.";

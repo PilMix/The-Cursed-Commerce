@@ -15,6 +15,7 @@ MonoBehaviour:
   id: 485a2fcb64036924484f7dd64a1a8ca4
   displayName: "Comptoir blind\xE9"
   description: "-25 % de d\xE9g\xE2ts re\xE7us"
+  icon: {fileID: 21300000, guid: 01d62337ba4cfe94fb5d3bcabce32ccd, type: 3}
   kind: 3
   price: 400
   minDay: 20

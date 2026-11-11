@@ -15,6 +15,7 @@ MonoBehaviour:
   id: e06c8bb724a426d47b0d53584c8886ea
   displayName: "D\xE9tecteur de porte"
   description: "bip quand une entit\xE9 entre"
+  icon: {fileID: 21300000, guid: bf7f17a39bd054449b00bf6d8782453f, type: 3}
   kind: 1
   price: 200
   minDay: 3

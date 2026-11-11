@@ -1783,6 +1783,289 @@ namespace CursedCommerce.EditorTools
             c.Ellipse(15, 2, size * 0.6f, Mathf.Max(1f, size / 6f), Rgb(160, 25, 32));
         }
 
+        // ================================================================ Boutique de nuit (fond, cadres, icônes)
+
+        /// <summary>
+        /// Écran de nuit : fond 640×360 (papier peint sombre, étagère garnie en haut, comptoir en bas, piliers sculptés,
+        /// équerres de laiton et objets de boutique dans les coins), cadres 9-slice et icônes 32×32 des achats.
+        /// Tout est dans Art/UI/Shop/.
+        /// </summary>
+        public static void RedrawNightShopArt()
+        {
+            Directory.CreateDirectory(Path.GetFullPath(Root + "UI/Shop"));
+            Save("UI/Shop/night_background.png", 640, 360, 1, NightBackground);
+
+            Color32 wood = Rgb(78, 52, 36), woodDark = Rgb(48, 32, 24), brass = Rgb(196, 152, 70);
+            // Grand cadre (9-slice, bord 10) : bois sombre, filet de laiton, rivets aux coins.
+            Save("UI/Shop/panel.png", 48, 48, 1, c =>
+            {
+                c.Rect(0, 0, 48, 48, woodDark);
+                c.Rect(2, 2, 44, 44, wood);
+                c.Rect(5, 5, 38, 38, Rgb(30, 22, 28));
+                c.Rect(4, 4, 40, 1, brass); c.Rect(4, 43, 40, 1, brass); c.Rect(4, 4, 1, 40, brass); c.Rect(43, 4, 1, 40, brass);
+                foreach (var p in new[] { (2, 2), (43, 2), (2, 43), (43, 43) }) { c.Rect(p.Item1, p.Item2, 3, 3, brass); c.Set(p.Item1 + 1, p.Item2 + 1, Rgb(250, 220, 140)); }
+                c.Rect(0, 47, 48, 1, Ink); c.Rect(0, 0, 48, 1, Ink); c.Rect(0, 0, 1, 48, Ink); c.Rect(47, 0, 1, 48, Ink);
+            });
+            // Carte (9-slice, bord 6) : étiquette de prix vieillie.
+            Save("UI/Shop/card.png", 24, 24, 1, c =>
+            {
+                c.Rect(0, 0, 24, 24, Rgb(20, 15, 18));
+                c.Rect(1, 1, 22, 22, Rgb(62, 46, 40));
+                c.Rect(2, 2, 20, 20, Rgb(46, 34, 32));
+                c.Rect(2, 21, 20, 1, Rgb(90, 68, 54));
+                c.Set(2, 2, brass); c.Set(21, 2, brass); c.Set(2, 21, brass); c.Set(21, 21, brass);
+            });
+            // Bouton et onglet (gris clair, teintés par le code) — 9-slice, bord 4.
+            Save("UI/Shop/button.png", 16, 16, 1, c =>
+            {
+                c.Rect(0, 0, 16, 16, Rgb(20, 18, 20));
+                c.Rect(1, 1, 14, 14, Rgb(225, 225, 225));
+                c.Rect(1, 14, 14, 1, Rgb(255, 255, 255));
+                c.Rect(1, 1, 14, 2, Rgb(170, 170, 170));
+            });
+            Save("UI/Shop/tab.png", 16, 16, 1, c =>
+            {
+                c.Rect(0, 0, 16, 16, Rgb(20, 18, 20));
+                c.Rect(1, 0, 14, 15, Rgb(230, 230, 230));
+                c.Rect(1, 14, 14, 1, Rgb(255, 255, 255));
+            });
+
+            // Icônes des services
+            Save("UI/Shop/icon_ammo.png", 32, 32, 1, c =>
+            {
+                c.Rect(4, 4, 24, 14, Rgb(120, 80, 45)); c.Rect(4, 15, 24, 3, Rgb(150, 105, 60));
+                c.Rect(9, 8, 14, 5, Rgb(220, 205, 160));
+                for (int i = 0; i < 4; i++)
+                {
+                    int x = 7 + i * 5;
+                    c.Rect(x, 18, 3, 8, Rgb(200, 150, 60)); c.Rect(x, 26, 3, 3, Rgb(170, 110, 70)); c.Set(x + 1, 28, Rgb(220, 160, 110));
+                }
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/icon_heal.png", 32, 32, 1, c =>
+            {
+                c.Rect(4, 5, 24, 18, White); c.Rect(4, 5, 24, 3, Rgb(200, 195, 185));
+                c.Rect(11, 23, 10, 3, Rgb(120, 110, 100)); c.Rect(13, 23, 6, 2, Rgb(30, 25, 25));
+                c.Rect(14, 8, 4, 12, Rgb(200, 40, 45)); c.Rect(10, 12, 12, 4, Rgb(200, 40, 45));
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/icon_weapon.png", 32, 32, 1, c =>
+            {
+                Color32 steel = Rgb(150, 155, 165), dark = Rgb(80, 85, 95);
+                c.Rect(4, 19, 20, 4, steel); c.Rect(4, 22, 20, 1, Rgb(200, 205, 215));
+                c.Ellipse(20, 17, 5, 4, dark); c.Ellipse(20, 17, 2, 2, steel);
+                c.Rect(21, 6, 6, 11, Rgb(110, 70, 40)); c.Rect(22, 7, 2, 9, Rgb(140, 95, 55));
+                c.Rect(16, 11, 3, 4, dark);
+                c.Rect(2, 26, 7, 2, Gold); c.Rect(4, 24, 3, 6, Gold); // « + » doré
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/icon_film.png", 32, 32, 1, c =>
+            {
+                c.Ellipse(11, 16, 8, 10, Rgb(60, 60, 70)); c.Ellipse(11, 16, 3, 3, Rgb(180, 180, 190));
+                c.Rect(16, 9, 13, 14, Rgb(210, 160, 70));
+                for (int y = 10; y < 23; y += 3) { c.Rect(17, y, 2, 1, Ink); c.Rect(26, y, 2, 1, Ink); }
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/icon_repair.png", 32, 32, 1, c =>
+            {
+                Color32 steel = Rgb(170, 175, 185);
+                c.Line(6, 6, 22, 22, steel); c.Line(7, 6, 23, 22, steel); c.Line(6, 7, 22, 23, steel);
+                c.Ellipse(24, 24, 5, 5, steel); c.Rect(24, 24, 6, 3, Clear); c.Rect(23, 26, 3, 6, Clear);
+                c.Ellipse(6, 6, 3, 3, Rgb(120, 70, 40));
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/icon_rival.png", 32, 32, 1, c =>
+            {
+                c.Ellipse(16, 16, 13, 13, Rgb(170, 200, 230)); c.Ellipse(16, 16, 10, 10, Rgb(110, 150, 200));
+                Color32 snow = Rgb(240, 248, 255);
+                c.Rect(15, 8, 2, 16, snow); c.Rect(8, 15, 16, 2, snow);
+                c.Line(10, 10, 22, 22, snow); c.Line(10, 22, 22, 10, snow);
+                c.Outline(Ink);
+            });
+
+            // Icônes des améliorations
+            Save("UI/Shop/upg_detector.png", 32, 32, 1, c =>
+            {
+                c.Ellipse(14, 16, 7, 8, Gold); c.Rect(7, 9, 15, 4, Gold); c.Ellipse(14, 8, 2, 2, Rgb(150, 110, 40));
+                c.Rect(13, 24, 2, 3, Rgb(150, 110, 40));
+                c.Ring(14, 16, 12, 12, 1.2f, Rgb(120, 220, 140)); c.Rect(0, 0, 14, 32, Clear);
+                c.Ellipse(14, 16, 7, 8, Gold); c.Rect(7, 9, 15, 4, Gold);
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/upg_camera.png", 32, 32, 1, c =>
+            {
+                c.Rect(5, 15, 18, 9, Rgb(200, 200, 205)); c.Rect(5, 15, 18, 2, Rgb(150, 150, 160));
+                c.Rect(1, 17, 4, 5, Rgb(60, 60, 70)); c.Ellipse(3, 19.5f, 1, 1, Rgb(230, 40, 40));
+                c.Rect(18, 8, 3, 7, Rgb(90, 90, 100)); c.Rect(14, 5, 14, 3, Rgb(90, 90, 100));
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/upg_expert.png", 32, 32, 1, c =>
+            {
+                c.Rect(3, 4, 20, 13, Rgb(150, 50, 45)); c.Rect(3, 14, 20, 3, Rgb(180, 70, 60)); c.Rect(9, 17, 8, 3, Rgb(90, 30, 30));
+                c.Ellipse(21, 21, 6, 6, Rgb(200, 220, 230)); c.Ring(21, 21, 6, 6, 1.5f, Gold);
+                c.Line(25, 16, 29, 11, Rgb(110, 70, 40)); c.Line(26, 16, 30, 11, Rgb(110, 70, 40));
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/upg_armored.png", 32, 32, 1, c =>
+            {
+                c.Rect(6, 10, 20, 16, Rgb(130, 140, 150)); c.Ellipse(16, 10, 10, 7, Rgb(130, 140, 150));
+                c.Rect(6, 22, 20, 4, Rgb(170, 180, 190));
+                c.Rect(15, 5, 2, 20, Rgb(95, 100, 110)); c.Rect(8, 16, 16, 2, Rgb(95, 100, 110));
+                foreach (var p in new[] { (9, 23), (22, 23), (9, 12), (22, 12) }) c.Set(p.Item1, p.Item2, White);
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/upg_switch.png", 32, 32, 1, c =>
+            {
+                c.Rect(8, 4, 16, 24, Rgb(225, 215, 190)); c.Rect(8, 26, 16, 2, White);
+                c.Rect(13, 9, 6, 14, Rgb(150, 140, 120)); c.Rect(14, 16, 4, 6, Rgb(245, 240, 225));
+                c.Set(10, 6, Rgb(120, 110, 100)); c.Set(21, 25, Rgb(120, 110, 100));
+                c.Rect(1, 28, 3, 2, Rgb(230, 40, 40)); c.Rect(28, 28, 3, 2, Rgb(230, 40, 40));
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/upg_polaroid.png", 32, 32, 1, c =>
+            {
+                c.Rect(3, 7, 26, 18, Rgb(235, 232, 225)); c.Rect(3, 7, 26, 5, Rgb(60, 60, 65));
+                c.Ellipse(16, 18, 6, 6, Rgb(50, 50, 60)); c.Ellipse(16, 18, 3.5f, 3.5f, Rgb(90, 140, 200)); c.Set(15, 19, White);
+                c.Rect(23, 21, 4, 2, Rgb(230, 70, 60)); c.Rect(5, 21, 3, 2, Rgb(80, 180, 90));
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/upg_thermometer.png", 32, 32, 1, c =>
+            {
+                c.Rect(13, 9, 6, 19, White); c.Ellipse(16, 7, 5, 5, White);
+                c.Rect(15, 9, 2, 12, Rgb(200, 40, 50)); c.Ellipse(16, 7, 3.5f, 3.5f, Rgb(200, 40, 50));
+                for (int y = 12; y < 27; y += 3) c.Rect(19, y, 3, 1, Rgb(90, 90, 100));
+                c.Rect(4, 25, 5, 1, Rgb(150, 200, 240)); c.Rect(6, 23, 1, 5, Rgb(150, 200, 240));
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/upg_magnifier.png", 32, 32, 1, c =>
+            {
+                c.Ellipse(13, 19, 9, 9, Rgb(190, 215, 230)); c.Ring(13, 19, 9, 9, 2f, Gold);
+                c.Rect(9, 21, 3, 2, White);
+                c.Line(19, 12, 28, 3, Rgb(110, 70, 40)); c.Line(20, 12, 29, 3, Rgb(110, 70, 40)); c.Line(20, 13, 29, 4, Rgb(110, 70, 40));
+                c.Outline(Ink);
+            });
+            Save("UI/Shop/upg_uv.png", 32, 32, 1, c =>
+            {
+                c.Rect(3, 12, 15, 8, Rgb(60, 60, 70)); c.Rect(18, 10, 5, 12, Rgb(90, 90, 100));
+                c.Rect(23, 9, 3, 14, Rgb(170, 110, 255));
+                for (int i = 0; i < 3; i++) c.Line(27, 16, 31, 8 + i * 8, Rgb(190, 140, 255));
+                c.Rect(6, 15, 4, 2, Rgb(140, 140, 150));
+                c.Outline(Ink);
+            });
+        }
+
+        /// <summary>Fond de l'écran de nuit : la boutique fermée, vue comme un cadre autour des fenêtres.</summary>
+        private static void NightBackground(Pix c)
+        {
+            int w = c.W, h = c.H;
+            Color32 paper = Rgb(30, 22, 32), paperLine = Rgb(36, 27, 39), damask = Rgb(42, 31, 44);
+            c.Rect(0, 0, w, h, paper);
+            for (int x = 0; x < w; x += 12) c.Rect(x, 0, 2, h, paperLine);
+            for (int y = 30; y < h - 30; y += 24)
+                for (int x = 22 + (y / 24 % 2) * 12; x < w - 20; x += 24)
+                {
+                    c.Set(x, y + 3, damask); c.Set(x - 1, y + 2, damask); c.Set(x + 1, y + 2, damask);
+                    c.Set(x - 2, y + 1, damask); c.Set(x + 2, y + 1, damask); c.Set(x, y, damask); c.Set(x, y + 1, damask);
+                }
+
+            Color32 wood = Rgb(84, 56, 38), woodLight = Rgb(112, 76, 50), woodDark = Rgb(52, 34, 26);
+            Color32 brass = Rgb(196, 152, 70), brassLight = Rgb(240, 205, 120);
+
+            // Étagère du haut, garnie d'objets
+            c.Rect(0, h - 22, w, 22, woodDark);
+            c.Rect(0, h - 22, w, 5, wood); c.Rect(0, h - 18, w, 1, woodLight);
+            var rng = new System.Random(7);
+            for (int x = 36; x < w - 36; )
+            {
+                int kind = rng.Next(5);
+                int baseY = h - 17;
+                switch (kind)
+                {
+                    case 0: // fiole
+                    {
+                        Color32 glass = new[] { Rgb(80, 150, 110), Rgb(150, 60, 70), Rgb(90, 100, 170) }[rng.Next(3)];
+                        c.Rect(x, baseY, 6, 7, glass); c.Rect(x + 2, baseY + 7, 2, 3, glass); c.Rect(x + 1, baseY + 10, 4, 1, Rgb(120, 90, 60));
+                        c.Set(x + 1, baseY + 5, Rgb(230, 240, 230)); x += 10; break;
+                    }
+                    case 1: // livres
+                        for (int i = 0; i < 3; i++)
+                        {
+                            Color32 cover = new[] { Rgb(120, 40, 40), Rgb(50, 80, 60), Rgb(60, 60, 110), Rgb(140, 110, 50) }[rng.Next(4)];
+                            int bh = 9 + rng.Next(4);
+                            c.Rect(x + i * 4, baseY, 3, bh, cover); c.Set(x + i * 4 + 1, baseY + bh - 3, brass);
+                        }
+                        x += 16; break;
+                    case 2: // bocal
+                        c.Rect(x, baseY, 9, 8, Rgb(150, 170, 160)); c.Rect(x + 1, baseY + 1, 7, 5, Rgb(170, 110, 70));
+                        c.Rect(x, baseY + 8, 9, 2, Rgb(90, 70, 50)); x += 13; break;
+                    case 3: // bougie
+                        c.Rect(x + 1, baseY, 4, 7, Rgb(225, 215, 190)); c.Rect(x + 2, baseY + 7, 1, 2, Ink);
+                        c.Rect(x + 2, baseY + 9, 1, 2, Rgb(255, 200, 80)); c.Set(x + 2, baseY + 11, Rgb(255, 240, 180));
+                        x += 9; break;
+                    default: // petite boîte
+                        c.Rect(x, baseY, 10, 6, Rgb(110, 75, 50)); c.Rect(x, baseY + 5, 10, 1, woodLight); c.Set(x + 5, baseY + 3, brass);
+                        x += 14; break;
+                }
+            }
+
+            // Comptoir du bas : plateau, pièces, sonnette, registre
+            c.Rect(0, 0, w, 24, woodDark);
+            c.Rect(0, 18, w, 6, wood); c.Rect(0, 23, w, 1, woodLight);
+            for (int x = 20; x < w; x += 40) c.Rect(x, 0, 1, 18, Rgb(40, 26, 20));
+            for (int i = 0; i < 6; i++) { c.Ellipse(120 + i * 4, 25 + (i % 2), 3, 1.5f, brass); c.Set(120 + i * 4, 26, brassLight); }
+            c.Ellipse(500, 26, 6, 4, brass); c.Rect(494, 24, 13, 2, Rgb(70, 60, 50)); c.Rect(499, 30, 2, 2, brassLight);
+            c.Rect(300, 24, 26, 4, Rgb(110, 40, 40)); c.Rect(301, 27, 24, 2, Rgb(230, 220, 190)); c.Rect(312, 24, 2, 5, Rgb(80, 30, 30));
+
+            // Piliers sculptés à gauche et à droite
+            foreach (int px in new[] { 0, w - 14 })
+            {
+                c.Rect(px, 24, 14, h - 46, wood);
+                c.Rect(px + 2, 24, 2, h - 46, woodLight); c.Rect(px + 10, 24, 2, h - 46, woodDark);
+                for (int y = 40; y < h - 30; y += 36) { c.Rect(px + 3, y, 8, 3, woodDark); c.Rect(px + 5, y + 1, 4, 1, brass); }
+            }
+
+            // Équerres de laiton aux quatre coins
+            void Bracket(int x, int y, int dx, int dy)
+            {
+                for (int i = 0; i < 30; i++) { c.Set(x + dx * i, y, brass); c.Set(x + dx * i, y + dy, brass); c.Set(x, y + dy * i, brass); c.Set(x + dx, y + dy * i, brass); }
+                for (int i = 0; i < 12; i++) c.Set(x + dx * (3 + i), y + dy * (3 + i), brass);
+                c.Ellipse(x + dx * 16, y + dy * 16, 2, 2, brassLight);
+                c.Set(x + dx * 29, y, brassLight); c.Set(x, y + dy * 29, brassLight);
+            }
+            Bracket(16, h - 26, 1, -1);
+            Bracket(w - 17, h - 26, -1, -1);
+            Bracket(16, 27, 1, 1);
+            Bracket(w - 17, 27, -1, 1);
+
+            // Objets des coins : clé suspendue (haut gauche), lanterne (haut droite), sac d'argent (bas gauche), sablier (bas droite)
+            c.Rect(40, h - 40, 1, 18, Rgb(120, 110, 100));
+            c.Ring(40, h - 44, 4, 4, 1.4f, brass); c.Rect(40, h - 62, 2, 14, brass); c.Rect(42, h - 60, 3, 2, brass); c.Rect(42, h - 56, 2, 2, brass);
+
+            c.Rect(w - 42, h - 30, 1, 8, Rgb(120, 110, 100));
+            c.Rect(w - 49, h - 46, 14, 16, Rgb(60, 50, 40)); c.Rect(w - 47, h - 44, 10, 12, Rgb(255, 190, 80));
+            c.Ellipse(w - 42, h - 38, 3, 4, Rgb(255, 235, 170)); c.Rect(w - 50, h - 47, 16, 2, Rgb(40, 34, 30));
+            c.Ellipse(w - 42, h - 38, 18, 18, new Color32(255, 190, 80, 24));
+
+            c.Ellipse(44, 34, 9, 8, Rgb(150, 120, 80)); c.Rect(40, 41, 8, 3, Rgb(120, 95, 60)); c.Rect(39, 43, 10, 1, Rgb(90, 70, 45));
+            c.Rect(42, 31, 4, 1, brass); c.Rect(43, 29, 2, 5, brass);
+
+            c.Rect(w - 50, 26, 14, 2, wood); c.Rect(w - 50, 46, 14, 2, wood);
+            c.Rect(w - 49, 28, 1, 18, woodLight); c.Rect(w - 38, 28, 1, 18, woodLight);
+            for (int i = 0; i < 8; i++) { c.Rect(w - 47 + i / 2, 37 + i, 10 - i, 1, Rgb(200, 220, 230)); c.Rect(w - 47 + i / 2, 36 - i, 10 - i, 1, Rgb(200, 220, 230)); }
+            c.Rect(w - 45, 29, 6, 3, Rgb(220, 190, 120)); c.Rect(w - 43, 41, 2, 2, Rgb(220, 190, 120));
+
+            // Vignette douce vers les bords
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float dx = (x - w / 2f) / (w / 2f), dy = (y - h / 2f) / (h / 2f);
+                    float d = Mathf.Clamp01((dx * dx + dy * dy - 0.5f) * 0.5f);
+                    if (d <= 0f) continue;
+                    Color32 p = c.Get(x, y);
+                    c.Set(x, y, new Color32((byte)(p.r * (1 - d)), (byte)(p.g * (1 - d)), (byte)(p.b * (1 - d)), 255));
+                }
+        }
+
         // ================================================================ Corps assortis aux bustes (32×64)
 
         /// <summary>Allure d'un personnage de boutique assorti à un buste.</summary>

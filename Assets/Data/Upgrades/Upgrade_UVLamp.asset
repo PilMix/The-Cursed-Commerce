@@ -15,6 +15,7 @@ MonoBehaviour:
   id: 6c8518568dafe1841a15f1b3d568bb5e
   displayName: Lampe UV
   description: "r\xE9v\xE8le les marques invisibles des objets maudits"
+  icon: {fileID: 21300000, guid: 8627081c69a4ad54694301326da07e4f, type: 3}
   kind: 4
   price: 260
   minDay: 29

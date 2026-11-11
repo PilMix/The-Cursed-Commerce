@@ -15,6 +15,7 @@ MonoBehaviour:
   id: c59100b269c4a554ba9c1a36a03d2522
   displayName: "Thermom\xE8tre"
   description: "la temp\xE9rature baisse pr\xE8s de certaines cr\xE9atures"
+  icon: {fileID: 21300000, guid: 64a1400ce2d3b874f9738245a6eac230, type: 3}
   kind: 7
   price: 200
   minDay: 36

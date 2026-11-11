@@ -10,6 +10,9 @@ namespace CursedCommerce.Interface
         public string label;
         public int price;
 
+        /// <summary>Icône affichée dans la ligne du panier (facultative).</summary>
+        public UnityEngine.Sprite icon;
+
         /// <summary>Clé de regroupement (ex. « upgrade:id ») : sert à limiter le nombre d'exemplaires.</summary>
         public string key;
 

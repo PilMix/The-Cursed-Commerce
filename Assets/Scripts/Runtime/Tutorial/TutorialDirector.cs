@@ -100,6 +100,18 @@ namespace CursedCommerce.Tutorial
 
             TutorialStep step = CurrentStep;
             if (step == null) return;
+
+            // Le joueur est allé plus vite que le tutoriel (ex. il a conclu la vente avant d'examiner) : le visiteur
+            // est parti, l'étape ne peut plus se terminer → on passe directement à la suite après son départ.
+            bool visitorGone = visitor == null || visitor.IsDead || visitor.State == CustomerState.Leaving;
+            bool needsVisitor = step.waitFor == TutorialTrigger.CounterViewOpened || step.waitFor == TutorialTrigger.ExamineModeOpened
+                                || (step.waitFor == TutorialTrigger.CustomerAtCounter && !step.spawnVisitor);
+            if (needsVisitor && visitorGone && !game.InCombat)
+            {
+                SkipPastVisitor();
+                return;
+            }
+
             bool done;
             switch (step.waitFor)
             {
@@ -120,6 +132,21 @@ namespace CursedCommerce.Tutorial
                     break;
             }
             if (done && !game.InCombat) NextStep();
+        }
+
+        /// <summary>Saute les étapes du visiteur parti, jusqu'à celle qui attendait son départ (incluse).</summary>
+        private void SkipPastVisitor()
+        {
+            int i = stepIndex;
+            while (i < tutorial.steps.Count && tutorial.steps[i].waitFor != TutorialTrigger.CustomerGone) i++;
+            if (i >= tutorial.steps.Count)
+            {
+                Finish();
+                return;
+            }
+            stepIndex = i;
+            game.ShowMessage(game.Config.texts.tutorialSkippedAhead);
+            NextStep();
         }
 
         /// <summary>Fin (ou abandon) du tutoriel : la journée reprend normalement.</summary>

@@ -36,8 +36,27 @@ MonoBehaviour:
   notEnoughMoney: Pas assez d'argent.
   resumeAfternoon: Rouvrir la boutique
   sleepFormat: Dormir jusqu'au jour {0}
+  tabServices: Services
+  tabWholesaler: Grossiste
+  tabWorkshop: Atelier
+  cardPriceFormat: "{0} \u20AC"
+  ammoCardDescFormat: 'Arme : {0} + {1} balles'
+  healCardDescFormat: 'Tes PV : {0} / {1}'
+  weaponCardDesc: Chargeur plus grand, frappe plus forte contre les boss.
+  wholesalerCardDescFormat: "En stock : {0} \xB7 se revend ~{1} \u20AC"
+  filmCardDescFormat: Tu en as {0}.
+  repairCardDescFormat: "{0} \xD7{1} \» Authentique"
+  rivalCardTitle: Givre & Fils
+  lockedCardFormat: Semaine {0} (mois {1})
+  ownedBadge: "Install\xE9"
+  inCartBadge: Au panier
+  inCartCountBadge: +{0} au panier
+  cartMoneyFormat: "Argent : {0} \u20AC \xBB {1} \u20AC"
+  cartTotalOnlyFormat: "Total : -{0} \u20AC"
   cartTitle: Panier
-  cartEmpty: 'Panier vide : clique sur un achat pour l''ajouter.'
+  cartEmpty: 'Ton panier est vide.
+
+    Clique sur un prix pour ajouter un achat.'
   cartRowFormat: "{0} : -{1} \u20AC"
   cartTotalFormat: "Total : -{2} \u20AC   Argent : {0} \u20AC > {1} \u20AC"
   payAndContinueFormat: "Payer {0} \u20AC \u2014 {1}"
@@ -110,14 +129,18 @@ MonoBehaviour:
   refusalAttackAnnounce: Furieux, le client t'attaque !
   combatTitle: COMBAT !
   qteClickPrompt: Clique sur la cible !
+  qteBarPrompt: ESPACE ou CLIC quand le curseur est dans la zone !
   qteProgressFormat: Coup {0} / {1}
   qteHit: "Touch\xE9 !"
   qteMiss: "Rat\xE9 !"
+  tutorialSkippedAhead: "Tu as \xE9t\xE9 plus rapide que le tutoriel : on passe \xE0
+    la suite."
   combatWon: "Tu as terrass\xE9 la cr\xE9ature !"
+  combatHealthFormat: PV {0} / {1}
   combatSurvived: "La cr\xE9ature s'enfuit\u2026 (-{0} PV)"
   workshopTitle: Atelier
-  workshopUpgradesHeader: "\u2014 Am\xE9liorations \u2014"
-  workshopRepairsHeader: "\u2014 R\xE9parations \u2014"
+  workshopUpgradesHeader: "Am\xE9liorations de la boutique"
+  workshopRepairsHeader: "R\xE9parations"
   upgradeRowFormat: '{0} : {1}'
   upgradeOwnedFormat: "{0} (install\xE9)"
   upgradeBuyFormat: "{0} \u20AC"
@@ -196,8 +219,8 @@ MonoBehaviour:
   reputationLabel: "R\xE9putation"
   impatientLeftMessage: "Un client est parti, lass\xE9 d'attendre (r\xE9putation
     -1)."
-  reportTrustFormat: "Confiance : {0} \u2192 {1} ({2})"
-  reportReputationFormat: "R\xE9putation : {0} \u2192 {1} ({2})"
+  reportTrustFormat: "Confiance : {0} \» {1} ({2})"
+  reportReputationFormat: "R\xE9putation : {0} \» {1} ({2})"
   newInWorkshopFormat: "Nouveau \xE0 l'atelier ce soir : {0}."
   letterFoundFormat: "Une lettre d'Armand ! \xAB {0} \xBB \u2014 elle est dans ton
     carnet (J)."
@@ -213,7 +236,7 @@ MonoBehaviour:
   journalEmptyBestiary: "Aucune cr\xE9ature identifi\xE9e. Abats-en une, ou photographie-la,
     pour la noter ici."
   journalEmptyRegulars: "Tu ne connais encore aucun habitu\xE9."
-  rivalHeader: "\u2014 Givre & Fils \u2014"
+  rivalHeader: Rachat des objets maudits
   rivalOfferFormat: "Ils rach\xE8tent tes {0} objet(s) maudit(s)"
   rivalButtonFormat: "+{0} \u20AC"
   vanishingCoinsFormat: "Les pi\xE8ces anciennes de la caisse sont tomb\xE9es en

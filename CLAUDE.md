@@ -634,6 +634,24 @@ Retours de l'auteur, 5e série (2026-11-11, après le premier test) — **PRIORI
   `DetailedPlaceholderArt.RedrawLooks()` (écrase les PNG : ne plus le lancer après les dessins de l'auteur).
   Nouveau buste dessiné → créer un `Look_` avec ses images et l'ajouter à `GameConfig.characterLooks`.
 
+Retours de l'auteur, 6e série (2026-11-11)
+- **Écran de pause / nuit refait** (`Interface/ServiceScreen`, cartes construites par `Interface/NightShopOffers`) :
+  fond opaque décoré `Art/UI/Shop/night_background.png` (étagère garnie en haut, comptoir en bas, piliers, équerres
+  de laiton, clé, lanterne, sac, sablier dans les coins) ; à gauche (≈ 65 %) la boutique en **onglets** Services /
+  Grossiste / Atelier (midi : Services seulement) sous forme de **cartes avec icône** (2 par ligne, largeur adaptée) ;
+  à droite (≈ 35 %) le **panier** (icône, nom, prix, « x »), total, « Argent : A € » B € », bouton Payer… Cadres 9-slice
+  `Shop/panel.png` (bord 10), `card.png` (6), `button.png` / `tab.png` (4, teintés) affichés au pixel près
+  (`pixelsPerUnitMultiplier` 6,25). Icônes : `Shop/icon_*` (services) et `Shop/upg_*`, champ
+  `ShopUpgradeDefinition.icon`, icônes des services réglables sur `ServiceScreen.icons`. Dessins :
+  `DetailedPlaceholderArt.RedrawNightShopArt()`. `WholesalerPanel` et `NightWorkshopPanel` supprimés.
+- Plus de boutique en transparence derrière les écrans : bilan du soir et menu pause sur le fond de nuit opaque,
+  écran de fin en noir, combat en noir. L'objectif du HUD passe sous les écrans pleins.
+- VT323 n'a pas de « → » : utiliser « » » dans les textes.
+- **Tutoriel** : si le joueur va plus vite (ex. conclut la vente avant d'EXAMINER), le visiteur part et l'étape ne
+  pouvait plus se terminer → `TutorialDirector.SkipPastVisitor` saute à l'étape qui attendait son départ et affiche
+  `GameTexts.tutorialSkippedAhead`.
+- Build : **Windows seulement** pour l'instant (Linux retiré à la demande de l'auteur).
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

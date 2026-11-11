@@ -16,6 +16,7 @@ MonoBehaviour:
   displayName: Polaroid
   description: "photographier le client r\xE9v\xE8le sa vraie forme (3 pellicules
     offertes)"
+  icon: {fileID: 21300000, guid: 7aaf883c135b0594bad10881e0efae07, type: 3}
   kind: 6
   price: 250
   minDay: 12
