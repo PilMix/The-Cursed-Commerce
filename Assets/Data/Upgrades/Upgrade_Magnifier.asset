@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: Loupe
   description: "fouille l'objet pour trouver les d\xE9fauts et les faux"
   kind: 4
-  price: 180
+  price: 200
   minDay: 15
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}

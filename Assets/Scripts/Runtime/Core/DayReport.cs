@@ -30,7 +30,7 @@ namespace CursedCommerce.Core
         {
             StartMoney = startMoney;
             Sales = SalesRevenue = SalesMargin = Purchases = PurchasesSpent = 0;
-            Bounties = Fines = EntitiesKilled = InnocentsKilled = CustomersLost = Rent = 0;
+            Bounties = Fines = EntitiesKilled = InnocentsKilled = CustomersLost = Rent = Charges = 0;
             demand.Clear();
         }
 
@@ -62,6 +62,11 @@ namespace CursedCommerce.Core
         public void RecordFine(int amount) => Fines += amount;
 
         public void RecordRent(int amount) => Rent += amount;
+
+        /// <summary>Charges du soir (électricité…).</summary>
+        public int Charges { get; private set; }
+
+        public void RecordCharges(int amount) => Charges += amount;
 
         public void RecordDemand(string itemId)
         {

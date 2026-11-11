@@ -20,7 +20,7 @@ MonoBehaviour:
   examineSprite: {fileID: 21300000, guid: e05fb3d330ae49147aa42db2325a5a8c, type: 3}
   newPrice: 240
   basePrice: 150
-  wholesalePrice: 82
+  wholesalePrice: 90
   buyerMaxPricePercent: {x: 90, y: 110}
   sellerAskPercent: {x: 45, y: 70}
   demandWeight: 1

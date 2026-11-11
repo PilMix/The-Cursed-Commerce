@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.CustomerTypeDefinition
   behaviour: 0
   maxHealth: 1
-  moneyOnKill: -150
+  moneyOnKill: -200
   trustOnKill: -10
   reputationOnKill: -15
   killMessage: "Un innocent ! Amende de la police : {0} \u20AC"

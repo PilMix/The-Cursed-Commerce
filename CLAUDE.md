@@ -522,6 +522,28 @@ Nouvelles mécaniques (questions/réponses du 2026-11-11, avant le test de l'aut
   d'examen** 128×128 des 13 objets (`Art/Items/Examine/`, `ItemDefinition.examineSprite`) ; les calques d'indices sont
   agrandis ×4 sur une image d'examen dédiée. Dessins : `DetailedPlaceholderArt.RedrawPolishArt()` et suivants.
 
+Retours de l'auteur, 4e série (2026-11-11)
+- **Police VT323** (Google Fonts, OFL, `Assets/Fonts/VT323-OFL.txt`) à la place de Pixelify Sans (le 1 ressemblait à
+  un 7) : `VT323 SDF.asset`, tailles ×1,25, police par défaut de TMP ; `UiBuilder.Text` multiplie aussi par 1,25.
+- **Fouille (mini-jeu)** à la loupe et à la lampe UV (`ExaminationToolDefinition.searchGame`, durée, rayon, temps de
+  maintien, image `UI/lens_*.png`) : `Views/ExamineSearch` (sur `CounterView`, image `SearchLens`) ; un indice
+  n'apparaît que s'il reste sous l'outil ; zones des indices (`ClueDefinition.hotspot/hotspotRadius`) calculées par
+  le menu `Cursed Commerce > Calculer les zones des indices`. L'œil nu montre ses indices tout de suite.
+- **Outils à débloquer** : améliorations `UnlockTool` (Loupe dès le jour 15 = mois 2, 200 € ; Lampe UV dès le jour 29
+  = mois 3, 300 €). Boutons grisés avec cadenas (`UI/icon_lock.png`) et infobulle ; prêtés pendant le tutoriel.
+- **Infobulles** : `Interface/HoverTooltip` + bulle commune `Interface/TooltipView` (`TopUI/Tooltip`) ; textes des
+  icônes du HUD dans `GameTexts` (`tip*`).
+- **Mimics plus discrets** (`CustomerTypeDefinition`) : `tellRevealSeconds` (indices qui apparaissent un par un au
+  comptoir ; aussi pour clients normaux et zombies, pour ne pas trahir le type), `erraticMoodJump` (humeur qui fait
+  des bonds), `wallShadow` (`Views/mimic_shadow.png`, ombre griffue sur le mur, `CounterView/WallShadow`, plus nette
+  pendant l'examen) ; indices de boutique du mimic réduits (20 / 10 / 20 %).
+- **Boutique détaillée** (`ShopView/Decor`, sprites `Art/Props/*`) : 3 rayons muraux, horloge comtoise, plantes,
+  vitrine, table de présentation, bibliothèque, porte-parapluies, tonneaux, caisses dans l'arrière-boutique, tapis,
+  tableaux et affiche au mur.
+- **Économie** : départ 350 €, loyer 300 €/semaine +150 € par mois, **charges chaque soir** 15 € +5 € par mois
+  (`Economy.dailyCharges`, ligne dans le bilan), prix grossiste = 60 % de la cote (au lieu de 55 %), soin 30 €,
+  innocent abattu −200 €, améliorations 200–500 €, arme 150 / 350 / 600 €. À ajuster après le test de l'auteur.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

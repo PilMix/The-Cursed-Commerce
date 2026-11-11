@@ -74,6 +74,12 @@ namespace CursedCommerce.Core
             return 1f + bonus / 100f;
         }
 
+        /// <summary>Charges du soir : base + hausse par mois écoulé.</summary>
+        public static int DailyCharges(int day, EconomyConfig economy)
+        {
+            return economy.dailyCharges + (MonthOf(day, economy) - 1) * economy.dailyChargesIncreasePerMonth;
+        }
+
         /// <summary>Le loyer est-il dû la nuit de ce jour ?</summary>
         public static bool IsRentDue(int day, EconomyConfig economy)
         {

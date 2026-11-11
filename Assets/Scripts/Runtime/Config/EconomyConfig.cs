@@ -63,5 +63,12 @@ namespace CursedCommerce.Config
         {
             if (standardCondition == null) Debug.LogError($"[{name}] État standard du stock manquant (ex. « Authentique »).", this);
         }
+
+        [Header("Charges quotidiennes")]
+        [Tooltip("Charges payées chaque soir (électricité, chauffage, assurance…), en €.")]
+        [Min(0)] public int dailyCharges = 15;
+
+        [Tooltip("Charges en plus par mois écoulé (€ par jour).")]
+        [Min(0)] public int dailyChargesIncreasePerMonth = 5;
     }
 }

@@ -235,6 +235,14 @@ namespace CursedCommerce.Core
             // Événement : visite de la police (amende avant le loyer).
             string policeLine = campaignDirector != null ? campaignDirector.OnNightStart(State, Report) : null;
 
+            // Charges du soir (électricité, chauffage…).
+            int charges = ShopServices.DailyCharges(State.day, config.economy);
+            if (charges > 0)
+            {
+                State.AddMoney(-charges);
+                Report.RecordCharges(charges);
+            }
+
             // Amendes impayées ou loyer impossible à régler : faillite.
             if (State.money < 0 || !ShopServices.TryPayRentIfDue(State, config.economy, out bool rentWasDue))
             {

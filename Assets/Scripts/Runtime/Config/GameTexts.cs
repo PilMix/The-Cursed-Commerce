@@ -81,6 +81,7 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = entités abattues, {1} = innocents abattus.")] public string reportKillsFormat = "Entités abattues : {0}   |   Innocents abattus : {1}";
         [Tooltip("{0} = clients repartis sans rien (refus, impatience, rupture).")] public string reportLostFormat = "Clients perdus : {0}";
         [Tooltip("{0} = loyer payé ce soir (€).")] public string reportRentFormat = "Loyer : -{0} €";
+        [Tooltip("{0} = charges du soir (€).")] public string reportChargesFormat = "Charges (électricité, chauffage) : -{0} €";
         [Tooltip("{0} = gain net signé (€).")] public string reportNetFormat = "Bilan net : {0} €";
         public string reportContinue = "Passer à la nuit";
 

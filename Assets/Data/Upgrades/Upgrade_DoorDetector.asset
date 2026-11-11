@@ -21,4 +21,5 @@ MonoBehaviour:
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60
+  unlockedTool: {fileID: 0}
   damageReductionPercent: 25

@@ -16,9 +16,10 @@ MonoBehaviour:
   displayName: Outils d'expert
   description: "l'examen r\xE9v\xE8le parfois l'\xE9tat r\xE9el de l'objet"
   kind: 2
-  price: 300
+  price: 350
   minDay: 3
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60
+  unlockedTool: {fileID: 0}
   damageReductionPercent: 25

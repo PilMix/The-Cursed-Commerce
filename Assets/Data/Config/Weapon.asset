@@ -24,12 +24,12 @@ MonoBehaviour:
     damageBonus: 0
     magazineBonus: 2
     bossStrikeBonusPercent: 15
-  - price: 300
+  - price: 350
     label: "Canon renforc\xE9 (+1 d\xE9g\xE2t, frappe +20 %)"
     damageBonus: 1
     magazineBonus: 0
     bossStrikeBonusPercent: 20
-  - price: 550
+  - price: 600
     label: Revolver d'Armand (+2 balles, frappe +30 %)
     damageBonus: 1
     magazineBonus: 2
