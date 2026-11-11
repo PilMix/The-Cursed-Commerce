@@ -24,4 +24,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 482e95d3fc24d6a45a548c3275fddf7e, type: 2}
   - {fileID: 11400000, guid: 06deaf903c88fb14e8cfb80999ebd819, type: 2}
   - {fileID: 11400000, guid: 5f4c06aceb774794199a56cb4ac46cd9, type: 2}
+  introPages:
+  - text: "Il y a trois semaines, l'oncle Armand a disparu. Pas de corps, pas de
+      lettre d'adieu. Juste un trousseau de cl\xE9s \xE0 ton nom, et l'adresse d'une
+      boutique dont tu ignorais l'existence."
+    image: {fileID: 0}
+  - text: "Dans le tiroir de la caisse, une enveloppe jaunie : \xAB Ne laisse jamais
+      la porte ouverte apr\xE8s vingt heures. Regarde-les dans les yeux avant de
+      vendre. Et paie le loyer. Quoi qu'il arrive, paie le loyer. \xBB"
+    image: {fileID: 0}
+  - text: "Le bail ne porte qu'un seul nom : M. Vautrin, propri\xE9taire. Le premier
+      loyer tombe dans une semaine.\n\nTu retournes la pancarte de la porte. OUVERT."
+    image: {fileID: 0}
+  endingPages:
+  - text: "Le contrat du Propri\xE9taire se consume sans flamme sur le comptoir.
+      Pour la premi\xE8re fois depuis six mois, la boutique se tait."
+    image: {fileID: 0}
+  - text: "Au matin, la porte de l'arri\xE8re-boutique est grande ouverte. Dans la
+      poussi\xE8re, une seule paire d'empreintes s'\xE9loigne vers la rue : celles
+      de l'oncle Armand. Il est libre."
+    image: {fileID: 0}
+  - text: "Toi, tu restes. Quelqu'un doit tenir le comptoir\u2026 et les choses qui
+      attendent dehors n'ont pas fini de venir acheter."
+    image: {fileID: 0}
   infiniteEntityBonusPerLoop: 5

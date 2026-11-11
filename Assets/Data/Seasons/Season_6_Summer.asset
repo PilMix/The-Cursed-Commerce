@@ -13,7 +13,15 @@ MonoBehaviour:
   m_Name: Season_6_Summer
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
   displayName: "\xC9t\xE9"
-  introText: "Dernier mois. La chaleur est \xE9touffante. Tiens bon."
+  introText: 
+  storyPages:
+  - text: "Une lettre recommand\xE9e t'attend sur le comptoir, scell\xE9e de cire
+      rouge : \xAB Fin de bail au terme de l'\xE9t\xE9. Le preneur remettra les lieux,
+      et sa personne, au propri\xE9taire. Sign\xE9 : Vautrin. \xBB"
+    image: {fileID: 0}
+  - text: "Armand avait re\xE7u la m\xEAme lettre, il y a des ann\xE9es. Il avait
+      pay\xE9. Cette fois, personne ne paiera."
+    image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: 81d9408d7067a8d43b1bdbc0d6a847ab, type: 2}
   wallTile: {fileID: 11400000, guid: 6936c4b5b5a3c574d8f8d6fd926766fb, type: 2}
   ambientLight: {r: 1, g: 0.97, b: 0.86, a: 1}

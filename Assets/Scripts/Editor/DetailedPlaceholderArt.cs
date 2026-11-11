@@ -53,16 +53,16 @@ namespace CursedCommerce.EditorTools
         /// <summary>Les 10 bustes de clients (256×256, dessinés en 128). Utilisés par clients, mimics et zombies.</summary>
         public static void RedrawCustomerBusts()
         {
-            Save("Portraits/bust_customer_01.png", 256, 256, 2, c => Bust(c, Skin, Rgb(170, 130, 90), Rgb(90, 60, 35), HairShort, false));
-            Save("Portraits/bust_customer_02.png", 256, 256, 2, c => Bust(c, Rgb(240, 200, 170), Rgb(70, 120, 90), Rgb(170, 60, 40), HairLong, false));
-            Save("Portraits/bust_customer_03.png", 256, 256, 2, c => Bust(c, Rgb(210, 165, 125), Rgb(70, 90, 140), Rgb(200, 200, 200), HairBald, true));
-            Save("Portraits/bust_customer_04.png", 256, 256, 2, c => Bust(c, Rgb(140, 95, 65), Rgb(200, 170, 60), Rgb(30, 25, 25), HairCurly, false));
-            Save("Portraits/bust_customer_05.png", 256, 256, 2, c => Bust(c, Rgb(245, 215, 190), Rgb(150, 60, 110), Rgb(235, 210, 120), HairBun, false, earrings: true));
-            Save("Portraits/bust_customer_06.png", 256, 256, 2, c => Bust(c, Rgb(225, 180, 140), Rgb(110, 110, 115), Rgb(50, 40, 35), HairCap, false, beard: true, capColor: Rgb(180, 50, 50)));
-            Save("Portraits/bust_customer_07.png", 256, 256, 2, c => Bust(c, Rgb(195, 150, 110), Rgb(40, 40, 50), Rgb(60, 140, 200), HairSpiky, false));
-            Save("Portraits/bust_customer_08.png", 256, 256, 2, c => Bust(c, Rgb(105, 70, 50), Rgb(230, 225, 210), Rgb(20, 20, 20), HairBun, true, earrings: true));
-            Save("Portraits/bust_customer_09.png", 256, 256, 2, c => Bust(c, Rgb(235, 195, 160), Rgb(120, 80, 50), Rgb(150, 150, 150), HairShort, false, beard: true));
-            Save("Portraits/bust_customer_10.png", 256, 256, 2, c => Bust(c, Rgb(225, 190, 155), Rgb(60, 130, 140), Rgb(110, 60, 30), HairLong, true));
+            Save("Portraits/bust_customer_01.png", 256, 256, 2, c => Bust(c, Skin, Rgb(170, 130, 90), Rgb(90, 60, 35), HairShort, false, variant: 1));
+            Save("Portraits/bust_customer_02.png", 256, 256, 2, c => Bust(c, Rgb(240, 200, 170), Rgb(70, 120, 90), Rgb(170, 60, 40), HairLong, false, variant: 2));
+            Save("Portraits/bust_customer_03.png", 256, 256, 2, c => Bust(c, Rgb(210, 165, 125), Rgb(70, 90, 140), Rgb(200, 200, 200), HairBald, true, variant: 3));
+            Save("Portraits/bust_customer_04.png", 256, 256, 2, c => Bust(c, Rgb(140, 95, 65), Rgb(200, 170, 60), Rgb(30, 25, 25), HairCurly, false, variant: 4));
+            Save("Portraits/bust_customer_05.png", 256, 256, 2, c => Bust(c, Rgb(245, 215, 190), Rgb(150, 60, 110), Rgb(235, 210, 120), HairBun, false, earrings: true, variant: 5));
+            Save("Portraits/bust_customer_06.png", 256, 256, 2, c => Bust(c, Rgb(225, 180, 140), Rgb(110, 110, 115), Rgb(50, 40, 35), HairCap, false, beard: true, capColor: Rgb(180, 50, 50), variant: 6));
+            Save("Portraits/bust_customer_07.png", 256, 256, 2, c => Bust(c, Rgb(195, 150, 110), Rgb(40, 40, 50), Rgb(60, 140, 200), HairSpiky, false, variant: 7));
+            Save("Portraits/bust_customer_08.png", 256, 256, 2, c => Bust(c, Rgb(105, 70, 50), Rgb(230, 225, 210), Rgb(20, 20, 20), HairBun, true, earrings: true, variant: 8));
+            Save("Portraits/bust_customer_09.png", 256, 256, 2, c => Bust(c, Rgb(235, 195, 160), Rgb(120, 80, 50), Rgb(150, 150, 150), HairShort, false, beard: true, variant: 9));
+            Save("Portraits/bust_customer_10.png", 256, 256, 2, c => Bust(c, Rgb(225, 190, 155), Rgb(60, 130, 140), Rgb(110, 60, 30), HairLong, true, variant: 10));
         }
 
         /// <summary>Calques d'indices restants : tic, yeux jaunes (mimic), yeux vitreux, plaies (zombie).</summary>
@@ -1256,7 +1256,7 @@ namespace CursedCommerce.EditorTools
         /// des calques d'indices (Tells).
         /// </summary>
         private static void Bust(Pix c, Color32 skin, Color32 clothes, Color32 hair, int hairStyle, bool glasses,
-            bool beard = false, bool earrings = false, Color32 capColor = default)
+            bool beard = false, bool earrings = false, Color32 capColor = default, int variant = 0)
         {
             if (hairStyle == HairCurly) c.Ellipse(64, 92, 40, 36, hair);
             if (hairStyle == HairLong)
@@ -1316,6 +1316,7 @@ namespace CursedCommerce.EditorTools
                 c.Ellipse(35, 70, 2.5f, 2.5f, Gold);
                 c.Ellipse(93, 70, 2.5f, 2.5f, Gold);
             }
+            BustDetails(c, skin, clothes, hair, hairStyle, beard, variant);
             if (glasses)
             {
                 c.Ring(51, 85, 8, 6, 1.4f, Ink);
@@ -1323,6 +1324,84 @@ namespace CursedCommerce.EditorTools
                 c.Rect(59, 86, 10, 1, Ink);
             }
             c.Outline(Ink);
+        }
+
+        /// <summary>
+        /// Détails qui rendent chaque client unique : vêtement (boutons, écharpe, cordons, collier, cravate, motif),
+        /// visage (taches de rousseur, rides, joues, grain de beauté, barbe naissante, cicatrice), bouche, reflets des
+        /// cheveux. Les yeux (x 46–56 / 72–82, y 82–88) ne sont jamais touchés : les calques d'indices s'y posent.
+        /// </summary>
+        private static void BustDetails(Pix c, Color32 skin, Color32 clothes, Color32 hair, int hairStyle, bool beard, int variant)
+        {
+            Color32 dark = Shade(clothes, 0.7f), light = Shade(clothes, 1.25f);
+            switch (variant % 5)
+            {
+                case 0: // gilet boutonné
+                    c.Rect(63, 2, 2, 26, dark);
+                    for (int y = 6; y < 28; y += 7) c.Ellipse(68, y, 1.6f, 1.6f, Gold);
+                    break;
+                case 1: // écharpe
+                    Color32 scarf = variant > 5 ? Rgb(200, 180, 60) : Rgb(170, 50, 60);
+                    c.Ellipse(64, 38, 26, 7, scarf);
+                    c.Rect(70, 8, 9, 30, scarf);
+                    for (int y = 10; y < 36; y += 5) c.Rect(70, y, 9, 1, Shade(scarf, 0.75f));
+                    break;
+                case 2: // sweat à capuche
+                    c.Ellipse(64, 36, 34, 9, dark);
+                    c.Rect(57, 14, 1, 16, White); c.Rect(71, 14, 1, 16, White);
+                    c.Rect(40, 4, 48, 3, light);
+                    break;
+                case 3: // collier
+                    for (int i = 0; i < 9; i++) c.Set(56 + i * 2, 33 - Math.Abs(i - 4), Gold);
+                    c.Ellipse(64, 28, 2.5f, 3, Rgb(90, 170, 230));
+                    break;
+                default: // chemise et cravate
+                    c.Rect(60, 4, 8, 26, Rgb(150, 40, 50));
+                    c.Rect(58, 28, 12, 4, White);
+                    for (int x = 16; x < 112; x += 9) c.Rect(x, 6, 1, 18, dark);
+                    break;
+            }
+            // Visage
+            Color32 skinDark = Shade(skin, 0.82f);
+            switch (variant % 6)
+            {
+                case 1: // taches de rousseur
+                    int[] f = { 44, 74, 48, 71, 52, 75, 76, 74, 80, 71, 84, 75, 46, 70, 82, 70 };
+                    for (int i = 0; i < f.Length; i += 2) c.Set(f[i], f[i + 1], Shade(skin, 0.7f));
+                    break;
+                case 2: // rides
+                    c.Rect(50, 98, 28, 1, skinDark); c.Rect(52, 101, 24, 1, skinDark);
+                    c.Rect(43, 80, 2, 1, skinDark); c.Rect(84, 80, 2, 1, skinDark);
+                    c.Line(52, 66, 55, 62, skinDark); c.Line(76, 66, 73, 62, skinDark);
+                    break;
+                case 3: // barbe naissante
+                    if (!beard) for (int y = 46; y < 58; y += 2) for (int x = 46 + (y % 4); x < 82; x += 4) c.Set(x, y, Shade(hair, 0.9f));
+                    break;
+                case 4: // joues roses
+                    c.Ellipse(46, 72, 5, 3, Rgba(230, 110, 110, 110));
+                    c.Ellipse(82, 72, 5, 3, Rgba(230, 110, 110, 110));
+                    break;
+                case 5: // grain de beauté et petite cicatrice
+                    c.Rect(80, 64, 2, 2, Rgb(90, 55, 40));
+                    c.Line(42, 96, 46, 90, Shade(skin, 0.7f));
+                    break;
+            }
+            // Bouche : sourire, neutre ou moue
+            if (!beard)
+            {
+                switch (variant % 3)
+                {
+                    case 0: c.Set(54, 61, Rgb(150, 80, 70)); c.Set(73, 61, Rgb(150, 80, 70)); break;
+                    case 2: c.Set(54, 58, Rgb(150, 80, 70)); c.Set(73, 58, Rgb(150, 80, 70)); break;
+                }
+            }
+            // Nez plus marqué et reflets dans les cheveux
+            c.Rect(60, 70, 2, 2, skinDark);
+            if (hairStyle == HairShort || hairStyle == HairLong || hairStyle == HairBun)
+            {
+                Color32 shine = Shade(hair, 1.45f);
+                c.Line(48, 112, 56, 116, shine); c.Line(60, 114, 66, 117, shine);
+            }
         }
 
         private static void BustBody(Pix c, Color32 skin, Color32 clothes)

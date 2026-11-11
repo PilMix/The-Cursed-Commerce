@@ -13,8 +13,15 @@ MonoBehaviour:
   m_Name: Season_1_Autumn
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
   displayName: Automne
-  introText: "Les feuilles tombent. Une nouvelle boutique ouvre ses portes\u2026
-    et les premiers clients \xE9tranges arrivent."
+  introText: 
+  storyPages:
+  - text: Les feuilles mortes s'entassent contre la vitrine. Les clients sont polis,
+      presque trop. Certains te fixent un peu longtemps avant de sourire.
+    image: {fileID: 0}
+  - text: "Dans le carnet de l'oncle, une page corn\xE9e : \xAB Le Collecteur passe
+      le septi\xE8me jour. Il ne vient jamais pour acheter. Il vient pour ce qu'on
+      lui doit. \xBB"
+    image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: aecc0eb92d9d18a49b4a2f69b7863536, type: 2}
   wallTile: {fileID: 11400000, guid: 3ed94865ed16e81428eacd4d472d3d2b, type: 2}
   ambientLight: {r: 1, g: 0.93, b: 0.84, a: 1}

@@ -13,7 +13,15 @@ MonoBehaviour:
   m_Name: Season_3_EarlyWinter
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
   displayName: "D\xE9but d'hiver"
-  introText: "Le froid rend les clients press\xE9s."
+  introText: 
+  storyPages:
+  - text: "Le premier gel a fig\xE9 la serrure. En face, une \xE9choppe a ouvert,
+      qui ne s'\xE9claire que la nuit. Son enseigne dit : \xAB Givre & Fils, depuis
+      toujours \xBB."
+    image: {fileID: 0}
+  - text: "Armand avait soulign\xE9 ce nom trois fois dans son carnet, avec un seul
+      mot \xE0 c\xF4t\xE9 : \xAB rival \xBB."
+    image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: b196272ed9b6e5d448220764d3ce680b, type: 2}
   wallTile: {fileID: 11400000, guid: d792956c576f09d43a9314a595d54d49, type: 2}
   ambientLight: {r: 0.86, g: 0.92, b: 1, a: 1}

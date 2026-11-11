@@ -13,8 +13,15 @@ MonoBehaviour:
   m_Name: Season_2_LateAutumn
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
   displayName: Fin d'automne
-  introText: "La nuit tombe plus t\xF4t. On dit que les cr\xE9atures aiment cette
-    saison."
+  introText: 
+  storyPages:
+  - text: "Un brouillard \xE9pais ne quitte plus la rue. Au fond de l'arri\xE8re-boutique,
+      tu trouves d'autres lettres d'Armand, jamais envoy\xE9es."
+    image: {fileID: 0}
+  - text: "\xAB Chaque objet maudit qui entre ici est un paiement. La boutique se
+      nourrit de nos affaires. La Dame des Brumes cherche ce qu'on a oubli\xE9 :
+      ne lui donne jamais ton nom. \xBB"
+    image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: 92f4b52b06a435a4aba0000ff98cab2d, type: 2}
   wallTile: {fileID: 11400000, guid: 3ef463868d5c3ce4db42cf737e108b4f, type: 2}
   ambientLight: {r: 0.92, g: 0.86, b: 0.86, a: 1}

@@ -24,6 +24,7 @@ MonoBehaviour:
   - (Elle a faim.)
   finalIntroLines:
   - "(Elle a mang\xE9 tout le mois pour devenir aussi grosse.)"
+  - "(Autour de son cou pend une \xE9charpe grise. Celle d'Armand.)"
   defeatLine: (La chose se disperse en flocons sales.)
   maxHealth: 100
   playerDamage: {x: 8, y: 20}

@@ -17,6 +17,13 @@ namespace CursedCommerce.Campaign
         [Tooltip("Événements pouvant tomber un jour donné.")]
         public List<DayEventDefinition> events = new List<DayEventDefinition>();
 
+        [Header("Histoire")]
+        [Tooltip("Pages affichées au tout début d'une nouvelle partie (avant le premier mois).")]
+        public List<StoryPage> introPages = new List<StoryPage>();
+
+        [Tooltip("Pages affichées après la victoire (fin de la campagne), avant l'écran de fin.")]
+        public List<StoryPage> endingPages = new List<StoryPage>();
+
         [Header("Mode infini")]
         [Tooltip("Points de % d'entités ajoutés à chaque tour complet des mois en mode infini.")]
         [Range(0, 50)] public int infiniteEntityBonusPerLoop = 5;

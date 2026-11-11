@@ -13,7 +13,15 @@ MonoBehaviour:
   m_Name: Season_4_DeepWinter
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
   displayName: Plein hiver
-  introText: Peu de monde dehors. Ceux qui entrent n'ont pas tous froid.
+  introText: 
+  storyPages:
+  - text: "La neige a tout recouvert. Les clients se font rares, et press\xE9s de
+      repartir."
+    image: {fileID: 0}
+  - text: "Devant la porte, des traces de pas s'arr\xEAtent net au milieu de la rue.
+      \xC0 c\xF4t\xE9, \xE0 moiti\xE9 enfouie, l'\xE9charpe grise de l'oncle Armand.
+      Tu comprends qu'il n'est jamais vraiment parti."
+    image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: b196272ed9b6e5d448220764d3ce680b, type: 2}
   wallTile: {fileID: 11400000, guid: 88f75fbe8fad6b444ae34014b16a1001, type: 2}
   ambientLight: {r: 0.78, g: 0.85, b: 0.97, a: 1}

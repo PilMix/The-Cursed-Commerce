@@ -39,6 +39,15 @@ MonoBehaviour:
   curseNightFormat: "Les objets maudits du stock t'ont tourment\xE9 : -{0} PV."
   curseEntitiesFormat: "Les objets maudits du stock attirent les cr\xE9atures : +{0}
     % d'entit\xE9s demain."
+  dayWithSeasonFormat: "Jour {0} \u2014 {1}"
+  seasonStartFormat: 'Un nouveau mois commence : {0}'
+  deliveryFormat: "Livraison myst\xE8re : {0} ajout\xE9(e) au stock. Examine-le\u2026"
+  policeFineFormat: "La police a fouill\xE9 le stock : {0} objet(s) suspect(s), amende
+    de {1} \u20AC."
+  policeClear: "La police a fouill\xE9 le stock : rien \xE0 signaler."
+  infiniteScoreFormat: Tu as tenu {0} jours.
+  infiniteMode: Mode infini
+  infiniteDescription: "Les mois s'encha\xEEnent sans fin, de plus en plus dangereux."
   reportTitleFormat: Bilan du jour {0}
   reportSalesFormat: "Ventes : {0}  ({1} \u20AC, marge {2} \u20AC)"
   reportPurchasesFormat: "Rachats : {0}  (-{1} \u20AC)"
@@ -91,6 +100,23 @@ MonoBehaviour:
   qteMiss: "Rat\xE9 !"
   combatWon: "Tu as terrass\xE9 la cr\xE9ature !"
   combatSurvived: "La cr\xE9ature s'enfuit\u2026 (-{0} PV)"
+  storyContinue: Continuer
+  storySkip: Passer
+  bossDayAnnouncement: "Un frisson parcourt la boutique\u2026 Quelque chose viendra
+    ce soir, avant la fermeture."
+  bossFinalAnnouncement: "Ce soir, la chose qui hante ce mois viendra pour de bon.
+    Pr\xE9pare-toi."
+  bossWeekFormat: semaine {0}
+  bossFinalForm: forme finale
+  bossHealthFormat: '{0} / {1}'
+  bossPlayerHealthFormat: PV {0} / {1}
+  bossContinuePrompt: 'Espace / clic : continuer'
+  bossDodgePrompt: "Fl\xE8ches / ZQSD : esquive !"
+  bossAttackPrompt: 'Espace / clic au centre : frappe !'
+  bossHitFormat: -{0}
+  bossMiss: "Rat\xE9 !"
+  bossRewardFormat: "Victoire ! +{0} \u20AC"
+  bossVictoryFormat: "{0} est vaincu ! +{1} \u20AC"
   tutorialOk: OK
   tutorialSkip: Passer le tutoriel
   noMoneyLeft:
@@ -106,8 +132,9 @@ MonoBehaviour:
     title: "BOUTIQUE D\xC9SERT\xC9E"
     message: "Plus personne n'ose entrer. La journ\xE9e est perdue."
   victory:
-    title: UN MOIS DE SURVIE
-    message: Tu as tenu la boutique pendant un mois entier.
+    title: LE BAIL EST ROMPU
+    message: "Tu as tenu la boutique six mois et vaincu le Propri\xE9taire. Le mode
+      infini est d\xE9bloqu\xE9."
   retryDayFormat: "Reprendre au d\xE9but du jour {0}"
   backToMenu: Menu principal
   gameTitle: The Cursed Commerce

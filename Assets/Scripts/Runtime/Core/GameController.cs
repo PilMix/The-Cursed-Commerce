@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using CursedCommerce.Config;
 using CursedCommerce.DayCycle;
 using CursedCommerce.Interface;
@@ -25,6 +26,9 @@ namespace CursedCommerce.Core
         [SerializeField] private ServiceScreen serviceScreen;
         [SerializeField] private EndScreen endScreen;
         [SerializeField] private DayReportScreen dayReportScreen;
+
+        [Tooltip("Écran des pages d'histoire (intro, début de mois, fin).")]
+        [SerializeField] private StoryScreen storyScreen;
 
         [Tooltip("Campagne : mois (saisons), événements du jour (facultatif).")]
         [SerializeField] private Campaign.CampaignDirector campaignDirector;
@@ -61,6 +65,7 @@ namespace CursedCommerce.Core
         public event Action DayStarted;
 
         private bool runEnded;
+        private bool waitingForStory;
         private int lastHealth;
 
         private void Start()
@@ -82,7 +87,7 @@ namespace CursedCommerce.Core
         {
             if (runEnded) return;
 
-            if (!InCombat && !ClockPaused) Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
+            if (!InCombat && !ClockPaused && !waitingForStory) Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
             if (State.health < lastHealth)
             {
                 hud.FlashDamage();
@@ -125,8 +130,46 @@ namespace CursedCommerce.Core
         private void BeginDay()
         {
             if (campaignDirector != null) campaignDirector.PrepareDay(State); // événement du jour, avant la sauvegarde
+            List<Campaign.StoryPage> story = StoryForToday();
             SaveSystem.Save(State);
             Report.Reset(State.money);
+
+            if (story.Count > 0 && storyScreen != null)
+            {
+                // Histoire d'abord (horloge à l'arrêt), puis ouverture de la boutique.
+                waitingForStory = true;
+                storyScreen.Show(story, config.texts, () =>
+                {
+                    waitingForStory = false;
+                    OpenShop();
+                });
+                return;
+            }
+            OpenShop();
+        }
+
+        /// <summary>
+        /// Pages d'histoire à montrer ce matin : l'intro au premier jour, puis celles du mois au premier jour de chaque
+        /// mois (une seule fois, jamais en mode infini après le premier tour). Marque ces pages comme vues.
+        /// </summary>
+        private List<Campaign.StoryPage> StoryForToday()
+        {
+            var pages = new List<Campaign.StoryPage>();
+            Campaign.CampaignDefinition campaign = config.campaign;
+            if (campaign == null || campaign.months.Count == 0) return pages;
+            int dpm = Mathf.Max(1, config.economy.daysPerMonth);
+            int month = (State.day - 1) / dpm + 1;
+            if (State.storyMonthShown >= month || month > campaign.months.Count) return pages;
+            if (State.storyMonthShown == 0) pages.AddRange(campaign.introPages);
+            Campaign.SeasonDefinition season = campaign.SeasonFor(State.day, dpm);
+            if (season != null) pages.AddRange(season.storyPages);
+            State.storyMonthShown = month;
+            return pages;
+        }
+
+        /// <summary>Ouverture de la boutique à 8h.</summary>
+        private void OpenShop()
+        {
             viewManager.AllowManualSwitch = true;
             Clock.StartDay();
             if (campaignDirector != null)
@@ -264,7 +307,9 @@ namespace CursedCommerce.Core
             if (ending == RunEnding.Victory)
             {
                 SaveSystem.Delete();
-                endScreen.Show(texts.victory, texts.backToMenu, LoadMainMenu);
+                System.Action showVictory = () => endScreen.Show(texts.victory, texts.backToMenu, LoadMainMenu);
+                if (storyScreen != null && config.campaign != null) storyScreen.Show(config.campaign.endingPages, texts, showVictory);
+                else showVictory();
                 return;
             }
 

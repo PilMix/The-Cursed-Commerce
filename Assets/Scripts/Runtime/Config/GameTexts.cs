@@ -140,6 +140,10 @@ namespace CursedCommerce.Config
         public string combatWon = "Tu as terrassé la créature !";
         [Tooltip("{0} = PV perdus pendant le combat.")] public string combatSurvived = "La créature s'enfuit… (-{0} PV)";
 
+        [Header("Histoire")]
+        public string storyContinue = "Continuer";
+        public string storySkip = "Passer";
+
         [Header("Boss")]
         [Tooltip("Annonce du matin d'un jour de boss.")]
         public string bossDayAnnouncement = "Un frisson parcourt la boutique… Quelque chose viendra ce soir, avant la fermeture.";

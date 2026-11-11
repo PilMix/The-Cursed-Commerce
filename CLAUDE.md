@@ -472,6 +472,22 @@ Animations des personnages (2026-11-11)
   (`DetailedPlaceholderArt.RedrawCharacterAnimations()`). Mort = effondrement sur place (la toile fait 32 px de large).
   Pour mettre les siennes : écraser les PNG (même nom), ou changer le nombre d'images dans l'asset d'animation.
 
+Histoire (2026-11-11, proposée par Claude — à valider / réécrire par l'auteur)
+- **Écran d'histoire** (`Interface/StoryScreen`, objet `UI/StoryScreen`) : pages (`Campaign/StoryPage` : texte +
+  illustration facultative), texte lettre par lettre, Continuer / Passer, horloge arrêtée. Montré au matin
+  (`GameController.StoryForToday`) : `Campaign.introPages` au premier jour de la partie, puis
+  `SeasonDefinition.storyPages` au premier jour de chaque mois (une fois, `RunState.storyMonthShown` ; pas en boucle
+  en mode infini). `Campaign.endingPages` après la victoire, avant l'écran de fin. Textes `storyContinue`/`storySkip`.
+- Trame : l'oncle **Armand** a disparu et t'a laissé la boutique + une lettre (porte fermée après 20 h, regarder les
+  clients dans les yeux, toujours payer le loyer). Bail au nom de **M. Vautrin, le Propriétaire**. Mois 1 : le
+  Collecteur vient pour la dette de la boutique. 2 : lettres d'Armand — chaque objet maudit est un paiement, la
+  boutique se nourrit. 3 : « Givre & Fils », boutique rivale de nuit. 4 : l'écharpe d'Armand dans la neige (et autour
+  du cou de la Chose en forme finale). 5 : la boutique pousse des racines, elle te reconnaît. 6 : lettre de fin de bail
+  de Vautrin (le preneur se remet lui-même au propriétaire). Fin : le contrat brûle, Armand est libéré, tu restes
+  (→ mode infini). Victoire : « LE BAIL EST ROMPU ». Les `introText` courts des mois ont été vidés (remplacés par les pages).
+- Bustes de clients enrichis : chaque buste a sa variante (`BustDetails` : gilet, écharpe, capuche, collier, cravate ;
+  taches de rousseur, rides, barbe naissante, joues, grain de beauté ; bouche), yeux toujours intacts.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

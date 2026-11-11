@@ -18,6 +18,9 @@ namespace CursedCommerce.Campaign
         [Tooltip("Texte affiché au premier jour du mois (ambiance, histoire…).")]
         [TextArea(2, 4)] public string introText = "";
 
+        [Tooltip("Pages d'histoire affichées au matin du premier jour de ce mois (une seule fois, pas en mode infini).")]
+        public System.Collections.Generic.List<StoryPage> storyPages = new System.Collections.Generic.List<StoryPage>();
+
         [Header("Décor")]
         [Tooltip("Tuile de sol de la boutique pendant ce mois (vide = tuile d'origine).")]
         public TileBase floorTile;
