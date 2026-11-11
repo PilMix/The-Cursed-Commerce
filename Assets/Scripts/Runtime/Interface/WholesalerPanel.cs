@@ -23,18 +23,17 @@ namespace CursedCommerce.Interface
 
         [SerializeField] private TMP_Text feedbackText;
 
-        /// <summary>Déclenché après chaque achat réussi (pour rafraîchir le reste de l'écran).</summary>
-        public event Action Purchased;
-
         private readonly List<GameObject> rows = new List<GameObject>();
         private readonly List<ItemDefinition> rowItems = new List<ItemDefinition>();
         private RunState state;
         private GameConfig config;
+        private ServiceScreen screen;
 
-        public void Open(RunState runState, GameConfig gameConfig)
+        public void Open(RunState runState, GameConfig gameConfig, ServiceScreen serviceScreen)
         {
             state = runState;
             config = gameConfig;
+            screen = serviceScreen;
             titleText.text = config.texts.wholesalerTitle;
             feedbackText.text = string.Empty;
             rowTemplate.SetActive(false);
@@ -61,24 +60,30 @@ namespace CursedCommerce.Interface
                 rows.Add(row);
                 rowItems.Add(item);
             }
-            RefreshRows();
+            Refresh();
         }
 
+        /// <summary>Met l'objet dans le panier (payé en allant dormir).</summary>
         private void Buy(ItemDefinition item)
         {
-            ServiceResult result = StockService.BuyFromWholesaler(state, item, config.economy);
-            feedbackText.text = result == ServiceResult.NotEnoughMoney ? config.texts.notEnoughMoney : string.Empty;
-            RefreshRows();
-            if (result == ServiceResult.Done) Purchased?.Invoke();
+            screen.AddToCart(new CartEntry
+            {
+                label = item.displayName, price = item.wholesalePrice, key = "item:" + item.Id,
+                apply = () => StockService.BuyFromWholesaler(state, item, config.economy)
+            });
         }
 
-        private void RefreshRows()
+        /// <summary>Rafraîchit les lignes (stock actuel et quantité dans le panier).</summary>
+        public void Refresh()
         {
+            if (state == null) return;
             for (int i = 0; i < rows.Count; i++)
             {
                 ItemDefinition item = rowItems[i];
-                rows[i].transform.Find("Label").GetComponent<TMP_Text>().text =
-                    string.Format(config.texts.wholesalerRowFormat, item.displayName, state.CountStock(item.Id));
+                int inCart = screen != null ? screen.Cart.Count("item:" + item.Id) : 0;
+                string label = string.Format(config.texts.wholesalerRowFormat, item.displayName, state.CountStock(item.Id));
+                if (inCart > 0) label += string.Format(config.texts.inCartFormat, inCart);
+                rows[i].transform.Find("Label").GetComponent<TMP_Text>().text = label;
                 rows[i].transform.Find("BuyButton").GetComponentInChildren<TMP_Text>().text =
                     string.Format(config.texts.wholesalerBuyFormat, item.wholesalePrice);
             }

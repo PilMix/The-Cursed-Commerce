@@ -58,9 +58,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ee3731dacf29c214a8f674e8985933ce, type: 3}
   - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
   - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
-  walkSpeed: 3
+  walkSpeed: 4
   sellerChancePercent: 40
-  browseSeconds: {x: 3, y: 8}
+  browseSeconds: {x: 2, y: 5}
   queuePatienceSeconds: 60
   personalities:
   - {fileID: 11400000, guid: c775c07470614e249843552af2c743a0, type: 2}

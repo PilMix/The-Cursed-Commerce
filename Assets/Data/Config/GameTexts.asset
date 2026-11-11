@@ -36,6 +36,20 @@ MonoBehaviour:
   notEnoughMoney: Pas assez d'argent.
   resumeAfternoon: Rouvrir la boutique
   sleepFormat: Dormir jusqu'au jour {0}
+  cartTitle: Panier
+  cartEmpty: 'Panier vide : clique sur un achat pour l''ajouter.'
+  cartRowFormat: "{0} : -{1} \u20AC"
+  cartTotalFormat: "Total : -{2} \u20AC   Argent : {0} \u20AC > {1} \u20AC"
+  payAndContinueFormat: "Payer {0} \u20AC \u2014 {1}"
+  cartNoMoney: Pas assez d'argent pour l'ajouter au panier.
+  cartLimit: "D\xE9j\xE0 dans le panier."
+  cartAmmoFormat: '{0} balles'
+  cartHealFormat: Soin +{0} PV
+  cartFilmFormat: "Pellicules \xD7{0}"
+  cartRepairFormat: "R\xE9paration : {0}"
+  inCartFormat: '  <color=#e8c46a>(+{0} au panier)</color>'
+  inCartTag: '  <color=#e8c46a>(au panier)</color>'
+  upgradeLockedFormat: "{0} \u2014 d\xE8s la semaine {1} (mois {2})"
   curseNightFormat: "Les objets maudits du stock t'ont tourment\xE9 : -{0} PV."
   curseEntitiesFormat: "Les objets maudits du stock attirent les cr\xE9atures : +{0}
     % d'entit\xE9s demain."
@@ -56,6 +70,7 @@ MonoBehaviour:
   reportKillsFormat: "Entit\xE9s abattues : {0}   |   Innocents abattus : {1}"
   reportLostFormat: 'Clients perdus : {0}'
   reportRentFormat: "Loyer : -{0} \u20AC"
+  reportChargesFormat: "Charges (\xE9lectricit\xE9, chauffage) : -{0} \u20AC"
   reportNetFormat: "Bilan net : {0} \u20AC"
   reportContinue: "Passer \xE0 la nuit"
   stockTitle: Stock
@@ -100,6 +115,113 @@ MonoBehaviour:
   qteMiss: "Rat\xE9 !"
   combatWon: "Tu as terrass\xE9 la cr\xE9ature !"
   combatSurvived: "La cr\xE9ature s'enfuit\u2026 (-{0} PV)"
+  workshopTitle: Atelier
+  workshopUpgradesHeader: "\u2014 Am\xE9liorations \u2014"
+  workshopRepairsHeader: "\u2014 R\xE9parations \u2014"
+  upgradeRowFormat: '{0} : {1}'
+  upgradeOwnedFormat: "{0} (install\xE9)"
+  upgradeBuyFormat: "{0} \u20AC"
+  repairRowFormat: "{0} ({1}) \xD7{2}"
+  repairButtonFormat: "R\xE9parer {0} \u20AC"
+  noRepairs: "Rien \xE0 r\xE9parer."
+  weaponUpgradeFormat: "Arme : {0} ({1} \u20AC)"
+  toolLockedFormat: "{0} : pas encore disponible. \xC0 acheter \xE0 l'atelier, la
+    nuit, \xE0 partir du mois {1}."
+  searchProgressFormat: "{0} : fouille en cours\u2026 {1} s \u2014 indices trouv\xE9s
+    : {2}\nBalaie l'objet avec la souris."
+  searchDoneFormat: "{0} : fouille termin\xE9e."
+  searchStartFormat: '{0} : clique de nouveau sur l''outil pour fouiller l''objet.'
+  searchNothing: "Rien trouv\xE9\u2026 pour l'instant."
+  tipDay: Jour et saison de la campagne.
+  tipClock: "Heure : la boutique ouvre de 8 h \xE0 12 h et de 14 h \xE0 20 h."
+  tipPhase: "Moment de la journ\xE9e."
+  tipMoney: "Argent : paie le loyer chaque semaine, le stock, les munitions et les
+    am\xE9liorations. \xC0 0 avec un loyer d\xFB : faillite."
+  tipTrust: "Confiance (0\u2013100) : monte quand tes prix sont justes. Plus elle
+    est haute, plus les acheteurs acceptent de payer cher."
+  tipReputation: "R\xE9putation (0\u2013100) : fait venir les clients. Elle baisse
+    quand tu renvoies, d\xE9\xE7ois ou abats un client."
+  tipHealth: "Points de vie du vendeur. \xC0 0 : la partie s'arr\xEAte (reprise au
+    d\xE9but du jour)."
+  tipAmmo: "Balles dans le barillet + balles en r\xE9serve. R pour recharger."
+  legendTitle: "Que veulent dire les ic\xF4nes ?"
+  detectorAlert: "Bip\u2026 le d\xE9tecteur de la porte a r\xE9agi."
+  expertVerdictFormat: 'Verdict de l''expert : {0}'
+  trendsFormat: "Tendances de la semaine : en vogue {0} ; boud\xE9s {1}."
+  trendsNone: aucun
+  ordersFormat: 'Commandes en attente : {0}'
+  orderEntryFormat: "{0} (jour {1}, {2} \u20AC)"
+  orderPlacedFormat: "Tant pis. Mettez-moi {0} de c\xF4t\xE9, je repasse dans {1}
+    jours : je vous en donnerai {2} \u20AC."
+  orderPickupFormat: "Je viens chercher ma commande : {0}, pour {1} \u20AC comme
+    convenu."
+  orderMissedLine: Vous ne l'avez toujours pas ? On ne peut vraiment pas compter
+    sur vous.
+  orderFulfilledFormat: "Commande honor\xE9e ! R\xE9putation +{0}"
+  mimicItemAnnounce: "L'objet bouge\u2026 C'EST UN MIMIC !"
+  mimicItemWonFormat: "Tu as d\xE9truit l'objet mimic ! +{0} \u20AC"
+  mimicItemEscaped: "L'objet mimic a fil\xE9 sous les \xE9tag\xE8res\u2026 et s'est
+    enfui."
+  lightsOutButton: "\xC9teindre la lumi\xE8re"
+  lightsOutActiveFormat: "Noir\u2026 {0} s"
+  lightsOutUsed: "Interrupteur : d\xE9j\xE0 utilis\xE9 aujourd'hui."
+  photoButtonFormat: PHOTO ({0})
+  noFilm: "Plus de pellicule ! (\xE0 racheter la nuit, \xE0 l'atelier)"
+  photoDeveloping: "La photo se d\xE9veloppe\u2026"
+  photoUncertain: "La photo est floue\u2026 impossible de conclure."
+  photoNobody: "Sur la photo\u2026 il n'y a personne au comptoir."
+  photoNormal: "Sur la photo : un client tout \xE0 fait ordinaire."
+  photoTrueForm: "Sur la photo\u2026 CE N'EST PAS HUMAIN."
+  filmRowFormat: "Pellicules \xD7{0} (tu en as {1})"
+  thermometerFormat: "Thermom\xE8tre : {0:0.0} \xB0C"
+  objectiveAnnounceFormat: 'Objectif du jour : {0} ({1})'
+  objectiveRewardFormat: "+{0} \u20AC, r\xE9putation +{1}"
+  objectiveDoneFormat: Objectif du jour atteint ! {0}
+  objectiveHudFormat: 'Objectif : {0} ({1}/{2})'
+  objectiveHudNightFormat: "Objectif : {0} (v\xE9rifi\xE9 ce soir)"
+  objectiveHudDoneFormat: 'Objectif atteint : {0}'
+  objectiveNightDoneFormat: "Objectif du jour r\xE9ussi : {0}"
+  objectiveNightFailedFormat: "Objectif du jour manqu\xE9 : {0}"
+  fastForwardOff: ">> Acc\xE9l\xE9rer (F)"
+  fastForwardOn: ">> Acc\xE9l\xE9r\xE9 ! (F)"
+  reasonFairPrice: prix juste
+  reasonOverpriced: "prix trop \xE9lev\xE9"
+  reasonBadItem: objet douteux revendu
+  reasonSatisfied: client content
+  reasonVexed: "client vex\xE9"
+  reasonDismissed: "client renvoy\xE9"
+  reasonOutOfStock: objet en rupture
+  refusalGapFormat: "Ton prix \xE9tait environ {0} % trop loin de ce qu'il acceptait."
+  trustLabel: Confiance
+  reputationLabel: "R\xE9putation"
+  impatientLeftMessage: "Un client est parti, lass\xE9 d'attendre (r\xE9putation
+    -1)."
+  reportTrustFormat: "Confiance : {0} \u2192 {1} ({2})"
+  reportReputationFormat: "R\xE9putation : {0} \u2192 {1} ({2})"
+  newInWorkshopFormat: "Nouveau \xE0 l'atelier ce soir : {0}."
+  letterFoundFormat: "Une lettre d'Armand ! \xAB {0} \xBB \u2014 elle est dans ton
+    carnet (J)."
+  regularNoteFormat: "Jour {0} \u2014 {1} : \xAB {2} \xBB"
+  goodbye: Au revoir
+  journalTitle: Carnet
+  journalLettersTab: Lettres d'Armand
+  journalBestiaryTab: Bestiaire
+  journalRegularsTab: "R\xE9guliers"
+  journalClose: Fermer (J)
+  journalEmptyLetters: "Aucune lettre pour l'instant. Armand cachait parfois des
+    lettres dans ses objets\u2026 et quelqu'un d'\xE9trange en vend."
+  journalEmptyBestiary: "Aucune cr\xE9ature identifi\xE9e. Abats-en une, ou photographie-la,
+    pour la noter ici."
+  journalEmptyRegulars: "Tu ne connais encore aucun habitu\xE9."
+  rivalHeader: "\u2014 Givre & Fils \u2014"
+  rivalOfferFormat: "Ils rach\xE8tent tes {0} objet(s) maudit(s)"
+  rivalButtonFormat: "+{0} \u20AC"
+  vanishingCoinsFormat: "Les pi\xE8ces anciennes de la caisse sont tomb\xE9es en
+    poussi\xE8re : -{0} \u20AC."
+  journalNewCreatureFormat: "Nouvelle cr\xE9ature dans ton carnet : {0}"
+  vampireServedMessage: "Il a l'air ravi\u2026 \xAB Je reviendrai demain. Avec des
+    amis. \xBB"
+  regularLineFormat: '{0} : {1}'
   storyContinue: Continuer
   storySkip: Passer
   bossDayAnnouncement: "Un frisson parcourt la boutique\u2026 Quelque chose viendra

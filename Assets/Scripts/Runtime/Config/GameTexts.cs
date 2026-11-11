@@ -57,6 +57,25 @@ namespace CursedCommerce.Config
         public string resumeAfternoon = "Rouvrir la boutique";
         [Tooltip("{0} = numéro du jour suivant.")] public string sleepFormat = "Dormir jusqu'au jour {0}";
 
+        [Header("Panier (pause et nuit)")]
+        public string cartTitle = "Panier";
+        public string cartEmpty = "Panier vide : clique sur un achat pour l'ajouter.";
+        [Tooltip("Ligne du panier. {0} = achat, {1} = prix (€).")] public string cartRowFormat = "{0} : -{1} €";
+        [Tooltip("{0} = argent actuel, {1} = argent après le panier, {2} = total du panier (€).")]
+        public string cartTotalFormat = "Total : -{2} €   Argent : {0} € > {1} €";
+        [Tooltip("Bouton « continuer » quand le panier n'est pas vide. {0} = total, {1} = texte habituel.")]
+        public string payAndContinueFormat = "Payer {0} € — {1}";
+        public string cartNoMoney = "Pas assez d'argent pour l'ajouter au panier.";
+        public string cartLimit = "Déjà dans le panier.";
+        [Tooltip("{0} = nombre de balles.")] public string cartAmmoFormat = "{0} balles";
+        [Tooltip("{0} = PV rendus.")] public string cartHealFormat = "Soin +{0} PV";
+        [Tooltip("{0} = taille du paquet.")] public string cartFilmFormat = "Pellicules ×{0}";
+        [Tooltip("{0} = objet.")] public string cartRepairFormat = "Réparation : {0}";
+        [Tooltip("Ajouté à une ligne. {0} = quantité dans le panier.")] public string inCartFormat = "  <color=#e8c46a>(+{0} au panier)</color>";
+        public string inCartTag = "  <color=#e8c46a>(au panier)</color>";
+        [Tooltip("Amélioration pas encore disponible. {0} = nom, {1} = semaine, {2} = mois, {3} = jour.")]
+        public string upgradeLockedFormat = "{0} — dès la semaine {1} (mois {2})";
+
         [Tooltip("{0} = PV perdus à cause des objets maudits en stock.")] public string curseNightFormat = "Les objets maudits du stock t'ont tourmenté : -{0} PV.";
 
         [Tooltip("{0} = points de % d'entités en plus demain.")]
