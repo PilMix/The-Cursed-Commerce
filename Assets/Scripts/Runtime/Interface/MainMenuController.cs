@@ -9,8 +9,8 @@ using UnityEngine.UI;
 namespace CursedCommerce.Interface
 {
     /// <summary>
-    /// Page d'accueil : Continuer, Nouvelle partie (choix de la difficulté), Paramètres, Quitter.
-    /// Trois panneaux : principal, difficulté, paramètres.
+    /// Page d'accueil : Continuer (dernier emplacement joué), Jouer (choix d'un des emplacements de sauvegarde),
+    /// Paramètres, Quitter. Panneaux : principal, emplacements, difficulté (nouvelle partie), paramètres.
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
@@ -28,6 +28,16 @@ namespace CursedCommerce.Interface
         [SerializeField] private TMP_Text settingsLabel;
         [SerializeField] private Button quitButton;
         [SerializeField] private TMP_Text quitLabel;
+
+        [Header("Panneau des emplacements de sauvegarde")]
+        [SerializeField] private GameObject slotsPanel;
+        [SerializeField] private TMP_Text slotsTitle;
+        [Tooltip("Conteneur des lignes d'emplacement.")]
+        [SerializeField] private Transform slotList;
+        [Tooltip("Modèle (désactivé) : un texte « Label », un bouton « ContinueButton » et un bouton « NewButton » (avec textes).")]
+        [SerializeField] private GameObject slotTemplate;
+        [SerializeField] private Button slotsBackButton;
+        [SerializeField] private TMP_Text slotsBackLabel;
 
         [Header("Panneau difficulté")]
         [SerializeField] private GameObject difficultyPanel;
@@ -54,64 +64,111 @@ namespace CursedCommerce.Interface
         [SerializeField] private Button settingsBackButton;
         [SerializeField] private TMP_Text settingsBackLabel;
 
-        private readonly List<GameObject> difficultyRows = new List<GameObject>();
+        private readonly List<GameObject> generatedRows = new List<GameObject>();
+        private readonly List<GameObject> slotRows = new List<GameObject>();
+        private int selectedSlot = 1;
+
+        private GameTexts Texts => config.texts;
 
         private void Start()
         {
             GameSettings.ApplyDisplay();
             AudioManager.Music(a => a.menuMusic);
-            GameTexts texts = config.texts;
 
-            titleText.text = texts.gameTitle;
-            newGameLabel.text = texts.newGame;
-            settingsLabel.text = texts.settings;
-            quitLabel.text = texts.quit;
-            difficultyTitle.text = texts.chooseDifficulty;
-            difficultyBackLabel.text = texts.back;
-            settingsTitle.text = texts.settings;
-            settingsBackLabel.text = texts.back;
-            musicLabel.text = texts.musicVolume;
-            sfxLabel.text = texts.sfxVolume;
-            textSpeedLabel.text = texts.textSpeed;
-            fullscreenLabel.text = texts.fullscreen;
+            titleText.text = Texts.gameTitle;
+            newGameLabel.text = Texts.play;
+            settingsLabel.text = Texts.settings;
+            quitLabel.text = Texts.quit;
+            slotsTitle.text = Texts.slotsTitle;
+            slotsBackLabel.text = Texts.back;
+            difficultyTitle.text = Texts.chooseDifficulty;
+            difficultyBackLabel.text = Texts.back;
+            settingsTitle.text = Texts.settings;
+            settingsBackLabel.text = Texts.back;
+            musicLabel.text = Texts.musicVolume;
+            sfxLabel.text = Texts.sfxVolume;
+            textSpeedLabel.text = Texts.textSpeed;
+            fullscreenLabel.text = Texts.fullscreen;
 
-            bool hasSave = SaveSystem.TryLoad(out RunState saved);
+            // « Continuer » reprend le dernier emplacement joué, s'il contient une partie.
+            int lastSlot = SaveSystem.LastPlayedSlot;
+            bool hasSave = SaveSystem.TryLoadSlot(lastSlot, out RunState saved);
             continueButton.gameObject.SetActive(hasSave);
-            if (hasSave)
-            {
-                DifficultyProfile savedDifficulty = config.FindDifficulty(saved.difficultyId);
-                continueLabel.text = string.Format(texts.continueFormat, saved.day)
-                                     + (savedDifficulty != null ? " — " + savedDifficulty.displayName : string.Empty);
-            }
-            overwriteWarning.text = hasSave ? texts.overwriteWarning : string.Empty;
+            if (hasSave) continueLabel.text = string.Format(Texts.continueFormat, saved.day) + DifficultySuffix(saved);
+            continueButton.onClick.AddListener(() => Continue(lastSlot));
 
-            continueButton.onClick.AddListener(() =>
-            {
-                GameSession.RequestContinue();
-                SceneManager.LoadScene(config.gameScene);
-            });
-            newGameButton.onClick.AddListener(() => Show(difficultyPanel));
+            newGameButton.onClick.AddListener(() => Show(slotsPanel));
             settingsButton.onClick.AddListener(() => Show(settingsPanel));
             quitButton.onClick.AddListener(Quit);
-            difficultyBackButton.onClick.AddListener(() => Show(mainPanel));
+            slotsBackButton.onClick.AddListener(() => Show(mainPanel));
+            difficultyBackButton.onClick.AddListener(() => Show(slotsPanel));
             settingsBackButton.onClick.AddListener(() => Show(mainPanel));
 
+            BuildSlotRows();
             BuildDifficultyButtons();
             SetupSettings();
             Show(mainPanel);
         }
 
+        private string DifficultySuffix(RunState state)
+        {
+            DifficultyProfile difficulty = config.FindDifficulty(state.difficultyId);
+            return difficulty != null ? " — " + difficulty.displayName : string.Empty;
+        }
+
         private void Show(GameObject panel)
         {
             mainPanel.SetActive(panel == mainPanel);
+            slotsPanel.SetActive(panel == slotsPanel);
             difficultyPanel.SetActive(panel == difficultyPanel);
             settingsPanel.SetActive(panel == settingsPanel);
         }
 
+        private void Continue(int slot)
+        {
+            GameSession.RequestContinue(slot);
+            SceneManager.LoadScene(config.gameScene);
+        }
+
+        private void BuildSlotRows()
+        {
+            foreach (GameObject row in slotRows) Destroy(row);
+            slotRows.Clear();
+            slotTemplate.SetActive(false);
+
+            for (int slot = 1; slot <= SaveSystem.SlotCount; slot++)
+            {
+                GameObject row = Instantiate(slotTemplate, slotList);
+                row.name = "Slot_" + slot;
+                row.SetActive(true);
+                bool filled = SaveSystem.TryLoadSlot(slot, out RunState saved);
+                DifficultyProfile difficulty = filled ? config.FindDifficulty(saved.difficultyId) : null;
+                row.transform.Find("Label").GetComponent<TMP_Text>().text = filled
+                    ? string.Format(Texts.slotFormat, slot, saved.day, difficulty != null ? difficulty.displayName : "?")
+                    : string.Format(Texts.slotEmptyFormat, slot);
+
+                Transform continueButton = row.transform.Find("ContinueButton");
+                continueButton.gameObject.SetActive(filled);
+                continueButton.GetComponentInChildren<TMP_Text>().text = Texts.slotContinue;
+                Transform newButton = row.transform.Find("NewButton");
+                newButton.GetComponentInChildren<TMP_Text>().text = Texts.newGame;
+
+                int captured = slot;
+                continueButton.GetComponent<Button>().onClick.AddListener(() => Continue(captured));
+                newButton.GetComponent<Button>().onClick.AddListener(() =>
+                {
+                    selectedSlot = captured;
+                    overwriteWarning.text = SaveSystem.HasSaveIn(captured) ? Texts.overwriteWarning : string.Empty;
+                    Show(difficultyPanel);
+                });
+                slotRows.Add(row);
+            }
+        }
+
         private void BuildDifficultyButtons()
         {
-            foreach (GameObject row in difficultyRows) Destroy(row);
-            difficultyRows.Clear();
+            foreach (GameObject row in generatedRows) Destroy(row);
+            generatedRows.Clear();
             difficultyTemplate.SetActive(false);
 
             foreach (DifficultyProfile profile in config.difficulties)
@@ -125,10 +182,10 @@ namespace CursedCommerce.Interface
                 DifficultyProfile captured = profile;
                 row.transform.Find("Button").GetComponent<Button>().onClick.AddListener(() =>
                 {
-                    GameSession.RequestNewGame(captured);
+                    GameSession.RequestNewGame(captured, selectedSlot);
                     SceneManager.LoadScene(config.gameScene);
                 });
-                difficultyRows.Add(row);
+                generatedRows.Add(row);
             }
         }
 

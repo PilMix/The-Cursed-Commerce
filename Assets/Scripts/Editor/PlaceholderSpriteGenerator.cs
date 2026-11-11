@@ -80,6 +80,16 @@ namespace CursedCommerce.EditorTools
             new Spec("Clues/clue_fake_logo.png", 32, 32, PaintClueFakeLogo),
             new Spec("Clues/clue_uv_mark.png", 32, 32, PaintClueUvMark),
 
+            // Interface : icônes du HUD 12×12 et cible des QTE 32×32.
+            new Spec("UI/icon_day.png", 12, 12, c => PaintIcon(c, new Color32(200, 200, 210, 255), 0)),
+            new Spec("UI/icon_clock.png", 12, 12, c => PaintIcon(c, new Color32(230, 230, 230, 255), 1)),
+            new Spec("UI/icon_money.png", 12, 12, c => PaintIcon(c, new Color32(240, 200, 60, 255), 1)),
+            new Spec("UI/icon_trust.png", 12, 12, c => PaintIcon(c, new Color32(90, 160, 240, 255), 2)),
+            new Spec("UI/icon_reputation.png", 12, 12, c => PaintIcon(c, new Color32(250, 220, 90, 255), 3)),
+            new Spec("UI/icon_health.png", 12, 12, c => PaintIcon(c, new Color32(220, 50, 60, 255), 4)),
+            new Spec("UI/icon_ammo.png", 12, 12, c => PaintIcon(c, new Color32(200, 160, 90, 255), 5)),
+            new Spec("UI/qte_target.png", 32, 32, PaintQteTarget),
+
             // Vue vendeur 640×360.
             new Spec("Views/counter_view_background.png", 640, 360, PaintCounterBackground),
             new Spec("Views/counter_view_desk.png", 640, 96, PaintCounterDesk),
@@ -243,6 +253,48 @@ namespace CursedCommerce.EditorTools
             c.Fill(22, 8, 2, 7, dark);
             c.Fill(2, 3, 3, 2, dark);
             c.Fill(27, 3, 3, 2, dark);
+        }
+
+        /// <summary>Icône simple : 0 carré, 1 rond, 2 losange, 3 étoile (croix), 4 cœur, 5 balle.</summary>
+        private static void PaintIcon(Canvas c, Color32 color, int shape)
+        {
+            for (int y = 0; y < 12; y++)
+            {
+                for (int x = 0; x < 12; x++)
+                {
+                    float dx = x - 5.5f, dy = y - 5.5f;
+                    bool inside;
+                    switch (shape)
+                    {
+                        case 1: inside = dx * dx + dy * dy <= 30f; break;
+                        case 2: inside = Mathf.Abs(dx) + Mathf.Abs(dy) <= 6f; break;
+                        case 3: inside = (Mathf.Abs(dx) <= 1.5f && Mathf.Abs(dy) <= 5.5f) || (Mathf.Abs(dy) <= 1.5f && Mathf.Abs(dx) <= 5.5f)
+                                         || Mathf.Abs(Mathf.Abs(dx) - Mathf.Abs(dy)) <= 0.8f && Mathf.Abs(dx) <= 4f; break;
+                        case 4: inside = ((x - 3.5f) * (x - 3.5f) + (y - 7.5f) * (y - 7.5f) <= 8f)
+                                         || ((x - 7.5f) * (x - 7.5f) + (y - 7.5f) * (y - 7.5f) <= 8f)
+                                         || (y <= 7 && Mathf.Abs(dx) <= y - 0.5f); break;
+                        case 5: inside = Mathf.Abs(dx) <= 2f && y >= 1 && y <= 10 - (Mathf.Abs(dx) > 1f && y > 8 ? 1 : 0); break;
+                        default: inside = x >= 1 && x <= 10 && y >= 1 && y <= 10; break;
+                    }
+                    if (inside) c.Fill(x, y, 1, 1, color);
+                }
+            }
+        }
+
+        /// <summary>Cible des QTE : anneaux rouge et blanc.</summary>
+        private static void PaintQteTarget(Canvas c)
+        {
+            for (int y = 0; y < 32; y++)
+            {
+                for (int x = 0; x < 32; x++)
+                {
+                    float d = Mathf.Sqrt((x - 15.5f) * (x - 15.5f) + (y - 15.5f) * (y - 15.5f));
+                    if (d > 15.5f) continue;
+                    var color = d > 12f || (d > 5f && d <= 8.5f) ? new Color32(220, 40, 40, 255) : new Color32(250, 245, 235, 255);
+                    if (d <= 2.5f) color = new Color32(220, 40, 40, 255);
+                    c.Fill(x, y, 1, 1, color);
+                }
+            }
         }
 
         private static void PaintBust(Canvas c)

@@ -3,8 +3,8 @@ using CursedCommerce.Config;
 namespace CursedCommerce.Core
 {
     /// <summary>
-    /// Passe le choix de la page d'accueil (« Continuer » ou « Nouvelle partie » + difficulté) à la scène de jeu.
-    /// Lancer directement la scène Game dans l'éditeur reprend la sauvegarde si elle existe.
+    /// Passe le choix de la page d'accueil (emplacement, « Continuer » ou « Nouvelle partie » + difficulté)
+    /// à la scène de jeu. Lancer directement la scène Game dans l'éditeur reprend l'emplacement courant s'il existe.
     /// </summary>
     public static class GameSession
     {
@@ -24,17 +24,35 @@ namespace CursedCommerce.Core
             return state;
         }
 
-        /// <summary>Nouvelle partie dans la difficulté choisie : efface la sauvegarde existante.</summary>
-        public static void RequestNewGame(DifficultyProfile difficulty)
+        /// <summary>Nouvelle partie dans l'emplacement et la difficulté choisis : efface ce qu'il contenait.</summary>
+        public static void RequestNewGame(DifficultyProfile difficulty, int slot)
         {
+            SelectSlot(slot);
             SaveSystem.Delete();
             PendingDifficulty = difficulty;
             ContinueRequested = false;
         }
 
+        /// <summary>Nouvelle partie dans l'emplacement courant.</summary>
+        public static void RequestNewGame(DifficultyProfile difficulty) => RequestNewGame(difficulty, SaveSystem.CurrentSlot);
+
+        /// <summary>Reprendre la partie d'un emplacement.</summary>
+        public static void RequestContinue(int slot)
+        {
+            SelectSlot(slot);
+            ContinueRequested = true;
+        }
+
+        /// <summary>Reprendre l'emplacement courant (ex. « Reprendre au début du jour N »).</summary>
         public static void RequestContinue()
         {
             ContinueRequested = true;
+        }
+
+        private static void SelectSlot(int slot)
+        {
+            SaveSystem.CurrentSlot = slot;
+            SaveSystem.LastPlayedSlot = slot;
         }
     }
 }

@@ -380,6 +380,19 @@ Règles à modifier — **bloc A FAIT le 2026-11-11** (sauf QTE, prévu au bloc 
 - Innocent abattu : règle actuelle conservée (150 €, −15 réputation, −10 confiance).
 - Rappel : un combat (QTE) fige toute la boutique, y compris quand le joueur est en vue boutique.
 
+Interface — **bloc B FAIT le 2026-11-11** (sauf police pixel)
+- ✅ **5 emplacements de sauvegarde** (`SaveSystem.SlotCount`, fichiers `save_slot{N}.json`, l'ancien `save.json`
+  est déplacé dans l'emplacement 1 s'il est libre). `SaveSystem.CurrentSlot` = partie en cours,
+  `LastPlayedSlot` (PlayerPrefs) = « Continuer » de la page d'accueil. Page d'accueil : Continuer / **Jouer**
+  (panneau des 5 emplacements : Continuer ou Nouvelle partie → choix de la difficulté) / Paramètres / Quitter.
+- ✅ **Menu pause** (Échap, action `Gameplay/Pause`) : `Interface/PauseMenu`, `Time.timeScale = 0`, Reprendre /
+  Paramètres / Menu principal (la journée en cours sera rejouée). Tab et I sont ignorés pendant la pause.
+- ✅ **QTE en cibles à cliquer** : `QtePanel` place une cible (`Art/UI/qte_target.png`) au hasard dans `TargetArea` ;
+  clic sur la cible = réussi, clic à côté = raté (`Qte.wrongClickFails`), temps écoulé = raté ; la cible rétrécit
+  (`Qte.targetSize` 40, `targetShrinkPerStep` 0,85). L'ancien mode clavier n'est plus utilisé.
+- ✅ **Icônes dans le HUD** (`Art/UI/icon_*.png`, 12×12, remplaçables) ; les textes du HUD ne gardent que les nombres.
+- ⏳ **Police pixel** : téléchargement d'une police libre à faire valider par l'auteur.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

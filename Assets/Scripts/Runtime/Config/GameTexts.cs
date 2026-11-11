@@ -123,6 +123,7 @@ namespace CursedCommerce.Config
 
         [Header("Combat (QTE)")]
         public string combatTitle = "COMBAT !";
+        [Tooltip("Consigne pendant un QTE.")] public string qteClickPrompt = "Clique sur la cible !";
         [Tooltip("{0} = numéro du QTE, {1} = nombre total.")] public string qteProgressFormat = "Coup {0} / {1}";
         public string qteHit = "Touché !";
         public string qteMiss = "Raté !";
@@ -148,6 +149,15 @@ namespace CursedCommerce.Config
         public string restart = "Recommencer";
         public string quit = "Quitter";
         public string newGame = "Nouvelle partie";
+        public string play = "Jouer";
+        public string pauseTitle = "Pause";
+        public string resume = "Reprendre";
+        [Tooltip("Rappel affiché dans le menu pause.")]
+        public string pauseQuitWarning = "Retour au menu : la journée en cours sera rejouée depuis le matin.";
+        public string slotsTitle = "Choisis un emplacement";
+        [Tooltip("{0} = numéro de l'emplacement.")] public string slotEmptyFormat = "Emplacement {0} : vide";
+        [Tooltip("{0} = numéro, {1} = jour, {2} = difficulté.")] public string slotFormat = "Emplacement {0} : jour {1} — {2}";
+        public string slotContinue = "Continuer";
         public string settings = "Paramètres";
         public string back = "Retour";
         public string chooseDifficulty = "Choisis ta difficulté";

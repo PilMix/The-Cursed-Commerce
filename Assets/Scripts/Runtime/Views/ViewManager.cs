@@ -67,7 +67,7 @@ namespace CursedCommerce.Views
 
         private void Update()
         {
-            if (allowManualSwitch && input != null && input.SwitchViewPressedThisFrame)
+            if (allowManualSwitch && Time.timeScale > 0f && input != null && input.SwitchViewPressedThisFrame)
             {
                 if (CurrentView == ViewId.Counter || CounterViewAvailable()) Toggle();
             }

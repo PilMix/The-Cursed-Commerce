@@ -26,6 +26,9 @@ namespace CursedCommerce.Controls
         [Tooltip("Ouvrir / fermer le stock en journée (I par défaut).")]
         [SerializeField] private InputActionReference inventory;
 
+        [Tooltip("Ouvrir / fermer le menu pause (Échap par défaut).")]
+        [SerializeField] private InputActionReference pause;
+
         /// <summary>Position du curseur à l'écran (pixels de la fenêtre).</summary>
         public Vector2 PointerScreenPosition => point != null ? point.action.ReadValue<Vector2>() : Vector2.zero;
 
@@ -33,6 +36,7 @@ namespace CursedCommerce.Controls
         public bool ReloadPressedThisFrame => WasPressed(reload);
         public bool SwitchViewPressedThisFrame => WasPressed(switchView);
         public bool InventoryPressedThisFrame => WasPressed(inventory);
+        public bool PausePressedThisFrame => WasPressed(pause);
 
         private void OnEnable()
         {
@@ -41,6 +45,7 @@ namespace CursedCommerce.Controls
             SetEnabled(reload, true);
             SetEnabled(switchView, true);
             SetEnabled(inventory, true);
+            SetEnabled(pause, true);
         }
 
         private void OnDisable()
@@ -50,6 +55,7 @@ namespace CursedCommerce.Controls
             SetEnabled(reload, false);
             SetEnabled(switchView, false);
             SetEnabled(inventory, false);
+            SetEnabled(pause, false);
         }
 
         private void OnValidate()

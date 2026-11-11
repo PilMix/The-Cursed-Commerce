@@ -11,7 +11,7 @@ using Random = UnityEngine.Random;
 namespace CursedCommerce.Combat
 {
     /// <summary>
-    /// Combat en QTE quand une entité attaque : une suite de QTE de plus en plus rapides.
+    /// Combat en QTE quand une entité attaque : une suite de cibles à cliquer, de plus en plus rapides et petites.
     /// Tout réussir = la créature est abattue (prime). Chaque échec = une part des dégâts de l'attaque.
     /// Pendant le combat, le temps de la boutique est suspendu.
     /// </summary>
@@ -28,7 +28,7 @@ namespace CursedCommerce.Combat
         private QteSequence sequence;
         private Customer target;
         private DamageSource source;
-        private Key currentKey;
+        private bool targetClicked;
         private float stepTimer;
         private int damageTaken;
         private Action<bool> onFinished;
@@ -41,6 +41,7 @@ namespace CursedCommerce.Combat
         private void Start()
         {
             panel.Hide();
+            panel.TargetClicked += () => targetClicked = true;
         }
 
         /// <summary>
@@ -64,12 +65,14 @@ namespace CursedCommerce.Combat
             NextPrompt();
         }
 
+        /// <summary>Nouvelle cible à cliquer, à une position au hasard, un peu plus petite à chaque coup.</summary>
         private void NextPrompt()
         {
-            currentKey = Qte.keys[Random.Range(0, Qte.keys.Count)];
-            string keyName = Keyboard.current != null ? Keyboard.current[currentKey].displayName : currentKey.ToString();
-            panel.SetPrompt(keyName.ToUpperInvariant(), string.Format(Texts.qteProgressFormat, sequence.Index + 1, sequence.Count));
+            float size = Qte.targetSize * Mathf.Pow(Qte.targetShrinkPerStep, sequence.Index);
+            panel.ShowTarget(new Vector2(Random.value, Random.value), size);
+            panel.SetPrompt(Texts.qteClickPrompt, string.Format(Texts.qteProgressFormat, sequence.Index + 1, sequence.Count));
             panel.SetTimer(1f);
+            targetClicked = false;
             step = Step.Prompt;
         }
 
@@ -85,8 +88,7 @@ namespace CursedCommerce.Combat
             switch (step)
             {
                 case Step.Prompt:
-                    UpdatePrompt();
-                    break;
+                    break; // évalué dans LateUpdate, après le traitement des clics par l'interface
                 case Step.Pause:
                     stepTimer -= Time.deltaTime;
                     if (stepTimer <= 0f)
@@ -102,15 +104,18 @@ namespace CursedCommerce.Combat
             }
         }
 
-        private void UpdatePrompt()
+        private void LateUpdate()
         {
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard[currentKey].wasPressedThisFrame)
+            if (step != Step.Prompt || game.IsRunEnded || Time.timeScale <= 0f) return;
+
+            if (targetClicked)
             {
                 Resolve(true);
                 return;
             }
-            if (keyboard != null && Qte.wrongKeyFails && keyboard.anyKey.wasPressedThisFrame)
+            // Clic à côté de la cible = raté (si l'option est active).
+            Mouse mouse = Mouse.current;
+            if (Qte.wrongClickFails && mouse != null && mouse.leftButton.wasPressedThisFrame)
             {
                 Resolve(false);
                 return;
@@ -125,6 +130,7 @@ namespace CursedCommerce.Combat
 
         private void Resolve(bool success)
         {
+            panel.HideTarget();
             sequence.Resolve(success);
             if (success)
             {
@@ -138,6 +144,7 @@ namespace CursedCommerce.Combat
 
         private void OnFailure()
         {
+            panel.HideTarget();
             panel.SetResult(Texts.qteMiss);
             AudioManager.Play(a => a.qteFail);
             damageTaken += sequence.DamagePerFailure;

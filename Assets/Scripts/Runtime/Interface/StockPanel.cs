@@ -35,7 +35,7 @@ namespace CursedCommerce.Interface
         private void Update()
         {
             if (game.State == null) return;
-            if (input.InventoryPressedThisFrame && !game.IsRunEnded) Toggle();
+            if (input.InventoryPressedThisFrame && !game.IsRunEnded && Time.timeScale > 0f) Toggle();
             if (!content.activeSelf) return;
 
             timer -= Time.deltaTime;

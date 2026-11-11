@@ -15,10 +15,10 @@ MonoBehaviour:
   dayFormat: Jour {0}
   clockFormat: '{0:00}h{1:00}'
   moneyFormat: "{0} \u20AC"
-  trustFormat: Confiance {0}
-  reputationFormat: "R\xE9putation {0}"
-  healthFormat: PV {0}/{1}
-  ammoFormat: Balles {0} + {1}
+  trustFormat: '{0}'
+  reputationFormat: '{0}'
+  healthFormat: '{0}/{1}'
+  ammoFormat: '{0} + {1}'
   phaseMorning: Matin
   phaseClosing: Fermeture
   phaseLunchBreak: Pause de midi
@@ -37,6 +37,22 @@ MonoBehaviour:
   resumeAfternoon: Rouvrir la boutique
   sleepFormat: Dormir jusqu'au jour {0}
   curseNightFormat: "Les objets maudits du stock t'ont tourment\xE9 : -{0} PV."
+  curseEntitiesFormat: "Les objets maudits du stock attirent les cr\xE9atures : +{0}
+    % d'entit\xE9s demain."
+  reportTitleFormat: Bilan du jour {0}
+  reportSalesFormat: "Ventes : {0}  ({1} \u20AC, marge {2} \u20AC)"
+  reportPurchasesFormat: "Rachats : {0}  (-{1} \u20AC)"
+  reportBountiesFormat: "Primes : +{0} \u20AC"
+  reportFinesFormat: "Amendes : -{0} \u20AC"
+  reportKillsFormat: "Entit\xE9s abattues : {0}   |   Innocents abattus : {1}"
+  reportLostFormat: 'Clients perdus : {0}'
+  reportRentFormat: "Loyer : -{0} \u20AC"
+  reportNetFormat: "Bilan net : {0} \u20AC"
+  reportContinue: "Passer \xE0 la nuit"
+  stockTitle: Stock
+  stockRowFormat: "{0} \xD7{1}   pay\xE9 ~{2} \u20AC   demand\xE9 {3}\xD7"
+  stockEmpty: Le stock est vide.
+  stockHint: '[I] fermer'
   wholesalerTitle: Grossiste
   wholesalerRowFormat: '{0} (stock : {1})'
   wholesalerBuyFormat: "Acheter {0} \u20AC"
@@ -69,11 +85,14 @@ MonoBehaviour:
   dealAttackAnnounce: Le client se jette sur toi !
   refusalAttackAnnounce: Furieux, le client t'attaque !
   combatTitle: COMBAT !
+  qteClickPrompt: Clique sur la cible !
   qteProgressFormat: Coup {0} / {1}
   qteHit: "Touch\xE9 !"
   qteMiss: "Rat\xE9 !"
   combatWon: "Tu as terrass\xE9 la cr\xE9ature !"
   combatSurvived: "La cr\xE9ature s'enfuit\u2026 (-{0} PV)"
+  tutorialOk: OK
+  tutorialSkip: Passer le tutoriel
   noMoneyLeft:
     title: NO MONEY LEFT
     message: Tu n'as plus de quoi payer. La boutique ferme ses portes.
@@ -95,3 +114,22 @@ MonoBehaviour:
   continueFormat: Continuer (jour {0})
   restart: Recommencer
   quit: Quitter
+  newGame: Nouvelle partie
+  play: Jouer
+  pauseTitle: Pause
+  resume: Reprendre
+  pauseQuitWarning: "Retour au menu : la journ\xE9e en cours sera rejou\xE9e depuis
+    le matin."
+  slotsTitle: Choisis un emplacement
+  slotEmptyFormat: 'Emplacement {0} : vide'
+  slotFormat: "Emplacement {0} : jour {1} \u2014 {2}"
+  slotContinue: Continuer
+  settings: "Param\xE8tres"
+  back: Retour
+  chooseDifficulty: "Choisis ta difficult\xE9"
+  overwriteWarning: "Attention : ta partie en cours sera effac\xE9e."
+  musicVolume: Musique
+  sfxVolume: Effets sonores
+  fullscreen: "Plein \xE9cran"
+  textSpeed: Vitesse du texte
+  savedDifficultyFormat: "Difficult\xE9 : {0}"
