@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      regular_lenoir_stare_0: -5998356121807174794
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      regular_theo_death_0_0: -4691304865030004983
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

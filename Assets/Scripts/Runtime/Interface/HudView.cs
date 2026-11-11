@@ -115,18 +115,28 @@ namespace CursedCommerce.Interface
         [Tooltip("Fond des messages temporaires (décalé vers le bas quand la bulle du tutoriel est affichée).")]
         [SerializeField] private RectTransform messagePlate;
 
-        private float messageBaseY = float.NaN;
+        [Tooltip("Décalage horizontal des messages en vue vendeur (pixels de référence), pour ne pas couvrir les commandes.")]
+        [SerializeField] private float counterMessageShift = 112f;
+
+        private Vector2 messageBase = new Vector2(float.NaN, float.NaN);
+        private float messageOffset;
 
         /// <summary>Décalage vers le bas des messages (pixels de référence), ex. sous la bulle du tutoriel.</summary>
         public float MessageOffset
         {
-            set
-            {
-                if (messagePlate == null) return;
-                if (float.IsNaN(messageBaseY)) messageBaseY = messagePlate.anchoredPosition.y;
-                messagePlate.anchoredPosition = new Vector2(messagePlate.anchoredPosition.x, messageBaseY - value);
-            }
+            set { messageOffset = value; PlaceMessage(); }
         }
+
+        private void PlaceMessage()
+        {
+            if (messagePlate == null) return;
+            if (float.IsNaN(messageBase.x)) messageBase = messagePlate.anchoredPosition;
+            bool counter = viewManager != null && viewManager.CurrentView == Views.ViewId.Counter;
+            messagePlate.anchoredPosition = messageBase + new Vector2(counter ? counterMessageShift : 0f, -messageOffset);
+        }
+
+        /// <summary>Objectif masqué (ex. pendant la bulle du tutoriel, pour ne pas se chevaucher).</summary>
+        public bool HideObjective { get; set; }
 
         /// <summary>Texte de l'objectif du jour (null = aucun).</summary>
         public string ObjectiveLine { get; set; }
@@ -161,12 +171,13 @@ namespace CursedCommerce.Interface
 
         public void Refresh(RunState state, DayClock clock, GameTexts texts)
         {
+            PlaceMessage();
             ShowDelta(0, moneyText, state.money);
             ShowDelta(1, trustText, state.trust);
             ShowDelta(2, reputationText, state.reputation);
             if (objectiveText != null)
             {
-                bool show = !string.IsNullOrEmpty(ObjectiveLine)
+                bool show = !string.IsNullOrEmpty(ObjectiveLine) && !HideObjective
                             && (viewManager == null || viewManager.CurrentView != Views.ViewId.Counter);
                 if (objectiveText.gameObject.activeSelf != show) objectiveText.gameObject.SetActive(show);
                 if (show) objectiveText.text = ObjectiveLine;

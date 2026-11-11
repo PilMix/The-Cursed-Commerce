@@ -15,3 +15,4 @@ MonoBehaviour:
   portrait: {fileID: 21300000, guid: 7665f85495a5ce143b75caa087ecfd67, type: 3}
   animations: {fileID: 11400000, guid: f00fe98ab6342d0408eae1377046992a, type: 2}
   stareSprite: {fileID: 21300000, guid: e01ac64d45213a14f99f31187495f6c1, type: 3}
+  blinkSprite: {fileID: 21300000, guid: b1caaa9b088362a428642a38b823940b, type: 3}

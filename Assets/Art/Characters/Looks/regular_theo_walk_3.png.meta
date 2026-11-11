@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      regular_theo_walk_3_0: -5482615700054284329
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      regular_garnier_death_3_0: -4688499148279777262
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

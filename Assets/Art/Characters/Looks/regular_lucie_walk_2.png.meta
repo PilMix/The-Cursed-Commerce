@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      regular_lucie_walk_2_0: 8556183881986275764
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

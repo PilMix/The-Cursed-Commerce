@@ -38,7 +38,11 @@ namespace CursedCommerce.Tutorial
         private void ShowBubble(bool show)
         {
             bubble.SetActive(show);
-            if (hud != null) hud.MessageOffset = show ? messageOffset : 0f;
+            if (hud != null)
+            {
+                hud.MessageOffset = show ? messageOffset : 0f;
+                hud.HideObjective = show;
+            }
         }
 
         private TutorialDefinition tutorial;

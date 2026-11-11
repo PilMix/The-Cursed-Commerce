@@ -652,6 +652,31 @@ Retours de l'auteur, 6e série (2026-11-11)
   `GameTexts.tutorialSkippedAhead`.
 - Build : **Windows seulement** pour l'instant (Linux retiré à la demande de l'auteur).
 
+Retours de l'auteur, 7e série (2026-11-11)
+- **Textes lisibles** : `Interface/TextPlate` (fond sombre bordé de laiton, ajusté au texte) derrière les messages
+  (`UI/MessagePlate`) et l'objectif (`UI/ObjectivePlate`), police VT323 sans contour. En vue vendeur, les messages se
+  décalent à droite des commandes (`HudView.counterMessageShift`) et l'objectif est masqué ; pendant la bulle du
+  tutoriel, messages décalés sous la bulle (`TutorialDirector.messageOffset`) et objectif masqué.
+- **Bulle du tutoriel** : bloc encadré (cadre `Shop/panel`) en haut à droite, étiquette « TUTORIEL ».
+- **Menu pause** : cadres et boutons du style boutique ; plus de bulle d'aide vide (`TooltipView`).
+- **Accueil** : texte vert néon (`Fonts/VT323 SDF Neon.mat`), panneaux à droite (la vitrine reste visible), logo
+  seulement sur le panneau principal. Boutons « Charger une sauvegarde » / « Nouvelle partie » → panneau des
+  emplacements : on clique un emplacement (cadre vert + petit zoom, `MainMenuController.selectedScale`) puis
+  « Charger » ou « Commencer ici » (→ difficulté). Cases à cocher dessinées (`UI/checkbox.png`, `checkbox_mark.png`).
+  Créature de la vitrine séparée du fond : `UI/menu_creature.png` (+ `_blink`), animée par `Visuals/UiIdleWiggle`
+  (balancement de 2 px, respiration, clignement), masquée par le cadre de la vitrine. Difficultés : boutons de même
+  taille, descriptions sur fond noir.
+- **Vue vendeur** : revolver tenu à droite (retourné), boîte de dialogue raccourcie pour lui laisser la place ; objet
+  sur le comptoir ×2 ; colonne de commandes en cadre bois : PARLER/EXAMINER, TIRER + PHOTO côte à côte, **fiche de
+  l'objet** (grande icône + infos, elle prend la place libre), négociation, Retour en bas.
+- **Clignement des yeux** : `CharacterLook.blinkSprite` (calques `Art/Portraits/Blink/*_blink.png`, paupières couleur
+  peau, dessinés par `RedrawLooks`) ; `CounterViewPresenter` les affiche de temps en temps (parfois deux fois). Les
+  indices (yeux jaunes…) restent au-dessus : un mimic ne ferme pas les yeux.
+- **Marche plus naturelle** (`Customer.Update`) : accélération / freinage, virages arrondis, points de passage
+  légèrement décalés, vitesse propre à chaque client — réglages `walkSpeedVariation`, `pathJitter`,
+  `walkAcceleration` du type de client.
+- Piège : `sed` sur `GameTexts.asset` avec `\xBB` écrit un octet brut et casse le YAML → éditer en Python (octets).
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

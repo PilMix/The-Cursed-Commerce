@@ -2121,9 +2121,25 @@ namespace CursedCommerce.EditorTools
                 LookSpec s = spec;
                 Frames(s.name, (c, l, r, a) => LookPerson(c, s, 0, l, r, a), true, "Characters/Looks/");
                 Save("Characters/Looks/" + s.name + "_stare.png", 32, 64, 1, c => LookPerson(c, s, -2, 0, 0, 0));
+                Directory.CreateDirectory(Path.GetFullPath(Root + "Portraits/Blink"));
+                Save("Portraits/Blink/" + s.name + "_blink.png", 256, 256, 2, c => BlinkLids(c, s));
                 names.Add(s.name);
             }
             return names.ToArray();
+        }
+
+        /// <summary>Paupières fermées (calque 256×256 posé sur le buste) : couleur de peau et trait de cils.</summary>
+        private static void BlinkLids(Pix c, LookSpec s)
+        {
+            if (s.hood)
+            {
+                c.Ellipse(54, 84, 3.5f, 2.5f, Rgb(15, 10, 20)); c.Ellipse(74, 84, 3.5f, 2.5f, Rgb(15, 10, 20));
+                return;
+            }
+            Color32 lid = Shade(s.skin, 0.93f), lash = Shade(s.skin, 0.5f);
+            c.Rect(46, 82, 10, 6, lid); c.Rect(72, 82, 10, 6, lid);
+            c.Rect(46, 84, 10, 1, lash); c.Rect(72, 84, 10, 1, lash);
+            c.Rect(47, 83, 8, 1, Shade(s.skin, 0.8f)); c.Rect(73, 83, 8, 1, Shade(s.skin, 0.8f));
         }
 
         /// <summary>Personnage 32×64 dessiné d'après une allure de buste (regard décalé de <paramref name="look"/> px).</summary>

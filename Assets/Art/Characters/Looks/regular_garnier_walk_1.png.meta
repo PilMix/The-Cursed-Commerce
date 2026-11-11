@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      regular_garnier_walk_1_0: -3152372799422793642
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

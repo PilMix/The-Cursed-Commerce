@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      regular_lenoir_death_3_0: 1371214855737358818
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

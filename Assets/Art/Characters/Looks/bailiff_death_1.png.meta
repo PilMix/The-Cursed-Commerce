@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      bailiff_death_1_0: 7977554362476795987
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

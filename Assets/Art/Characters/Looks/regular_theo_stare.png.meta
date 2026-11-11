@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      regular_theo_stare_0: 8510046756240061608
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

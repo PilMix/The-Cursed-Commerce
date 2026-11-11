@@ -20,6 +20,9 @@ namespace CursedCommerce.Visuals
         [Tooltip("Image du personnage qui fixe le vendeur (indice discret). Vide = celle du type de client.")]
         public Sprite stareSprite;
 
+        [Tooltip("Calque « yeux fermés » (256×256, aligné sur le buste) pour le clignement en vue vendeur. Vide = pas de clignement.")]
+        public Sprite blinkSprite;
+
         private void OnValidate()
         {
             if (portrait == null) Debug.LogWarning($"[{name}] Apparence sans buste.", this);
