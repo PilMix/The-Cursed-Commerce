@@ -44,7 +44,9 @@ namespace CursedCommerce.Interface
 
         private void LateUpdate()
         {
-            if (bubble.gameObject.activeSelf) Follow();
+            if (!bubble.gameObject.activeSelf) return;
+            if (string.IsNullOrEmpty(label.text)) bubble.gameObject.SetActive(false); // jamais de bulle vide
+            else Follow();
         }
 
         /// <summary>Place la bulle près du curseur, sans sortir de l'écran.</summary>

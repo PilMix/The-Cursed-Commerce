@@ -354,6 +354,11 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = numéro de l'emplacement.")] public string slotEmptyFormat = "Emplacement {0} : vide";
         [Tooltip("{0} = numéro, {1} = jour, {2} = difficulté.")] public string slotFormat = "Emplacement {0} : jour {1} — {2}";
         public string slotContinue = "Continuer";
+        public string loadGame = "Charger une sauvegarde";
+        public string loadTitle = "Charger une partie";
+        public string newGameTitle = "Nouvelle partie : choisis un emplacement";
+        public string loadSelected = "Charger";
+        public string startInSlot = "Commencer ici";
         public string settings = "Paramètres";
         public string back = "Retour";
         public string chooseDifficulty = "Choisis ta difficulté";

@@ -88,6 +88,7 @@ namespace CursedCommerce.Interface
         {
             IsPaused = true;
             Time.timeScale = 0f;
+            TooltipView.Hide();
             musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
             sfxSlider.SetValueWithoutNotify(GameSettings.SfxVolume);
             textSpeedSlider.SetValueWithoutNotify(GameSettings.TextSpeed);

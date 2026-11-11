@@ -9,8 +9,9 @@ using UnityEngine.UI;
 namespace CursedCommerce.Interface
 {
     /// <summary>
-    /// Page d'accueil : Continuer (dernier emplacement joué), Jouer (choix d'un des emplacements de sauvegarde),
-    /// Paramètres, Quitter. Panneaux : principal, emplacements, difficulté (nouvelle partie), paramètres.
+    /// Page d'accueil : Charger une sauvegarde, Nouvelle partie, Paramètres, Quitter. Les deux premiers ouvrent le
+    /// panneau des emplacements : on clique sur un emplacement (il grossit un peu, mis en avant), puis Charger ou
+    /// Commencer ici (→ choix de la difficulté).
     /// </summary>
     public class MainMenuController : MonoBehaviour
     {
@@ -20,6 +21,9 @@ namespace CursedCommerce.Interface
         [Header("Panneau principal")]
         [SerializeField] private GameObject mainPanel;
         [SerializeField] private TMP_Text titleText;
+
+        [Tooltip("Enseigne du jeu, visible seulement sur le panneau principal.")]
+        [SerializeField] private GameObject logo;
         [SerializeField] private Button continueButton;
         [SerializeField] private TMP_Text continueLabel;
         [SerializeField] private Button newGameButton;
@@ -34,8 +38,15 @@ namespace CursedCommerce.Interface
         [SerializeField] private TMP_Text slotsTitle;
         [Tooltip("Conteneur des lignes d'emplacement.")]
         [SerializeField] private Transform slotList;
-        [Tooltip("Modèle (désactivé) : un texte « Label », un bouton « ContinueButton » et un bouton « NewButton » (avec textes).")]
+        [Tooltip("Modèle (désactivé) : un bouton (toute la ligne) avec un texte « Label » et une image « Highlight ».")]
         [SerializeField] private GameObject slotTemplate;
+
+        [Tooltip("Bouton d'action sous la liste : Charger / Commencer ici.")]
+        [SerializeField] private Button slotActionButton;
+        [SerializeField] private TMP_Text slotActionLabel;
+
+        [Tooltip("Agrandissement de l'emplacement sélectionné (1,07 = +7 %).")]
+        [SerializeField] private float selectedScale = 1.07f;
         [SerializeField] private Button slotsBackButton;
         [SerializeField] private TMP_Text slotsBackLabel;
 
@@ -70,6 +81,8 @@ namespace CursedCommerce.Interface
         private readonly List<GameObject> generatedRows = new List<GameObject>();
         private readonly List<GameObject> slotRows = new List<GameObject>();
         private int selectedSlot = 1;
+        private bool loadMode;
+        private bool hasAnySave;
 
         private GameTexts Texts => config.texts;
 
@@ -79,7 +92,8 @@ namespace CursedCommerce.Interface
             AudioManager.Music(a => a.menuMusic);
 
             titleText.text = Texts.gameTitle;
-            newGameLabel.text = Texts.play;
+            newGameLabel.text = Texts.newGame;
+            continueLabel.text = Texts.loadGame;
             settingsLabel.text = Texts.settings;
             quitLabel.text = Texts.quit;
             slotsTitle.text = Texts.slotsTitle;
@@ -93,14 +107,12 @@ namespace CursedCommerce.Interface
             textSpeedLabel.text = Texts.textSpeed;
             fullscreenLabel.text = Texts.fullscreen;
 
-            // « Continuer » reprend le dernier emplacement joué, s'il contient une partie.
-            int lastSlot = SaveSystem.LastPlayedSlot;
-            bool hasSave = SaveSystem.TryLoadSlot(lastSlot, out RunState saved);
-            continueButton.gameObject.SetActive(hasSave);
-            if (hasSave) continueLabel.text = string.Format(Texts.continueFormat, saved.day) + DifficultySuffix(saved);
-            continueButton.onClick.AddListener(() => Continue(lastSlot));
-
-            newGameButton.onClick.AddListener(() => Show(slotsPanel));
+            // « Charger une sauvegarde » : seulement s'il existe au moins une partie.
+            for (int slot = 1; slot <= SaveSystem.SlotCount; slot++) hasAnySave |= SaveSystem.HasSaveIn(slot);
+            continueButton.interactable = hasAnySave;
+            continueButton.onClick.AddListener(() => OpenSlots(true));
+            newGameButton.onClick.AddListener(() => OpenSlots(false));
+            slotActionButton.onClick.AddListener(SlotAction);
             settingsButton.onClick.AddListener(() => Show(settingsPanel));
             quitButton.onClick.AddListener(Quit);
             slotsBackButton.onClick.AddListener(() => Show(mainPanel));
@@ -126,9 +138,72 @@ namespace CursedCommerce.Interface
             return difficulty != null ? " — " + difficulty.displayName : string.Empty;
         }
 
+        private void OpenSlots(bool load)
+        {
+            loadMode = load;
+            slotsTitle.text = load ? Texts.loadTitle : Texts.newGameTitle;
+            selectedSlot = SaveSystem.LastPlayedSlot;
+            if (load && !SaveSystem.HasSaveIn(selectedSlot))
+            {
+                for (int slot = 1; slot <= SaveSystem.SlotCount; slot++)
+                {
+                    if (SaveSystem.HasSaveIn(slot)) { selectedSlot = slot; break; }
+                }
+            }
+            Show(slotsPanel);
+            RefreshSlotSelection(true);
+        }
+
+        private void SelectSlot(int slot)
+        {
+            selectedSlot = slot;
+            RefreshSlotSelection(false);
+        }
+
+        private bool IsSelectable(int slot) => !loadMode || SaveSystem.HasSaveIn(slot);
+
+        private void RefreshSlotSelection(bool instant)
+        {
+            for (int i = 0; i < slotRows.Count; i++)
+            {
+                int slot = i + 1;
+                bool selected = slot == selectedSlot && IsSelectable(slot);
+                slotRows[i].GetComponent<Button>().interactable = IsSelectable(slot);
+                Transform highlight = slotRows[i].transform.Find("Highlight");
+                if (highlight != null) highlight.gameObject.SetActive(selected);
+                if (instant) slotRows[i].transform.localScale = Vector3.one * (selected ? selectedScale : 1f);
+            }
+            slotActionButton.interactable = IsSelectable(selectedSlot);
+            slotActionLabel.text = loadMode ? Texts.loadSelected : Texts.startInSlot;
+        }
+
+        private void SlotAction()
+        {
+            if (loadMode)
+            {
+                if (SaveSystem.HasSaveIn(selectedSlot)) Continue(selectedSlot);
+                return;
+            }
+            overwriteWarning.text = SaveSystem.HasSaveIn(selectedSlot) ? Texts.overwriteWarning : string.Empty;
+            Show(difficultyPanel);
+        }
+
+        private void Update()
+        {
+            // Petit effet de zoom : l'emplacement sélectionné grossit doucement.
+            for (int i = 0; i < slotRows.Count; i++)
+            {
+                bool selected = i + 1 == selectedSlot && IsSelectable(i + 1);
+                Transform row = slotRows[i].transform;
+                float scale = Mathf.MoveTowards(row.localScale.x, selected ? selectedScale : 1f, Time.unscaledDeltaTime * 0.6f);
+                row.localScale = new Vector3(scale, scale, 1f);
+            }
+        }
+
         private void Show(GameObject panel)
         {
             mainPanel.SetActive(panel == mainPanel);
+            if (logo != null) logo.SetActive(panel == mainPanel);
             slotsPanel.SetActive(panel == slotsPanel);
             difficultyPanel.SetActive(panel == difficultyPanel);
             settingsPanel.SetActive(panel == settingsPanel);
@@ -157,20 +232,8 @@ namespace CursedCommerce.Interface
                     ? string.Format(Texts.slotFormat, slot, saved.day, difficulty != null ? difficulty.displayName : "?")
                     : string.Format(Texts.slotEmptyFormat, slot);
 
-                Transform continueButton = row.transform.Find("ContinueButton");
-                continueButton.gameObject.SetActive(filled);
-                continueButton.GetComponentInChildren<TMP_Text>().text = Texts.slotContinue;
-                Transform newButton = row.transform.Find("NewButton");
-                newButton.GetComponentInChildren<TMP_Text>().text = Texts.newGame;
-
                 int captured = slot;
-                continueButton.GetComponent<Button>().onClick.AddListener(() => Continue(captured));
-                newButton.GetComponent<Button>().onClick.AddListener(() =>
-                {
-                    selectedSlot = captured;
-                    overwriteWarning.text = SaveSystem.HasSaveIn(captured) ? Texts.overwriteWarning : string.Empty;
-                    Show(difficultyPanel);
-                });
+                row.GetComponent<Button>().onClick.AddListener(() => SelectSlot(captured));
                 slotRows.Add(row);
             }
         }

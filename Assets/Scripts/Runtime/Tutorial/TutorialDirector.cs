@@ -29,6 +29,18 @@ namespace CursedCommerce.Tutorial
         [SerializeField] private Button skipButton;
         [SerializeField] private TMP_Text skipLabel;
 
+        [Tooltip("HUD : ses messages passent sous la bulle pendant le tutoriel.")]
+        [SerializeField] private HudView hud;
+
+        [Tooltip("Décalage des messages vers le bas pendant le tutoriel (pixels de référence).")]
+        [SerializeField] private float messageOffset = 78f;
+
+        private void ShowBubble(bool show)
+        {
+            bubble.SetActive(show);
+            if (hud != null) hud.MessageOffset = show ? messageOffset : 0f;
+        }
+
         private TutorialDefinition tutorial;
         private int stepIndex = -1;
         private Customer visitor;
@@ -38,7 +50,7 @@ namespace CursedCommerce.Tutorial
 
         private void Start()
         {
-            bubble.SetActive(false);
+            ShowBubble(false);
             okButton.onClick.AddListener(() => { if (CurrentStep != null && CurrentStep.waitFor == TutorialTrigger.ClickOk) NextStep(); });
             skipButton.onClick.AddListener(Finish);
             okLabel.text = game.Config.texts.tutorialOk;
@@ -61,7 +73,7 @@ namespace CursedCommerce.Tutorial
             if (tutorial == null || tutorial.steps.Count == 0 || game.State.day != 1 || game.State.tutorialDone) return;
             running = true;
             game.ClockPaused = true;
-            bubble.SetActive(true);
+            ShowBubble(true);
             stepIndex = -1;
             NextStep();
         }
@@ -94,7 +106,7 @@ namespace CursedCommerce.Tutorial
             if (game.IsRunEnded)
             {
                 running = false;
-                bubble.SetActive(false);
+                ShowBubble(false);
                 return;
             }
 
@@ -154,7 +166,7 @@ namespace CursedCommerce.Tutorial
         {
             running = false;
             stepIndex = -1;
-            bubble.SetActive(false);
+            ShowBubble(false);
             game.ClockPaused = false;
             if (game.State != null) game.State.tutorialDone = true;
         }

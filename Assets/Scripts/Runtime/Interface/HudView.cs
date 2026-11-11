@@ -109,6 +109,25 @@ namespace CursedCommerce.Interface
         private readonly float[] deltaTimers = new float[3];
         private readonly int[] lastValues = { int.MinValue, int.MinValue, int.MinValue };
 
+        [Tooltip("Vues : l'objectif est masqué en vue vendeur (il passerait derrière les commandes).")]
+        [SerializeField] private Views.ViewManager viewManager;
+
+        [Tooltip("Fond des messages temporaires (décalé vers le bas quand la bulle du tutoriel est affichée).")]
+        [SerializeField] private RectTransform messagePlate;
+
+        private float messageBaseY = float.NaN;
+
+        /// <summary>Décalage vers le bas des messages (pixels de référence), ex. sous la bulle du tutoriel.</summary>
+        public float MessageOffset
+        {
+            set
+            {
+                if (messagePlate == null) return;
+                if (float.IsNaN(messageBaseY)) messageBaseY = messagePlate.anchoredPosition.y;
+                messagePlate.anchoredPosition = new Vector2(messagePlate.anchoredPosition.x, messageBaseY - value);
+            }
+        }
+
         /// <summary>Texte de l'objectif du jour (null = aucun).</summary>
         public string ObjectiveLine { get; set; }
 
@@ -147,7 +166,8 @@ namespace CursedCommerce.Interface
             ShowDelta(2, reputationText, state.reputation);
             if (objectiveText != null)
             {
-                bool show = !string.IsNullOrEmpty(ObjectiveLine);
+                bool show = !string.IsNullOrEmpty(ObjectiveLine)
+                            && (viewManager == null || viewManager.CurrentView != Views.ViewId.Counter);
                 if (objectiveText.gameObject.activeSelf != show) objectiveText.gameObject.SetActive(show);
                 if (show) objectiveText.text = ObjectiveLine;
             }

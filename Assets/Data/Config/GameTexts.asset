@@ -45,7 +45,7 @@ MonoBehaviour:
   weaponCardDesc: Chargeur plus grand, frappe plus forte contre les boss.
   wholesalerCardDescFormat: "En stock : {0} \xB7 se revend ~{1} \u20AC"
   filmCardDescFormat: Tu en as {0}.
-  repairCardDescFormat: "{0} \xD7{1} \» Authentique"
+  repairCardDescFormat: "{0} \xD7{1} \xBB Authentique"
   rivalCardTitle: Givre & Fils
   lockedCardFormat: Semaine {0} (mois {1})
   ownedBadge: "Install\xE9"
@@ -219,8 +219,8 @@ MonoBehaviour:
   reputationLabel: "R\xE9putation"
   impatientLeftMessage: "Un client est parti, lass\xE9 d'attendre (r\xE9putation
     -1)."
-  reportTrustFormat: "Confiance : {0} \» {1} ({2})"
-  reportReputationFormat: "R\xE9putation : {0} \» {1} ({2})"
+  reportTrustFormat: "Confiance : {0} \xBB {1} ({2})"
+  reportReputationFormat: "R\xE9putation : {0} \xBB {1} ({2})"
   newInWorkshopFormat: "Nouveau \xE0 l'atelier ce soir : {0}."
   letterFoundFormat: "Une lettre d'Armand ! \xAB {0} \xBB \u2014 elle est dans ton
     carnet (J)."
@@ -296,6 +296,11 @@ MonoBehaviour:
   slotEmptyFormat: 'Emplacement {0} : vide'
   slotFormat: "Emplacement {0} : jour {1} \u2014 {2}"
   slotContinue: Continuer
+  loadGame: Charger une sauvegarde
+  loadTitle: Charger une partie
+  newGameTitle: Nouvelle partie
+  loadSelected: Charger
+  startInSlot: Commencer ici
   settings: "Param\xE8tres"
   back: Retour
   chooseDifficulty: "Choisis ta difficult\xE9"
