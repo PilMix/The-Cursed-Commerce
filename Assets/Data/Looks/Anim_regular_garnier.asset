@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4a82b390ac0bc94396454ae5f39a028, type: 3}
+  m_Name: Anim_regular_garnier
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Visuals.CharacterAnimationSet
+  idleFrames:
+  - {fileID: 21300000, guid: 01d8d5bfdfc79f548920a1120db34f77, type: 3}
+  - {fileID: 21300000, guid: d2fcf1de2a4330b42a317a0f11e67e38, type: 3}
+  idleFps: 2
+  walkFrames:
+  - {fileID: 21300000, guid: 275c698df4b614f4ea1a0d97f367ba97, type: 3}
+  - {fileID: 21300000, guid: 563dfc65c24d0494bafd10f23f60b58c, type: 3}
+  - {fileID: 21300000, guid: d3f6f9baf315ca6469e7baf0c14ad015, type: 3}
+  - {fileID: 21300000, guid: fef209671972d594a8e11f4fba3f7b93, type: 3}
+  walkFps: 8
+  deathFrames:
+  - {fileID: 21300000, guid: 44b41fb98376a3847861287b17fb8916, type: 3}
+  - {fileID: 21300000, guid: 8c33ae7b990a4b742ae134f4f74aec32, type: 3}
+  - {fileID: 21300000, guid: 4b3cfa64a2e09e341b38c4cb0ba179fd, type: 3}
+  - {fileID: 21300000, guid: 39ee8338045c53648ac57822f9c3b44f, type: 3}
+  deathFps: 6
+  corpseSeconds: 1.5
+  hurtFrames: []
+  shootFrames: []
+  reactionFps: 6

@@ -95,6 +95,7 @@ MonoBehaviour:
   stareChancePercent: 30
   stareSeconds: 3
   stareSprite: {fileID: 21300000, guid: fd616e5927171e14fbc8b82a80378174, type: 3}
+  deathFromBustLook: 0
   circlingChancePercent: 40
   circlingLaps: 3
   oddShadowChancePercent: 50

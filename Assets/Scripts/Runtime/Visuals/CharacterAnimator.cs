@@ -46,6 +46,18 @@ namespace CursedCommerce.Visuals
             }
         }
 
+        /// <summary>
+        /// Corps assorti au buste (attente, marche, et mort si <see cref="BodyDeath"/>) ; null = celui de
+        /// <see cref="Animations"/>. Les réactions et, sinon, la mort viennent de <see cref="Animations"/>.
+        /// </summary>
+        public CharacterAnimationSet Body { get; set; }
+
+        /// <summary>La mort se joue avec le corps assorti (faux pour un zombie : il meurt en zombie).</summary>
+        public bool BodyDeath { get; set; } = true;
+
+        private CharacterAnimationSet Moves => Body != null ? Body : animations;
+        private CharacterAnimationSet DeathSet => BodyDeath && Body != null && Body.deathFrames.Count > 0 ? Body : animations;
+
         /// <summary>Le personnage se déplace (marche) ou non (attente).</summary>
         public bool Moving { get; set; }
 
@@ -64,7 +76,7 @@ namespace CursedCommerce.Visuals
         /// </summary>
         public void PlayDeath(Action finished)
         {
-            if (animations == null || animations.deathFrames.Count == 0)
+            if (animations == null || DeathSet.deathFrames.Count == 0)
             {
                 finished?.Invoke();
                 return;
@@ -82,11 +94,12 @@ namespace CursedCommerce.Visuals
 
             if (dying)
             {
-                List<Sprite> death = animations.deathFrames;
-                float playSeconds = death.Count / animations.deathFps;
-                int index = Mathf.Min(death.Count - 1, Mathf.FloorToInt(time * animations.deathFps));
+                CharacterAnimationSet set = DeathSet;
+                List<Sprite> death = set.deathFrames;
+                float playSeconds = death.Count / set.deathFps;
+                int index = Mathf.Min(death.Count - 1, Mathf.FloorToInt(time * set.deathFps));
                 Show(death[index]);
-                if (!deathDone && time >= playSeconds + animations.corpseSeconds)
+                if (!deathDone && time >= playSeconds + set.corpseSeconds)
                 {
                     deathDone = true;
                     Action callback = onDeathDone;
@@ -109,10 +122,11 @@ namespace CursedCommerce.Visuals
             }
 
             if (Frozen) return;
-            bool walk = Moving && animations.walkFrames.Count > 0;
-            List<Sprite> frames = walk ? animations.walkFrames : animations.idleFrames;
+            CharacterAnimationSet moves = Moves;
+            bool walk = Moving && moves.walkFrames.Count > 0;
+            List<Sprite> frames = walk ? moves.walkFrames : moves.idleFrames;
             if (frames.Count == 0) return;
-            float fps = walk ? animations.walkFps : animations.idleFps;
+            float fps = walk ? moves.walkFps : moves.idleFps;
             Show(frames[Mathf.FloorToInt(time * fps) % frames.Count]);
         }
 

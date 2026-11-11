@@ -61,7 +61,29 @@ namespace CursedCommerce.Customers
             Type = newType;
             Health = Mathf.Max(Health, newType.maxHealth);
             SetTells(newTells);
-            if (animator != null && newType.animations != null) animator.Animations = newType.animations;
+            if (animator != null && newType.animations != null)
+            {
+                animator.Animations = newType.animations;
+                animator.Body = null; // il prend l'allure de sa nouvelle nature
+            }
+            lookStare = null;
+        }
+
+        private Sprite lookStare;
+
+        /// <summary>Corps assorti au buste en boutique (null = celui du type de client).</summary>
+        public void ApplyBodyLook(Visuals.CharacterLook look)
+        {
+            if (animator == null) animator = GetComponent<Visuals.CharacterAnimator>();
+            lookStare = look != null ? look.stareSprite : null;
+            if (animator == null || animator.Animations == null) return; // sprite fixe (boss)
+            animator.Body = look != null ? look.animations : null;
+            animator.BodyDeath = Type == null || Type.deathFromBustLook;
+            if (look != null && look.animations != null && look.animations.idleFrames.Count > 0 && spriteRenderer != null)
+            {
+                spriteRenderer.sprite = look.animations.idleFrames[0];
+                normalSprite = spriteRenderer.sprite;
+            }
         }
 
         /// <summary>Aspect particulier en boutique : sans ombre (vampire), translucide (fantôme).</summary>
@@ -184,8 +206,9 @@ namespace CursedCommerce.Customers
         {
             if (spriteRenderer == null) return;
             if (normalSprite == null) normalSprite = spriteRenderer.sprite;
-            spriteRenderer.sprite = staring && Type.stareSprite != null ? Type.stareSprite : normalSprite;
-            if (animator != null) animator.Frozen = staring && Type.stareSprite != null;
+            Sprite stare = lookStare != null ? lookStare : Type.stareSprite;
+            spriteRenderer.sprite = staring && stare != null ? stare : normalSprite;
+            if (animator != null) animator.Frozen = staring && stare != null;
         }
 
         /// <summary>Boss déguisé (ou null pour un client ordinaire).</summary>
@@ -200,7 +223,11 @@ namespace CursedCommerce.Customers
             if (spriteRenderer == null || sprite == null) return;
             spriteRenderer.sprite = sprite;
             normalSprite = sprite;
-            if (animator != null) animator.Animations = null; // sprite fixe imposé (boss)
+            if (animator != null)
+            {
+                animator.Animations = null; // sprite fixe imposé (boss)
+                animator.Body = null;
+            }
         }
 
         /// <summary>N'attaque jamais pendant la discussion (visiteur du tutoriel).</summary>

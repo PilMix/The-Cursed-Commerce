@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6a16c90e57ff2a43bf39e997a40d133, type: 3}
+  m_Name: Look_customer_06
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Visuals.CharacterLook
+  portrait: {fileID: 21300000, guid: ab70725acb5c3054b8539c1cff0b327b, type: 3}
+  animations: {fileID: 11400000, guid: 942ec57eea40ed241bd0823ad6d5b42b, type: 2}
+  stareSprite: {fileID: 21300000, guid: 470a3dd7e0638cf4b96dcf4a903dca3e, type: 3}

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4a82b390ac0bc94396454ae5f39a028, type: 3}
+  m_Name: Anim_regular_lenoir
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Visuals.CharacterAnimationSet
+  idleFrames:
+  - {fileID: 21300000, guid: d4cc5e2932a430e42ac9501c189f9cab, type: 3}
+  - {fileID: 21300000, guid: c592757fbee55524a838f0812e9d1c89, type: 3}
+  idleFps: 2
+  walkFrames:
+  - {fileID: 21300000, guid: 630cf2f9964e6d748a2aa4136e82020a, type: 3}
+  - {fileID: 21300000, guid: 06f0ce830610c7d4187a3582b8a90db6, type: 3}
+  - {fileID: 21300000, guid: 3b3cadf149676d6478bc8dd381ab6958, type: 3}
+  - {fileID: 21300000, guid: de3c759ba3747a9408f1d29ae9b6144a, type: 3}
+  walkFps: 8
+  deathFrames:
+  - {fileID: 21300000, guid: d5dccdb537c9f0846b9d7333ae2a6c45, type: 3}
+  - {fileID: 21300000, guid: 28e4d057e8318e14ebd7310d658d9be2, type: 3}
+  - {fileID: 21300000, guid: 60455fd4b9bc0ca4881dea5bb1459154, type: 3}
+  - {fileID: 21300000, guid: d09fb761fcf5a4f4cb63c490bc3433c6, type: 3}
+  deathFps: 6
+  corpseSeconds: 1.5
+  hurtFrames: []
+  shootFrames: []
+  reactionFps: 6

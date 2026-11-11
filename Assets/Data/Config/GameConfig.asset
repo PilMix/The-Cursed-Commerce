@@ -41,6 +41,23 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2637e74885cc7fd429b03a990d8c7941, type: 2}
   - {fileID: 11400000, guid: 8ccda8b6b7dabcc4f9388d11a97f1663, type: 2}
   - {fileID: 11400000, guid: 4bf6cc7a8ce0e2e4c82bdfbd7a09d023, type: 2}
+  characterLooks:
+  - {fileID: 11400000, guid: d6e3825ce542b3143a8c5b6a1ed660a1, type: 2}
+  - {fileID: 11400000, guid: dacbe8fe3e06a124b9bd00b9f677d080, type: 2}
+  - {fileID: 11400000, guid: 247f695cccdf21547bf8a709eb76ea80, type: 2}
+  - {fileID: 11400000, guid: 13d675fb87a210449938c00db4d92df0, type: 2}
+  - {fileID: 11400000, guid: d4a6b5168e5a07444ad2d8fe0e25f8b3, type: 2}
+  - {fileID: 11400000, guid: faa9638b5096cd545b2bde71c44a8411, type: 2}
+  - {fileID: 11400000, guid: 63a0d212cc5462f4b8ad523fb7d4b775, type: 2}
+  - {fileID: 11400000, guid: 5181287749572b64bad1d21078424437, type: 2}
+  - {fileID: 11400000, guid: cd62959e9a99e6845943da7a71e3442e, type: 2}
+  - {fileID: 11400000, guid: 2a0bec9e479e23142bbe86175dd392f1, type: 2}
+  - {fileID: 11400000, guid: 2ba8ab01ec37cc447b3f5d27f0408e5f, type: 2}
+  - {fileID: 11400000, guid: 8904b2b63fffdf548b6519f47792f236, type: 2}
+  - {fileID: 11400000, guid: 0df3d78ba1afce54aae408f387773fa2, type: 2}
+  - {fileID: 11400000, guid: c36fbfd7812ccae4689f21bfeb7e1c55, type: 2}
+  - {fileID: 11400000, guid: 32644ede9db094146a91f9a7d1982029, type: 2}
+  - {fileID: 11400000, guid: 6e82fa8bdf313254abe72ccd3f7643cf, type: 2}
   bossFight: {fileID: 11400000, guid: ee601c6238073fb489da197dfeb8a553, type: 2}
   campaign: {fileID: 11400000, guid: 1a27fd2e8a31b7348ba730252f3e3a6f, type: 2}
   tutorial: {fileID: 11400000, guid: 8962143a6d75a8a4b93ab841ac8f3b8a, type: 2}

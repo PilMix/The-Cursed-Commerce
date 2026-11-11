@@ -266,6 +266,9 @@ namespace CursedCommerce.Customers
         [Tooltip("Sprite 32×64 « regard tourné vers le comptoir » pendant qu'il fixe. Vide = sprite normal.")]
         public Sprite stareSprite;
 
+        [Tooltip("À sa mort, joue la mort du corps assorti au buste (vrai) ou celle de ses propres animations (faux : un zombie meurt en zombie).")]
+        public bool deathFromBustLook = true;
+
         [Tooltip("Probabilité (%) qu'il TOURNE EN ROND entre les rayons avant d'aller faire la queue.")]
         [Range(0, 100)] public int circlingChancePercent;
 

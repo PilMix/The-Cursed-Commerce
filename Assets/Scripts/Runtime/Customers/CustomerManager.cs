@@ -453,6 +453,7 @@ namespace CursedCommerce.Customers
             customer.name = "Double_" + original.displayName;
             customer.DoubleOf = original;
             customer.SetPortrait(original.portrait);
+            ApplyBodyLook(customer);
             OnVisitorEntered(customer);
         }
 
@@ -467,7 +468,19 @@ namespace CursedCommerce.Customers
             customer.Regular = regular;
             customer.Visit = visit;
             customer.SetPortrait(regular.portrait);
+            ApplyBodyLook(customer);
             if (visit.becomes != null) OnVisitorEntered(customer);
+        }
+
+        /// <summary>Donne au client le corps assorti à son buste (GameConfig.characterLooks), s'il existe.</summary>
+        private void ApplyBodyLook(Customer customer)
+        {
+            Visuals.CharacterLook found = null;
+            foreach (Visuals.CharacterLook look in Config.characterLooks)
+            {
+                if (look != null && look.portrait == customer.Portrait) { found = look; break; }
+            }
+            customer.ApplyBodyLook(found);
         }
 
         private Customer CreateCustomer(CustomerTypeDefinition type, Sprite portrait, TradeKind kind, ItemDefinition item,
@@ -479,6 +492,7 @@ namespace CursedCommerce.Customers
                 : type.name;
             customer.Setup(type, portrait, kind, item, brought, personalPercent, layout.door);
             customer.ApplyLook();
+            ApplyBodyLook(customer);
             customers.Add(customer);
             AudioManager.Play(a => a.doorBell);
             return customer;

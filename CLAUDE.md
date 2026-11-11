@@ -607,6 +607,33 @@ Contre la répétition, le « grind » et l'économie illisible (retours joueurs
   lassé d'attendre ; bilan du soir avec confiance et réputation du matin → du soir.
 - Événements un peu plus fréquents (livraison 8 %, police 7 %, panne 6 %, nuit sanglante 4 % ≈ 1 jour sur 4).
 
+Retours de l'auteur, 5e série (2026-11-11, après le premier test) — **PRIORITAIRE sur les sections précédentes**
+- **Rythme** : 1 heure de jeu = **30 s réelles** (`DaySchedule`) ; l'avance rapide est désactivée (objet et bouton
+  masqués, code conservé) ; clients plus rapides (vitesse 4, flânerie 2–5 s).
+- Caisses et tonneau de l'arrière-boutique replacés à l'intérieur de la pièce (plus à travers le mur).
+- **Lisibilité** : matériau `Fonts/VT323 SDF Outline.mat` (contour sombre + ombre) sur les messages et l'objectif du
+  HUD ; boutons de service plus hauts (32 px) avec texte auto-ajusté ; panneau central 210 px.
+- **Panier (pause et nuit)** : `Interface/NightCart` (pur, testé) + `ServiceScreen.AddToCart`. Munitions, soins,
+  arme, grossiste, améliorations, pellicules et réparations vont dans le panier (limites : une amélioration / une
+  arme, soins ≤ PV manquants, réparations ≤ quantité) ; chaque ligne a un bouton « x » ; « Total -X € — Argent :
+  A € > B € » ; le bouton « Payer X € — Dormir… » paie tout puis continue. Givre & Fils reste une vente immédiate
+  (vide le panier). Textes `cart*` dans `GameTexts`.
+- **Améliorations verrouillées visibles** à l'atelier : cadenas (`UI/icon_lock.png`, enfant `Lock` de la ligne) +
+  « dès la semaine N (mois M) » (`upgradeLockedFormat`).
+- **Combat façon Undertale** (remplace les cibles à cliquer) : `QtePanel` = fond noir plein écran, la créature au
+  centre (sa **vraie forme** `photoTrueForm`, sinon son buste), boîte blanche en bas avec une **barre de timing**
+  (`Combat/TimingBar`, pur, testé) : un curseur va et vient, Espace / Entrée / clic pour l'arrêter dans la zone verte.
+  Réglages `Config/Qte` : `barSweepSeconds` 1,3, `barSpeedupPerStep` 0,82, `zoneWidthPercent` 26,
+  `zoneShrinkPerStep` 0,8, `minZoneWidthPercent` 8 ; la difficulté multiplie la durée d'aller (`qteTimeMultiplier`).
+  Secousse de la créature quand elle est touchée, rougeur quand on est blessé, PV affichés.
+- **Corps assortis aux bustes** : `Visuals/CharacterLook` (`Data/Looks/Look_*`, `Create > Cursed Commerce > Apparence de
+  personnage`) = buste + animations 32×64 (`Data/Looks/Anim_*`, images `Art/Characters/Looks/`) + regard fixe.
+  Liste `GameConfig.characterLooks` (16 : 10 clients, 4 réguliers, huissier, colporteur). Un client prend le corps
+  du buste qu'il reçoit (le Double prend celui du régulier copié). `CharacterAnimator.Body` remplace attente / marche
+  / mort ; `CustomerTypeDefinition.deathFromBustLook` = faux pour le zombie (il meurt en zombie). Dessins :
+  `DetailedPlaceholderArt.RedrawLooks()` (écrase les PNG : ne plus le lancer après les dessins de l'auteur).
+  Nouveau buste dessiné → créer un `Look_` avec ses images et l'ajouter à `GameConfig.characterLooks`.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

@@ -58,6 +58,9 @@ namespace CursedCommerce.Config
         [Tooltip("Clients réguliers (personnages nommés qui reviennent avec leur histoire).")]
         public List<Customers.RegularCustomerDefinition> regulars = new List<Customers.RegularCustomerDefinition>();
 
+        [Tooltip("Apparences : chaque buste et le personnage assorti en boutique (Data/Looks/). Un client qui reçoit ce buste prend ce corps.")]
+        public List<Visuals.CharacterLook> characterLooks = new List<Visuals.CharacterLook>();
+
         [Tooltip("Réglages communs des combats de boss (arrivée, esquive, jauge de frappe).")]
         public BossFightConfig bossFight;
 

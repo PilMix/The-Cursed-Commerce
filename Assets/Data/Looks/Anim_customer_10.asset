@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4a82b390ac0bc94396454ae5f39a028, type: 3}
+  m_Name: Anim_customer_10
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Visuals.CharacterAnimationSet
+  idleFrames:
+  - {fileID: 21300000, guid: 0272606882c5df44cb94bde17979f6fd, type: 3}
+  - {fileID: 21300000, guid: 887a9e2e3c1b69343943fa2426c5cae3, type: 3}
+  idleFps: 2
+  walkFrames:
+  - {fileID: 21300000, guid: 9b927a1ff36f33a4591d7b821914e831, type: 3}
+  - {fileID: 21300000, guid: ec6252818c0819f4ea2972f5155b55d2, type: 3}
+  - {fileID: 21300000, guid: e9aa35716503cf3469a5d536c681a8a8, type: 3}
+  - {fileID: 21300000, guid: 90f4d3c3fd5f28c42837f7dd69cda290, type: 3}
+  walkFps: 8
+  deathFrames:
+  - {fileID: 21300000, guid: 1afb0302015b9ff4196e6a490733e09f, type: 3}
+  - {fileID: 21300000, guid: 838cbe0b37d1ab34d9201b9999acbda9, type: 3}
+  - {fileID: 21300000, guid: 80659560bd530ee449d7ea7548117348, type: 3}
+  - {fileID: 21300000, guid: 8b5e716534748d145aa951425a45db18, type: 3}
+  deathFps: 6
+  corpseSeconds: 1.5
+  hurtFrames: []
+  shootFrames: []
+  reactionFps: 6

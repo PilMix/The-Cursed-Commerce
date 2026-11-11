@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -1729,9 +1730,9 @@ namespace CursedCommerce.EditorTools
             Frames("seller", seller, false);
         }
 
-        private static void Frames(string prefix, PersonPainter paint, bool withWalkAndDeath)
+        private static void Frames(string prefix, PersonPainter paint, bool withWalkAndDeath, string folder = "Characters/Anim/")
         {
-            string dir = "Characters/Anim/" + prefix + "_";
+            string dir = folder + prefix + "_";
             Save(dir + "idle_0.png", 32, 64, 1, c => paint(c, 0, 0, 0));
             Save(dir + "idle_1.png", 32, 64, 1, c => Bob(c, p => paint(p, 0, 0, 0), 1));
             if (!withWalkAndDeath) return;
@@ -1780,6 +1781,150 @@ namespace CursedCommerce.EditorTools
         {
             c.Ellipse(16, 1.5f, size, Mathf.Max(1.5f, size / 4f), Rgb(120, 15, 22));
             c.Ellipse(15, 2, size * 0.6f, Mathf.Max(1f, size / 6f), Rgb(160, 25, 32));
+        }
+
+        // ================================================================ Corps assortis aux bustes (32×64)
+
+        /// <summary>Allure d'un personnage de boutique assorti à un buste.</summary>
+        private class LookSpec
+        {
+            public string name;
+            public Color32 skin, shirt, pants, hair, cap;
+            public int hairStyle;
+            public bool glasses, beard, earrings, hood, bowler;
+        }
+
+        private static LookSpec Look(string name, Color32 skin, Color32 shirt, Color32 hair, int hairStyle, bool glasses,
+            Color32 pants, bool beard = false, bool earrings = false, Color32 cap = default)
+        {
+            return new LookSpec { name = name, skin = skin, shirt = shirt, hair = hair, hairStyle = hairStyle, glasses = glasses,
+                pants = pants, beard = beard, earrings = earrings, cap = cap };
+        }
+
+        /// <summary>
+        /// Dessine les corps 32×64 assortis aux bustes (mêmes peau, cheveux, coiffure, vêtements, lunettes, barbe) dans
+        /// Art/Characters/Looks/ : attente (2), marche (4), mort (4) et regard fixe. Renvoie les noms, dans l'ordre des bustes.
+        /// </summary>
+        public static string[] RedrawLooks()
+        {
+            Directory.CreateDirectory(Path.GetFullPath(Root + "Characters/Looks"));
+            var specs = new List<LookSpec>
+            {
+                Look("customer_01", Skin, Rgb(170, 130, 90), Rgb(90, 60, 35), HairShort, false, Rgb(60, 70, 100)),
+                Look("customer_02", Rgb(240, 200, 170), Rgb(70, 120, 90), Rgb(170, 60, 40), HairLong, false, Rgb(70, 55, 45)),
+                Look("customer_03", Rgb(210, 165, 125), Rgb(70, 90, 140), Rgb(200, 200, 200), HairBald, true, Rgb(55, 55, 60)),
+                Look("customer_04", Rgb(140, 95, 65), Rgb(200, 170, 60), Rgb(30, 25, 25), HairCurly, false, Rgb(50, 60, 90)),
+                Look("customer_05", Rgb(245, 215, 190), Rgb(150, 60, 110), Rgb(235, 210, 120), HairBun, false, Rgb(60, 50, 70), earrings: true),
+                Look("customer_06", Rgb(225, 180, 140), Rgb(110, 110, 115), Rgb(50, 40, 35), HairCap, false, Rgb(70, 75, 60), beard: true, cap: Rgb(180, 50, 50)),
+                Look("customer_07", Rgb(195, 150, 110), Rgb(40, 40, 50), Rgb(60, 140, 200), HairSpiky, false, Rgb(35, 35, 45)),
+                Look("customer_08", Rgb(105, 70, 50), Rgb(230, 225, 210), Rgb(20, 20, 20), HairBun, true, Rgb(90, 80, 70), earrings: true),
+                Look("customer_09", Rgb(235, 195, 160), Rgb(120, 80, 50), Rgb(150, 150, 150), HairShort, false, Rgb(60, 55, 50), beard: true),
+                Look("customer_10", Rgb(225, 190, 155), Rgb(60, 130, 140), Rgb(110, 60, 30), HairLong, true, Rgb(50, 50, 65)),
+                Look("regular_lenoir", Rgb(235, 205, 185), Rgb(110, 60, 120), Rgb(205, 205, 215), HairBun, true, Rgb(45, 35, 50), earrings: true),
+                Look("regular_theo", Rgb(215, 170, 130), Rgb(60, 120, 70), Rgb(90, 200, 120), HairSpiky, false, Rgb(70, 60, 50)),
+                Look("regular_garnier", Rgb(220, 180, 150), Rgb(70, 55, 45), Rgb(235, 235, 235), HairBald, true, Rgb(50, 45, 40), beard: true),
+                Look("regular_lucie", Rgb(245, 210, 185), Rgb(40, 70, 110), Rgb(200, 80, 40), HairLong, false, Rgb(40, 40, 50)),
+            };
+            LookSpec bailiff = Look("bailiff", Rgb(205, 200, 195), Rgb(35, 35, 40), Rgb(40, 40, 45), HairBald, false, Rgb(30, 30, 35));
+            bailiff.bowler = true;
+            specs.Add(bailiff);
+            LookSpec peddler = Look("peddler", Rgb(15, 10, 20), Rgb(55, 45, 60), Rgb(55, 45, 60), HairBald, false, Rgb(45, 38, 50));
+            peddler.hood = true;
+            specs.Add(peddler);
+
+            var names = new List<string>();
+            foreach (LookSpec spec in specs)
+            {
+                LookSpec s = spec;
+                Frames(s.name, (c, l, r, a) => LookPerson(c, s, 0, l, r, a), true, "Characters/Looks/");
+                Save("Characters/Looks/" + s.name + "_stare.png", 32, 64, 1, c => LookPerson(c, s, -2, 0, 0, 0));
+                names.Add(s.name);
+            }
+            return names.ToArray();
+        }
+
+        /// <summary>Personnage 32×64 dessiné d'après une allure de buste (regard décalé de <paramref name="look"/> px).</summary>
+        private static void LookPerson(Pix c, LookSpec s, int look, int leftLift, int rightLift, int armSwing)
+        {
+            Color32 shoes = Rgb(40, 32, 30);
+            c.Rect(11, leftLift, 5, 3, shoes); c.Rect(17, rightLift, 5, 3, shoes);
+            c.Rect(11, 3 + leftLift, 5, 16 - leftLift, s.pants); c.Rect(17, 3 + rightLift, 5, 16 - rightLift, s.pants);
+            c.Rect(19, 3 + rightLift, 3, 16 - rightLift, Shade(s.pants, 0.8f));
+            if (s.hood)
+            {
+                // grande cape à capuche qui descend jusqu'aux genoux
+                c.Rect(8, 10, 17, 30, s.shirt);
+                c.Rect(20, 10, 5, 30, Shade(s.shirt, 0.8f));
+            }
+            c.Rect(9, 18, 15, 22, s.shirt);
+            c.Rect(20, 18, 4, 22, Shade(s.shirt, 0.82f));
+            c.Rect(13, 37, 7, 2, Shade(s.shirt, 0.7f)); // col
+            c.Rect(6, 21 + armSwing, 3, 18, s.shirt); c.Rect(24, 21 - armSwing, 3, 18, Shade(s.shirt, 0.8f));
+            Color32 hands = s.hood ? Rgb(150, 140, 150) : s.skin;
+            c.Rect(6, 18 + armSwing, 3, 3, hands); c.Rect(24, 18 - armSwing, 3, 3, Shade(hands, 0.85f));
+
+            // Cheveux derrière la tête
+            if (s.hairStyle == HairCurly) c.Ellipse(16, 52, 9.5f, 8.5f, s.hair);
+            if (s.hairStyle == HairLong) { c.Rect(8, 39, 17, 14, s.hair); c.Rect(20, 39, 5, 14, Shade(s.hair, 0.85f)); }
+
+            c.Rect(14, 39, 5, 3, Shade(s.skin, 0.85f));
+            if (s.hood)
+            {
+                c.Ellipse(16, 50, 9, 10, s.shirt);
+                c.Ellipse(16, 49, 6, 7, s.skin);
+                c.Rect(12 + look, 49, 2, 1, Rgb(250, 200, 80));
+                c.Rect(18 + look, 49, 2, 1, Rgb(250, 200, 80));
+                c.Outline(Ink);
+                return;
+            }
+            c.Ellipse(16, 49, 7, 8, s.skin);
+            c.ShadeEllipse(16, 49, 7, 8, s.skin, 1.5f);
+
+            switch (s.hairStyle)
+            {
+                case HairBald:
+                    c.Rect(9, 48, 2, 4, s.hair); c.Rect(22, 48, 2, 4, s.hair);
+                    break;
+                case HairCap:
+                    c.Ellipse(16, 55.5f, 8, 3.5f, s.cap); c.Rect(8, 53, 17, 3, s.cap);
+                    c.Rect(3 + look, 53, 7, 2, Shade(s.cap, 0.75f)); // visière tournée vers le comptoir
+                    c.Rect(9, 49, 2, 4, s.hair);
+                    break;
+                case HairSpiky:
+                    c.Ellipse(16, 55, 7.5f, 3.5f, s.hair);
+                    for (int x = 10; x <= 21; x += 3) c.Rect(x, 57, 2, 3, s.hair);
+                    break;
+                case HairBun:
+                    c.Ellipse(16, 55, 7.5f, 3.5f, s.hair);
+                    c.Ellipse(16, 60, 3.5f, 2.5f, s.hair);
+                    c.Rect(9, 49, 2, 5, s.hair); c.Rect(22, 50, 2, 4, s.hair);
+                    break;
+                case HairCurly:
+                    c.Ellipse(16, 55.5f, 8, 4, s.hair);
+                    break;
+                default: // court et long : calotte et favoris
+                    c.Ellipse(16, 55, 7.5f, 3.5f, s.hair);
+                    c.Rect(9, 49, 2, 6, s.hair); c.Rect(22, 50, 2, 5, s.hair);
+                    break;
+            }
+            if (s.bowler)
+            {
+                c.Rect(7, 54, 19, 2, Rgb(30, 30, 35));
+                c.Ellipse(16, 57.5f, 6, 3.5f, Rgb(30, 30, 35));
+            }
+
+            if (s.beard) { c.Ellipse(16, 43.5f, 6, 3, s.hair); c.Rect(10, 44, 2, 4, s.hair); c.Rect(21, 44, 2, 4, s.hair); }
+            c.Rect(12 + look, 49, 2, 2, Ink);
+            c.Rect(18 + look, 49, 2, 2, Ink);
+            if (s.glasses)
+            {
+                Color32 frame = Rgb(40, 35, 35);
+                c.Rect(11 + look, 51, 4, 1, frame); c.Rect(17 + look, 51, 4, 1, frame); c.Rect(15 + look, 50, 2, 1, frame);
+                c.Rect(11 + look, 48, 4, 1, frame); c.Rect(17 + look, 48, 4, 1, frame);
+            }
+            if (s.earrings) { c.Set(9, 46, Gold); c.Set(23, 46, Gold); }
+            c.Rect(14 + look / 2, 45, 4, 1, s.beard ? Shade(s.hair, 0.6f) : Shade(s.skin, 0.6f));
+            c.Outline(Ink);
         }
 
         // ================================================================ Bustes (128×128, agrandis ×2)
