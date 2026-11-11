@@ -1,0 +1,67 @@
+using System.Collections.Generic;
+using CursedCommerce.Config;
+using UnityEngine;
+
+namespace CursedCommerce.Campaign
+{
+    /// <summary>
+    /// La campagne : la suite des mois (saisons) et les événements possibles. Après le dernier mois, la partie est
+    /// gagnée et le mode infini se débloque (les mois recommencent en boucle, de plus en plus durs).
+    /// </summary>
+    [CreateAssetMenu(menuName = AssetMenuPaths.Root + "Campagne", fileName = "Campaign")]
+    public class CampaignDefinition : ScriptableObject
+    {
+        [Tooltip("Les mois de la campagne, dans l'ordre (1 mois = Économie > jours par mois).")]
+        public List<SeasonDefinition> months = new List<SeasonDefinition>();
+
+        [Tooltip("Événements pouvant tomber un jour donné.")]
+        public List<DayEventDefinition> events = new List<DayEventDefinition>();
+
+        [Header("Mode infini")]
+        [Tooltip("Points de % d'entités ajoutés à chaque tour complet des mois en mode infini.")]
+        [Range(0, 50)] public int infiniteEntityBonusPerLoop = 5;
+
+        /// <summary>Index du mois (0 = premier) pour un jour donné ; en boucle en mode infini.</summary>
+        public int MonthIndex(int day, int daysPerMonth)
+        {
+            if (months.Count == 0) return 0;
+            int index = (Mathf.Max(1, day) - 1) / Mathf.Max(1, daysPerMonth);
+            return index % months.Count;
+        }
+
+        /// <summary>Nombre de tours complets de la campagne déjà faits (mode infini).</summary>
+        public int Loop(int day, int daysPerMonth)
+        {
+            if (months.Count == 0) return 0;
+            return (Mathf.Max(1, day) - 1) / Mathf.Max(1, daysPerMonth * months.Count);
+        }
+
+        public SeasonDefinition SeasonFor(int day, int daysPerMonth)
+        {
+            return months.Count == 0 ? null : months[MonthIndex(day, daysPerMonth)];
+        }
+
+        /// <summary>Durée totale de la campagne, en jours.</summary>
+        public int TotalDays(int daysPerMonth) => Mathf.Max(1, months.Count) * Mathf.Max(1, daysPerMonth);
+
+        /// <summary>Tire l'événement du jour (ou null), avec une valeur aléatoire par événement.</summary>
+        public DayEventDefinition RollEvent(int day, System.Func<float> random01)
+        {
+            foreach (DayEventDefinition dayEvent in events)
+            {
+                if (dayEvent == null || day < dayEvent.minDay) continue;
+                if (random01() * 100f < dayEvent.chancePercent) return dayEvent;
+            }
+            return null;
+        }
+
+        public DayEventDefinition FindEvent(string id)
+        {
+            foreach (DayEventDefinition dayEvent in events)
+            {
+                if (dayEvent != null && dayEvent.Id == id) return dayEvent;
+            }
+            return null;
+        }
+    }
+}

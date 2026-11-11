@@ -62,6 +62,16 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = points de % d'entités en plus demain.")]
         public string curseEntitiesFormat = "Les objets maudits du stock attirent les créatures : +{0} % d'entités demain.";
 
+        [Header("Campagne et événements")]
+        [Tooltip("HUD. {0} = jour, {1} = mois (saison).")] public string dayWithSeasonFormat = "Jour {0} — {1}";
+        [Tooltip("Annonce du premier jour d'un mois. {0} = nom du mois.")] public string seasonStartFormat = "Un nouveau mois commence : {0}";
+        [Tooltip("{0} = objet livré.")] public string deliveryFormat = "Livraison mystère : {0} ajouté(e) au stock. Examine-le…";
+        [Tooltip("{0} = nombre d'objets suspects, {1} = amende (€).")] public string policeFineFormat = "La police a fouillé le stock : {0} objet(s) suspect(s), amende de {1} €.";
+        public string policeClear = "La police a fouillé le stock : rien à signaler.";
+        [Tooltip("Ajouté à l'écran de fin en mode infini. {0} = jours tenus.")] public string infiniteScoreFormat = "Tu as tenu {0} jours.";
+        public string infiniteMode = "Mode infini";
+        [Tooltip("Sous le bouton du mode infini.")] public string infiniteDescription = "Les mois s'enchaînent sans fin, de plus en plus dangereux.";
+
         [Header("Bilan de fin de journée")]
         [Tooltip("{0} = numéro du jour.")] public string reportTitleFormat = "Bilan du jour {0}";
         [Tooltip("{0} = nombre, {1} = recette (€), {2} = marge (€).")] public string reportSalesFormat = "Ventes : {0}  ({1} €, marge {2} €)";

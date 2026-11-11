@@ -13,6 +13,18 @@ namespace CursedCommerce.Core
         private const string SfxKey = "settings.sfxVolume";
         private const string FullscreenKey = "settings.fullscreen";
         private const string TextSpeedKey = "settings.textSpeed";
+        private const string InfiniteKey = "progress.infiniteUnlocked";
+
+        /// <summary>Mode infini débloqué (campagne terminée au moins une fois sur ce PC).</summary>
+        public static bool InfiniteUnlocked
+        {
+            get => PlayerPrefs.GetInt(InfiniteKey, 0) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(InfiniteKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+            }
+        }
 
         /// <summary>Déclenché quand un paramètre change (le système audio s'y abonne).</summary>
         public static event Action Changed;

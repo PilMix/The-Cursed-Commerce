@@ -1,0 +1,41 @@
+using CursedCommerce.Config;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+namespace CursedCommerce.Campaign
+{
+    /// <summary>
+    /// Un mois de la campagne (une saison) : décor de la boutique et règles spéciales.
+    /// Créer un mois = Create > Cursed Commerce > Mois (saison), puis le glisser dans la campagne.
+    /// </summary>
+    [CreateAssetMenu(menuName = AssetMenuPaths.Root + "Mois (saison)", fileName = "Season_")]
+    public class SeasonDefinition : ScriptableObject
+    {
+        [Header("Identité")]
+        [Tooltip("Nom affiché (ex. « Automne »).")]
+        public string displayName = "Automne";
+
+        [Tooltip("Texte affiché au premier jour du mois (ambiance, histoire…).")]
+        [TextArea(2, 4)] public string introText = "";
+
+        [Header("Décor")]
+        [Tooltip("Tuile de sol de la boutique pendant ce mois (vide = tuile d'origine).")]
+        public TileBase floorTile;
+
+        [Tooltip("Tuile de mur pendant ce mois (vide = tuile d'origine).")]
+        public TileBase wallTile;
+
+        [Tooltip("Couleur de la lumière ambiante (blanc = normale).")]
+        public Color ambientLight = Color.white;
+
+        [Header("Règles spéciales")]
+        [Tooltip("Multiplicateur du nombre de clients (1 = normal, 1,2 = +20 %).")]
+        [Min(0f)] public float customerMultiplier = 1f;
+
+        [Tooltip("Points de % d'entités (zombies + mimics) en plus pendant ce mois.")]
+        [Range(0, 50)] public int entityPercentBonus;
+
+        [Tooltip("Humeur perdue en plus par seconde au comptoir (clients pressés, ex. en hiver).")]
+        [Min(0f)] public float extraMoodLossPerSecond;
+    }
+}

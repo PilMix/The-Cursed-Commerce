@@ -68,6 +68,16 @@ namespace CursedCommerce.Core
         /// <summary>Points de % d'entités en plus aujourd'hui (attirées par les objets maudits gardés la nuit).</summary>
         public int entityBonusPercent;
 
+        /// <summary>Mode infini (débloqué après la campagne) : pas de victoire, on tient le plus longtemps possible.</summary>
+        public bool infinite;
+
+        /// <summary>Événement du jour (identifiant) et jour pour lequel il a été tiré (pour ne pas le retirer en rejouant).</summary>
+        public string eventId;
+        public int eventDay;
+
+        /// <summary>La livraison mystère du jour a-t-elle déjà été ajoutée au stock ?</summary>
+        public bool eventDeliveryDone;
+
         /// <summary>Origine des derniers dégâts subis (non sauvegardé).</summary>
         [NonSerialized] public DamageSource lastDamageSource;
 

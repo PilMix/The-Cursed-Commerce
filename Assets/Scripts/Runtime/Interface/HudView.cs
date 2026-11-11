@@ -34,11 +34,21 @@ namespace CursedCommerce.Interface
 
         private float messageTimer;
         private float flashTimer;
+        private readonly System.Collections.Generic.Queue<string> pendingMessages = new System.Collections.Generic.Queue<string>();
 
-        /// <summary>Affiche un message temporaire au centre haut de l'écran.</summary>
+        /// <summary>
+        /// Affiche un message temporaire au centre haut de l'écran. Si un message est déjà affiché,
+        /// le nouveau attend son tour (file d'attente).
+        /// </summary>
         public void ShowMessage(string text)
         {
             if (messageText == null || string.IsNullOrEmpty(text)) return;
+            if (messageTimer > 0f) pendingMessages.Enqueue(text);
+            else Display(text);
+        }
+
+        private void Display(string text)
+        {
             messageText.text = text;
             messageText.gameObject.SetActive(true);
             messageTimer = messageSeconds;
@@ -55,7 +65,11 @@ namespace CursedCommerce.Interface
             if (messageText != null && messageTimer > 0f)
             {
                 messageTimer -= Time.deltaTime;
-                if (messageTimer <= 0f) messageText.gameObject.SetActive(false);
+                if (messageTimer <= 0f)
+                {
+                    if (pendingMessages.Count > 0) Display(pendingMessages.Dequeue());
+                    else messageText.gameObject.SetActive(false);
+                }
             }
             if (damageFlash != null)
             {
@@ -67,11 +81,16 @@ namespace CursedCommerce.Interface
             }
         }
 
+        /// <summary>Nom du mois en cours (affiché à côté du jour), ou vide.</summary>
+        public string SeasonName { get; set; }
+
         /// <summary>Met à jour l'affichage à partir de l'état de la partie.</summary>
         public void Refresh(RunState state, DayClock clock, GameTexts texts)
         {
             clock.GetDisplayTime(out int hours, out int minutes);
-            Set(dayText, string.Format(texts.dayFormat, state.day));
+            Set(dayText, string.IsNullOrEmpty(SeasonName)
+                ? string.Format(texts.dayFormat, state.day)
+                : string.Format(texts.dayWithSeasonFormat, state.day, SeasonName));
             Set(clockText, string.Format(texts.clockFormat, hours, minutes));
             Set(phaseText, PhaseName(clock.Phase, texts));
             Set(moneyText, string.Format(texts.moneyFormat, state.money));

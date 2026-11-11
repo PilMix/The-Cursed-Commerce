@@ -67,6 +67,12 @@ namespace CursedCommerce.EditorTools
             new Spec("Tiles/floor.png", 16, 16, c => PaintTile(c, new Color32(150, 110, 75, 255), new Color32(125, 90, 60, 255))),
             new Spec("Tiles/wall.png", 16, 16, c => PaintTile(c, new Color32(70, 60, 80, 255), new Color32(55, 45, 65, 255))),
             new Spec("Tiles/backroom_floor.png", 16, 16, c => PaintTile(c, new Color32(60, 50, 45, 255), new Color32(50, 40, 38, 255))),
+            // Sols des saisons (campagne).
+            new Spec("Tiles/floor_autumn.png", 16, 16, c => PaintTile(c, new Color32(160, 100, 60, 255), new Color32(130, 80, 45, 255))),
+            new Spec("Tiles/floor_late_autumn.png", 16, 16, c => PaintTile(c, new Color32(120, 90, 75, 255), new Color32(95, 70, 60, 255))),
+            new Spec("Tiles/floor_winter.png", 16, 16, c => PaintTile(c, new Color32(140, 140, 150, 255), new Color32(115, 115, 130, 255))),
+            new Spec("Tiles/floor_spring.png", 16, 16, c => PaintTile(c, new Color32(140, 120, 80, 255), new Color32(110, 120, 70, 255))),
+            new Spec("Tiles/floor_summer.png", 16, 16, c => PaintTile(c, new Color32(190, 150, 95, 255), new Color32(165, 125, 75, 255))),
             new Spec("Tiles/carpet.png", 16, 16, c => PaintTile(c, new Color32(150, 30, 35, 255), new Color32(120, 20, 28, 255))),
 
             // Mobilier de la boutique (pivot en bas).

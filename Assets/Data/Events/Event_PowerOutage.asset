@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8220cb668224464295c50bced723fbf, type: 3}
+  m_Name: Event_PowerOutage
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.DayEventDefinition
+  id: 482e95d3fc24d6a45a548c3275fddf7e
+  displayName: Panne de courant
+  announcement: "Panne de courant ! La boutique est plong\xE9e dans la p\xE9nombre
+    : ouvre l'\u0153il."
+  kind: 2
+  chancePercent: 5
+  minDay: 5
+  finePerSuspiciousItem: 60
+  deliveryCursedChancePercent: 40
+  cursedCondition: {fileID: 0}
+  lightIntensity: 0.3
+  entityPercentBonus: 30
+  bountyMultiplier: 2

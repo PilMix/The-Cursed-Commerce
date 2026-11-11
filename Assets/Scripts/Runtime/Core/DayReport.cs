@@ -58,6 +58,9 @@ namespace CursedCommerce.Core
 
         public void RecordLostCustomer() => CustomersLost++;
 
+        /// <summary>Amende hors tir (visite de la police…).</summary>
+        public void RecordFine(int amount) => Fines += amount;
+
         public void RecordRent(int amount) => Rent += amount;
 
         public void RecordDemand(string itemId)

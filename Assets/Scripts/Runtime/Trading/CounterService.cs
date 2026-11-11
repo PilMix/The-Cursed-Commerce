@@ -459,7 +459,8 @@ namespace CursedCommerce.Trading
             panel.SetMood(open ? negotiation.Mood / 100f : 0f, open);
             if (!open || !game.IsShopActive || current.Personality == null) return;
 
-            if (negotiation.LoseMood(current.Personality.moodLossPerSecond * Time.deltaTime))
+            float seasonLoss = game.CampaignDirector != null ? game.CampaignDirector.ExtraMoodLossPerSecond : 0f;
+            if (negotiation.LoseMood((current.Personality.moodLossPerSecond + seasonLoss) * Time.deltaTime))
             {
                 // Le client pressé craque et s'en va.
                 panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.impatientLines));

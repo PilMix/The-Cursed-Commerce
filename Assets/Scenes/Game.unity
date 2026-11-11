@@ -16792,6 +16792,7 @@ GameObject:
   - component: {fileID: 1564339257}
   - component: {fileID: 1564339258}
   - component: {fileID: 1564339259}
+  - component: {fileID: 1564339260}
   m_Layer: 0
   m_Name: Systems
   m_TagString: Untagged
@@ -16868,6 +16869,7 @@ MonoBehaviour:
   serviceScreen: {fileID: 396173944}
   endScreen: {fileID: 1671648737}
   dayReportScreen: {fileID: 1210145643}
+  campaignDirector: {fileID: 1564339260}
   debugClockSpeed: 1
 --- !u!114 &1564339255
 MonoBehaviour:
@@ -16962,6 +16964,24 @@ MonoBehaviour:
   okLabel: {fileID: 527892711}
   skipButton: {fileID: 1819953147}
   skipLabel: {fileID: 1041916040}
+--- !u!114 &1564339260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1564339250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5da8fceadb4384f4cb364d035f05da9b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.CampaignDirector
+  game: {fileID: 1564339254}
+  globalLight: {fileID: 1769822994}
+  floorMap: {fileID: 2032258230}
+  wallMap: {fileID: 1745944814}
+  baseFloorTile: {fileID: 11400000, guid: e3e645478c2067c4db790cbed47b4a1a, type: 2}
+  baseWallTile: {fileID: 11400000, guid: bafca6e355278044bbd36678e359714c, type: 2}
 --- !u!1 &1584186612
 GameObject:
   m_ObjectHideFlags: 0

@@ -26,6 +26,9 @@ namespace CursedCommerce.Core
         [SerializeField] private EndScreen endScreen;
         [SerializeField] private DayReportScreen dayReportScreen;
 
+        [Tooltip("Campagne : mois (saisons), événements du jour (facultatif).")]
+        [SerializeField] private Campaign.CampaignDirector campaignDirector;
+
         [Header("Tests")]
         [Tooltip("Multiplie la vitesse de l'horloge pour tester plus vite (1 = vitesse normale). " +
                  "Remettre à 1 avant de juger le rythme du jeu.")]
@@ -107,13 +110,30 @@ namespace CursedCommerce.Core
         /// <summary>Horloge arrêtée (tutoriel) : les clients bougent, mais l'heure n'avance pas.</summary>
         public bool ClockPaused { get; set; }
 
+        /// <summary>Campagne en cours (saison, événement du jour), ou null.</summary>
+        public Campaign.CampaignDirector CampaignDirector => campaignDirector;
+
+        /// <summary>
+        /// Durée de la partie en jours (campagne : nombre de mois × jours par mois ; sinon « Journée > jours pour gagner »).
+        /// Sert aussi de repère à la progression de la difficulté (clients, entités, indices…).
+        /// </summary>
+        public int TotalDays => config.campaign != null && config.campaign.months.Count > 0
+            ? config.campaign.TotalDays(config.economy.daysPerMonth)
+            : config.daySchedule.daysToWin;
+
         /// <summary>Début de journée : sauvegarde puis ouverture à 8h.</summary>
         private void BeginDay()
         {
+            if (campaignDirector != null) campaignDirector.PrepareDay(State); // événement du jour, avant la sauvegarde
             SaveSystem.Save(State);
             Report.Reset(State.money);
             viewManager.AllowManualSwitch = true;
             Clock.StartDay();
+            if (campaignDirector != null)
+            {
+                campaignDirector.ApplyDay(State);
+                hud.SeasonName = campaignDirector.CurrentSeason != null ? campaignDirector.CurrentSeason.displayName : null;
+            }
             RefreshMusic();
             DayStarted?.Invoke();
         }
@@ -153,6 +173,9 @@ namespace CursedCommerce.Core
         {
             LockOnShopView();
 
+            // Événement : visite de la police (amende avant le loyer).
+            string policeLine = campaignDirector != null ? campaignDirector.OnNightStart(State, Report) : null;
+
             // Amendes impayées ou loyer impossible à régler : faillite.
             if (State.money < 0 || !ShopServices.TryPayRentIfDue(State, config.economy, out bool rentWasDue))
             {
@@ -173,8 +196,9 @@ namespace CursedCommerce.Core
                 }
             }
 
-            if (State.day >= config.daySchedule.daysToWin)
+            if (!State.infinite && State.day >= TotalDays)
             {
+                GameSettings.InfiniteUnlocked = true; // la campagne terminée débloque le mode infini
                 EndRun(RunEnding.Victory);
                 return;
             }
@@ -186,6 +210,7 @@ namespace CursedCommerce.Core
             string info = string.Format(texts.rentUpcomingFormat, ShopServices.RentAmount(State.day + daysUntilNextRent, config.economy), daysUntilNextRent);
             if (rentWasDue) info = string.Format(texts.rentPaidFormat, ShopServices.RentAmount(State.day, config.economy)) + "\n" + info;
             if (curseDamage > 0) info += "\n" + string.Format(texts.curseNightFormat, curseDamage);
+            if (!string.IsNullOrEmpty(policeLine)) info += "\n" + policeLine;
 
             // Objets maudits gardés cette nuit : ils attirent plus d'entités demain.
             int entityBonus = StockService.CursedEntityBonus(State, config.itemCatalog);
@@ -244,8 +269,12 @@ namespace CursedCommerce.Core
             }
 
             // Défaite : on peut reprendre au début de la journée en cours (sauvegarde du matin).
-            endScreen.Show(EndingFor(ending, texts), string.Format(texts.retryDayFormat, State.day), RetryDay,
-                texts.backToMenu, LoadMainMenu);
+            EndingText shown = EndingFor(ending, texts);
+            if (State.infinite)
+            {
+                shown = new EndingText(shown.title, shown.message + "\n" + string.Format(texts.infiniteScoreFormat, State.day - 1));
+            }
+            endScreen.Show(shown, string.Format(texts.retryDayFormat, State.day), RetryDay, texts.backToMenu, LoadMainMenu);
         }
 
         private static EndingText EndingFor(RunEnding ending, GameTexts texts)

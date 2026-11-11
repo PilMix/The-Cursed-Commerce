@@ -90,7 +90,8 @@ namespace CursedCommerce.Customers
             zombieBonusPercent = 0f;
             DayScheduleConfig schedule = Config.daySchedule;
             TrafficConfig traffic = Config.traffic;
-            int count = traffic.CustomersForDay(game.State.day, schedule.daysToWin, game.State.reputation);
+            int count = traffic.CustomersForDay(game.State.day, game.TotalDays, game.State.reputation);
+            if (game.CampaignDirector != null) count = Mathf.RoundToInt(count * game.CampaignDirector.CustomerMultiplier);
             if (count <= 0) return;
 
             float morningLength = schedule.morningClosingHour - schedule.morningOpeningHour;
@@ -137,8 +138,8 @@ namespace CursedCommerce.Customers
             {
                 if (customers.Count >= Config.traffic.maxCustomersInShop) return; // on attend qu'une place se libère
                 arrivalHours.RemoveAt(0);
-                DayScheduleConfig schedule = Config.daySchedule;
-                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, schedule.daysToWin, Random.value, zombieBonusPercent, game.State.entityBonusPercent));
+                int campaignBonus = game.CampaignDirector != null ? game.CampaignDirector.EntityPercentBonus : 0;
+                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, game.TotalDays, Random.value, zombieBonusPercent, game.State.entityBonusPercent + campaignBonus));
             }
         }
 
@@ -197,7 +198,7 @@ namespace CursedCommerce.Customers
                 item, brought, personalPercent);
             customer.SetTells(RollTells(type));
             RollShopTells(customer);
-            customer.TellsAlwaysBlink = TrafficConfig.Progress(game.State.day, Config.daySchedule.daysToWin) >= type.allTellsBlinkFromProgress
+            customer.TellsAlwaysBlink = TrafficConfig.Progress(game.State.day, game.TotalDays) >= type.allTellsBlinkFromProgress
                                         && type.allTellsBlinkFromProgress < 1f;
             customer.Personality = personality;
             if (!isSeller) game.Report.RecordDemand(item.Id);
@@ -273,7 +274,7 @@ namespace CursedCommerce.Customers
         private List<TellDefinition> RollTells(CustomerTypeDefinition type)
         {
             var result = new List<TellDefinition>();
-            float progress = TrafficConfig.Progress(game.State.day, Config.daySchedule.daysToWin);
+            float progress = TrafficConfig.Progress(game.State.day, game.TotalDays);
             int count = type.RollTellCount(progress, Random.value);
             var pool = new List<TellDefinition>(type.tellPool);
             for (int i = 0; i < count && pool.Count > 0; i++)
@@ -430,8 +431,8 @@ namespace CursedCommerce.Customers
             if (!customer.TakeHit(damage)) return false;
 
             CustomerTypeDefinition type = customer.Type;
-            CombatRules.ApplyKill(game.State, type);
-            game.Report.RecordKill(type.moneyOnKill, type != Config.traffic.normalCustomer);
+            CombatRules.ApplyKill(game.State, type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f);
+            game.Report.RecordKill(CombatRules.KillMoney(type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f), type != Config.traffic.normalCustomer);
             game.ShowMessage(string.Format(type.killMessage, Mathf.Abs(type.moneyOnKill)));
 
             if (type == Config.traffic.zombieCustomer) zombieBonusPercent += Config.traffic.zombiePercentBonusPerKill;
@@ -439,7 +440,7 @@ namespace CursedCommerce.Customers
             if (type == Config.traffic.zombieCustomer && game.Clock.IsDoorOpen
                 && CombatRules.Roll(Config.traffic.waveChancePercent, Random.value))
             {
-                pendingWaveZombies += Config.traffic.WaveSize(game.State.day, Config.daySchedule.daysToWin, Random.value);
+                pendingWaveZombies += Config.traffic.WaveSize(game.State.day, game.TotalDays, Random.value);
                 waveTimer = Config.traffic.waveSpawnIntervalSeconds;
                 game.ShowMessage(Config.texts.waveMessage);
             }

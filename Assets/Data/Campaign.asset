@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 529aeaaaae1a3e445b3f636fb45e7d84, type: 3}
+  m_Name: Campaign
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.CampaignDefinition
+  months:
+  - {fileID: 11400000, guid: 7293946908a49c441a3b836422e34415, type: 2}
+  - {fileID: 11400000, guid: 9e98146db5dcd0e4890f65900caa0578, type: 2}
+  - {fileID: 11400000, guid: fbf9d26f1bb19244084a5e60247791e7, type: 2}
+  - {fileID: 11400000, guid: e6e805efbffe6f94da5dbec5f3478031, type: 2}
+  - {fileID: 11400000, guid: 7dcf33cf91d9e8045982e2a9fd9c89df, type: 2}
+  - {fileID: 11400000, guid: de7eb48976bf8754f922bafe0c4a9e5e, type: 2}
+  events:
+  - {fileID: 11400000, guid: b108dca9c75e71d4b93b65322c7d326a, type: 2}
+  - {fileID: 11400000, guid: 482e95d3fc24d6a45a548c3275fddf7e, type: 2}
+  - {fileID: 11400000, guid: 06deaf903c88fb14e8cfb80999ebd819, type: 2}
+  - {fileID: 11400000, guid: 5f4c06aceb774794199a56cb4ac46cd9, type: 2}
+  infiniteEntityBonusPerLoop: 5

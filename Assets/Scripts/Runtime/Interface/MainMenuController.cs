@@ -47,6 +47,9 @@ namespace CursedCommerce.Interface
         [SerializeField] private Transform difficultyList;
         [Tooltip("Modèle (désactivé) : un bouton avec un texte « Label » et un texte « Description » à côté.")]
         [SerializeField] private GameObject difficultyTemplate;
+        [Tooltip("Case « Mode infini » (visible seulement une fois la campagne terminée).")]
+        [SerializeField] private Toggle infiniteToggle;
+        [SerializeField] private TMP_Text infiniteLabel;
         [SerializeField] private Button difficultyBackButton;
         [SerializeField] private TMP_Text difficultyBackLabel;
 
@@ -103,6 +106,13 @@ namespace CursedCommerce.Interface
             slotsBackButton.onClick.AddListener(() => Show(mainPanel));
             difficultyBackButton.onClick.AddListener(() => Show(slotsPanel));
             settingsBackButton.onClick.AddListener(() => Show(mainPanel));
+
+            if (infiniteToggle != null)
+            {
+                infiniteToggle.transform.parent.gameObject.SetActive(GameSettings.InfiniteUnlocked);
+                infiniteToggle.SetIsOnWithoutNotify(false);
+                infiniteLabel.text = Texts.infiniteMode + " — " + Texts.infiniteDescription;
+            }
 
             BuildSlotRows();
             BuildDifficultyButtons();
@@ -182,7 +192,8 @@ namespace CursedCommerce.Interface
                 DifficultyProfile captured = profile;
                 row.transform.Find("Button").GetComponent<Button>().onClick.AddListener(() =>
                 {
-                    GameSession.RequestNewGame(captured, selectedSlot);
+                    bool infinite = infiniteToggle != null && GameSettings.InfiniteUnlocked && infiniteToggle.isOn;
+                    GameSession.RequestNewGame(captured, selectedSlot, infinite);
                     SceneManager.LoadScene(config.gameScene);
                 });
                 generatedRows.Add(row);

@@ -23,6 +23,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1f83ae2a39485824fa7140378b6cf76f, type: 2}
   - {fileID: 11400000, guid: 5763f6a63f7b0fa458767d9daf05cd95, type: 2}
   qte: {fileID: 11400000, guid: f7b523ecd0c4f514da3d17d9296274ac, type: 2}
+  campaign: {fileID: 11400000, guid: 1a27fd2e8a31b7348ba730252f3e3a6f, type: 2}
   tutorial: {fileID: 11400000, guid: 8962143a6d75a8a4b93ab841ac8f3b8a, type: 2}
   itemCatalog: {fileID: 11400000, guid: 2c5c703d96892044f9a3292092e41f00, type: 2}
   examinationTools:

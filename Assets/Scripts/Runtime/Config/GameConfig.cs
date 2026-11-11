@@ -49,6 +49,9 @@ namespace CursedCommerce.Config
         [Tooltip("Réglages communs des combats en QTE.")]
         public QteConfig qte;
 
+        [Tooltip("Campagne : les mois (saisons) et les événements. Vide = une seule période de « Journée > jours pour gagner ».")]
+        public Campaign.CampaignDefinition campaign;
+
         [Tooltip("Tutoriel joué au jour 1 d'une nouvelle partie (vide = pas de tutoriel).")]
         public Tutorial.TutorialDefinition tutorial;
 

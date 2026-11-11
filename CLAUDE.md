@@ -396,6 +396,24 @@ Interface — **bloc B FAIT le 2026-11-11** (sauf police pixel)
   **SDF** (le mode bitmap brut devenait illisible aux petites tailles), atlas dynamique ; police par défaut de TMP
   (`TMP Settings`) et appliquée à tous les textes des deux scènes ; `UiBuilder.Text` l'utilise automatiquement.
 
+Structure — **bloc C FAIT le 2026-11-11**
+- `Data/Campaign.asset` (`CampaignDefinition`, référencé par `GameConfig.campaign`) : **6 mois** (`Data/Seasons/`,
+  `SeasonDefinition`) — Automne, Fin d'automne (+5 % d'entités), Début d'hiver (clients pressés +0,5 humeur/s),
+  Plein hiver (×0,85 clients, +5 % entités, +1 humeur/s), Printemps (×1,1 clients), Été (×1,2 clients, +5 % entités).
+  Chaque mois : tuile de sol (`Art/Tiles/floor_*.png`), lumière ambiante, texte d'introduction, règles spéciales.
+- Durée de la partie = mois × `Economy.daysPerMonth` (180 jours) → `GameController.TotalDays`, qui sert aussi
+  de repère à la progression (clients 12 → 20, part d'entités, indices de plus en plus discrets) sur toute la campagne.
+- **Événements** (`Data/Events/`, `DayEventDefinition`, un au plus par jour, tiré au matin AVANT la sauvegarde pour
+  qu'une journée rejouée garde le même) : Nuit sanglante (3 %, dès J10, +30 % d'entités, primes ×2),
+  Panne de courant (5 %, dès J5, lumière à 30 %), Visite de la police (6 %, dès J4, 60 € par objet faux/maudit le soir),
+  Livraison mystère (6 %, dès J2, objet gratuit en stock, 40 % maudit).
+- `Campaign/CampaignDirector` (objet `Systems`) : saison, décor (`Tilemap.SwapTile`), lumière, annonces,
+  bonus (entités, clients, humeur, primes), police à la tombée de la nuit.
+- **Victoire** à la nuit du dernier jour de la campagne → débloque le **mode infini** (`GameSettings.InfiniteUnlocked`,
+  case « Mode infini » dans le choix de la difficulté) : les mois bouclent, +5 % d'entités par tour
+  (`infiniteEntityBonusPerLoop`), pas de victoire, l'écran de fin affiche le nombre de jours tenus.
+- HUD : « Jour N — Saison » ; les messages temporaires passent en file d'attente (plus d'écrasement).
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

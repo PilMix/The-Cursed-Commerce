@@ -32,11 +32,17 @@ namespace CursedCommerce.Combat
         }
 
         /// <summary>Applique les conséquences d'un client abattu (prime ou amende, confiance, réputation).</summary>
-        public static void ApplyKill(RunState state, CustomerTypeDefinition type)
+        public static void ApplyKill(RunState state, CustomerTypeDefinition type, float bountyMultiplier = 1f)
         {
-            state.AddMoney(type.moneyOnKill);
+            state.AddMoney(KillMoney(type, bountyMultiplier));
             state.ChangeTrust(type.trustOnKill);
             state.ChangeReputation(type.reputationOnKill);
+        }
+
+        /// <summary>Argent d'un tir mortel : les primes (positives) sont multipliées (nuit sanglante), pas les amendes.</summary>
+        public static int KillMoney(CustomerTypeDefinition type, float bountyMultiplier)
+        {
+            return type.moneyOnKill > 0 ? Mathf.RoundToInt(type.moneyOnKill * bountyMultiplier) : type.moneyOnKill;
         }
 
         /// <summary>Choisit le type d'une arrivée selon les parts du jour (valeur aléatoire entre 0 et 1).</summary>

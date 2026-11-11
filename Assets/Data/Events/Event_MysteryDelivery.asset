@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8220cb668224464295c50bced723fbf, type: 3}
+  m_Name: Event_MysteryDelivery
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.DayEventDefinition
+  id: 5f4c06aceb774794199a56cb4ac46cd9
+  displayName: "Livraison myst\xE8re"
+  announcement: "Un colis sans exp\xE9diteur t'attendait devant la porte."
+  kind: 1
+  chancePercent: 6
+  minDay: 2
+  finePerSuspiciousItem: 60
+  deliveryCursedChancePercent: 40
+  cursedCondition: {fileID: 11400000, guid: f6d7feaaf9c35ad42a10bf5ad7b7dfe5, type: 2}
+  lightIntensity: 0.35
+  entityPercentBonus: 30
+  bountyMultiplier: 2
