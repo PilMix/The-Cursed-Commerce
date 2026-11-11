@@ -104,10 +104,10 @@ namespace CursedCommerce.EditorTools
             go.transform.SetParent(parent, false);
             var tmp = go.AddComponent<TextMeshProUGUI>();
             // Police du jeu (pixel) si elle existe ; sinon la police par défaut de TextMeshPro.
-            var pixelFont = UnityEditor.AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Fonts/PixelifySans SDF.asset");
+            var pixelFont = UnityEditor.AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Fonts/VT323 SDF.asset");
             if (pixelFont != null) tmp.font = pixelFont;
             tmp.text = text;
-            tmp.fontSize = fontSize;
+            tmp.fontSize = fontSize * 1.25f; // VT323 est plus petite que la police précédente à taille égale
             tmp.alignment = alignment;
             tmp.color = TextColor;
             tmp.textWrappingMode = TextWrappingModes.Normal;
