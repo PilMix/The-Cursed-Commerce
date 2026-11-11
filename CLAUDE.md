@@ -443,6 +443,8 @@ Sprites temporaires détaillés (2026-11-11, à la demande de l'auteur)
   l'hiver, mousse au printemps), mur en briques, tapis, sol de l'arrière-boutique, comptoir (caisse, sonnette, carnet),
   îlots d'étagères garnis, portes, fond et comptoir de la vue vendeur ; `RedrawInterface()` : icônes du HUD, cible des
   QTE, cœur et projectile du combat de boss ; `RedrawRemainingTells()` : tic, yeux jaunes, yeux vitreux, plaies ;
+  `RedrawSeasonWalls()` : murs des 6 mois (`Tiles/wall_<saison>.png` + tuiles `TileAssets/wall_*.asset`, reliées à
+  `SeasonDefinition.wallTile`) — lierre roux, humidité, givre, neige et glaçons, mousse, briques délavées ;
   `RedrawMenuArt()` : `UI/menu_background.png` (la boutique la nuit, 640×360) et `UI/menu_logo.png` (enseigne 256×96).
   Scène MainMenu : image `UI/Background` derrière le menu, `Logo` à la place du titre texte (objet `Title` désactivé),
   fond sombre sous les panneaux difficulté / paramètres / emplacements. **Écrase les fichiers** (GUID

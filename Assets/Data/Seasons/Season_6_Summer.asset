@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "\xC9t\xE9"
   introText: "Dernier mois. La chaleur est \xE9touffante. Tiens bon."
   floorTile: {fileID: 11400000, guid: 81d9408d7067a8d43b1bdbc0d6a847ab, type: 2}
-  wallTile: {fileID: 0}
+  wallTile: {fileID: 11400000, guid: 6936c4b5b5a3c574d8f8d6fd926766fb, type: 2}
   ambientLight: {r: 1, g: 0.97, b: 0.86, a: 1}
   boss: {fileID: 11400000, guid: c0acd2f207cbf684286a3e811b37029c, type: 2}
   customerMultiplier: 1.2

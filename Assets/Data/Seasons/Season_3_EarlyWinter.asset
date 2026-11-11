@@ -15,7 +15,7 @@ MonoBehaviour:
   displayName: "D\xE9but d'hiver"
   introText: "Le froid rend les clients press\xE9s."
   floorTile: {fileID: 11400000, guid: b196272ed9b6e5d448220764d3ce680b, type: 2}
-  wallTile: {fileID: 0}
+  wallTile: {fileID: 11400000, guid: d792956c576f09d43a9314a595d54d49, type: 2}
   ambientLight: {r: 0.86, g: 0.92, b: 1, a: 1}
   boss: {fileID: 11400000, guid: 80f09dfbf9406c348886c9df2d88259d, type: 2}
   customerMultiplier: 1

@@ -16,7 +16,7 @@ MonoBehaviour:
   introText: "La nuit tombe plus t\xF4t. On dit que les cr\xE9atures aiment cette
     saison."
   floorTile: {fileID: 11400000, guid: 92f4b52b06a435a4aba0000ff98cab2d, type: 2}
-  wallTile: {fileID: 0}
+  wallTile: {fileID: 11400000, guid: 3ef463868d5c3ce4db42cf737e108b4f, type: 2}
   ambientLight: {r: 0.92, g: 0.86, b: 0.86, a: 1}
   boss: {fileID: 11400000, guid: a6e7a404bac64924bb195bd4249c7de0, type: 2}
   customerMultiplier: 1

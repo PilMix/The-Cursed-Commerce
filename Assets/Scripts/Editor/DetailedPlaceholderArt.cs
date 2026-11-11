@@ -448,6 +448,71 @@ namespace CursedCommerce.EditorTools
             }
         }
 
+        /// <summary>Murs des 6 mois (tuiles 16×16) : briques teintées + décoration de saison.</summary>
+        public static void RedrawSeasonWalls()
+        {
+            Save("Tiles/wall_autumn.png", 16, 16, 1, c => SeasonBricks(c, Rgb(96, 58, 52), Rgb(110, 68, 58), Rgb(55, 36, 36), 0));
+            Save("Tiles/wall_late_autumn.png", 16, 16, 1, c => SeasonBricks(c, Rgb(70, 60, 62), Rgb(80, 69, 70), Rgb(42, 36, 40), 1));
+            Save("Tiles/wall_early_winter.png", 16, 16, 1, c => SeasonBricks(c, Rgb(70, 68, 92), Rgb(80, 78, 104), Rgb(46, 44, 62), 2));
+            Save("Tiles/wall_deep_winter.png", 16, 16, 1, c => SeasonBricks(c, Rgb(66, 70, 96), Rgb(76, 80, 108), Rgb(44, 46, 64), 3));
+            Save("Tiles/wall_spring.png", 16, 16, 1, c => SeasonBricks(c, Rgb(74, 62, 82), Rgb(86, 72, 94), Rgb(48, 40, 54), 4));
+            Save("Tiles/wall_summer.png", 16, 16, 1, c => SeasonBricks(c, Rgb(120, 90, 72), Rgb(134, 102, 82), Rgb(80, 60, 50), 5));
+        }
+
+        /// <summary>
+        /// Briques + saison : 0 feuilles mortes de lierre, 1 traînées d'humidité, 2 givre, 3 neige et glaçons,
+        /// 4 mousse et lierre vert, 5 briques décolorées par le soleil.
+        /// </summary>
+        private static void SeasonBricks(Pix c, Color32 brick, Color32 light, Color32 mortar, int season)
+        {
+            c.Rect(0, 0, 16, 16, mortar);
+            for (int row = 0; row < 4; row++)
+            {
+                int y = row * 4 + 1, offset = row % 2 == 0 ? 0 : 4;
+                for (int x = -8 + offset; x < 16; x += 8)
+                {
+                    Color32 b = (row + x / 8) % 2 == 0 ? brick : light;
+                    if (season == 5 && (row + x) % 3 == 0) b = Shade(b, 1.15f);
+                    c.Rect(x + 1, y, 7, 3, b);
+                    c.Set(x + 2, y + 2, Shade(b, 1.2f));
+                }
+            }
+            switch (season)
+            {
+                case 0: // lierre aux feuilles rousses
+                    Color32 stem = Rgb(70, 50, 30), leafA = Rgb(200, 100, 40), leafB = Rgb(230, 150, 50);
+                    c.Line(3, 15, 5, 8, stem); c.Line(5, 8, 4, 2, stem);
+                    c.Set(2, 12, leafA); c.Set(6, 11, leafB); c.Set(6, 10, leafA); c.Set(3, 6, leafB); c.Set(5, 4, leafA); c.Set(3, 3, leafA);
+                    c.Set(12, 0, leafB); c.Set(13, 0, leafA);
+                    break;
+                case 1: // humidité
+                    Color32 damp = Rgba(20, 30, 40, 90);
+                    c.Rect(10, 0, 1, 12, damp); c.Rect(11, 3, 1, 7, damp); c.Rect(4, 6, 1, 6, damp);
+                    c.Set(10, 0, Rgb(90, 110, 120));
+                    break;
+                case 2: // givre sur le haut des briques
+                    Color32 frost = Rgb(200, 215, 235);
+                    for (int row = 0; row < 4; row++) for (int x = (row % 2) * 3; x < 16; x += 5) c.Set(x, row * 4 + 3, frost);
+                    c.Set(7, 8, White); c.Set(13, 14, White);
+                    break;
+                case 3: // neige sur les joints et glaçons
+                    Color32 snow = Rgb(235, 240, 250), ice = Rgb(180, 210, 240);
+                    for (int row = 0; row < 4; row++) c.Rect(0, row * 4, 16, 1, snow);
+                    c.Rect(3, 14, 1, 2, ice); c.Rect(9, 13, 1, 3, ice); c.Rect(14, 10, 1, 2, ice); c.Rect(6, 6, 1, 2, ice);
+                    break;
+                case 4: // mousse et lierre vert
+                    Color32 moss = Rgb(80, 130, 60), leaf = Rgb(110, 170, 70);
+                    c.Rect(0, 0, 16, 1, moss); c.Rect(3, 4, 3, 1, moss); c.Rect(10, 8, 2, 1, moss);
+                    c.Line(12, 15, 13, 9, Rgb(60, 90, 40));
+                    c.Set(11, 13, leaf); c.Set(14, 12, leaf); c.Set(12, 10, leaf); c.Set(14, 9, leaf);
+                    c.Set(2, 1, Rgb(240, 220, 120)); // petite fleur
+                    break;
+                default: // soleil : fissures sèches
+                    c.Line(5, 9, 7, 7, Shade(brick, 0.7f)); c.Set(12, 2, Shade(brick, 0.7f));
+                    break;
+            }
+        }
+
         private static void Concrete(Pix c)
         {
             Color32 baseColor = Rgb(60, 52, 48);
