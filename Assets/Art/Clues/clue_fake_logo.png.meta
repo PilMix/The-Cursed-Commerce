@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      clue_fake_logo_0: -7101200839749379174
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -65,6 +65,129 @@ namespace CursedCommerce.EditorTools
             Save("Portraits/bust_customer_10.png", 256, 256, 2, c => Bust(c, Rgb(225, 190, 155), Rgb(60, 130, 140), Rgb(110, 60, 30), HairLong, true));
         }
 
+        /// <summary>Ombres, calques d'indices (sueur, peau verte) et indices sur les objets (abîmé, faux logo, marque UV).</summary>
+        public static void RedrawOverlays()
+        {
+            Save("Characters/shadow.png", 24, 8, 1, c => ShadowSprite(c, false));
+            Save("Characters/shadow_odd.png", 32, 16, 1, c => ShadowSprite(c, true));
+            Save("Tells/tell_sweat.png", 256, 256, 2, TellSweat);
+            Save("Tells/tell_green_skin.png", 256, 256, 2, TellGreenSkin);
+            Save("Clues/clue_damage.png", 32, 32, 1, ClueDamage);
+            Save("Clues/clue_fake_logo.png", 32, 32, 1, ClueFakeLogo);
+            Save("Clues/clue_uv_mark.png", 32, 32, 1, ClueUvMark);
+        }
+
+        private static Color32 Rgba(int r, int g, int b, int a) => new Color32((byte)r, (byte)g, (byte)b, (byte)a);
+
+        // ---------------------------------------------------------------- Ombres
+
+        private static void ShadowSprite(Pix c, bool odd)
+        {
+            Color32 soft = Rgba(0, 0, 0, 55), mid = Rgba(0, 0, 0, 85), core = Rgba(0, 0, 0, 115);
+            float cx = c.W / 2f, cy = odd ? 5f : c.H / 2f, rx = odd ? 11f : c.W / 2f, ry = odd ? 4f : c.H / 2f;
+            c.Ellipse(cx, cy, rx, ry, soft);
+            c.Ellipse(cx, cy, rx * 0.8f, ry * 0.75f, mid);
+            c.Ellipse(cx, cy, rx * 0.55f, ry * 0.5f, core);
+            if (!odd) return;
+            // Ce qui projette cette ombre n'a pas une forme humaine : cornes, bras trop longs, griffes, tentacules.
+            c.Line(11, 7, 7, 15, mid); c.Line(12, 7, 8, 15, mid);
+            c.Line(21, 7, 25, 15, mid); c.Line(20, 7, 24, 15, mid);
+            c.Rect(0, 3, 6, 2, mid); c.Set(0, 5, mid); c.Set(0, 1, mid); c.Set(1, 2, mid);
+            c.Rect(26, 3, 6, 2, mid); c.Set(31, 5, mid); c.Set(31, 1, mid); c.Set(30, 2, mid);
+            for (int i = 0; i < 4; i++) c.Rect(9 + i * 4, 0, 2, 2, mid);
+        }
+
+        // ---------------------------------------------------------------- Calques d'indices (128, agrandis ×2)
+
+        /// <summary>Goutte de sueur (ronde en bas, pointue en haut), avec contour et reflet.</summary>
+        private static void Drop(Pix c, int x, int y, int r)
+        {
+            Color32 water = Rgb(130, 195, 250), edge = Rgb(50, 110, 190);
+            c.Ellipse(x, y, r + 1, r + 1, edge);
+            for (int i = 0; i <= r + 2; i++) c.Rect(x - (r + 2 - i) / 2, y + r + i, Math.Max(1, r + 2 - i), 1, edge);
+            c.Ellipse(x, y, r, r, water);
+            for (int i = 0; i < r + 1; i++) c.Rect(x - (r - i) / 2, y + r + i - 1, Math.Max(1, r - i), 1, water);
+            c.Set(x - r / 2, y, White);
+            c.Set(x - r / 2, y + 1, White);
+        }
+
+        private static void TellSweat(Pix c)
+        {
+            Color32 shine = Rgba(255, 255, 255, 110);
+            c.Rect(52, 96, 8, 1, shine); c.Rect(68, 97, 7, 1, shine); c.Rect(58, 93, 5, 1, shine);
+            Drop(c, 47, 93, 3);
+            Drop(c, 82, 92, 3);
+            Drop(c, 65, 99, 2);
+            Drop(c, 39, 76, 3);
+            Drop(c, 88, 70, 2);
+            Color32 trail = Rgba(140, 200, 255, 150);
+            c.Rect(39, 64, 1, 8, trail); c.Rect(88, 60, 1, 7, trail); c.Rect(84, 86, 1, 6, trail);
+        }
+
+        private static void TellGreenSkin(Pix c)
+        {
+            Color32 tint = Rgba(80, 150, 60, 105), patch = Rgba(60, 110, 40, 140), vein = Rgba(40, 80, 50, 170);
+            c.Ellipse(64, 80, 28, 36, tint);
+            c.Ellipse(35, 80, 4, 7, tint);
+            c.Ellipse(93, 80, 4, 7, tint);
+            c.Rect(55, 34, 18, 12, tint);
+            c.Ellipse(80, 66, 7, 5, patch);
+            c.Ellipse(46, 104, 6, 4, patch);
+            c.Ellipse(72, 98, 4, 3, patch);
+            c.Ellipse(60, 40, 5, 3, patch);
+            c.Line(44, 80, 40, 72, vein); c.Line(40, 72, 41, 66, vein);
+            c.Line(84, 80, 88, 74, vein); c.Line(88, 74, 87, 68, vein); c.Line(88, 74, 91, 71, vein);
+            c.Line(82, 104, 86, 96, vein); c.Line(86, 96, 89, 94, vein);
+            c.Rect(46, 79, 10, 2, patch); c.Rect(72, 79, 10, 2, patch); // cernes
+            c.Rect(46, 82, 10, 6, Clear); c.Rect(72, 82, 10, 6, Clear);  // yeux laissés intacts
+            c.Rect(30, 102, 70, 20, Clear);                              // pas de voile sur les cheveux
+        }
+
+        // ---------------------------------------------------------------- Indices sur les objets (32×32, posés sur l'icône)
+
+        private static void ClueDamage(Pix c)
+        {
+            Color32 crack = Rgb(25, 18, 18), light = Rgba(255, 255, 255, 140), chip = Rgb(120, 110, 100);
+            c.Line(6, 26, 11, 20, crack); c.Line(11, 20, 10, 15, crack); c.Line(10, 15, 15, 10, crack); c.Line(15, 10, 14, 5, crack);
+            c.Line(11, 20, 17, 19, crack); c.Line(17, 19, 20, 22, crack);
+            c.Line(10, 15, 6, 12, crack);
+            c.Line(7, 26, 12, 20, light); c.Line(11, 15, 16, 10, light);
+            c.Rect(24, 25, 4, 3, chip); c.Rect(25, 24, 2, 1, chip); c.Set(23, 27, crack); c.Set(28, 24, crack);
+            c.Line(20, 8, 27, 11, Rgba(240, 240, 240, 170)); c.Line(21, 6, 27, 9, Rgba(240, 240, 240, 120));
+        }
+
+        private static void ClueFakeLogo(Pix c)
+        {
+            // Étiquette de marque collée de travers, logo mal imprimé (lettres décalées, encre qui bave).
+            Color32 label = Rgb(245, 235, 200), ink = Rgb(200, 30, 40), blur = Rgba(200, 30, 40, 110);
+            for (int i = 0; i < 9; i++) c.Rect(17 + i / 3, 19 + i, 12, 1, label);
+            c.Rect(19, 22, 2, 5, ink); c.Rect(19, 26, 4, 1, ink); c.Rect(19, 24, 3, 1, ink);
+            c.Rect(24, 23, 2, 5, ink); c.Rect(24, 27, 4, 1, ink); c.Rect(24, 23, 4, 1, ink);
+            c.Rect(21, 21, 3, 7, blur); c.Rect(26, 22, 3, 6, blur);
+            c.Outline(Rgba(60, 40, 30, 200));
+        }
+
+        private static void ClueUvMark(Pix c)
+        {
+            // Symbole qui luit sous la lampe UV : un œil dans un cercle, avec un halo.
+            Color32 glow = Rgb(150, 255, 210), halo = Rgba(120, 255, 200, 70), halo2 = Rgba(120, 255, 200, 35);
+            c.Ellipse(16, 16, 13, 13, halo2);
+            c.Ellipse(16, 16, 11, 11, halo);
+            c.Ring(16, 16, 10, 10, 1.3f, glow);
+            for (int x = 9; x <= 23; x++)
+            {
+                int h = (int)(4 * Math.Sin((x - 8) / 16.0 * Math.PI));
+                c.Set(x, 16 + h, glow);
+                c.Set(x, 16 - h, glow);
+            }
+            c.Ellipse(16, 16, 2.2f, 2.2f, glow);
+            for (int i = 0; i < 8; i++)
+            {
+                double a = i * Math.PI / 4;
+                c.Set(16 + (int)Math.Round(Math.Cos(a) * 13), 16 + (int)Math.Round(Math.Sin(a) * 13), glow);
+            }
+        }
+
         // ================================================================ Toile
 
         private static readonly Color32 Clear = new Color32(0, 0, 0, 0);
