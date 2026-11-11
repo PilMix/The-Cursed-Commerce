@@ -85,8 +85,28 @@ namespace CursedCommerce.Interface
         public string SeasonName { get; set; }
 
         /// <summary>Met à jour l'affichage à partir de l'état de la partie.</summary>
+        [Header("Infobulles des icônes (au survol)")]
+        [SerializeField] private HoverTooltip dayTip;
+        [SerializeField] private HoverTooltip clockTip;
+        [SerializeField] private HoverTooltip phaseTip;
+        [SerializeField] private HoverTooltip moneyTip;
+        [SerializeField] private HoverTooltip trustTip;
+        [SerializeField] private HoverTooltip reputationTip;
+        [SerializeField] private HoverTooltip healthTip;
+        [SerializeField] private HoverTooltip ammoTip;
+        private bool tipsSet;
+
+        private static void SetTip(HoverTooltip tip, string text) { if (tip != null) tip.text = text; }
+
         public void Refresh(RunState state, DayClock clock, GameTexts texts)
         {
+            if (!tipsSet)
+            {
+                SetTip(dayTip, texts.tipDay); SetTip(clockTip, texts.tipClock); SetTip(phaseTip, texts.tipPhase);
+                SetTip(moneyTip, texts.tipMoney); SetTip(trustTip, texts.tipTrust); SetTip(reputationTip, texts.tipReputation);
+                SetTip(healthTip, texts.tipHealth); SetTip(ammoTip, texts.tipAmmo);
+                tipsSet = true;
+            }
             clock.GetDisplayTime(out int hours, out int minutes);
             Set(dayText, string.IsNullOrEmpty(SeasonName)
                 ? string.Format(texts.dayFormat, state.day)

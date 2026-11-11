@@ -39,6 +39,9 @@ namespace CursedCommerce.Customers
         public RegularCustomerDefinition Regular { get; set; }
         public RegularVisit Visit { get; set; }
 
+        /// <summary>Temps passé face au vendeur depuis son arrivée au comptoir (indices progressifs, ombre).</summary>
+        public float CounterSeconds { get; set; }
+
         /// <summary>Outils d'expert : l'examen de son objet révèle-t-il l'état réel ?</summary>
         public bool ExpertVerdict { get; set; }
 

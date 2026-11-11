@@ -136,6 +136,13 @@ namespace CursedCommerce.Trading
         }
 
         /// <summary>Le temps passe (client pressé) : l'humeur baisse. Renvoie true s'il craque et part.</summary>
+        /// <summary>Saut d'humeur sans fermer la discussion (client à l'humeur imprévisible).</summary>
+        public void JumpMood(float delta)
+        {
+            if (IsClosed) return;
+            Mood = Mathf.Clamp(Mood + delta, 5f, 100f);
+        }
+
         public bool LoseMood(float amount)
         {
             if (IsClosed || amount <= 0f) return false;

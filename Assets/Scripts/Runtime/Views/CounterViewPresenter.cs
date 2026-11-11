@@ -20,6 +20,9 @@ namespace CursedCommerce.Views
         [Tooltip("Objet agrandi en mode EXAMINER.")]
         [SerializeField] private SpriteRenderer examinedItem;
 
+        [Tooltip("Ombre projetée sur le mur derrière le client (entités), opacité réglée par le comptoir.")]
+        [SerializeField] private SpriteRenderer wallShadow;
+
         [Header("Réglages")]
         [Tooltip("Agrandissement de l'objet en mode EXAMINER quand il n'a pas d'image d'examen dédiée " +
                  "(entier pour rester pixel-perfect : 4 → une icône 32×32 devient 128×128).")]
@@ -70,11 +73,43 @@ namespace CursedCommerce.Views
                 if (i >= overlays.Count) overlays.Add(CreateOverlay(i));
                 overlays[i].sprite = clueOverlays[i];
                 overlays[i].gameObject.SetActive(clueOverlays[i] != null);
+                overlays[i].color = Color.white;
                 // Les indices sont dessinés sur l'icône 32×32 : on les agrandit pour une image d'examen dédiée (128×128).
                 float overlayScale = isDedicatedExamineSprite ? iconExamineScale : 1f;
                 overlays[i].transform.localScale = new Vector3(overlayScale, overlayScale, 1f);
             }
             for (int i = clueOverlays.Count; i < overlays.Count; i++) overlays[i].gameObject.SetActive(false);
+        }
+
+        /// <summary>Nombre d'indices de visage visibles (les suivants restent cachés pour l'instant).</summary>
+        public void SetVisibleTellCount(int count)
+        {
+            for (int i = 0; i < tellOverlays.Count; i++)
+            {
+                bool visible = i < count;
+                if (tellOverlays[i].gameObject.activeSelf != visible) tellOverlays[i].gameObject.SetActive(visible);
+            }
+        }
+
+        /// <summary>Ombre sur le mur : sprite (null = aucune) et opacité.</summary>
+        public void SetWallShadow(Sprite sprite, float alpha)
+        {
+            if (wallShadow == null) return;
+            wallShadow.sprite = sprite;
+            wallShadow.gameObject.SetActive(sprite != null && alpha > 0.01f);
+            wallShadow.color = new Color(1f, 1f, 1f, alpha);
+        }
+
+        /// <summary>Zone occupée par l'objet examiné (monde), pour la fouille.</summary>
+        public Bounds ExaminedBounds => examinedItem.bounds;
+
+        /// <summary>Opacité d'un calque d'indice (0 = caché, 1 = visible) — fouille progressive.</summary>
+        public void SetOverlayAlpha(int index, float alpha)
+        {
+            if (index < 0 || index >= overlays.Count) return;
+            Color color = overlays[index].color;
+            color.a = alpha;
+            overlays[index].color = color;
         }
 
         /// <summary>Repasse en mode discussion (buste visible).</summary>

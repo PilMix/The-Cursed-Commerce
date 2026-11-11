@@ -103,6 +103,26 @@ namespace CursedCommerce.Customers
                  "plus que par intermittence. 1 = jamais.")]
         [Range(0f, 1f)] public float allTellsBlinkFromProgress = 1f;
 
+        [Header("Discrétion au comptoir")]
+        [Tooltip("Indices qui apparaissent peu à peu : un indice de plus toutes les N secondes réelles au comptoir " +
+                 "(0 = tous visibles tout de suite). Oblige à prendre le temps d'observer… donc à prendre des risques.")]
+        [Min(0f)] public float tellRevealSeconds;
+
+        [Tooltip("Humeur imprévisible : après chaque offre, sa barre d'humeur fait des bonds bizarres (± ce nombre de points).")]
+        [Range(0, 50)] public int erraticMoodJump;
+
+        [Tooltip("Ombre projetée sur le mur derrière lui, qui apparaît peu à peu au comptoir (vide = aucune).")]
+        public Sprite wallShadow;
+
+        [Tooltip("Temps pour que l'ombre atteigne sa pleine opacité, en secondes réelles.")]
+        [Min(1f)] public float wallShadowSeconds = 25f;
+
+        [Tooltip("Opacité maximale de l'ombre (0–1).")]
+        [Range(0f, 1f)] public float wallShadowMaxAlpha = 0.45f;
+
+        [Tooltip("Opacité ajoutée à l'ombre pendant qu'on examine son objet (on détourne les yeux… et elle bouge).")]
+        [Range(0f, 1f)] public float wallShadowExamineBonus = 0.3f;
+
         /// <summary>Nombre d'indices à tirer selon l'avancement du mois (0..1).</summary>
         public int RollTellCount(float progress, float random01)
         {

@@ -38,6 +38,12 @@ MonoBehaviour:
   tellCount: {x: 2, y: 3}
   tellCountLastDay: {x: 1, y: 2}
   allTellsBlinkFromProgress: 0.66
+  tellRevealSeconds: 4
+  erraticMoodJump: 0
+  wallShadow: {fileID: 0}
+  wallShadowSeconds: 25
+  wallShadowMaxAlpha: 0.45
+  wallShadowExamineBonus: 0.3
   falseTellPool: []
   forcedBroughtCondition: {fileID: 0}
   displayName: Zombie

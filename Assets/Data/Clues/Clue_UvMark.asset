@@ -15,3 +15,5 @@ MonoBehaviour:
   revealedBy: {fileID: 11400000, guid: e75bf5921c1840c418663ae942290916, type: 2}
   overlay: {fileID: 21300000, guid: 3f002a6e321a3d641b902d8b97ede29f, type: 3}
   description: "Un symbole \xE9trange luit sous la lampe UV\u2026"
+  hotspot: {x: 0.515625, y: 0.515625}
+  hotspotRadius: 0.253125

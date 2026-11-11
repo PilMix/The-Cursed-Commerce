@@ -110,11 +110,42 @@ namespace CursedCommerce.Interface
             pricePlusLargeLabel.text = "+" + largeStep;
         }
 
+        private readonly Dictionary<ExaminationToolDefinition, Button> toolButtonByTool = new Dictionary<ExaminationToolDefinition, Button>();
+
+        [Tooltip("Petit cadenas affiché sur un outil pas encore débloqué.")]
+        [SerializeField] private Sprite lockIcon;
+
+        /// <summary>Outil disponible ou verrouillé (grisé, cadenas, explication au survol).</summary>
+        public void SetToolState(ExaminationToolDefinition tool, bool unlocked, string lockedHint)
+        {
+            if (tool == null || !toolButtonByTool.TryGetValue(tool, out Button button)) return;
+            button.interactable = unlocked;
+            Transform lockTransform = button.transform.Find("Lock");
+            if (lockTransform == null && lockIcon != null)
+            {
+                var go = new GameObject("Lock", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(button.transform, false);
+                var rect = (RectTransform)go.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
+                rect.sizeDelta = new Vector2(10f, 10f);
+                rect.anchoredPosition = new Vector2(8f, 0f);
+                var image = go.GetComponent<Image>();
+                image.sprite = lockIcon;
+                image.raycastTarget = false;
+                lockTransform = go.transform;
+            }
+            if (lockTransform != null) lockTransform.gameObject.SetActive(!unlocked);
+            var tip = button.GetComponent<HoverTooltip>();
+            if (tip == null) tip = button.gameObject.AddComponent<HoverTooltip>();
+            tip.text = unlocked ? string.Empty : lockedHint;
+        }
+
         /// <summary>Crée un bouton par outil d'examen.</summary>
         public void BuildTools(IEnumerable<ExaminationToolDefinition> tools)
         {
             foreach (Button button in toolButtons) Destroy(button.gameObject);
             toolButtons.Clear();
+            toolButtonByTool.Clear();
             foreach (ExaminationToolDefinition tool in tools)
             {
                 if (tool == null) continue;
@@ -125,6 +156,7 @@ namespace CursedCommerce.Interface
                 ExaminationToolDefinition captured = tool;
                 button.onClick.AddListener(() => ToolSelected?.Invoke(captured));
                 toolButtons.Add(button);
+                toolButtonByTool[tool] = button;
             }
         }
 

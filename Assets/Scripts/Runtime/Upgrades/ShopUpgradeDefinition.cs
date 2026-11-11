@@ -17,7 +17,10 @@ namespace CursedCommerce.Upgrades
         ExpertTools,
 
         /// <summary>Comptoir blindé : moins de dégâts reçus.</summary>
-        ArmoredCounter
+        ArmoredCounter,
+
+        /// <summary>Débloque un outil d'examen (loupe, lampe UV…).</summary>
+        UnlockTool
     }
 
     /// <summary>
@@ -51,6 +54,9 @@ namespace CursedCommerce.Upgrades
 
         [Tooltip("Outils d'expert : chance que l'examen révèle l'état réel de l'objet (%).")]
         [Range(0, 100)] public int verdictChancePercent = 60;
+
+        [Tooltip("Déblocage d'outil : l'outil d'examen débloqué par cet achat.")]
+        public ExaminationToolDefinition unlockedTool;
 
         [Tooltip("Comptoir blindé : dégâts reçus en moins (%).")]
         [Range(0, 90)] public int damageReductionPercent = 25;

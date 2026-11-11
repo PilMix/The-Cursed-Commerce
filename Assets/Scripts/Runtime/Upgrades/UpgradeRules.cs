@@ -32,6 +32,26 @@ namespace CursedCommerce.Upgrades
             return ServiceResult.Done;
         }
 
+        /// <summary>
+        /// Amélioration qui débloque cet outil (ou null s'il est disponible d'office).
+        /// </summary>
+        public static ShopUpgradeDefinition UnlockFor(IEnumerable<ShopUpgradeDefinition> all, ExaminationToolDefinition tool)
+        {
+            if (all == null || tool == null) return null;
+            foreach (ShopUpgradeDefinition upgrade in all)
+            {
+                if (upgrade != null && upgrade.kind == ShopUpgradeKind.UnlockTool && upgrade.unlockedTool == tool) return upgrade;
+            }
+            return null;
+        }
+
+        /// <summary>L'outil est-il utilisable (pas de déblocage requis, ou déjà acheté) ?</summary>
+        public static bool IsToolUnlocked(RunState state, IEnumerable<ShopUpgradeDefinition> all, ExaminationToolDefinition tool)
+        {
+            ShopUpgradeDefinition unlock = UnlockFor(all, tool);
+            return unlock == null || Owns(state, unlock);
+        }
+
         /// <summary>Dégâts réellement reçus, après la réduction du comptoir blindé (au moins 1).</summary>
         public static int ReducedDamage(int amount, ShopUpgradeDefinition armor)
         {

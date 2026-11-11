@@ -152,6 +152,26 @@ namespace CursedCommerce.Config
         public string noRepairs = "Rien à réparer.";
         [Tooltip("{0} = nom de l'amélioration, {1} = prix.")] public string weaponUpgradeFormat = "Arme : {0} ({1} €)";
 
+        [Header("Fouille et outils")]
+        [Tooltip("{0} = outil, {1} = mois de déblocage.")]
+        public string toolLockedFormat = "{0} : pas encore disponible. À acheter à l'atelier, la nuit, à partir du mois {1}.";
+        [Tooltip("{0} = outil, {1} = secondes restantes, {2} = indices trouvés.")]
+        public string searchProgressFormat = "{0} : fouille en cours… {1} s — indices trouvés : {2}\nBalaie l'objet avec la souris.";
+        [Tooltip("{0} = outil.")] public string searchDoneFormat = "{0} : fouille terminée.";
+        [Tooltip("{0} = outil.")] public string searchStartFormat = "{0} : clique de nouveau sur l'outil pour fouiller l'objet.";
+        public string searchNothing = "Rien trouvé… pour l'instant.";
+
+        [Header("Infobulles du HUD")]
+        public string tipDay = "Jour et saison de la campagne.";
+        public string tipClock = "Heure : la boutique ouvre de 8 h à 12 h et de 14 h à 20 h.";
+        public string tipPhase = "Moment de la journée.";
+        public string tipMoney = "Argent : paie le loyer chaque semaine, le stock, les munitions et les améliorations. À 0 avec un loyer dû : faillite.";
+        public string tipTrust = "Confiance (0–100) : monte quand tes prix sont justes. Plus elle est haute, plus les acheteurs acceptent de payer cher.";
+        public string tipReputation = "Réputation (0–100) : fait venir les clients. Elle baisse quand tu renvoies, déçois ou abats un client.";
+        public string tipHealth = "Points de vie du vendeur. À 0 : la partie s'arrête (reprise au début du jour).";
+        public string tipAmmo = "Balles dans le barillet + balles en réserve. R pour recharger.";
+        public string legendTitle = "Que veulent dire les icônes ?";
+
         [Header("Améliorations en jeu")]
         public string detectorAlert = "Bip… le détecteur de la porte a réagi.";
         [Tooltip("{0} = état réel de l'objet.")] public string expertVerdictFormat = "Verdict de l'expert : {0}";

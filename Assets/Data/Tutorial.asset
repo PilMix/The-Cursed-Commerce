@@ -95,8 +95,10 @@ MonoBehaviour:
       tells: []
       noTalkAttack: 1
     waitFor: 3
-  - message: "Essaie la loupe : un logo mal imprim\xE9 trahit un faux ! Un faux ne
-      vaut presque rien : renvoie le client, ou propose un prix ridicule."
+  - message: "Choisis la LOUPE : une fouille de quelques secondes commence. Balaie
+      l'objet avec la souris : un indice appara\xEEt s'il reste un moment sous la
+      loupe. Ici, un logo mal imprim\xE9 trahit un faux ! (La loupe t'est pr\xEAt\xE9e
+      aujourd'hui : tu pourras l'acheter \xE0 l'atelier au mois 2.)"
     spawnVisitor: 0
     visitor:
       type: {fileID: 0}
@@ -146,9 +148,10 @@ MonoBehaviour:
       tells: []
       noTalkAttack: 1
     waitFor: 4
-  - message: "Bien jou\xE9 ! Touche I : ton stock. Le soir, le grossiste te r\xE9approvisionne.
-      Si une cr\xE9ature t'attaque, appuie vite sur les touches affich\xE9es pour
-      te d\xE9fendre. Tiens un mois. Bonne chance\u2026"
+  - message: "Bien jou\xE9 ! Touche I : ton stock. Passe la souris sur les ic\xF4nes
+      en haut pour savoir ce qu'elles veulent dire. Le soir, le grossiste te r\xE9approvisionne
+      et l'atelier propose des am\xE9liorations. Si une cr\xE9ature t'attaque, clique
+      vite sur les cibles. Tiens six mois. Bonne chance\u2026"
     spawnVisitor: 0
     visitor:
       type: {fileID: 0}

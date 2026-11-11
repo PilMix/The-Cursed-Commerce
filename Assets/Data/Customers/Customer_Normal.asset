@@ -35,6 +35,12 @@ MonoBehaviour:
   tellCount: {x: 0, y: 0}
   tellCountLastDay: {x: 0, y: 0}
   allTellsBlinkFromProgress: 1
+  tellRevealSeconds: 5
+  erraticMoodJump: 0
+  wallShadow: {fileID: 0}
+  wallShadowSeconds: 25
+  wallShadowMaxAlpha: 0.45
+  wallShadowExamineBonus: 0.3
   falseTellPool:
   - {fileID: 11400000, guid: bf29f794721d74f46a9b922c3ba48b8a, type: 2}
   - {fileID: 11400000, guid: f56919fb33f1c8247bae94938ae40b92, type: 2}

@@ -448,6 +448,44 @@ namespace CursedCommerce.EditorTools
             }
         }
 
+        /// <summary>Outils de fouille (loupe, halo UV), cadenas des outils verrouillés, ombre du mimic.</summary>
+        public static void RedrawSearchArt()
+        {
+            Save("UI/lens_magnifier.png", 64, 64, 1, c =>
+            {
+                c.Ring(32, 32, 30, 30, 3f, Rgb(120, 85, 50));
+                c.Ring(32, 32, 27, 27, 1f, Rgb(220, 200, 150));
+                c.Ellipse(32, 32, 26, 26, Rgba(200, 230, 255, 35));
+                c.Line(18, 46, 24, 50, Rgba(255, 255, 255, 140)); c.Line(16, 42, 20, 46, Rgba(255, 255, 255, 110));
+            });
+            Save("UI/lens_uv.png", 64, 64, 1, c =>
+            {
+                for (int r = 31; r > 0; r -= 2) c.Ellipse(32, 32, r, r, Rgba(150, 80, 255, Mathf.RoundToInt(Mathf.Lerp(90, 10, r / 31f))));
+                c.Ring(32, 32, 31, 31, 1f, Rgba(190, 140, 255, 160));
+            });
+            Save("UI/icon_lock.png", 12, 12, 1, c =>
+            {
+                c.Ring(6, 8, 3, 3.5f, 1.2f, Rgb(170, 170, 180));
+                c.Rect(2, 1, 8, 6, Gold);
+                c.Rect(5, 3, 2, 2, Ink);
+                c.Outline(Ink);
+            });
+            Save("Views/mimic_shadow.png", 256, 256, 2, c =>
+            {
+                // Ombre projetée sur le mur derrière le client : trop grande, avec des bras griffus.
+                Color32 shade = Rgba(10, 5, 15, 255);
+                c.Ellipse(64, 70, 30, 40, shade);
+                c.Ellipse(64, 118, 12, 10, shade);
+                for (int i = 0; i < 3; i++)
+                {
+                    c.Line(36, 70 - i, 6, 100 - i * 6, shade); c.Line(37, 70 - i, 7, 100 - i * 6, shade);
+                    c.Line(92, 70 - i, 122, 100 - i * 6, shade); c.Line(91, 70 - i, 121, 100 - i * 6, shade);
+                }
+                c.Line(58, 124, 50, 127, shade); c.Line(70, 124, 78, 127, shade);
+                c.Ellipse(58, 104, 2, 1.5f, Rgba(230, 200, 40, 255)); c.Ellipse(70, 104, 2, 1.5f, Rgba(230, 200, 40, 255));
+            });
+        }
+
         // ================================================================ Visuels de finition
 
         /// <summary>

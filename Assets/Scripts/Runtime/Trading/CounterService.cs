@@ -30,6 +30,11 @@ namespace CursedCommerce.Trading
         [Tooltip("Combats en QTE déclenchés par les attaques des entités.")]
         [SerializeField] private CombatController combat;
 
+        [Tooltip("Mini-jeu de fouille (loupe, lampe UV) en mode EXAMINER.")]
+        [SerializeField] private ExamineSearch search;
+
+        private readonly HashSet<ClueDefinition> foundClues = new HashSet<ClueDefinition>();
+
         [Tooltip("Combats de boss (écran d'esquive).")]
         [SerializeField] private BossFightController bossFight;
 
@@ -116,6 +121,7 @@ namespace CursedCommerce.Trading
         private void OnCustomerRemoved(Customer customer)
         {
             if (customer != current) return;
+            if (search != null) search.Stop();
             current = null;
             negotiation = null;
             examining = false;
@@ -132,6 +138,8 @@ namespace CursedCommerce.Trading
             UpdateBossReveal();
             UpdateTalkAttack();
             UpdateMood();
+            UpdateEntityDiscretion();
+            if (search != null && search.IsSearching) UpdateSearchText();
 
             if (talkButton != null)
             {
@@ -175,6 +183,9 @@ namespace CursedCommerce.Trading
             examining = false;
             activeTool = null;
             outOfStock = false;
+            foundClues.Clear();
+            if (search != null) search.Stop();
+            RefreshToolLocks();
             negotiation = null;
             panel.SetFeedback(string.Empty);
             ItemDefinition item = customer.Item;
@@ -219,6 +230,10 @@ namespace CursedCommerce.Trading
             }
 
             presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells, customer.TellsAlwaysBlink);
+            if (customer.Type.tellRevealSeconds > 0f && !customer.NoTalkAttack)
+            {
+                presenter.SetVisibleTellCount(Mathf.FloorToInt(customer.CounterSeconds / customer.Type.tellRevealSeconds));
+            }
             SetPrice(price);
             RefreshPanel();
         }
@@ -253,6 +268,7 @@ namespace CursedCommerce.Trading
         /// <summary>Le client repart : la dernière réplique reste affichée jusqu'au client suivant.</summary>
         private void EndService()
         {
+            if (search != null) search.Stop();
             customers.SendAway(current);
             returnTimer = returnToShopDelay;
             current = null;
@@ -322,6 +338,7 @@ namespace CursedCommerce.Trading
                     Conclude(negotiation.AgreedPrice);
                     break;
                 case OfferOutcome.CounterOffer:
+                    if (type.erraticMoodJump > 0) negotiation.JumpMood(Random.Range(-type.erraticMoodJump, type.erraticMoodJump + 1));
                     panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(type.counterOfferLines), negotiation.PendingCounterOffer));
                     RefreshPanel();
                     break;
@@ -513,6 +530,7 @@ namespace CursedCommerce.Trading
             }
             else
             {
+                if (search != null) search.Stop();
                 presenter.HideExamine();
             }
             RefreshPanel();
@@ -520,33 +538,135 @@ namespace CursedCommerce.Trading
 
         private void SelectTool(ExaminationToolDefinition tool)
         {
+            if (tool == null || !ToolAvailable(tool)) return;
+
             activeTool = tool;
-            if (examining) ShowExamination();
+            if (!examining) return;
+            if (search != null) search.Stop();
+            ShowExamination();
+            // Un outil de fouille lance le mini-jeu dès qu'on le choisit (ou qu'on reclique dessus).
+            if (tool.searchGame && search != null) StartSearch();
         }
 
-        private void ShowExamination()
+        /// <summary>
+        /// Entités discrètes : leurs indices de visage apparaissent un par un au fil du temps passé au comptoir,
+        /// et leur ombre se dessine peu à peu sur le mur (plus nette quand on examine leur objet).
+        /// </summary>
+        private void UpdateEntityDiscretion()
+        {
+            if (current == null || current.Boss != null)
+            {
+                presenter.SetWallShadow(null, 0f);
+                return;
+            }
+            CustomerTypeDefinition type = current.Type;
+            if (game.IsShopActive) current.CounterSeconds += Time.deltaTime;
+            if (type.tellRevealSeconds > 0f && !current.NoTalkAttack && !examining)
+            {
+                presenter.SetVisibleTellCount(Mathf.FloorToInt(current.CounterSeconds / type.tellRevealSeconds));
+            }
+            if (type.wallShadow != null)
+            {
+                float alpha = Mathf.Clamp01(current.CounterSeconds / type.wallShadowSeconds) * type.wallShadowMaxAlpha;
+                if (examining) alpha += type.wallShadowExamineBonus;
+                presenter.SetWallShadow(type.wallShadow, Mathf.Clamp01(alpha));
+            }
+            else presenter.SetWallShadow(null, 0f);
+        }
+
+        /// <summary>Outils verrouillés tant que leur amélioration n'est pas achetée (grisés, cadenas, infobulle).</summary>
+        private void RefreshToolLocks()
+        {
+            foreach (ExaminationToolDefinition tool in Config.examinationTools)
+            {
+                if (tool == null) continue;
+                Upgrades.ShopUpgradeDefinition unlock = Upgrades.UpgradeRules.UnlockFor(Config.shopUpgrades, tool);
+                bool unlocked = ToolAvailable(tool);
+                int month = unlock != null ? (unlock.minDay - 1) / Mathf.Max(1, Config.economy.daysPerMonth) + 1 : 1;
+                panel.SetToolState(tool, unlocked, string.Format(Texts.toolLockedFormat, tool.displayName, month));
+            }
+        }
+
+        private Tutorial.TutorialDirector tutorial;
+
+        /// <summary>Outil utilisable : débloqué (acheté), ou prêté le temps du tutoriel.</summary>
+        private bool ToolAvailable(ExaminationToolDefinition tool)
+        {
+            if (tutorial == null) tutorial = FindFirstObjectByType<Tutorial.TutorialDirector>();
+            if (tutorial != null && tutorial.IsRunning) return true;
+            return Upgrades.UpgradeRules.IsToolUnlocked(State, Config.shopUpgrades, tool);
+        }
+
+        private void StartSearch()
+        {
+            ExaminationToolDefinition tool = activeTool;
+            search.Begin(tool, CluesFor(tool), foundClues, clue => ShowExamination(keepSearchAlpha: true), () =>
+            {
+                if (current == null || !examining || activeTool != tool) return;
+                ShowExamination();
+            });
+            UpdateSearchText();
+        }
+
+        private void UpdateSearchText()
+        {
+            if (search == null || !search.IsSearching || activeTool == null) return;
+            int count = 0;
+            foreach (ClueDefinition clue in CluesFor(activeTool)) if (foundClues.Contains(clue)) count++;
+            panel.SetClues(string.Format(Texts.searchProgressFormat, activeTool.displayName, Mathf.CeilToInt(search.TimeLeft), count)
+                           + FoundLines(activeTool));
+        }
+
+        private List<ClueDefinition> CluesFor(ExaminationToolDefinition tool)
+        {
+            var result = new List<ClueDefinition>();
+            ItemConditionOption option = current != null ? current.Item.FindOption(saleCondition) : null;
+            if (option == null) return result;
+            foreach (ClueDefinition clue in option.clues)
+            {
+                if (clue != null && clue.revealedBy == tool) result.Add(clue);
+            }
+            return result;
+        }
+
+        private string FoundLines(ExaminationToolDefinition tool)
+        {
+            var lines = new List<string>();
+            foreach (ClueDefinition clue in CluesFor(tool))
+            {
+                if (!tool.searchGame || foundClues.Contains(clue)) lines.Add("• " + clue.description);
+            }
+            return lines.Count > 0 ? "\n" + string.Join("\n", lines) : string.Empty;
+        }
+
+        private void ShowExamination(bool keepSearchAlpha = false)
         {
             ItemDefinition item = current.Item;
-            var overlays = new List<Sprite>();
-            var lines = new List<string>();
-            ItemConditionOption option = item.FindOption(saleCondition);
-            if (option != null)
+            List<ClueDefinition> clues = CluesFor(activeTool);
+            bool searchTool = activeTool != null && activeTool.searchGame;
+            if (!keepSearchAlpha)
             {
-                foreach (ClueDefinition clue in option.clues)
-                {
-                    if (clue == null || clue.revealedBy != activeTool) continue;
-                    overlays.Add(clue.overlay);
-                    lines.Add("• " + clue.description);
-                }
+                var overlays = new List<Sprite>();
+                foreach (ClueDefinition clue in clues) overlays.Add(clue.overlay);
+                Color tint = activeTool != null ? activeTool.objectTint : Color.white;
+                presenter.ShowExamine(item.ExamineSprite, item.examineSprite != null, tint, overlays);
+                // Outil de fouille : seuls les indices déjà trouvés restent visibles.
+                for (int i = 0; i < clues.Count; i++) presenter.SetOverlayAlpha(i, !searchTool || foundClues.Contains(clues[i]) ? 1f : 0f);
             }
 
-            Color tint = activeTool != null ? activeTool.objectTint : Color.white;
-            presenter.ShowExamine(item.ExamineSprite, item.examineSprite != null, tint, overlays);
-            string header = activeTool != null ? activeTool.displayName + " :\n" : string.Empty;
             string verdict = current.ExpertVerdict && saleCondition != null
                 ? "\n" + string.Format(Texts.expertVerdictFormat, saleCondition.displayName)
                 : string.Empty;
-            panel.SetClues(header + (lines.Count > 0 ? string.Join("\n", lines) : Texts.noClueWithTool) + verdict);
+            if (search != null && search.IsSearching)
+            {
+                UpdateSearchText();
+                return;
+            }
+            string found = FoundLines(activeTool);
+            string text;
+            if (!searchTool) text = activeTool != null ? activeTool.displayName + " :" + (found.Length > 0 ? found : "\n" + Texts.noClueWithTool) : string.Empty;
+            else text = string.Format(Texts.searchStartFormat, activeTool.displayName) + (found.Length > 0 ? found : "\n" + Texts.searchNothing);
+            panel.SetClues(text + verdict);
         }
 
         private ExaminationToolDefinition FirstTool()
@@ -554,7 +674,8 @@ namespace CursedCommerce.Trading
             ExaminationToolDefinition first = null;
             foreach (ExaminationToolDefinition tool in Config.examinationTools)
             {
-                if (tool != null && (first == null || tool.order < first.order)) first = tool;
+                if (tool == null || !ToolAvailable(tool)) continue;
+                if (first == null || tool.order < first.order) first = tool;
             }
             return first;
         }

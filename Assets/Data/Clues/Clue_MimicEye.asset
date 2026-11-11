@@ -15,3 +15,5 @@ MonoBehaviour:
   revealedBy: {fileID: 11400000, guid: 78d67d3995d1ed441a575a73cd755794, type: 2}
   overlay: {fileID: 21300000, guid: acfbbc97bdb935949a1d3e5cff383eca, type: 3}
   description: "Un \u0153il s'est ouvert un instant sur l'objet\u2026 puis referm\xE9."
+  hotspot: {x: 0.515625, y: 0.484375}
+  hotspotRadius: 0.15937501

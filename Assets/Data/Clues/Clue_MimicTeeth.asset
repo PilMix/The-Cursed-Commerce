@@ -15,3 +15,5 @@ MonoBehaviour:
   revealedBy: {fileID: 11400000, guid: e75bf5921c1840c418663ae942290916, type: 2}
   overlay: {fileID: 21300000, guid: 34fbb415acbb1244687258467dea8ab3, type: 3}
   description: "Sous la lampe, une rang\xE9e de dents luit le long d'une fente."
+  hotspot: {x: 0.5, y: 0.328125}
+  hotspotRadius: 0.20625001

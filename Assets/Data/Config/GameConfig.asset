@@ -24,6 +24,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 5763f6a63f7b0fa458767d9daf05cd95, type: 2}
   qte: {fileID: 11400000, guid: f7b523ecd0c4f514da3d17d9296274ac, type: 2}
   shopUpgrades:
+  - {fileID: 11400000, guid: 859487d301f0c99409e762c628596e18, type: 2}
+  - {fileID: 11400000, guid: 6c8518568dafe1841a15f1b3d568bb5e, type: 2}
   - {fileID: 11400000, guid: e06c8bb724a426d47b0d53584c8886ea, type: 2}
   - {fileID: 11400000, guid: d78bd01c311d2824f961b61f1efb7b8e, type: 2}
   - {fileID: 11400000, guid: 7af17994eea810d489eb481ea6570acb, type: 2}

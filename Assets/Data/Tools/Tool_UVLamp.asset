@@ -16,3 +16,9 @@ MonoBehaviour:
   icon: {fileID: 0}
   objectTint: {r: 0.55, g: 0.4, b: 1, a: 1}
   order: 2
+  searchGame: 1
+  searchSeconds: 7
+  findHoldSeconds: 0.6
+  lensRadius: 1.4
+  lensSprite: {fileID: 21300000, guid: 7d8556abdf955e14285ad49a6a57cd2f, type: 3}
+  lensColor: {r: 1, g: 1, b: 1, a: 1}

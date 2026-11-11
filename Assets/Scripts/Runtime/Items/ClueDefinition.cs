@@ -20,6 +20,14 @@ namespace CursedCommerce.Items
         [Tooltip("Phrase affichée quand l'indice est révélé.")]
         [TextArea(1, 3)] public string description = "Quelque chose cloche.";
 
+        [Header("Fouille")]
+        [Tooltip("Où se trouve l'indice sur l'objet (0–1 : gauche→droite, bas→haut). Calculé depuis le calque " +
+                 "par le menu Cursed Commerce > Calculer les zones des indices.")]
+        public Vector2 hotspot = new Vector2(0.5f, 0.5f);
+
+        [Tooltip("Taille de la zone de l'indice (fraction de la largeur de l'objet).")]
+        [Range(0.02f, 0.8f)] public float hotspotRadius = 0.15f;
+
         private void OnValidate()
         {
             if (revealedBy == null) Debug.LogWarning($"[{name}] Indice sans outil : il ne sera jamais révélé.", this);
