@@ -38,10 +38,7 @@ namespace CursedCommerce.EditorTools
             Save("Characters/customer_stare.png", 32, 64, 1, c => Person(c, Rgb(150, 110, 80), Rgb(60, 70, 100), Skin, Rgb(60, 40, 25), -2, false, false));
             Save("Characters/zombie.png", 32, 64, 1, c => Person(c, Rgb(90, 80, 70), Rgb(50, 55, 50), Rgb(125, 165, 95), Rgb(40, 45, 35), 0, false, true));
 
-            // Bustes de clients (256×256, dessinés en 128)
-            Save("Portraits/bust_customer_01.png", 256, 256, 2, c => Bust(c, Skin, Rgb(170, 130, 90), Rgb(90, 60, 35), HairShort, false));
-            Save("Portraits/bust_customer_02.png", 256, 256, 2, c => Bust(c, Rgb(240, 200, 170), Rgb(70, 120, 90), Rgb(170, 60, 40), HairLong, false));
-            Save("Portraits/bust_customer_03.png", 256, 256, 2, c => Bust(c, Rgb(210, 165, 125), Rgb(70, 90, 140), Rgb(200, 200, 200), HairBald, true));
+            RedrawCustomerBusts();
 
             // Boss (256×256)
             Save("Portraits/boss_collector.png", 256, 256, 2, Collector);
@@ -51,6 +48,21 @@ namespace CursedCommerce.EditorTools
             Save("Portraits/boss_bloom.png", 256, 256, 2, Bloom);
             Save("Portraits/boss_landlord.png", 256, 256, 2, Landlord);
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>Les 10 bustes de clients (256×256, dessinés en 128). Utilisés par clients, mimics et zombies.</summary>
+        public static void RedrawCustomerBusts()
+        {
+            Save("Portraits/bust_customer_01.png", 256, 256, 2, c => Bust(c, Skin, Rgb(170, 130, 90), Rgb(90, 60, 35), HairShort, false));
+            Save("Portraits/bust_customer_02.png", 256, 256, 2, c => Bust(c, Rgb(240, 200, 170), Rgb(70, 120, 90), Rgb(170, 60, 40), HairLong, false));
+            Save("Portraits/bust_customer_03.png", 256, 256, 2, c => Bust(c, Rgb(210, 165, 125), Rgb(70, 90, 140), Rgb(200, 200, 200), HairBald, true));
+            Save("Portraits/bust_customer_04.png", 256, 256, 2, c => Bust(c, Rgb(140, 95, 65), Rgb(200, 170, 60), Rgb(30, 25, 25), HairCurly, false));
+            Save("Portraits/bust_customer_05.png", 256, 256, 2, c => Bust(c, Rgb(245, 215, 190), Rgb(150, 60, 110), Rgb(235, 210, 120), HairBun, false, earrings: true));
+            Save("Portraits/bust_customer_06.png", 256, 256, 2, c => Bust(c, Rgb(225, 180, 140), Rgb(110, 110, 115), Rgb(50, 40, 35), HairCap, false, beard: true, capColor: Rgb(180, 50, 50)));
+            Save("Portraits/bust_customer_07.png", 256, 256, 2, c => Bust(c, Rgb(195, 150, 110), Rgb(40, 40, 50), Rgb(60, 140, 200), HairSpiky, false));
+            Save("Portraits/bust_customer_08.png", 256, 256, 2, c => Bust(c, Rgb(105, 70, 50), Rgb(230, 225, 210), Rgb(20, 20, 20), HairBun, true, earrings: true));
+            Save("Portraits/bust_customer_09.png", 256, 256, 2, c => Bust(c, Rgb(235, 195, 160), Rgb(120, 80, 50), Rgb(150, 150, 150), HairShort, false, beard: true));
+            Save("Portraits/bust_customer_10.png", 256, 256, 2, c => Bust(c, Rgb(225, 190, 155), Rgb(60, 130, 140), Rgb(110, 60, 30), HairLong, true));
         }
 
         // ================================================================ Toile
@@ -403,14 +415,16 @@ namespace CursedCommerce.EditorTools
 
         // ================================================================ Bustes (128×128, agrandis ×2)
 
-        private const int HairShort = 0, HairLong = 1, HairBald = 2;
+        private const int HairShort = 0, HairLong = 1, HairBald = 2, HairCurly = 3, HairBun = 4, HairCap = 5, HairSpiky = 6;
 
         /// <summary>
         /// Buste de client. Le visage (x 36–92, y 44–116) et les yeux (x 46–56 et 72–82, y 82–88) restent aux positions
         /// des calques d'indices (Tells).
         /// </summary>
-        private static void Bust(Pix c, Color32 skin, Color32 clothes, Color32 hair, int hairStyle, bool glasses)
+        private static void Bust(Pix c, Color32 skin, Color32 clothes, Color32 hair, int hairStyle, bool glasses,
+            bool beard = false, bool earrings = false, Color32 capColor = default)
         {
+            if (hairStyle == HairCurly) c.Ellipse(64, 92, 40, 36, hair);
             if (hairStyle == HairLong)
             {
                 c.Ellipse(64, 82, 35, 40, hair);
@@ -429,10 +443,44 @@ namespace CursedCommerce.EditorTools
                     c.Ellipse(64, 110, 30, 12, hair);
                     c.Ellipse(70, 106, 16, 6, Shade(hair, 1.25f));
                     break;
+                case HairCurly:
+                    for (int i = 0; i < 9; i++) c.Ellipse(36 + i * 7, 110 + (i % 2) * 5, 7, 7, hair);
+                    for (int i = 0; i < 5; i++) c.Ellipse(44 + i * 10, 118 + (i % 2) * 3, 2, 2, Shade(hair, 1.6f));
+                    break;
+                case HairBun:
+                    c.Ellipse(64, 108, 30, 12, hair);
+                    c.Ellipse(64, 122, 11, 7, hair);
+                    c.Rect(35, 90, 5, 16, hair); c.Rect(88, 90, 5, 16, hair);
+                    c.Ellipse(58, 110, 12, 4, Shade(hair, 1.25f));
+                    break;
+                case HairCap:
+                    c.Rect(35, 92, 6, 12, hair); c.Rect(87, 92, 6, 12, hair);
+                    c.Ellipse(64, 106, 30, 14, capColor);
+                    c.Rect(34, 100, 60, 6, capColor);
+                    c.Rect(26, 100, 26, 4, Shade(capColor, 0.75f));
+                    c.Rect(60, 112, 8, 6, White);
+                    break;
+                case HairSpiky:
+                    c.Ellipse(64, 106, 29, 10, hair);
+                    for (int i = 0; i < 7; i++)
+                        for (int h = 0; h < 14; h++) c.Rect(38 + i * 8 + h / 4, 108 + h, 7 - h / 2, 1, hair);
+                    break;
                 default:
                     c.Rect(34, 84, 5, 14, hair); c.Rect(89, 84, 5, 14, hair);
                     c.Ellipse(70, 110, 10, 4, Shade(skin, 1.1f));
                     break;
+            }
+            if (beard)
+            {
+                Color32 b = hairStyle == HairCap ? hair : Shade(hair, 0.9f);
+                c.Ellipse(64, 56, 24, 14, b);
+                c.Rect(38, 56, 6, 22, b); c.Rect(84, 56, 6, 22, b);
+                c.Rect(55, 59, 18, 2, Rgb(150, 80, 70));
+            }
+            if (earrings)
+            {
+                c.Ellipse(35, 70, 2.5f, 2.5f, Gold);
+                c.Ellipse(93, 70, 2.5f, 2.5f, Gold);
             }
             if (glasses)
             {

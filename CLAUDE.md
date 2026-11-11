@@ -437,8 +437,8 @@ contenu proposé par Claude)
 
 Sprites temporaires détaillés (2026-11-11, à la demande de l'auteur)
 - `Editor/DetailedPlaceholderArt.RedrawAll()` (appelé par Claude via MCP, pas de menu) redessine en code, avec contours
-  et ombrage : les 13 icônes d'objets, vendeur / client / client qui fixe / zombie (32×64), 3 bustes de clients
-  (`bust_customer_01..03`, utilisés par les types Normal, Mimic et Zombie) et les 6 boss. **Écrase les fichiers** (GUID
+  et ombrage : les 13 icônes d'objets, vendeur / client / client qui fixe / zombie (32×64), **10 bustes de clients**
+  (`bust_customer_01..10`, `RedrawCustomerBusts()`, utilisés par les types Normal, Mimic et Zombie) et les 6 boss. **Écrase les fichiers** (GUID
   gardés) : ne plus le lancer une fois que l'auteur a mis ses dessins. Les bustes gardent visage et yeux alignés sur
   les calques d'indices.
 

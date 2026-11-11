@@ -46,6 +46,13 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9bd7edbb89813ac49b156b1d4cbfd7ac, type: 3}
   - {fileID: 21300000, guid: 02e2b83358bfca54399224187c345ba1, type: 3}
   - {fileID: 21300000, guid: 46fff53b6b60e1348b1b8431c4ea6cd6, type: 3}
+  - {fileID: 21300000, guid: fde432de6fe8fff4eb83b20a38dc131b, type: 3}
+  - {fileID: 21300000, guid: 7665f85495a5ce143b75caa087ecfd67, type: 3}
+  - {fileID: 21300000, guid: ab70725acb5c3054b8539c1cff0b327b, type: 3}
+  - {fileID: 21300000, guid: ff8d81b87eb931d4d90817aa607180b3, type: 3}
+  - {fileID: 21300000, guid: ee3731dacf29c214a8f674e8985933ce, type: 3}
+  - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
+  - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
   walkSpeed: 2.6
   sellerChancePercent: 0
   browseSeconds: {x: 3, y: 8}
