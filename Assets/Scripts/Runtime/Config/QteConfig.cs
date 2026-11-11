@@ -8,7 +8,23 @@ namespace CursedCommerce.Config
     [CreateAssetMenu(menuName = AssetMenuPaths.Settings + "Combat (QTE)", fileName = "Qte")]
     public class QteConfig : ScriptableObject
     {
-        [Header("Cibles à cliquer")]
+        [Header("Barre de timing (combat façon Undertale)")]
+        [Tooltip("Durée d'un aller du curseur sur la barre au premier coup (secondes réelles). Plus court = plus dur.")]
+        [Min(0.2f)] public float barSweepSeconds = 1.3f;
+
+        [Tooltip("Chaque coup suivant, le curseur va ce facteur × plus lentement (0,8 → 20 % plus rapide).")]
+        [Range(0.3f, 1f)] public float barSpeedupPerStep = 0.82f;
+
+        [Tooltip("Largeur de la zone à viser au premier coup (en % de la barre).")]
+        [Range(5f, 80f)] public float zoneWidthPercent = 26f;
+
+        [Tooltip("Chaque coup suivant, la zone fait ce facteur × la précédente.")]
+        [Range(0.3f, 1f)] public float zoneShrinkPerStep = 0.8f;
+
+        [Tooltip("Largeur minimale de la zone (en % de la barre).")]
+        [Range(2f, 50f)] public float minZoneWidthPercent = 8f;
+
+        [Header("Ancien mode : cibles à cliquer (plus utilisé)")]
         [Tooltip("Taille de la première cible (pixels de référence, écran 640×360).")]
         [Min(8f)] public float targetSize = 40f;
 
@@ -31,6 +47,7 @@ namespace CursedCommerce.Config
 
         private void OnValidate()
         {
+            if (minZoneWidthPercent > zoneWidthPercent) Debug.LogWarning($"[{name}] Zone minimale plus large que la zone de départ.", this);
             if (targetSize < 12f) Debug.LogWarning($"[{name}] Cible de QTE très petite : difficile à cliquer.", this);
         }
     }

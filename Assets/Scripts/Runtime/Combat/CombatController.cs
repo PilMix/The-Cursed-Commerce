@@ -11,7 +11,9 @@ using Random = UnityEngine.Random;
 namespace CursedCommerce.Combat
 {
     /// <summary>
-    /// Combat en QTE quand une entité attaque : une suite de cibles à cliquer, de plus en plus rapides et petites.
+    /// Combat quand une entité attaque, façon Undertale : écran noir, la créature au centre, et une barre de timing.
+    /// À chaque coup, un curseur va et vient : il faut l'arrêter (Espace ou clic) dans la zone, de plus en plus
+    /// étroite et rapide.
     /// Tout réussir = la créature est abattue (prime). Chaque échec = une part des dégâts de l'attaque.
     /// Pendant le combat, le temps de la boutique est suspendu.
     /// </summary>
@@ -28,7 +30,8 @@ namespace CursedCommerce.Combat
         private QteSequence sequence;
         private Customer target;
         private DamageSource source;
-        private bool targetClicked;
+        private TimingBar bar;
+        private float inputGrace;
         private float stepTimer;
         private int damageTaken;
         private Action<bool> onFinished;
@@ -42,7 +45,6 @@ namespace CursedCommerce.Combat
         private void Start()
         {
             panel.Hide();
-            panel.TargetClicked += () => targetClicked = true;
         }
 
         /// <summary>
@@ -66,17 +68,24 @@ namespace CursedCommerce.Combat
             AudioManager.Music(a => a.combatMusic);
             viewManager.SwitchTo(ViewId.Counter);
             panel.Show(Texts.combatTitle);
+            // La créature tombe le masque : sa vraie forme (celle de la photo) si elle existe, sinon son buste.
+            panel.SetMonster(type.photoTrueForm != null ? type.photoTrueForm : attacker.Portrait);
             NextPrompt();
         }
 
-        /// <summary>Nouvelle cible à cliquer, à une position au hasard, un peu plus petite à chaque coup.</summary>
+        /// <summary>Nouveau coup : zone placée au hasard, plus étroite et curseur plus rapide à chaque coup.</summary>
         private void NextPrompt()
         {
-            float size = Qte.targetSize * Mathf.Pow(Qte.targetShrinkPerStep, sequence.Index);
-            panel.ShowTarget(new Vector2(Random.value, Random.value), size);
-            panel.SetPrompt(Texts.qteClickPrompt, string.Format(Texts.qteProgressFormat, sequence.Index + 1, sequence.Count));
+            float width = Mathf.Max(Qte.minZoneWidthPercent, Qte.zoneWidthPercent * Mathf.Pow(Qte.zoneShrinkPerStep, sequence.Index)) / 100f;
+            float qteScale = game.Difficulty != null ? game.Difficulty.qteTimeMultiplier : 1f;
+            float sweep = Qte.barSweepSeconds * Mathf.Pow(Qte.barSpeedupPerStep, sequence.Index) * qteScale;
+            bar = new TimingBar(Random.Range(0.3f, 0.85f), width, sweep);
+            panel.SetZone(bar.ZoneCenter, bar.ZoneWidth);
+            panel.SetCursor(0f);
+            panel.SetResult(string.Empty);
+            panel.SetPrompt(Texts.qteBarPrompt, ProgressLine());
             panel.SetTimer(1f);
-            targetClicked = false;
+            inputGrace = 0.25f; // le clic qui a déclenché le combat ne compte pas
             step = Step.Prompt;
         }
 
@@ -112,16 +121,18 @@ namespace CursedCommerce.Combat
         {
             if (step != Step.Prompt || game.IsRunEnded || Time.timeScale <= 0f) return;
 
-            if (targetClicked)
-            {
-                Resolve(true);
-                return;
-            }
-            // Clic à côté de la cible = raté (si l'option est active).
+            bar.Tick(Time.deltaTime);
+            panel.SetCursor(bar.Cursor);
+            inputGrace -= Time.deltaTime;
+
+            // Espace ou clic : on arrête le curseur. Dans la zone = touché, sinon raté.
             Mouse mouse = Mouse.current;
-            if (Qte.wrongClickFails && mouse != null && mouse.leftButton.wasPressedThisFrame)
+            Keyboard keyboard = Keyboard.current;
+            bool pressed = (mouse != null && mouse.leftButton.wasPressedThisFrame) ||
+                           (keyboard != null && (keyboard.spaceKey.wasPressedThisFrame || keyboard.enterKey.wasPressedThisFrame));
+            if (pressed && inputGrace <= 0f)
             {
-                Resolve(false);
+                Resolve(bar.IsInZone);
                 return;
             }
             if (sequence.Tick(Time.deltaTime))
@@ -134,10 +145,10 @@ namespace CursedCommerce.Combat
 
         private void Resolve(bool success)
         {
-            panel.HideTarget();
             sequence.Resolve(success);
             if (success)
             {
+                panel.MonsterHit();
                 panel.SetResult(Texts.qteHit);
                 AudioManager.Play(a => a.qteSuccess);
             }
@@ -148,18 +159,28 @@ namespace CursedCommerce.Combat
 
         private void OnFailure()
         {
-            panel.HideTarget();
+            panel.PlayerHit();
             panel.SetResult(Texts.qteMiss);
             AudioManager.Play(a => a.qteFail);
             damageTaken += sequence.DamagePerFailure;
             game.Hurt(sequence.DamagePerFailure, source);
+            panel.SetPrompt(Texts.qteBarPrompt, ProgressLine());
             stepTimer = Qte.pauseBetweenSeconds;
             step = Step.Pause;
+        }
+
+        /// <summary>« Coup 2 / 3 · PV 70 / 100 ».</summary>
+        private string ProgressLine()
+        {
+            int shown = Mathf.Min(sequence.Index + 1, sequence.Count);
+            return string.Format(Texts.qteProgressFormat, shown, sequence.Count) + "   ·   " +
+                   string.Format(Texts.combatHealthFormat, game.State.health, game.State.maxHealth);
         }
 
         private void ShowResult()
         {
             panel.SetPrompt(string.Empty, string.Empty);
+            panel.HideBar();
             panel.SetResult(sequence.AllSucceeded ? Texts.combatWon : string.Format(Texts.combatSurvived, damageTaken));
             stepTimer = Qte.resultSeconds;
             step = Step.Result;

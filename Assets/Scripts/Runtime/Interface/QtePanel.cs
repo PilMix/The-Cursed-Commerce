@@ -1,4 +1,3 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,14 +5,14 @@ using UnityEngine.UI;
 namespace CursedCommerce.Interface
 {
     /// <summary>
-    /// Affichage d'un combat en QTE : titre, consigne, cible à cliquer (placée au hasard dans une zone),
-    /// barre de temps, progression, résultat.
+    /// Écran de combat façon Undertale : fond noir, la créature au centre, et une barre de timing en dessous
+    /// (zone à viser + curseur qui va et vient). Barre de temps, progression et résultat.
     /// </summary>
     public class QtePanel : MonoBehaviour
     {
         [SerializeField] private TMP_Text titleText;
 
-        [Tooltip("Consigne (ex. « Clique sur la cible ! »).")]
+        [Tooltip("Consigne (ex. « ESPACE ou CLIC quand le curseur est dans la zone ! »).")]
         [SerializeField] private TMP_Text keyText;
 
         [SerializeField] private TMP_Text progressText;
@@ -22,30 +21,50 @@ namespace CursedCommerce.Interface
         [Tooltip("Barre de temps : sa largeur rétrécit (pivot à gauche).")]
         [SerializeField] private RectTransform timerBar;
 
-        [Header("Cible")]
-        [Tooltip("Zone de l'écran où la cible peut apparaître.")]
-        [SerializeField] private RectTransform targetArea;
+        [Header("Créature")]
+        [Tooltip("Buste de la créature affiché au centre de l'écran noir.")]
+        [SerializeField] private Image monster;
 
-        [Tooltip("Bouton de la cible (son image est remplaçable : Assets/Art/UI/qte_target.png).")]
-        [SerializeField] private Button target;
+        [Header("Barre de timing")]
+        [Tooltip("Intérieur de la barre (la zone et le curseur sont placés dedans).")]
+        [SerializeField] private RectTransform barArea;
+        [SerializeField] private RectTransform zone;
+        [SerializeField] private RectTransform cursor;
 
-        /// <summary>Déclenché quand le joueur clique sur la cible.</summary>
-        public event Action TargetClicked;
+        [Tooltip("Amplitude de la secousse de la créature quand elle est touchée (pixels de référence).")]
+        [SerializeField] private float hitShake = 6f;
+
+        private Vector2 monsterHome;
+        private float shakeTimer;
+        private float flashTimer;
+        private Color flashColor;
 
         private void Awake()
         {
-            target.onClick.AddListener(() => TargetClicked?.Invoke());
+            if (monster != null) monsterHome = monster.rectTransform.anchoredPosition;
         }
 
         public void Show(string title)
         {
             titleText.text = title;
             resultText.text = string.Empty;
-            HideTarget();
+            shakeTimer = flashTimer = 0f;
+            if (monster != null)
+            {
+                monster.rectTransform.anchoredPosition = monsterHome;
+                monster.color = Color.white;
+            }
             gameObject.SetActive(true);
         }
 
         public void Hide() => gameObject.SetActive(false);
+
+        public void SetMonster(Sprite sprite)
+        {
+            if (monster == null) return;
+            monster.sprite = sprite;
+            monster.enabled = sprite != null;
+        }
 
         public void SetPrompt(string prompt, string progress)
         {
@@ -60,18 +79,55 @@ namespace CursedCommerce.Interface
 
         public void SetResult(string text) => resultText.text = text;
 
-        /// <summary>Place la cible (position 0..1 dans la zone, taille en pixels de référence) et l'affiche.</summary>
-        public void ShowTarget(Vector2 position01, float size)
+        /// <summary>Place la zone à viser (centre et largeur de 0 à 1) et affiche la barre.</summary>
+        public void SetZone(float center, float width)
         {
-            var rect = (RectTransform)target.transform;
-            rect.sizeDelta = new Vector2(size, size);
-            Rect area = targetArea.rect;
-            float x = Mathf.Lerp(area.xMin + size / 2f, area.xMax - size / 2f, position01.x);
-            float y = Mathf.Lerp(area.yMin + size / 2f, area.yMax - size / 2f, position01.y);
-            rect.anchoredPosition = new Vector2(x, y);
-            target.gameObject.SetActive(true);
+            zone.anchorMin = new Vector2(center - width / 2f, 0f);
+            zone.anchorMax = new Vector2(center + width / 2f, 1f);
+            zone.offsetMin = zone.offsetMax = Vector2.zero;
+            barArea.gameObject.SetActive(true);
         }
 
-        public void HideTarget() => target.gameObject.SetActive(false);
+        public void SetCursor(float position01)
+        {
+            cursor.anchorMin = new Vector2(position01, 0f);
+            cursor.anchorMax = new Vector2(position01, 1f);
+            cursor.anchoredPosition = Vector2.zero;
+        }
+
+        public void HideBar() => barArea.gameObject.SetActive(false);
+
+        /// <summary>La créature est touchée : secousse et flash blanc.</summary>
+        public void MonsterHit()
+        {
+            shakeTimer = 0.35f;
+            Flash(new Color(1f, 1f, 1f, 0.4f));
+        }
+
+        /// <summary>Le vendeur est touché : la créature rougit un instant.</summary>
+        public void PlayerHit() => Flash(new Color(1f, 0.25f, 0.25f, 1f));
+
+        private void Flash(Color color)
+        {
+            flashTimer = 0.3f;
+            flashColor = color;
+        }
+
+        private void Update()
+        {
+            if (monster == null) return;
+            float dt = Time.unscaledDeltaTime;
+            if (shakeTimer > 0f)
+            {
+                shakeTimer -= dt;
+                monster.rectTransform.anchoredPosition = monsterHome +
+                    (shakeTimer > 0f ? new Vector2(Random.Range(-hitShake, hitShake), Random.Range(-hitShake, hitShake) * 0.5f) : Vector2.zero);
+            }
+            if (flashTimer > 0f)
+            {
+                flashTimer -= dt;
+                monster.color = flashTimer > 0f ? flashColor : Color.white;
+            }
+        }
     }
 }

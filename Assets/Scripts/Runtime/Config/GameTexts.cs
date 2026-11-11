@@ -154,10 +154,12 @@ namespace CursedCommerce.Config
         [Header("Combat (QTE)")]
         public string combatTitle = "COMBAT !";
         [Tooltip("Consigne pendant un QTE.")] public string qteClickPrompt = "Clique sur la cible !";
+        [Tooltip("Consigne du combat à la barre de timing.")] public string qteBarPrompt = "ESPACE ou CLIC quand le curseur est dans la zone !";
         [Tooltip("{0} = numéro du QTE, {1} = nombre total.")] public string qteProgressFormat = "Coup {0} / {1}";
         public string qteHit = "Touché !";
         public string qteMiss = "Raté !";
         public string combatWon = "Tu as terrassé la créature !";
+        [Tooltip("Combat. {0} = PV, {1} = PV max.")] public string combatHealthFormat = "PV {0} / {1}";
         [Tooltip("{0} = PV perdus pendant le combat.")] public string combatSurvived = "La créature s'enfuit… (-{0} PV)";
 
         [Header("Atelier (nuit)")]
