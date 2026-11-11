@@ -65,6 +65,183 @@ namespace CursedCommerce.EditorTools
             Save("Portraits/bust_customer_10.png", 256, 256, 2, c => Bust(c, Rgb(225, 190, 155), Rgb(60, 130, 140), Rgb(110, 60, 30), HairLong, true));
         }
 
+        /// <summary>Calques d'indices restants : tic, yeux jaunes (mimic), yeux vitreux, plaies (zombie).</summary>
+        public static void RedrawRemainingTells()
+        {
+            Save("Tells/tell_tic.png", 256, 256, 2, TellTic);
+            Save("Tells/tell_yellow_eyes.png", 256, 256, 2, TellYellowEyes);
+            Save("Tells/tell_glassy_eyes.png", 256, 256, 2, TellGlassyEyes);
+            Save("Tells/tell_wounds.png", 256, 256, 2, TellWounds);
+        }
+
+        /// <summary>Tic nerveux : paupière droite crispée, sourcil tordu, traits de tressautement.</summary>
+        private static void TellTic(Pix c)
+        {
+            Color32 lid = Rgba(150, 100, 80, 230), mark = Rgb(220, 60, 60);
+            c.Rect(72, 86, 10, 2, lid);                       // paupière à demi fermée
+            c.Rect(71, 92, 4, 2, Ink); c.Rect(75, 93, 4, 2, Ink); c.Rect(79, 91, 4, 2, Ink); // sourcil en zigzag
+            c.Rect(86, 89, 5, 1, mark); c.Rect(87, 85, 6, 1, mark); c.Rect(86, 81, 5, 1, mark); // traits de mouvement
+            c.Rect(73, 59, 3, 1, Rgb(150, 80, 70)); c.Rect(76, 60, 2, 1, Rgb(150, 80, 70)); // coin de bouche qui tire
+            c.Rect(84, 76, 2, 2, Rgba(150, 100, 80, 160));    // petite ride qui frémit
+        }
+
+        /// <summary>Yeux jaunes de mimic : iris doré, pupille fendue verticale, petit éclat.</summary>
+        private static void TellYellowEyes(Pix c)
+        {
+            foreach (int x in new[] { 46, 72 })
+            {
+                c.Rect(x, 82, 10, 6, Rgb(255, 215, 40));
+                c.Rect(x, 82, 10, 1, Rgb(200, 140, 20));
+                c.Rect(x, 87, 10, 1, Rgb(230, 170, 20));
+                c.Rect(x + 4, 82, 2, 6, Ink);
+                c.Set(x + 4, 88, Ink); c.Set(x + 5, 81, Ink);
+                c.Set(x + 7, 86, White);
+            }
+        }
+
+        /// <summary>Yeux vitreux de zombie : voile laiteux, pupille à peine visible, cernes rougies.</summary>
+        private static void TellGlassyEyes(Pix c)
+        {
+            foreach (int x in new[] { 46, 72 })
+            {
+                c.Rect(x, 82, 10, 6, Rgb(210, 220, 225));
+                c.Rect(x + 3, 83, 4, 4, Rgb(175, 190, 200));
+                c.Rect(x + 4, 84, 2, 2, Rgb(150, 160, 170));
+                c.Rect(x + 1, 86, 2, 1, White);
+                c.Rect(x, 81, 10, 1, Rgba(170, 60, 60, 170));
+                c.Set(x + 9, 84, Rgb(200, 90, 90));
+            }
+        }
+
+        /// <summary>Plaies de zombie : griffures sanglantes sur la joue, morsure au cou, coupure au front.</summary>
+        private static void TellWounds(Pix c)
+        {
+            Color32 blood = Rgb(130, 20, 28), fresh = Rgb(185, 35, 40), drip = Rgba(130, 20, 28, 200);
+            for (int i = 0; i < 3; i++) { c.Line(40 + i * 4, 72, 46 + i * 4, 62, blood); c.Line(41 + i * 4, 72, 47 + i * 4, 62, fresh); }
+            c.Rect(44, 58, 1, 4, drip);
+            c.Line(78, 104, 86, 98, blood); c.Line(78, 103, 86, 97, fresh); c.Rect(82, 94, 1, 4, drip);
+            // Morsure au cou (côté droit)
+            for (int i = 0; i < 5; i++) { c.Rect(66 + i * 3, 42, 2, 2, blood); c.Rect(66 + i * 3, 36, 2, 2, blood); }
+            c.Ellipse(72, 39, 5, 2, Rgba(130, 20, 28, 150));
+            c.Rect(70, 30, 1, 6, drip);
+            // Tache sur le vêtement
+            c.Ellipse(36, 20, 8, 5, Rgba(110, 15, 20, 200));
+            c.Ellipse(40, 22, 4, 3, Rgba(150, 25, 30, 200));
+        }
+
+        /// <summary>Page d'accueil : fond (la boutique la nuit, dans la brume) et logo (enseigne).</summary>
+        public static void RedrawMenuArt()
+        {
+            Save("UI/menu_background.png", 640, 360, 2, MenuBackground);
+            Save("UI/menu_logo.png", 256, 96, 2, MenuLogo);
+        }
+
+        private static void MenuBackground(Pix c)
+        {
+            // Ciel de nuit en dégradé
+            for (int y = 0; y < 180; y++)
+            {
+                float t = y / 180f;
+                c.Rect(0, y, 320, 1, Rgb((int)Mathf.Lerp(40, 14, t), (int)Mathf.Lerp(30, 12, t), (int)Mathf.Lerp(55, 30, t)));
+            }
+            int[] stars = { 20, 160, 54, 170, 90, 150, 140, 172, 200, 158, 236, 168, 270, 150, 300, 165, 12, 140, 180, 176, 250, 176, 110, 165 };
+            for (int i = 0; i < stars.Length; i += 2) c.Set(stars[i], stars[i + 1], Rgb(220, 215, 200));
+            // Lune
+            c.Ellipse(262, 148, 14, 14, Rgb(235, 230, 205));
+            c.Ellipse(268, 152, 12, 12, Rgb(19, 15, 35));
+            // Immeubles voisins en silhouette
+            Color32 dark = Rgb(26, 20, 34);
+            c.Rect(0, 30, 70, 80, dark); c.Rect(10, 110, 20, 14, dark); c.Rect(250, 30, 70, 92, dark); c.Rect(280, 122, 16, 10, dark);
+            c.Rect(14, 70, 6, 8, Rgb(80, 70, 40)); c.Rect(40, 86, 6, 8, Rgb(80, 70, 40)); c.Rect(266, 96, 6, 8, Rgb(80, 70, 40));
+            // La boutique
+            Color32 facade = Rgb(70, 50, 60), roof = Rgb(45, 30, 40), wood = Rgb(90, 60, 40);
+            c.Rect(80, 30, 160, 96, facade);
+            for (int y = 34; y < 126; y += 6) c.Rect(80, y, 160, 1, Shade(facade, 0.85f));
+            for (int i = 0; i < 18; i++) c.Rect(74 + i, 126 + i, 172 - i * 2, 1, roof);       // toit
+            c.Rect(150, 134, 20, 10, Rgb(255, 200, 110));                                     // lucarne allumée
+            c.Rect(159, 134, 2, 10, roof); c.Rect(150, 139, 20, 1, roof);
+            // Vitrine éclairée avec objets en ombre chinoise
+            c.Rect(92, 40, 64, 52, wood);
+            c.Rect(95, 43, 58, 46, Rgb(255, 205, 120));
+            c.Rect(95, 43, 58, 12, Rgb(235, 170, 90));
+            c.Rect(102, 55, 8, 12, Ink); c.Ellipse(124, 60, 6, 5, Ink); c.Rect(136, 55, 10, 6, Ink); c.Rect(140, 61, 2, 8, Ink);
+            c.Ellipse(118, 76, 4, 5, Ink); c.Rect(116, 70, 5, 3, Ink);                       // silhouette qui regarde dehors…
+            c.Set(117, 77, Rgb(255, 220, 40)); c.Set(120, 77, Rgb(255, 220, 40));            // …aux yeux jaunes
+            // Porte
+            c.Rect(176, 30, 40, 62, wood);
+            c.Rect(180, 30, 32, 58, Rgb(60, 38, 28));
+            c.Rect(186, 62, 20, 20, Rgb(200, 150, 90));
+            c.Rect(205, 56, 3, 3, Gold);
+            // Lanterne
+            c.Rect(225, 96, 2, 10, Ink); c.Rect(222, 86, 8, 10, Rgb(255, 210, 120)); c.Rect(221, 85, 10, 1, Ink); c.Rect(221, 96, 10, 1, Ink);
+            c.Ellipse(226, 91, 16, 14, Rgba(255, 200, 110, 40));
+            // Trottoir et pavés
+            c.Rect(0, 0, 320, 30, Rgb(45, 40, 48));
+            for (int y = 2; y < 30; y += 7) for (int x = (y / 7) % 2 * 6; x < 320; x += 12) c.Rect(x, y, 10, 5, Rgb(55, 50, 58));
+            c.Ellipse(124, 22, 40, 8, Rgba(255, 200, 110, 45));                              // lumière de la vitrine au sol
+            // Brume
+            for (int i = 0; i < 6; i++) c.Ellipse(30 + i * 55, 18 + (i % 2) * 6, 48, 9, Rgba(150, 140, 170, 38));
+            c.Rect(0, 0, 320, 8, Rgba(150, 140, 170, 50));
+        }
+
+        /// <summary>Police pixel 5×7 pour le logo (uniquement les lettres nécessaires).</summary>
+        private static readonly System.Collections.Generic.Dictionary<char, string[]> LogoFont = new System.Collections.Generic.Dictionary<char, string[]>
+        {
+            { 'T', new[] { "#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.." } },
+            { 'H', new[] { "#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#" } },
+            { 'E', new[] { "#####", "#....", "#....", "####.", "#....", "#....", "#####" } },
+            { 'C', new[] { ".####", "#....", "#....", "#....", "#....", "#....", ".####" } },
+            { 'U', new[] { "#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###." } },
+            { 'R', new[] { "####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#" } },
+            { 'S', new[] { ".####", "#....", "#....", ".###.", "....#", "....#", "####." } },
+            { 'D', new[] { "####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####." } },
+            { 'O', new[] { ".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###." } },
+            { 'M', new[] { "#...#", "##.##", "#.#.#", "#.#.#", "#...#", "#...#", "#...#" } },
+        };
+
+        /// <summary>Écrit un texte centré (lettres ×scale), coin haut à la ligne topY. Renvoie les pixels des lettres.</summary>
+        private static void LogoText(Pix c, string text, int topY, int scale, Color32 color, Color32 shadow)
+        {
+            int width = text.Length * 6 * scale - scale;
+            int x0 = (c.W - width) / 2;
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int k = 0; k < text.Length; k++)
+                {
+                    if (!LogoFont.TryGetValue(text[k], out string[] glyph)) continue;
+                    for (int row = 0; row < 7; row++)
+                        for (int col = 0; col < 5; col++)
+                        {
+                            if (glyph[row][col] != '#') continue;
+                            int px = x0 + (k * 6 + col) * scale + (pass == 0 ? 1 : 0), py = topY - (row + 1) * scale + (pass == 0 ? -1 : 0);
+                            c.Rect(px, py, scale, scale, pass == 0 ? shadow : color);
+                        }
+                }
+            }
+        }
+
+        private static void MenuLogo(Pix c)
+        {
+            Color32 wood = Rgb(85, 55, 38), plank = Rgb(100, 66, 45);
+            // Chaînes
+            for (int y = 40; y < 48; y += 2) { c.Rect(14, y, 2, 1, Rgb(150, 150, 160)); c.Rect(112, y, 2, 1, Rgb(150, 150, 160)); }
+            // Enseigne en bois
+            c.Rect(4, 2, 120, 38, wood);
+            for (int y = 2; y < 40; y += 6) c.Rect(4, y, 120, 5, plank);
+            c.Rect(4, 2, 120, 1, Shade(wood, 0.6f));
+            c.Rect(6, 4, 116, 34, Rgba(0, 0, 0, 0));
+            c.Rect(6, 4, 116, 34, Rgb(45, 28, 30));
+            c.Rect(8, 6, 112, 30, Rgb(30, 18, 22));
+            c.Set(7, 5, Gold); c.Set(120, 5, Gold); c.Set(7, 36, Gold); c.Set(120, 36, Gold);
+            // Texte
+            LogoText(c, "THE CURSED", 34, 1, Rgb(225, 205, 160), Ink);
+            LogoText(c, "COMMERCE", 25, 2, Rgb(200, 30, 40), Ink);
+            // Coulures de sang sous « COMMERCE »
+            int[] drips = { 22, 37, 51, 70, 86, 101 };
+            for (int i = 0; i < drips.Length; i++) { int len = 2 + (i * 5) % 6; c.Rect(drips[i], 11 - len, 1, len, Rgb(170, 20, 30)); c.Set(drips[i], 10 - len, Rgb(200, 30, 40)); }
+            c.Outline(Ink);
+        }
+
         /// <summary>Interface : icônes du HUD (12×12), cible des QTE, cœur et projectile du combat de boss.</summary>
         public static void RedrawInterface()
         {
@@ -595,7 +772,14 @@ namespace CursedCommerce.EditorTools
 
             public void Set(int x, int y, Color32 c)
             {
-                if (x >= 0 && y >= 0 && x < W && y < H) P[y * W + x] = c;
+                if (x < 0 || y < 0 || x >= W || y >= H) return;
+                Color32 under = P[y * W + x];
+                // Couleur semi-transparente sur un pixel opaque : on la fond dedans (brume, halos).
+                if (c.a > 0 && c.a < 255 && under.a == 255)
+                {
+                    c = Color32.Lerp(under, new Color32(c.r, c.g, c.b, 255), c.a / 255f);
+                }
+                P[y * W + x] = c;
             }
 
             public void Rect(int x, int y, int w, int h, Color32 c)
