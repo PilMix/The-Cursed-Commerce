@@ -17,7 +17,10 @@ MonoBehaviour:
   rentIntervalDays: 7
   startingTrust: 50
   startingReputation: 50
+  lowReputationLosesDay: 0
   reputationDefeatThreshold: 0
+  rentIncreasePerMonth: 100
+  daysPerMonth: 30
   maxHealth: 100
   healAmount: 25
   healPrice: 20

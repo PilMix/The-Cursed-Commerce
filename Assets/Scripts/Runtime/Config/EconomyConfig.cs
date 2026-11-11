@@ -27,9 +27,20 @@ namespace CursedCommerce.Config
         [Tooltip("Réputation au début de la partie. Elle fait varier le nombre de clients.")]
         [Range(0, 100)] public int startingReputation = 50;
 
-        [Tooltip("Si la réputation descend à cette valeur ou en dessous, la boutique est désertée : " +
-                 "la journée est perdue et doit être rejouée.")]
+        [Tooltip("Si coché, une réputation à la valeur ci-dessous (ou moins) fait perdre la journée (« boutique désertée »). " +
+                 "Décoché (choix actuel) : pas de défaite, la boutique devient simplement presque vide " +
+                 "(voir Fréquentation > multiplicateur à réputation 0).")]
+        public bool lowReputationLosesDay;
+
+        [Tooltip("Seuil de réputation de la défaite ci-dessus (si elle est activée).")]
         [Range(0, 100)] public int reputationDefeatThreshold = 0;
+
+        [Header("Loyer qui augmente")]
+        [Tooltip("Hausse du loyer chaque nouveau mois (€). Mois 1 = loyer de base, mois 2 = base + hausse, etc.")]
+        [Min(0)] public int rentIncreasePerMonth = 100;
+
+        [Tooltip("Nombre de jours dans un mois de jeu (pour la hausse du loyer).")]
+        [Min(1)] public int daysPerMonth = 30;
 
         [Header("Santé du vendeur")]
         [Tooltip("Points de vie maximum (et au début de la partie).")]

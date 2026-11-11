@@ -55,6 +55,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4bd015f964f2f014ba9066016384848e, type: 2}
   oddPauseIntervalSeconds: {x: 5, y: 9}
   oddPauseDurationSeconds: 0.6
+  stareChancePercent: 40
+  stareSeconds: 3
+  stareSprite: {fileID: 21300000, guid: fd616e5927171e14fbc8b82a80378174, type: 3}
+  circlingChancePercent: 20
+  circlingLaps: 3
+  oddShadowChancePercent: 40
+  oddShadowSprite: {fileID: 21300000, guid: e1cc582b607f9384595b042d2553be2f, type: 3}
   buyGreetings:
   - Bonjour. Je cherche {0}.
   - Vous auriez {0} ?

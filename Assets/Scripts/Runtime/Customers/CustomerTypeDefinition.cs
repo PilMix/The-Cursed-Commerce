@@ -171,6 +171,27 @@ namespace CursedCommerce.Customers
         [Tooltip("Durée d'un arrêt brusque (secondes réelles).")]
         [Min(0f)] public float oddPauseDurationSeconds = 0.8f;
 
+        [Tooltip("Probabilité (%) qu'il s'immobilise devant les rayons pour FIXER le vendeur avant d'aller faire la queue.")]
+        [Range(0, 100)] public int stareChancePercent;
+
+        [Tooltip("Durée pendant laquelle il fixe le vendeur (secondes réelles).")]
+        [Min(0f)] public float stareSeconds = 3f;
+
+        [Tooltip("Sprite 32×64 « regard tourné vers le comptoir » pendant qu'il fixe. Vide = sprite normal.")]
+        public Sprite stareSprite;
+
+        [Tooltip("Probabilité (%) qu'il TOURNE EN ROND entre les rayons avant d'aller faire la queue.")]
+        [Range(0, 100)] public int circlingChancePercent;
+
+        [Tooltip("Nombre de rayons visités en plus quand il tourne en rond.")]
+        [Min(1)] public int circlingLaps = 3;
+
+        [Tooltip("Probabilité (%) que son OMBRE soit bizarre (ne correspond pas à sa silhouette).")]
+        [Range(0, 100)] public int oddShadowChancePercent;
+
+        [Tooltip("Ombre bizarre (pivot aux pieds). Vide = ombre normale du modèle de client.")]
+        public Sprite oddShadowSprite;
+
         [Header("Répliques — acheteur")]
         [Tooltip("{0} = objet avec article (ex. « une montre »).")]
         public List<string> buyGreetings = new List<string> { "Bonjour. Je cherche {0}.", "Vous auriez {0} ?" };

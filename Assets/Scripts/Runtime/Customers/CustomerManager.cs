@@ -138,7 +138,7 @@ namespace CursedCommerce.Customers
                 if (customers.Count >= Config.traffic.maxCustomersInShop) return; // on attend qu'une place se libère
                 arrivalHours.RemoveAt(0);
                 DayScheduleConfig schedule = Config.daySchedule;
-                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, schedule.daysToWin, Random.value, zombieBonusPercent));
+                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, schedule.daysToWin, Random.value, zombieBonusPercent, game.State.entityBonusPercent));
             }
         }
 
@@ -196,12 +196,14 @@ namespace CursedCommerce.Customers
             Customer customer = CreateCustomer(type, portrait, isSeller ? TradeKind.CustomerSells : TradeKind.CustomerBuys,
                 item, brought, personalPercent);
             customer.SetTells(RollTells(type));
+            RollShopTells(customer);
             customer.TellsAlwaysBlink = TrafficConfig.Progress(game.State.day, Config.daySchedule.daysToWin) >= type.allTellsBlinkFromProgress
                                         && type.allTellsBlinkFromProgress < 1f;
             customer.Personality = personality;
             if (!isSeller) game.Report.RecordDemand(item.Id);
 
-            if (isSeller || layout.shelfSpots.Count == 0)
+            bool hasShopTells = customer.WillStare || customer.CirclesLeft > 0;
+            if ((isSeller && !hasShopTells) || layout.shelfSpots.Count == 0)
             {
                 TryJoinQueue(customer);
             }
@@ -297,9 +299,7 @@ namespace CursedCommerce.Customers
             switch (customer.State)
             {
                 case CustomerState.Browsing:
-                    if (customer.IsWalking) return;
-                    customer.BrowseTimer -= Time.deltaTime;
-                    if (customer.BrowseTimer <= 0f) TryJoinQueue(customer);
+                    UpdateBrowsing(customer);
                     break;
 
                 case CustomerState.WaitingForQueue:
@@ -334,6 +334,58 @@ namespace CursedCommerce.Customers
                     if (!customer.IsWalking) Remove(customer);
                     break;
             }
+        }
+
+        /// <summary>
+        /// Flânerie aux rayons, avec les indices discrets des entités : tourner en rond (plusieurs rayons de suite)
+        /// et fixer le vendeur (immobile) avant d'aller faire la queue.
+        /// </summary>
+        private void UpdateBrowsing(Customer customer)
+        {
+            if (customer.IsWalking) return;
+
+            if (customer.StareTimer > 0f)
+            {
+                customer.StareTimer -= Time.deltaTime;
+                if (customer.StareTimer <= 0f)
+                {
+                    customer.SetStaring(false);
+                    TryJoinQueue(customer);
+                }
+                return;
+            }
+
+            customer.BrowseTimer -= Time.deltaTime;
+            if (customer.BrowseTimer > 0f) return;
+
+            if (customer.CirclesLeft > 0 && layout.shelfSpots.Count > 1)
+            {
+                customer.CirclesLeft--;
+                ShopWaypoint next = layout.shelfSpots[Random.Range(0, layout.shelfSpots.Count)];
+                if (next == customer.Node) next = layout.shelfSpots[(layout.shelfSpots.IndexOf(next) + 1) % layout.shelfSpots.Count];
+                customer.BrowseTimer = 0.4f; // à peine un regard : il repart aussitôt
+                customer.WalkTo(next, layout);
+                return;
+            }
+
+            if (customer.WillStare)
+            {
+                customer.WillStare = false;
+                customer.StareTimer = customer.Type.stareSeconds;
+                customer.SetStaring(true);
+                return;
+            }
+
+            TryJoinQueue(customer);
+        }
+
+        /// <summary>Tire les indices discrets de boutique d'un visiteur selon son type.</summary>
+        private static void RollShopTells(Customer customer)
+        {
+            CustomerTypeDefinition type = customer.Type;
+            customer.WillStare = CombatRules.Roll(type.stareChancePercent, Random.value);
+            customer.CirclesLeft = CombatRules.Roll(type.circlingChancePercent, Random.value) ? type.circlingLaps : 0;
+            if (CombatRules.Roll(type.oddShadowChancePercent, Random.value)) customer.SetOddShadow(type.oddShadowSprite);
         }
 
         private void TryJoinQueue(Customer customer)

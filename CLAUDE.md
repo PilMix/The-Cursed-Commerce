@@ -363,13 +363,26 @@ Structure de jeu
 - Saisons : changent le **décor** de la boutique et apportent des **règles spéciales** (ex. hiver : clients pressés).
 - **Histoire complète** sur 6 mois (pourquoi la boutique est maudite…), le vendeur est un personnage.
 
-Règles à modifier
-- **Réputation à 0** : plus de défaite de journée → simplement presque plus de clients (faillite naturelle).
-- **Objets maudits en stock** : ne blessent plus la nuit → ils **attirent plus d'entités le lendemain**.
-- **QTE** : remplacer les touches par des **cibles à cliquer** qui apparaissent à l'écran.
-- Indices légers en boutique à ajouter : l'entité **fixe le vendeur** (immobile, tournée vers le comptoir),
-  **tourne en rond** autour d'un rayon, **ombre bizarre** (ne correspond pas à la silhouette).
+Règles à modifier — **bloc A FAIT le 2026-11-11** (sauf QTE, prévu au bloc B)
+- ✅ **Réputation à 0** : plus de défaite (`Economy.lowReputationLosesDay` = faux) ; à réputation 0 il ne vient
+  plus que 10 % des clients (`Traffic.reputationMultiplierAt0` = 0,1).
+- ✅ **Objets maudits en stock** : plus de dégâts la nuit (`nightDamageWhileInStock` = 0) ; chaque exemplaire gardé
+  la nuit ajoute `entityPercentBonusPerUnit` (5) points de % d'entités le lendemain (`RunState.entityBonusPercent`,
+  moitié zombies / moitié mimics), annoncé sur l'écran de nuit.
+- ✅ **Loyer qui augmente chaque mois** : `ShopServices.RentAmount(day)` = loyer de base + `rentIncreasePerMonth`
+  (100 €) × mois écoulés (`daysPerMonth` = 30).
+- ✅ **Indices discrets en boutique** (par type de client, en %) : **fixer le vendeur** (`stareChancePercent`,
+  `stareSeconds`, sprite `stareSprite` = `Art/Characters/customer_stare.png`), **tourner en rond**
+  (`circlingChancePercent`, `circlingLaps`), **ombre bizarre** (`oddShadowChancePercent`, `oddShadowSprite` =
+  `shadow_odd.png`). Tous les clients ont une ombre (`Shadow`, enfant du prefab, `shadow.png`).
+  Zombie : 30 % / 40 % / 50 % ; mimic : 40 % / 20 % / 40 %.
+- ⏳ **QTE** : remplacer les touches par des **cibles à cliquer** (bloc B).
 - Innocent abattu : règle actuelle conservée (150 €, −15 réputation, −10 confiance).
+- Rappel : un combat (QTE) fige toute la boutique, y compris quand le joueur est en vue boutique.
+
+Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
+5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
+**D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.
 
 Interface
 - **Menu pause (Échap)**, **police pixel libre de droits avec accents** (à choisir par Claude),

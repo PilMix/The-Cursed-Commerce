@@ -138,8 +138,9 @@ namespace CursedCommerce.Core
         {
             LockOnShopView();
             GameTexts texts = config.texts;
-            string info = string.Format(texts.rentUpcomingFormat, config.economy.rentAmount,
-                ShopServices.DaysUntilRent(State.day, config.economy));
+            int daysUntil = ShopServices.DaysUntilRent(State.day, config.economy);
+            string info = string.Format(texts.rentUpcomingFormat,
+                ShopServices.RentAmount(State.day + daysUntil, config.economy), daysUntil);
             serviceScreen.Open(State, config, texts.lunchBreakTitle, info, texts.resumeAfternoon, () =>
             {
                 serviceScreen.Hide();
@@ -158,7 +159,7 @@ namespace CursedCommerce.Core
                 EndRun(RunEnding.NoMoneyLeft);
                 return;
             }
-            if (rentWasDue) Report.RecordRent(config.economy.rentAmount);
+            if (rentWasDue) Report.RecordRent(ShopServices.RentAmount(State.day, config.economy));
 
             // Objets maudits en stock : ils tourmentent le vendeur pendant la nuit.
             int curseDamage = StockService.NightCurseDamage(State, config.itemCatalog);
@@ -182,14 +183,19 @@ namespace CursedCommerce.Core
             int daysUntilNextRent = rentWasDue
                 ? config.economy.rentIntervalDays
                 : ShopServices.DaysUntilRent(State.day, config.economy);
-            string info = string.Format(texts.rentUpcomingFormat, config.economy.rentAmount, daysUntilNextRent);
-            if (rentWasDue) info = string.Format(texts.rentPaidFormat, config.economy.rentAmount) + "\n" + info;
+            string info = string.Format(texts.rentUpcomingFormat, ShopServices.RentAmount(State.day + daysUntilNextRent, config.economy), daysUntilNextRent);
+            if (rentWasDue) info = string.Format(texts.rentPaidFormat, ShopServices.RentAmount(State.day, config.economy)) + "\n" + info;
             if (curseDamage > 0) info += "\n" + string.Format(texts.curseNightFormat, curseDamage);
+
+            // Objets maudits gardés cette nuit : ils attirent plus d'entités demain.
+            int entityBonus = StockService.CursedEntityBonus(State, config.itemCatalog);
+            if (entityBonus > 0) info += "\n" + string.Format(texts.curseEntitiesFormat, entityBonus);
 
             System.Action openNight = () => serviceScreen.Open(State, config, string.Format(texts.nightTitleFormat, State.day), info,
                 string.Format(texts.sleepFormat, State.day + 1), () =>
                 {
                     serviceScreen.Hide();
+                    State.entityBonusPercent = StockService.CursedEntityBonus(State, config.itemCatalog);
                     State.day++;
                     BeginDay();
                 }, showWholesaler: true);
@@ -213,7 +219,7 @@ namespace CursedCommerce.Core
             {
                 EndRun(State.lastDamageSource == DamageSource.Commission ? RunEnding.CommissionFailed : RunEnding.Died);
             }
-            else if (State.reputation <= config.economy.reputationDefeatThreshold)
+            else if (config.economy.lowReputationLosesDay && State.reputation <= config.economy.reputationDefeatThreshold)
             {
                 EndRun(RunEnding.ShopDeserted);
             }

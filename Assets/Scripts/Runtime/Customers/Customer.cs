@@ -59,6 +59,34 @@ namespace CursedCommerce.Customers
 
         public bool IsDead => Health <= 0;
 
+        [Tooltip("Ombre au sol (enfant). Le sprite normal est celui du modèle ; une entité peut en avoir une bizarre.")]
+        [SerializeField] private SpriteRenderer shadow;
+
+        /// <summary>Rayons qu'il visitera encore en « tournant en rond » avant de faire la queue.</summary>
+        public int CirclesLeft { get; set; }
+
+        /// <summary>Va-t-il fixer le vendeur avant de faire la queue ?</summary>
+        public bool WillStare { get; set; }
+
+        /// <summary>Temps restant à fixer le vendeur (secondes réelles ; ≤ 0 = ne fixe pas).</summary>
+        public float StareTimer { get; set; }
+
+        private Sprite normalSprite;
+
+        /// <summary>Remplace l'ombre normale par une ombre bizarre (indice discret).</summary>
+        public void SetOddShadow(Sprite oddShadow)
+        {
+            if (shadow != null && oddShadow != null) shadow.sprite = oddShadow;
+        }
+
+        /// <summary>Commence / arrête de fixer le vendeur (sprite tourné vers le comptoir si fourni).</summary>
+        public void SetStaring(bool staring)
+        {
+            if (spriteRenderer == null) return;
+            if (normalSprite == null) normalSprite = spriteRenderer.sprite;
+            spriteRenderer.sprite = staring && Type.stareSprite != null ? Type.stareSprite : normalSprite;
+        }
+
         /// <summary>N'attaque jamais pendant la discussion (visiteur du tutoriel).</summary>
         public bool NoTalkAttack { get; set; }
 
@@ -122,6 +150,7 @@ namespace CursedCommerce.Customers
             tells.Clear();
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
             if (type.shopSprite != null) spriteRenderer.sprite = type.shopSprite;
+            normalSprite = spriteRenderer.sprite;
             State = CustomerState.Entering;
         }
 

@@ -1,3 +1,4 @@
+using UnityEngine;
 using CursedCommerce.Config;
 
 namespace CursedCommerce.Core
@@ -78,7 +79,19 @@ namespace CursedCommerce.Core
         {
             wasDue = IsRentDue(state.day, economy);
             if (!wasDue) return true;
-            return state.TrySpend(economy.rentAmount);
+            return state.TrySpend(RentAmount(state.day, economy));
+        }
+
+        /// <summary>Mois de jeu (1 = premier mois) correspondant à ce jour.</summary>
+        public static int MonthOf(int day, EconomyConfig economy)
+        {
+            return (Mathf.Max(1, day) - 1) / Mathf.Max(1, economy.daysPerMonth) + 1;
+        }
+
+        /// <summary>Loyer en vigueur ce jour-là : loyer de base + hausse par mois écoulé.</summary>
+        public static int RentAmount(int day, EconomyConfig economy)
+        {
+            return economy.rentAmount + (MonthOf(day, economy) - 1) * economy.rentIncreasePerMonth;
         }
     }
 }

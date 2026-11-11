@@ -49,6 +49,9 @@ namespace CursedCommerce.EditorTools
             // Personnages 32×64 (pivot aux pieds).
             new Spec("Characters/seller.png", 32, 64, c => PaintCharacter(c, new Color32(60, 70, 140, 255), Skin, EyeDark)),
             new Spec("Characters/customer_normal.png", 32, 64, c => PaintCharacter(c, new Color32(150, 120, 90, 255), Skin, EyeDark)),
+            new Spec("Characters/customer_stare.png", 32, 64, PaintStaringCustomer),
+            new Spec("Characters/shadow.png", 24, 8, c => PaintShadow(c, false)),
+            new Spec("Characters/shadow_odd.png", 32, 16, c => PaintShadow(c, true)),
             new Spec("Characters/zombie.png", 32, 64, c => PaintCharacter(c, new Color32(90, 70, 60, 255), ZombieSkin, new Color32(200, 30, 30, 255))),
 
             // Buste de la vue vendeur 256×256 (affiché ×1), et calques d'indices alignés dessus.
@@ -210,6 +213,36 @@ namespace CursedCommerce.EditorTools
             c.BoxWithOutline(9, 41, 14, 19, head, Outline);  // tête
             c.Fill(12, 50, 2, 3, eyes);                      // yeux
             c.Fill(18, 50, 2, 3, eyes);
+        }
+
+        /// <summary>Client normal qui regarde vers la gauche (le comptoir) : yeux décalés.</summary>
+        private static void PaintStaringCustomer(Canvas c)
+        {
+            c.BoxWithOutline(6, 0, 20, 42, new Color32(150, 120, 90, 255), Outline);
+            c.BoxWithOutline(9, 41, 14, 19, Skin, Outline);
+            c.Fill(10, 50, 2, 3, EyeDark);
+            c.Fill(15, 50, 2, 3, EyeDark);
+        }
+
+        /// <summary>Ombre au sol : ellipse normale, ou forme anormale (cornes, trop large).</summary>
+        private static void PaintShadow(Canvas c, bool odd)
+        {
+            var dark = new Color32(0, 0, 0, 90);
+            float rx = c.Width / 2f, ry = odd ? c.Height / 4f : c.Height / 2f;
+            for (int y = 0; y < c.Height; y++)
+            {
+                for (int x = 0; x < c.Width; x++)
+                {
+                    float dx = (x + 0.5f - rx) / rx, dy = (y + 0.5f - ry) / ry;
+                    if (dx * dx + dy * dy <= 1f) c.Fill(x, y, 1, 1, dark);
+                }
+            }
+            if (!odd) return;
+            // Excroissances : des « cornes » et des griffes qui dépassent de l'ombre.
+            c.Fill(8, 8, 2, 7, dark);
+            c.Fill(22, 8, 2, 7, dark);
+            c.Fill(2, 3, 3, 2, dark);
+            c.Fill(27, 3, 3, 2, dark);
         }
 
         private static void PaintBust(Canvas c)

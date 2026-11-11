@@ -40,13 +40,15 @@ namespace CursedCommerce.Combat
         }
 
         /// <summary>Choisit le type d'une arrivée selon les parts du jour (valeur aléatoire entre 0 et 1).</summary>
+        /// <paramref name="zombieBonusPercent"/> : zombies abattus aujourd'hui ;
+        /// <paramref name="entityBonusPercent"/> : objets maudits gardés la nuit (réparti à moitié zombies, moitié mimics).
         public static CustomerTypeDefinition PickArrivalType(TrafficConfig traffic, int day, int daysToWin, float random01,
-            float zombieBonusPercent = 0f)
+            float zombieBonusPercent = 0f, float entityBonusPercent = 0f)
         {
             float roll = random01 * 100f;
-            float zombie = traffic.zombieCustomer != null ? traffic.ZombiePercent(day, daysToWin) + zombieBonusPercent : 0f;
+            float zombie = traffic.zombieCustomer != null ? traffic.ZombiePercent(day, daysToWin) + zombieBonusPercent + entityBonusPercent / 2f : 0f;
             if (roll < zombie) return traffic.zombieCustomer;
-            float mimic = traffic.mimicCustomer != null ? traffic.MimicPercent(day, daysToWin) : 0f;
+            float mimic = traffic.mimicCustomer != null ? traffic.MimicPercent(day, daysToWin) + entityBonusPercent / 2f : 0f;
             if (roll < zombie + mimic) return traffic.mimicCustomer;
             return traffic.normalCustomer;
         }

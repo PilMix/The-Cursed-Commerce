@@ -33,8 +33,12 @@ namespace CursedCommerce.Items
         [Tooltip("Objet maudit : il pèse sur la boutique tant qu'il est en stock.")]
         public bool isCursed;
 
-        [Tooltip("PV perdus par le vendeur chaque nuit, par exemplaire maudit en stock.")]
+        [Tooltip("PV perdus par le vendeur chaque nuit, par exemplaire maudit en stock (0 = règle désactivée).")]
         [Min(0)] public int nightDamageWhileInStock;
+
+        [Tooltip("Points de % ajoutés à la part d'entités (zombies + mimics) parmi les arrivées du LENDEMAIN, " +
+                 "par exemplaire gardé en stock la nuit. Ex. 5 → 2 objets maudits = +10 % d'entités demain.")]
+        [Range(0, 50)] public int entityPercentBonusPerUnit;
 
         [Tooltip("Ordre de priorité quand on vend : l'exemplaire à la plus petite valeur d'ordre part en premier " +
                  "(ex. 0 = authentique, 1 = abîmé, 2 = faux, 3 = maudit).")]

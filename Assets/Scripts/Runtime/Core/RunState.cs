@@ -65,6 +65,9 @@ namespace CursedCommerce.Core
         /// <summary>Le tutoriel du jour 1 a-t-il été terminé (ou passé) ?</summary>
         public bool tutorialDone;
 
+        /// <summary>Points de % d'entités en plus aujourd'hui (attirées par les objets maudits gardés la nuit).</summary>
+        public int entityBonusPercent;
+
         /// <summary>Origine des derniers dégâts subis (non sauvegardé).</summary>
         [NonSerialized] public DamageSource lastDamageSource;
 

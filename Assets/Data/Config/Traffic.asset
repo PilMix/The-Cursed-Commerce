@@ -19,13 +19,14 @@ MonoBehaviour:
   zombiePercentLastDay: 20
   mimicPercentFirstDay: 8
   mimicPercentLastDay: 15
+  zombiePercentBonusPerKill: 5
   waveChancePercent: 25
   waveSizeFirstDay: {x: 2, y: 3}
   waveSizeLastDay: {x: 3, y: 5}
   waveSpawnIntervalSeconds: 1.2
   customersFirstDay: 12
   customersLastDay: 20
-  reputationMultiplierAt0: 0.5
+  reputationMultiplierAt0: 0.1
   reputationMultiplierAt100: 1.5
   arrivalJitterPercent: 30
   maxCustomersInShop: 6

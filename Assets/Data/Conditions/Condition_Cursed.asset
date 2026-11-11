@@ -19,5 +19,6 @@ MonoBehaviour:
   trustPenaltyOnSale: 0
   reputationPenaltyOnSale: 5
   isCursed: 1
-  nightDamageWhileInStock: 10
+  nightDamageWhileInStock: 0
+  entityPercentBonusPerUnit: 5
   saleOrder: 3

@@ -45,6 +45,18 @@ namespace CursedCommerce.Trading
             return damage;
         }
 
+        /// <summary>Points de % d'entités en plus le lendemain, attirées par les exemplaires maudits en stock.</summary>
+        public static int CursedEntityBonus(RunState state, ItemCatalog catalog)
+        {
+            int bonus = 0;
+            foreach (StockEntry entry in state.stock)
+            {
+                ItemConditionDefinition condition = catalog.FindCondition(entry.conditionId);
+                if (condition != null && condition.isCursed) bonus += condition.entityPercentBonusPerUnit * entry.quantity;
+            }
+            return bonus;
+        }
+
         /// <summary>
         /// Applique les effets d'une vente conclue à un acheteur : argent, stock, confiance, réputation.
         /// </summary>

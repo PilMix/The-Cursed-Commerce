@@ -59,6 +59,9 @@ namespace CursedCommerce.Config
 
         [Tooltip("{0} = PV perdus à cause des objets maudits en stock.")] public string curseNightFormat = "Les objets maudits du stock t'ont tourmenté : -{0} PV.";
 
+        [Tooltip("{0} = points de % d'entités en plus demain.")]
+        public string curseEntitiesFormat = "Les objets maudits du stock attirent les créatures : +{0} % d'entités demain.";
+
         [Header("Bilan de fin de journée")]
         [Tooltip("{0} = numéro du jour.")] public string reportTitleFormat = "Bilan du jour {0}";
         [Tooltip("{0} = nombre, {1} = recette (€), {2} = marge (€).")] public string reportSalesFormat = "Ventes : {0}  ({1} €, marge {2} €)";
