@@ -448,6 +448,160 @@ namespace CursedCommerce.EditorTools
             }
         }
 
+        /// <summary>Mobilier et détails de la boutique (Art/Props, pivot en bas) : rayons muraux, horloge, plantes…</summary>
+        public static void RedrawShopDetails()
+        {
+            Save("Props/wall_shelf.png", 64, 40, 1, WallShelf);
+            Save("Props/grandfather_clock.png", 16, 48, 1, GrandfatherClock);
+            Save("Props/plant.png", 16, 32, 1, Plant);
+            Save("Props/display_case.png", 48, 32, 1, DisplayCase);
+            Save("Props/display_table.png", 48, 32, 1, DisplayTable);
+            Save("Props/bookcase.png", 32, 56, 1, Bookcase);
+            Save("Props/crate.png", 24, 24, 1, Crate);
+            Save("Props/barrel.png", 16, 24, 1, Barrel);
+            Save("Props/umbrella_stand.png", 12, 24, 1, UmbrellaStand);
+            Save("Props/rug.png", 160, 48, 1, Rug);
+            Save("Props/wall_painting.png", 24, 20, 1, WallPainting);
+            Save("Props/wall_poster.png", 16, 20, 1, WallPoster);
+        }
+
+        private static void Goods(Pix c, int x0, int x1, int y, int seed)
+        {
+            Color32[] colors = { Rgb(200, 200, 210), Rgb(190, 80, 70), Rgb(90, 140, 200), Rgb(220, 190, 80), Rgb(120, 170, 100), Rgb(160, 110, 170), Rgb(200, 140, 90) };
+            int k = seed;
+            for (int x = x0; x < x1 - 3; )
+            {
+                Color32 g = colors[k++ % colors.Length];
+                int w = 3 + k % 3, h = 4 + (k * 7) % 5;
+                if (k % 4 == 0) { c.Ellipse(x + w / 2f, y + h / 2f, w / 2f + 0.5f, h / 2f, g); }
+                else { c.Rect(x, y, w, h, g); c.Rect(x, y + h - 1, w, 1, Shade(g, 1.2f)); }
+                x += w + 1;
+            }
+        }
+
+        private static void WallShelf(Pix c)
+        {
+            Color32 wood = Rgb(110, 78, 52), dark = Rgb(70, 48, 32);
+            c.Rect(2, 0, 60, 40, dark);
+            c.Rect(0, 0, 3, 40, wood); c.Rect(61, 0, 3, 40, wood);
+            for (int y = 2; y < 40; y += 13) { c.Rect(0, y, 64, 2, wood); Goods(c, 4, 60, y + 2, y); }
+            c.Outline(Ink);
+        }
+
+        private static void GrandfatherClock(Pix c)
+        {
+            Color32 wood = Rgb(90, 55, 35);
+            c.Rect(2, 0, 12, 48, wood);
+            c.Rect(1, 40, 14, 8, Shade(wood, 1.15f));
+            c.Ellipse(8, 41, 5, 5, Rgb(230, 220, 190));
+            c.Line(8, 41, 8, 44, Ink); c.Line(8, 41, 10, 40, Ink);
+            c.Rect(5, 8, 6, 24, Rgb(40, 30, 25));
+            c.Rect(7, 16, 2, 14, Gold); c.Ellipse(8, 15, 2, 2, Gold);
+            c.Rect(2, 0, 12, 3, Shade(wood, 0.7f));
+            c.Outline(Ink);
+        }
+
+        private static void Plant(Pix c)
+        {
+            c.Rect(4, 0, 8, 9, Rgb(170, 90, 60));
+            c.Rect(3, 8, 10, 2, Rgb(190, 105, 70));
+            Color32 leaf = Rgb(70, 140, 70), light = Rgb(110, 180, 90);
+            c.Ellipse(8, 16, 6, 5, leaf); c.Ellipse(4, 21, 3, 5, leaf); c.Ellipse(12, 22, 3, 5, leaf); c.Ellipse(8, 26, 3, 5, leaf);
+            c.Ellipse(6, 17, 2, 2, light); c.Ellipse(11, 22, 1.5f, 2, light); c.Ellipse(8, 27, 1.5f, 2, light);
+            c.Outline(Ink);
+        }
+
+        private static void DisplayCase(Pix c)
+        {
+            Color32 wood = Rgb(100, 68, 45), glass = Rgb(170, 210, 225);
+            c.Rect(0, 0, 48, 14, wood);
+            c.Rect(2, 2, 44, 10, Shade(wood, 0.85f));
+            c.Rect(1, 14, 46, 16, glass);
+            c.Rect(4, 16, 6, 6, Gold); c.Ellipse(20, 19, 3, 3, Rgb(90, 170, 230)); c.Rect(30, 16, 8, 4, Rgb(200, 200, 210)); c.Ellipse(42, 18, 2, 2, Rgb(200, 60, 70));
+            c.Line(4, 28, 12, 20, Rgba(255, 255, 255, 170)); c.Line(26, 28, 32, 22, Rgba(255, 255, 255, 120));
+            c.Rect(0, 29, 48, 3, wood);
+            c.Outline(Ink);
+        }
+
+        private static void DisplayTable(Pix c)
+        {
+            Color32 wood = Rgb(130, 90, 60);
+            c.Rect(2, 0, 3, 18, Shade(wood, 0.7f)); c.Rect(43, 0, 3, 18, Shade(wood, 0.7f));
+            c.Rect(0, 16, 48, 4, wood);
+            c.Rect(0, 20, 48, 10, Shade(wood, 1.2f));
+            Goods(c, 4, 46, 22, 3);
+            c.Outline(Ink);
+        }
+
+        private static void Bookcase(Pix c)
+        {
+            Color32 wood = Rgb(95, 62, 40);
+            c.Rect(0, 0, 32, 56, wood);
+            c.Rect(2, 2, 28, 52, Shade(wood, 0.6f));
+            for (int y = 2; y < 54; y += 13)
+            {
+                c.Rect(0, y, 32, 2, wood);
+                Color32[] books = { Rgb(150, 40, 40), Rgb(40, 80, 140), Rgb(60, 120, 60), Rgb(170, 140, 60), Rgb(110, 60, 120) };
+                for (int x = 3, k = y; x < 29; x += 3, k++) c.Rect(x, y + 2, 2, 7 + k % 3, books[k % books.Length]);
+            }
+            c.Outline(Ink);
+        }
+
+        private static void Crate(Pix c)
+        {
+            Color32 wood = Rgb(150, 110, 65);
+            c.Rect(0, 0, 24, 24, wood);
+            for (int y = 0; y < 24; y += 6) c.Rect(0, y, 24, 1, Shade(wood, 0.7f));
+            c.Line(1, 1, 22, 22, Shade(wood, 0.75f)); c.Line(2, 1, 22, 21, Shade(wood, 0.75f));
+            c.Rect(0, 22, 24, 2, Shade(wood, 1.2f));
+            c.Outline(Ink);
+        }
+
+        private static void Barrel(Pix c)
+        {
+            Color32 wood = Rgb(120, 80, 50);
+            c.Ellipse(8, 12, 8, 12, wood);
+            c.Rect(0, 5, 16, 2, Rgb(90, 90, 95)); c.Rect(0, 17, 16, 2, Rgb(90, 90, 95));
+            c.Ellipse(8, 22, 6, 2, Shade(wood, 1.2f));
+            c.Rect(5, 2, 1, 20, Shade(wood, 0.8f)); c.Rect(10, 2, 1, 20, Shade(wood, 0.8f));
+            c.Outline(Ink);
+        }
+
+        private static void UmbrellaStand(Pix c)
+        {
+            c.Rect(2, 0, 8, 12, Rgb(60, 60, 75));
+            c.Line(4, 12, 3, 23, Rgb(40, 40, 50)); c.Ellipse(3, 22, 2, 1.5f, Rgb(150, 40, 50));
+            c.Line(8, 12, 9, 21, Rgb(40, 40, 50)); c.Ellipse(9, 21, 2, 1.5f, Rgb(40, 60, 120));
+            c.Outline(Ink);
+        }
+
+        private static void Rug(Pix c)
+        {
+            Color32 red = Rgb(110, 40, 45), border = Rgb(170, 130, 60), dark = Rgb(80, 28, 34);
+            c.Rect(0, 0, 160, 48, border);
+            c.Rect(3, 3, 154, 42, red);
+            for (int x = 10; x < 150; x += 20)
+                for (int i = 0; i < 8; i++) { c.Set(x + i, 24 + i, dark); c.Set(x + i, 24 - i, dark); c.Set(x + 16 - i, 24 + i, dark); c.Set(x + 16 - i, 24 - i, dark); }
+            for (int x = 1; x < 160; x += 3) { c.Set(x, 0, Shade(border, 0.8f)); c.Set(x, 47, Shade(border, 0.8f)); }
+        }
+
+        private static void WallPainting(Pix c)
+        {
+            c.Rect(0, 0, 24, 20, Gold);
+            c.Rect(2, 2, 20, 16, Rgb(60, 80, 90));
+            c.Rect(2, 2, 20, 6, Rgb(70, 100, 60));
+            c.Ellipse(16, 13, 3, 3, Rgb(230, 220, 170));
+            c.Outline(Ink);
+        }
+
+        private static void WallPoster(Pix c)
+        {
+            c.Rect(0, 0, 16, 20, Rgb(230, 220, 190));
+            c.Rect(2, 12, 12, 6, Rgb(150, 40, 40));
+            for (int y = 3; y < 11; y += 2) c.Rect(2, y, 12, 1, Rgb(120, 110, 100));
+            c.Outline(Ink);
+        }
+
         /// <summary>Outils de fouille (loupe, halo UV), cadenas des outils verrouillés, ombre du mimic.</summary>
         public static void RedrawSearchArt()
         {
