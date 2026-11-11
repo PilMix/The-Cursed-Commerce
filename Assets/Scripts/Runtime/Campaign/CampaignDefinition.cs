@@ -24,6 +24,58 @@ namespace CursedCommerce.Campaign
         [Tooltip("Pages affichées après la victoire (fin de la campagne), avant l'écran de fin.")]
         public List<StoryPage> endingPages = new List<StoryPage>();
 
+        [Header("Lettres d'Armand")]
+        [Tooltip("Les lettres, trouvées dans l'ordre.")]
+        public List<LetterDefinition> letters = new List<LetterDefinition>();
+
+        [Tooltip("Chance de trouver la lettre suivante cachée dans un objet racheté à un client (%).")]
+        [Range(0, 100)] public int letterInBuybackChancePercent = 5;
+
+        [Tooltip("Le Colporteur (créature qui vend les lettres) : son type de client.")]
+        public Customers.CustomerTypeDefinition peddler;
+
+        [Tooltip("Objet « lettre scellée » qu'il vend (marqué « lettre d'histoire »).")]
+        public Items.ItemDefinition letterItem;
+
+        [Tooltip("Il passe tous les N jours, à partir du jour indiqué, tant qu'il reste des lettres.")]
+        [Min(1)] public int peddlerEveryDays = 6;
+        [Min(1)] public int peddlerFromDay = 4;
+
+        [Tooltip("Heure de son passage.")]
+        [Range(8f, 19f)] public float peddlerHour = 11f;
+
+        [Header("Givre & Fils (boutique rivale)")]
+        [Tooltip("À partir de ce jour, Givre & Fils propose la nuit de racheter tes objets maudits.")]
+        [Min(1)] public int rivalFromDay = 29;
+
+        [Tooltip("Prix de rachat, en % de la cote de chaque objet maudit.")]
+        [Range(0, 300)] public int rivalPricePercent = 70;
+
+        [Header("Fins")]
+        [Tooltip("Fins possibles, essayées dans l'ordre : la première dont les conditions sont remplies est jouée.")]
+        public List<EndingDefinition> endings = new List<EndingDefinition>();
+
+        /// <summary>Prochaine lettre pas encore trouvée, ou null.</summary>
+        public LetterDefinition NextLetter(Core.RunState state)
+        {
+            LetterDefinition next = null;
+            foreach (LetterDefinition letter in letters)
+            {
+                if (letter == null || state.foundLetterIds.Contains(letter.Id)) continue;
+                if (next == null || letter.order < next.order) next = letter;
+            }
+            return next;
+        }
+
+        public EndingDefinition PickEnding(Core.RunState state)
+        {
+            foreach (EndingDefinition ending in endings)
+            {
+                if (ending != null && ending.Matches(state)) return ending;
+            }
+            return null;
+        }
+
         [Header("Mode infini")]
         [Tooltip("Points de % d'entités ajoutés à chaque tour complet des mois en mode infini.")]
         [Range(0, 50)] public int infiniteEntityBonusPerLoop = 5;

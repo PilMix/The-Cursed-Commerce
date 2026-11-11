@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b95609d2775e854fa32542e8dfaefeb, type: 3}
+  m_Name: Letter_05
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
+  id: 53a094c39dcd5c64fb6a833af723dba9
+  title: Garnier
+  order: 5
+  text: "Garnier est le seul \xE0 qui je fais confiance. S'il vient un jour apr\xE8s
+    vingt heures, ce ne sera plus lui. Ne lui ouvre pas. Je t'en supplie."

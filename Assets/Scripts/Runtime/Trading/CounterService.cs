@@ -30,6 +30,9 @@ namespace CursedCommerce.Trading
         [Tooltip("Combats en QTE déclenchés par les attaques des entités.")]
         [SerializeField] private CombatController combat;
 
+        [Tooltip("Polaroid (amélioration) : photo du client au comptoir.")]
+        [SerializeField] private Visuals.PolaroidController polaroid;
+
         [Tooltip("Mini-jeu de fouille (loupe, lampe UV) en mode EXAMINER.")]
         [SerializeField] private ExamineSearch search;
 
@@ -104,6 +107,12 @@ namespace CursedCommerce.Trading
                 talkButton.onClick.AddListener(() => { if (current != null) viewManager.SwitchTo(ViewId.Counter); });
             }
 
+            if (polaroid != null)
+            {
+                polaroid.CurrentCustomer = () => current;
+                polaroid.Photographed = ReactToPhoto;
+            }
+
             viewManager.ViewChanged += OnViewChanged;
             customers.CustomerRemoved += OnCustomerRemoved;
             ShowNobody(Texts.nobodyAtCounter);
@@ -139,6 +148,7 @@ namespace CursedCommerce.Trading
             UpdateTalkAttack();
             UpdateMood();
             UpdateEntityDiscretion();
+            UpdateThermometer();
             if (search != null && search.IsSearching) UpdateSearchText();
 
             if (talkButton != null)
@@ -222,11 +232,35 @@ namespace CursedCommerce.Trading
                 price = Mathf.RoundToInt(negotiation.AskPrice * rules.defaultBuybackOfferPercent / 100f);
             }
 
-            // Client régulier : sa propre réplique, précédée de son nom.
+            // Double : il se présente sous le nom du régulier qu'il copie.
+            if (customer.DoubleOf != null)
+            {
+                string line = customer.Kind == TradeKind.CustomerBuys && !outOfStock
+                    ? string.Format(CustomerTypeDefinition.Pick(customer.Type.buyGreetings), item.nameWithArticle)
+                    : string.Format(CustomerTypeDefinition.Pick(customer.Type.outOfStockLines), item.nameWithArticle);
+                panel.SetDialogue(string.Format(Texts.regularLineFormat, customer.DoubleOf.displayName, line));
+            }
+
+            // Client régulier : sa propre réplique, précédée de son nom (et notée dans le carnet).
             if (customer.Visit != null && !string.IsNullOrEmpty(customer.Visit.greeting))
             {
                 string line = string.Format(customer.Visit.greeting, item.nameWithArticle, negotiation != null ? negotiation.AskPrice : 0);
                 panel.SetDialogue(string.Format(Texts.regularLineFormat, customer.Regular.displayName, line));
+                game.NoteRegular(customer.Regular.displayName, line);
+            }
+
+            // Simple visite (huissier) : pas d'achat ni de vente, juste « Au revoir ».
+            if (customer.Visit != null && customer.Visit.noTrade)
+            {
+                negotiation = null;
+                outOfStock = false;
+                panel.SetItemInfo(string.Empty);
+                panel.SetPrice(string.Empty);
+                panel.SetMargin(0, Texts.marginFormat, false);
+                panel.SetTalkControls(false, string.Empty, null, true, Texts.goodbye);
+                panel.ShowMode(false, false);
+                presenter.ShowCustomer(customer.Portrait, null, customer.Tells, false);
+                return;
             }
 
             presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells, customer.TellsAlwaysBlink);
@@ -370,6 +404,22 @@ namespace CursedCommerce.Trading
             NegotiationConfig rules = Config.negotiation;
             AudioManager.Play(a => a.coins);
 
+            // Lettre d'histoire (Colporteur) : elle va dans le carnet, pas dans le stock.
+            if (current.Kind == TradeKind.CustomerSells && current.Item.isStoryLetter)
+            {
+                if (!State.TrySpend(agreedPrice))
+                {
+                    panel.SetFeedback(Texts.cannotAffordPurchase);
+                    return;
+                }
+                game.FindNextLetter();
+                negotiation = null;
+                RefreshMargin();
+                panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
+                EndService();
+                return;
+            }
+
             // Objet mimic : on l'a payé, mais il se jette sur le vendeur au lieu d'entrer en stock.
             if (current.Kind == TradeKind.CustomerSells && saleCondition != null && saleCondition.isLivingMimic)
             {
@@ -394,10 +444,22 @@ namespace CursedCommerce.Trading
             else if (StockService.ApplyPurchase(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied))
             {
                 game.Report.RecordPurchase(agreedPrice);
+                // Parfois, une lettre d'Armand est cachée dans l'objet racheté.
+                if (Config.campaign != null && CombatRules.Roll(Config.campaign.letterInBuybackChancePercent, Random.value)) game.FindNextLetter();
             }
             else
             {
                 panel.SetFeedback(Texts.cannotAffordPurchase);
+            }
+
+            if (current.Kind == TradeKind.CustomerBuys)
+            {
+                if (current.Type.vanishingPayment) State.vanishingCoins += agreedPrice; // pièces anciennes
+                if (current.Type.friendsNextDayIfServed > 0)
+                {
+                    State.vampireGuestsTomorrow += current.Type.friendsNextDayIfServed;
+                    game.ShowMessage(Texts.vampireServedMessage);
+                }
             }
 
             if (current.Order != null && current.Kind == TradeKind.CustomerBuys && Config.market != null)
@@ -489,6 +551,11 @@ namespace CursedCommerce.Trading
         private void Dismiss()
         {
             if (current == null || current.Boss != null) return;
+            if (current.Visit != null && current.Visit.noTrade)
+            {
+                EndService(); // l'huissier s'en va, sans conséquence
+                return;
+            }
             negotiation?.Abort();
             bool ordered = false;
             if (current.Kind == TradeKind.CustomerBuys)
@@ -561,6 +628,21 @@ namespace CursedCommerce.Trading
             }
             CustomerTypeDefinition type = current.Type;
             if (game.IsShopActive) current.CounterSeconds += Time.deltaTime;
+
+            // Fantôme : buste translucide qui tremble légèrement.
+            presenter.SetBustAlpha(type.ghostly ? 0.72f + Mathf.Sin(Time.time * 7f) * 0.06f : 1f);
+
+            // Hurleur : s'il reste trop longtemps au comptoir, il hurle et fait fuir les clients humains.
+            if (type.screamAfterSeconds > 0f && current.CounterSeconds >= type.screamAfterSeconds && game.IsShopActive && !game.InCombat)
+            {
+                game.ShowMessage(type.screamMessage);
+                game.RequestShake(0.6f);
+                int fled = customers.ScareAwayHumans(current);
+                State.ChangeReputation(-fled * type.screamReputationLossPerCustomer);
+                panel.SetDialogue("AAAAAAAAAAAH !");
+                EndService();
+                return;
+            }
             if (type.tellRevealSeconds > 0f && !current.NoTalkAttack && !examining)
             {
                 presenter.SetVisibleTellCount(Mathf.FloorToInt(current.CounterSeconds / type.tellRevealSeconds));
@@ -572,6 +654,41 @@ namespace CursedCommerce.Trading
                 presenter.SetWallShadow(type.wallShadow, Mathf.Clamp01(alpha));
             }
             else presenter.SetWallShadow(null, 0f);
+        }
+
+        /// <summary>Le client réagit à la photo : réplique, humeur en baisse, et certaines entités attaquent aussitôt.</summary>
+        private void ReactToPhoto(Customer customer)
+        {
+            if (customer != current || current == null) return;
+            CustomerTypeDefinition type = customer.Type;
+            string name = customer.DoubleOf != null ? customer.DoubleOf.displayName : customer.Regular != null ? customer.Regular.displayName : null;
+            panel.SetDialogue(name != null ? string.Format(Texts.regularLineFormat, name, type.photoReaction) : type.photoReaction);
+            if (negotiation != null && type.photoMoodLoss > 0) negotiation.LoseMood(type.photoMoodLoss);
+            if (type.isEntity && !customer.NoTalkAttack && CombatRules.Roll(type.photoAttackChancePercent, Random.value))
+            {
+                StartFight(Mathf.Max(type.talkAttackDamage, 10), DamageSource.Attack, Texts.talkAttackAnnounce);
+            }
+        }
+
+        /// <summary>Thermomètre : température du mois, moins le froid des entités présentes au comptoir.</summary>
+        private void UpdateThermometer()
+        {
+            bool owned = game.OwnedUpgrade(Upgrades.ShopUpgradeKind.Thermometer) != null;
+            if (!owned || current == null)
+            {
+                panel.SetThermometer(string.Empty, owned && viewManager.CurrentView == ViewId.Counter);
+                if (owned) panel.SetThermometer(string.Format(Texts.thermometerFormat, BaseTemperature()), viewManager.CurrentView == ViewId.Counter);
+                return;
+            }
+            float cold = current.Type.coldPresence * Mathf.Clamp01(current.CounterSeconds / 6f);
+            float noise = Mathf.Sin(Time.time * 0.9f) * 0.4f;
+            panel.SetThermometer(string.Format(Texts.thermometerFormat, BaseTemperature() - cold + noise), viewManager.CurrentView == ViewId.Counter);
+        }
+
+        private float BaseTemperature()
+        {
+            Campaign.SeasonDefinition season = game.CampaignDirector != null ? game.CampaignDirector.CurrentSeason : null;
+            return season != null ? season.temperature : 19f;
         }
 
         /// <summary>Outils verrouillés tant que leur amélioration n'est pas achetée (grisés, cadenas, infobulle).</summary>

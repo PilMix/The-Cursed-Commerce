@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c376314e460dae043a527eb7a1ac501f, type: 3}
+  m_Name: Customer_Ghost
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.CustomerTypeDefinition
+  behaviour: 0
+  maxHealth: 99
+  moneyOnKill: 0
+  trustOnKill: -10
+  reputationOnKill: -15
+  killMessage: "Un innocent ! Amende de la police : {0} \u20AC"
+  attackDamage: 0
+  attackIntervalSeconds: 2
+  talkAttackChancePercent: 0
+  talkAttackIntervalSeconds: 4
+  talkAttackDamage: 0
+  attackOnDealChancePercent: 0
+  dealAttackDamage: 0
+  attackOnRefusalChancePercent: 0
+  refusalAttackDamage: 0
+  attackMessage: 
+  qteCount: 3
+  qteFirstWindowSeconds: 6
+  qteSpeedupFactor: 0.7
+  tellPool:
+  - {fileID: 11400000, guid: 8fb5bbf34a99ef04c919593b4c82899f, type: 2}
+  tellCount: {x: 1, y: 1}
+  tellCountLastDay: {x: 1, y: 1}
+  allTellsBlinkFromProgress: 1
+  tellRevealSeconds: 5
+  erraticMoodJump: 0
+  wallShadow: {fileID: 0}
+  wallShadowSeconds: 25
+  wallShadowMaxAlpha: 0.45
+  wallShadowExamineBonus: 0.3
+  falseTellPool: []
+  forcedBroughtCondition: {fileID: 0}
+  displayName: "Fant\xF4me"
+  shopSprite: {fileID: 21300000, guid: ca239d9fb92bbde4aa6c5113c5028e45, type: 3}
+  animations: {fileID: 11400000, guid: dfb97df887ef96849949f3378553269d, type: 2}
+  portraits:
+  - {fileID: 21300000, guid: 9bd7edbb89813ac49b156b1d4cbfd7ac, type: 3}
+  - {fileID: 21300000, guid: 02e2b83358bfca54399224187c345ba1, type: 3}
+  - {fileID: 21300000, guid: 46fff53b6b60e1348b1b8431c4ea6cd6, type: 3}
+  - {fileID: 21300000, guid: fde432de6fe8fff4eb83b20a38dc131b, type: 3}
+  - {fileID: 21300000, guid: 7665f85495a5ce143b75caa087ecfd67, type: 3}
+  - {fileID: 21300000, guid: ab70725acb5c3054b8539c1cff0b327b, type: 3}
+  - {fileID: 21300000, guid: ff8d81b87eb931d4d90817aa607180b3, type: 3}
+  - {fileID: 21300000, guid: ee3731dacf29c214a8f674e8985933ce, type: 3}
+  - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
+  - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
+  walkSpeed: 3
+  sellerChancePercent: 0
+  browseSeconds: {x: 3, y: 8}
+  queuePatienceSeconds: 60
+  personalities:
+  - {fileID: 11400000, guid: c775c07470614e249843552af2c743a0, type: 2}
+  - {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
+  - {fileID: 11400000, guid: 38f3e72986c5f51409424eb3cefbd783, type: 2}
+  - {fileID: 11400000, guid: 4bd015f964f2f014ba9066016384848e, type: 2}
+  isEntity: 1
+  noShadowInShop: 0
+  noReflection: 1
+  ghostly: 1
+  immuneToBullets: 1
+  immuneMessage: "La balle traverse le fant\xF4me et se plante dans le mur\u2026"
+  vanishingPayment: 1
+  friendsNextDayIfServed: 0
+  transformInto: {fileID: 0}
+  transformSeconds: 90
+  screamAfterSeconds: 0
+  screamMessage: "Un hurlement inhumain ! Les clients s'enfuient\u2026"
+  screamReputationLossPerCustomer: 1
+  coldPresence: 10
+  photoTrueForm: {fileID: 0}
+  photoReaction: "\u2026"
+  photoAttackChancePercent: 0
+  photoMoodLoss: 0
+  bestiaryName: "Fant\xF4me"
+  bestiaryText: "Un peu transparent, une haleine glac\xE9e. Les balles le traversent.
+    Il paie avec des pi\xE8ces anciennes qui tombent en poussi\xE8re la nuit : le
+    servir, c'est perdre l'objet ET l'argent. Il suffit de le renvoyer."
+  oddPauseIntervalSeconds: {x: 0, y: 0}
+  oddPauseDurationSeconds: 0.8
+  stareChancePercent: 0
+  stareSeconds: 3
+  stareSprite: {fileID: 0}
+  circlingChancePercent: 0
+  circlingLaps: 3
+  oddShadowChancePercent: 0
+  oddShadowSprite: {fileID: 0}
+  buyGreetings:
+  - "Je voudrais {0}\u2026 J'ai de quoi payer. Des pi\xE8ces\u2026 de mon temps."
+  - '{0}. Je l''avais, autrefois. Je le veux encore.'
+  outOfStockLines:
+  - "Vous n'avez pas {0} ? Tant pis\u2026"
+  sellGreetings:
+  - "J'aimerais vous vendre {0}. J'en demande {1} \u20AC."
+  - "J'ai {0} \xE0 vendre. {1} \u20AC, \xE7a vous va ?"
+  acceptLines:
+  - "March\xE9 conclu."
+  - Parfait, merci !
+  counterOfferLines:
+  - "Disons plut\xF4t {0} \u20AC."
+  - "{0} \u20AC, c'est mon dernier mot."
+  refuseLines:
+  - Vous vous moquez de moi ?
+  - Hors de question. Au revoir.
+  dismissedLines:
+  - "Bon\u2026 au revoir."
+  impatientLines:
+  - "J'ai pas que \xE7a \xE0 faire !"

@@ -544,6 +544,39 @@ Retours de l'auteur, 4e série (2026-11-11)
   (`Economy.dailyCharges`, ligne dans le bilan), prix grossiste = 60 % de la cote (au lieu de 55 %), soin 30 €,
   innocent abattu −200 €, améliorations 200–500 €, arme 150 / 350 / 600 €. À ajuster après le test de l'auteur.
 
+Créatures, améliorations et histoire (choix de l'auteur, 2026-11-11)
+- **Nouvelles créatures** (`Data/Customers/`, champs génériques de `CustomerTypeDefinition` : `isEntity`,
+  `noShadowInShop`, `noReflection`, `ghostly`, `immuneToBullets`, `vanishingPayment`, `friendsNextDayIfServed`,
+  `transformInto`/`transformSeconds`, `screamAfterSeconds`, `coldPresence`, photo, bestiaire). Part des arrivées :
+  `Traffic.extraEntities` (type, premier jour, % début → fin) + `doubleCustomer`.
+  - **Vampire** (dès J15) : riche, pas d'ombre ni de reflet, teint cadavérique ; le servir = 2 vampires le lendemain
+    (`RunState.vampireGuestsTomorrow`) ; 2 PV, refus = 50 % d'attaque.
+  - **Parasité** (dès J8) : client infecté (veines, sueur, arrêts) qui devient zombie après 70 s dans la boutique.
+  - **Double** (dès J18, 15 %/jour) : copie nom et visage d'un régulier déjà venu qui n'est pas attendu ce jour-là
+    (œil d'une autre couleur) ; attaque à la vente.
+  - **Fantôme** (dès J22) : translucide, haleine glacée, balles inutiles ; paie en pièces anciennes qui tombent en
+    poussière la nuit (`RunState.vanishingCoins`). Il suffit de le renvoyer.
+  - **Hurleur** (dès J12) : bouche trop grande ; au bout de 14 s au comptoir il hurle, tous les clients humains fuient.
+- **Interrupteur** (amélioration, J4, 300 €) : bouton en vue boutique, 1 fois par jour, 10 s de noir (image
+  `UI/LightsOutDarkness`) où seuls les yeux rouges des entités s'affichent (`Visuals/LightsOutController`).
+- **Polaroid** (J6, 250 €, 3 pellicules ; paquets à l'atelier) : bouton PHOTO au comptoir, la photo se développe en 5 s
+  (`Visuals/PolaroidController`, cadre `CounterPanel/PhotoFrame`) : visage ordinaire, vraie forme
+  (`photoTrueForm`, `Art/Views/Photo/`), personne (pas de reflet) ou « ? » flou (12 %). Le client réagit (humeur,
+  attaque possible).
+- **Thermomètre** (J29, 200 €) : température du mois (`SeasonDefinition.temperature`) moins le froid de l'entité.
+  Chat / chien de la boutique : reporté (l'auteur veut le voir plus tard dans la partie).
+- **Carnet** (touche J, `Interface/JournalPanel`) : lettres d'Armand, bestiaire (créature abattue ou photographiée),
+  notes sur les réguliers.
+- **8 lettres d'Armand** (`Data/Letters/`, `LetterDefinition`) : 5 % de chance dans un objet racheté, ou vendues par le
+  **Colporteur** (créature pacifique, J4 puis tous les 6 jours, objet `Item_SealedLetter` marqué `isStoryLetter`).
+- **Maître Ferrand**, huissier de Vautrin (`Regular_Ferrand`, visites `noTrade` les jours de loyer, répliques de plus en
+  plus inquiétantes).
+- **Givre & Fils** (dès J29) : à l'atelier, rachat de tous les objets maudits à 70 % de la cote
+  (`RunState.soldToRival`).
+- **Fins multiples** (`Data/Endings/`, `EndingDefinition`, essayées dans l'ordre) : « LE NOUVEAU PROPRIÉTAIRE »
+  (≥ 6 objets vendus à Givre), « ARMAND EST LIBRE » (≥ 6 lettres, 0 vente à Givre, ≤ 2 innocents abattus),
+  « LE BAIL EST ROMPU » (sinon). `RunState.innocentsKilled`.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

@@ -45,6 +45,56 @@ namespace CursedCommerce.Customers
         /// <summary>Outils d'expert : l'examen de son objet révèle-t-il l'état réel ?</summary>
         public bool ExpertVerdict { get; set; }
 
+        /// <summary>Temps passé dans la boutique depuis son entrée (secondes réelles) : transformation du parasité.</summary>
+        public float InsideSeconds { get; set; }
+
+        /// <summary>Le Double copie ce client régulier (nom et visage), ou null.</summary>
+        public RegularCustomerDefinition DoubleOf { get; set; }
+
+        /// <summary>A-t-il déjà été photographié ?</summary>
+        public bool Photographed { get; set; }
+
+        /// <summary>Change de nature (ex. parasité → zombie) : type, indices, animations ; il garde sa place et son objet.</summary>
+        public void TransformInto(CustomerTypeDefinition newType, IEnumerable<TellDefinition> newTells)
+        {
+            if (newType == null) return;
+            Type = newType;
+            Health = Mathf.Max(Health, newType.maxHealth);
+            SetTells(newTells);
+            if (animator != null && newType.animations != null) animator.Animations = newType.animations;
+        }
+
+        /// <summary>Aspect particulier en boutique : sans ombre (vampire), translucide (fantôme).</summary>
+        public void ApplyLook()
+        {
+            if (Type == null) return;
+            if (shadow != null) shadow.enabled = !Type.noShadowInShop;
+            if (Type.ghostly && spriteRenderer != null) spriteRenderer.color = new Color(1f, 1f, 1f, 0.7f);
+        }
+
+        private SpriteRenderer redEyes;
+
+        /// <summary>Interrupteur : yeux rouges qui brillent dans le noir (entités seulement).</summary>
+        public void ShowRedEyes(Sprite sprite, Material unlitMaterial, bool show)
+        {
+            if (!show)
+            {
+                if (redEyes != null) redEyes.gameObject.SetActive(false);
+                return;
+            }
+            if (redEyes == null)
+            {
+                var go = new GameObject("RedEyes");
+                go.transform.SetParent(transform, false);
+                go.transform.localPosition = new Vector3(0f, 3.1f, 0f);
+                redEyes = go.AddComponent<SpriteRenderer>();
+                redEyes.sortingOrder = 60;
+                if (unlitMaterial != null) redEyes.sharedMaterial = unlitMaterial;
+            }
+            redEyes.sprite = sprite;
+            redEyes.gameObject.SetActive(true);
+        }
+
         /// <summary>Remplace le buste (client régulier).</summary>
         public void SetPortrait(Sprite portrait) { if (portrait != null) Portrait = portrait; }
 
@@ -236,7 +286,7 @@ namespace CursedCommerce.Customers
             if (hitFlashTimer > 0f)
             {
                 hitFlashTimer -= Time.deltaTime;
-                spriteRenderer.color = hitFlashTimer > 0f ? HitColor : Color.white;
+                spriteRenderer.color = hitFlashTimer > 0f ? HitColor : (Type != null && Type.ghostly ? new Color(1f, 1f, 1f, 0.7f) : Color.white);
             }
 
             if (animator != null) animator.Moving = path.Count > 0 && oddPauseTimer <= 0f && !dying;

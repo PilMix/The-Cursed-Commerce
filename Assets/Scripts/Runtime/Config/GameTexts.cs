@@ -194,6 +194,41 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = argent gagné.")] public string mimicItemWonFormat = "Tu as détruit l'objet mimic ! +{0} €";
         public string mimicItemEscaped = "L'objet mimic a filé sous les étagères… et s'est enfui.";
 
+        [Header("Interrupteur, Polaroid, thermomètre")]
+        public string lightsOutButton = "Éteindre la lumière";
+        [Tooltip("{0} = secondes restantes.")] public string lightsOutActiveFormat = "Noir… {0} s";
+        public string lightsOutUsed = "Interrupteur : déjà utilisé aujourd'hui.";
+        [Tooltip("{0} = pellicules restantes.")] public string photoButtonFormat = "PHOTO ({0})";
+        public string noFilm = "Plus de pellicule ! (à racheter la nuit, à l'atelier)";
+        public string photoDeveloping = "La photo se développe…";
+        public string photoUncertain = "La photo est floue… impossible de conclure.";
+        public string photoNobody = "Sur la photo… il n'y a personne au comptoir.";
+        public string photoNormal = "Sur la photo : un client tout à fait ordinaire.";
+        public string photoTrueForm = "Sur la photo… CE N'EST PAS HUMAIN.";
+        [Tooltip("{0} = paquet, {1} = pellicules en stock.")] public string filmRowFormat = "Pellicules ×{0} (tu en as {1})";
+        [Tooltip("{0} = température (°C).")] public string thermometerFormat = "Thermomètre : {0:0.0} °C";
+
+        [Header("Carnet et histoire")]
+        [Tooltip("{0} = titre de la lettre.")] public string letterFoundFormat = "Une lettre d'Armand ! « {0} » — elle est dans ton carnet (J).";
+        [Tooltip("{0} = jour, {1} = nom, {2} = réplique.")] public string regularNoteFormat = "Jour {0} — {1} : « {2} »";
+        public string goodbye = "Au revoir";
+        public string journalTitle = "Carnet";
+        public string journalLettersTab = "Lettres d'Armand";
+        public string journalBestiaryTab = "Bestiaire";
+        public string journalRegularsTab = "Réguliers";
+        public string journalClose = "Fermer (J)";
+        public string journalEmptyLetters = "Aucune lettre pour l'instant. Armand cachait parfois des lettres dans ses objets… et quelqu'un d'étrange en vend.";
+        public string journalEmptyBestiary = "Aucune créature identifiée. Abats-en une, ou photographie-la, pour la noter ici.";
+        public string journalEmptyRegulars = "Tu ne connais encore aucun habitué.";
+        public string rivalHeader = "— Givre & Fils —";
+        [Tooltip("{0} = nombre d'objets maudits, {1} = prix total.")] public string rivalOfferFormat = "Ils rachètent tes {0} objet(s) maudit(s)";
+        [Tooltip("{0} = prix total.")] public string rivalButtonFormat = "+{0} €";
+
+        [Header("Nouvelles créatures")]
+        [Tooltip("{0} = argent perdu.")] public string vanishingCoinsFormat = "Les pièces anciennes de la caisse sont tombées en poussière : -{0} €.";
+        [Tooltip("{0} = nom de la créature.")] public string journalNewCreatureFormat = "Nouvelle créature dans ton carnet : {0}";
+        public string vampireServedMessage = "Il a l'air ravi… « Je reviendrai demain. Avec des amis. »";
+
         [Header("Clients réguliers")]
         [Tooltip("{0} = nom, {1} = réplique.")] public string regularLineFormat = "{0} : {1}";
 

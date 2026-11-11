@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff433e66b4c84424590e9ce6cc57daf5, type: 3}
+  m_Name: Ending_1_NewOwner
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.EndingDefinition
+  screen:
+    title: "LE NOUVEAU PROPRI\xC9TAIRE"
+    message: "Tu as nourri Vautrin\u2026 et tu as pris sa place. Le mode infini est
+      d\xE9bloqu\xE9."
+  pages:
+  - text: "Le contrat br\xFBle, mais la flamme est ti\xE8de. Vautrin s'incline, presque
+      fier : \xAB Vous avez si bien nourri mes collecteurs\u2026 La boutique est
+      \xE0 vous. Le bail aussi. \xBB"
+    image: {fileID: 0}
+  - text: "Au matin, ton nom est grav\xE9 sur l'enseigne. Quelque part sous la neige,
+      Armand attend toujours. Et c'est toi, d\xE9sormais, qui fixes les loyers."
+    image: {fileID: 0}
+  minSoldToRival: 6
+  maxSoldToRival: -1
+  minLettersFound: 0
+  maxInnocentsKilled: -1

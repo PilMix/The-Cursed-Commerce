@@ -3,6 +3,20 @@ using UnityEngine;
 
 namespace CursedCommerce.Config
 {
+    /// <summary>Une entité supplémentaire et sa part des arrivées.</summary>
+    [System.Serializable]
+    public class ExtraEntity
+    {
+        public CustomerTypeDefinition type;
+
+        [Tooltip("Premier jour où elle peut venir.")]
+        [Min(1)] public int fromDay = 15;
+
+        [Tooltip("Part des arrivées (%) à son premier jour et au dernier jour de la campagne.")]
+        [Range(0, 50)] public float percentFirstDay = 3f;
+        [Range(0, 50)] public float percentLastDay = 6f;
+    }
+
     /// <summary>Fréquentation de la boutique : nombre de clients par jour, effet de la réputation.</summary>
     [CreateAssetMenu(menuName = AssetMenuPaths.Settings + "Fréquentation", fileName = "Traffic")]
     public class TrafficConfig : ScriptableObject
@@ -22,6 +36,24 @@ namespace CursedCommerce.Config
         [Range(0, 100)] public int zombiePercentLastDay = 20;
         [Range(0, 100)] public int mimicPercentFirstDay = 8;
         [Range(0, 100)] public int mimicPercentLastDay = 15;
+
+        [Header("Autres entités (vampire, parasité, fantôme, hurleur…)")]
+        [Tooltip("Entités en plus des zombies et des mimics, chacune avec sa part des arrivées et son premier jour.")]
+        public System.Collections.Generic.List<ExtraEntity> extraEntities = new System.Collections.Generic.List<ExtraEntity>();
+
+        [Tooltip("Type « Double » : copie un client régulier qui n'est pas censé venir aujourd'hui.")]
+        public CustomerTypeDefinition doubleCustomer;
+
+        [Tooltip("Chance qu'un Double vienne dans la journée (%), à partir du jour indiqué.")]
+        [Range(0, 100)] public int doubleChancePercent = 15;
+
+        [Min(1)] public int doubleFromDay = 18;
+
+        public float ExtraPercent(ExtraEntity extra, int day, int daysToWin)
+        {
+            if (extra == null || extra.type == null || day < extra.fromDay) return 0f;
+            return Mathf.Lerp(extra.percentFirstDay, extra.percentLastDay, Progress(day, daysToWin));
+        }
 
         [Header("Zombies abattus")]
         [Tooltip("Chaque zombie abattu ajoute ce % à la part de zombies parmi les arrivées, jusqu'à la fin de la journée.")]

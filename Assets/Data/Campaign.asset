@@ -47,4 +47,25 @@ MonoBehaviour:
   - text: "Toi, tu restes. Quelqu'un doit tenir le comptoir\u2026 et les choses qui
       attendent dehors n'ont pas fini de venir acheter."
     image: {fileID: 0}
+  letters:
+  - {fileID: 11400000, guid: f297d13816f752d4bb05950592865771, type: 2}
+  - {fileID: 11400000, guid: a48a27f4192f334409deb31ed9d99012, type: 2}
+  - {fileID: 11400000, guid: 8d316a65a1b8b264a93112c05a59a0ff, type: 2}
+  - {fileID: 11400000, guid: 1c0d6bcced8e0bb4e8c988a725b96396, type: 2}
+  - {fileID: 11400000, guid: 53a094c39dcd5c64fb6a833af723dba9, type: 2}
+  - {fileID: 11400000, guid: d07e04efeae400a499917d531d464067, type: 2}
+  - {fileID: 11400000, guid: db4bbe3cb7a77b24c8ec91caef956912, type: 2}
+  - {fileID: 11400000, guid: 24549a57564aad642a7ddc40fa312693, type: 2}
+  letterInBuybackChancePercent: 5
+  peddler: {fileID: 11400000, guid: 7eb82705492aeb44a93cc2117b6c41ff, type: 2}
+  letterItem: {fileID: 11400000, guid: d00158ae4a1825f4893b67a22e3284cd, type: 2}
+  peddlerEveryDays: 6
+  peddlerFromDay: 4
+  peddlerHour: 11
+  rivalFromDay: 29
+  rivalPricePercent: 70
+  endings:
+  - {fileID: 11400000, guid: 29f2f168a66c650428b2cebe2761f789, type: 2}
+  - {fileID: 11400000, guid: c9c10d6dbba9e2e41af11ed7f038b14e, type: 2}
+  - {fileID: 11400000, guid: 10ff7f5acc8a01748bb7c7583fd2966c, type: 2}
   infiniteEntityBonusPerLoop: 5

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b95609d2775e854fa32542e8dfaefeb, type: 3}
+  m_Name: Letter_02
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
+  id: a48a27f4192f334409deb31ed9d99012
+  title: Le bail
+  order: 2
+  text: "J'avais vingt ans quand j'ai sign\xE9 le bail de M. Vautrin. Un loyer d\xE9risoire,
+    une boutique magnifique. Il n'y avait qu'une clause, \xE9crite si petit que je
+    ne l'ai pas lue : \xAB Le preneur nourrira les lieux. \xBB"

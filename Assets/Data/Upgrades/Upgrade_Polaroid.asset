@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37d8e070adfde974fb18701ade00cf36, type: 3}
+  m_Name: Upgrade_Polaroid
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Upgrades.ShopUpgradeDefinition
+  id: b34e1a86600c8624f845728f2c6a6ce1
+  displayName: Polaroid
+  description: "photographier le client r\xE9v\xE8le sa vraie forme (3 pellicules
+    offertes)"
+  kind: 6
+  price: 250
+  minDay: 6
+  cameraRevealChancePercent: 40
+  cameraMarkSprite: {fileID: 0}
+  verdictChancePercent: 60
+  unlockedTool: {fileID: 0}
+  lightsOutSeconds: 10
+  lightsOutIntensity: 0.04
+  redEyesSprite: {fileID: 0}
+  developSeconds: 5
+  uncertainChancePercent: 12
+  filmsIncluded: 3
+  filmPackSize: 3
+  filmPackPrice: 30
+  damageReductionPercent: 25

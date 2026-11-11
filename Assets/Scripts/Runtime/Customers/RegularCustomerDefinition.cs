@@ -19,6 +19,9 @@ namespace CursedCommerce.Customers
         [Tooltip("Ce qu'il dit après une transaction conclue (facultatif).")]
         [TextArea(1, 3)] public string thanks = "";
 
+        [Tooltip("Simple visite, sans achat ni vente (ex. l'huissier) : il parle, puis s'en va quand on lui dit au revoir.")]
+        public bool noTrade;
+
         [Tooltip("Il vient vendre (sinon il vient acheter).")]
         public bool isSeller;
 
@@ -63,7 +66,7 @@ namespace CursedCommerce.Customers
         {
             foreach (RegularVisit visit in visits)
             {
-                if (visit != null && visit.day == day && visit.item != null) return visit;
+                if (visit != null && visit.day == day && (visit.item != null || visit.noTrade)) return visit;
             }
             return null;
         }

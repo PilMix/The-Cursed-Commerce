@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff433e66b4c84424590e9ce6cc57daf5, type: 3}
+  m_Name: Ending_2_ArmandFree
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.EndingDefinition
+  screen:
+    title: ARMAND EST LIBRE
+    message: "Tu as tenu six saisons sans nourrir Vautrin. Le mode infini est d\xE9bloqu\xE9."
+  pages:
+  - text: "Le contrat du Propri\xE9taire se consume sans flamme sur le comptoir.
+      Pour la premi\xE8re fois depuis six mois, la boutique se tait."
+    image: {fileID: 0}
+  - text: "Au matin, la porte de l'arri\xE8re-boutique est grande ouverte. Dans la
+      poussi\xE8re, une seule paire d'empreintes s'\xE9loigne vers la rue : celles
+      de l'oncle Armand. Il est libre."
+    image: {fileID: 0}
+  - text: "Toi, tu restes. Quelqu'un doit tenir le comptoir\u2026 et les choses qui
+      attendent dehors n'ont pas fini de venir acheter."
+    image: {fileID: 0}
+  minSoldToRival: 0
+  maxSoldToRival: 0
+  minLettersFound: 6
+  maxInnocentsKilled: 2

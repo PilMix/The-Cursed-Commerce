@@ -111,6 +111,38 @@ namespace CursedCommerce.Core
             Hurted?.Invoke();
         }
 
+        /// <summary>Ajoute une créature au bestiaire du carnet (première rencontre).</summary>
+        public void LearnCreature(Customers.CustomerTypeDefinition type)
+        {
+            if (type == null || string.IsNullOrEmpty(type.bestiaryName)) return;
+            string id = type.name;
+            if (State.knownCreatureIds.Contains(id)) return;
+            State.knownCreatureIds.Add(id);
+            ShowMessage(string.Format(config.texts.journalNewCreatureFormat, type.bestiaryName));
+        }
+
+        /// <summary>Ajoute la prochaine lettre d'Armand au carnet (renvoie false s'il n'en reste plus).</summary>
+        public bool FindNextLetter()
+        {
+            Campaign.LetterDefinition letter = config.campaign != null ? config.campaign.NextLetter(State) : null;
+            if (letter == null) return false;
+            State.foundLetterIds.Add(letter.Id);
+            ShowMessage(string.Format(config.texts.letterFoundFormat, letter.title));
+            return true;
+        }
+
+        /// <summary>Note une visite de client régulier dans le carnet (une fois par visite).</summary>
+        public void NoteRegular(string name, string line)
+        {
+            string note = string.Format(config.texts.regularNoteFormat, State.day, name, line);
+            if (!State.regularNotes.Contains(note)) State.regularNotes.Add(note);
+        }
+
+        /// <summary>Demande une secousse d'écran (hurlement…).</summary>
+        public void RequestShake(float amplitude) => ShakeRequested?.Invoke(amplitude);
+
+        public event Action<float> ShakeRequested;
+
         /// <summary>Déclenché quand le vendeur est blessé (secousse d'écran, sursaut…).</summary>
         public event Action Hurted;
 
@@ -235,6 +267,15 @@ namespace CursedCommerce.Core
             // Événement : visite de la police (amende avant le loyer).
             string policeLine = campaignDirector != null ? campaignDirector.OnNightStart(State, Report) : null;
 
+            // Pièces anciennes du fantôme : elles tombent en poussière.
+            string dustLine = null;
+            if (State.vanishingCoins > 0)
+            {
+                State.AddMoney(-State.vanishingCoins);
+                dustLine = string.Format(config.texts.vanishingCoinsFormat, State.vanishingCoins);
+                State.vanishingCoins = 0;
+            }
+
             // Charges du soir (électricité, chauffage…).
             int charges = ShopServices.DailyCharges(State.day, config.economy);
             if (charges > 0)
@@ -278,6 +319,7 @@ namespace CursedCommerce.Core
             if (rentWasDue) info = string.Format(texts.rentPaidFormat, ShopServices.RentAmount(State.day, config.economy)) + "\n" + info;
             if (curseDamage > 0) info += "\n" + string.Format(texts.curseNightFormat, curseDamage);
             if (!string.IsNullOrEmpty(policeLine)) info += "\n" + policeLine;
+            if (!string.IsNullOrEmpty(dustLine)) info += "\n" + dustLine;
             if (campaignDirector != null)
             {
                 string orders = campaignDirector.OrdersLine(State);
@@ -336,8 +378,11 @@ namespace CursedCommerce.Core
             if (ending == RunEnding.Victory)
             {
                 SaveSystem.Delete();
-                System.Action showVictory = () => endScreen.Show(texts.victory, texts.backToMenu, LoadMainMenu);
-                if (storyScreen != null && config.campaign != null) storyScreen.Show(config.campaign.endingPages, texts, showVictory);
+                Campaign.EndingDefinition ending2 = config.campaign != null ? config.campaign.PickEnding(State) : null;
+                EndingText screenText = ending2 != null ? ending2.screen : texts.victory;
+                System.Action showVictory = () => endScreen.Show(screenText, texts.backToMenu, LoadMainMenu);
+                var pages = ending2 != null ? ending2.pages : (config.campaign != null ? config.campaign.endingPages : null);
+                if (storyScreen != null && pages != null) storyScreen.Show(pages, texts, showVictory);
                 else showVictory();
                 return;
             }

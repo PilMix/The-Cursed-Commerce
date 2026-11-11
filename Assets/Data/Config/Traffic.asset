@@ -19,6 +19,26 @@ MonoBehaviour:
   zombiePercentLastDay: 20
   mimicPercentFirstDay: 8
   mimicPercentLastDay: 15
+  extraEntities:
+  - type: {fileID: 11400000, guid: b16219798e4e9124387de5e7f0fef3ae, type: 2}
+    fromDay: 8
+    percentFirstDay: 3
+    percentLastDay: 6
+  - type: {fileID: 11400000, guid: 43aef808b3c253d449098ded8f7f3128, type: 2}
+    fromDay: 12
+    percentFirstDay: 3
+    percentLastDay: 5
+  - type: {fileID: 11400000, guid: 79e9d8bb1bf25294bac5707d0fe2ae9d, type: 2}
+    fromDay: 15
+    percentFirstDay: 3
+    percentLastDay: 5
+  - type: {fileID: 11400000, guid: 92bd60fbf2e97104d99f9870a5b2b55c, type: 2}
+    fromDay: 22
+    percentFirstDay: 2
+    percentLastDay: 4
+  doubleCustomer: {fileID: 11400000, guid: d04d29bc2a0b8094e894f018e47cf16c, type: 2}
+  doubleChancePercent: 15
+  doubleFromDay: 18
   zombiePercentBonusPerKill: 5
   waveChancePercent: 25
   waveSizeFirstDay: {x: 2, y: 3}

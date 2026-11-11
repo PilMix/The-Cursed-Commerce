@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b95609d2775e854fa32542e8dfaefeb, type: 3}
+  m_Name: Letter_06
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
+  id: d07e04efeae400a499917d531d464067
+  title: La photo
+  order: 6
+  text: "Il existe une photo de Vautrin et moi, prise le jour de la signature. Il
+    n'appara\xEEt pas dessus. Seule son ombre. Ce qui n'a pas de reflet ne doit jamais
+    \xEAtre servi."

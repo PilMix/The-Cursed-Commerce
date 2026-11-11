@@ -186,6 +186,69 @@ namespace CursedCommerce.Customers
             return last;
         }
 
+        [Header("Particularités")]
+        [Tooltip("C'est une entité (pas un client humain) : yeux rouges dans le noir, prime, bestiaire…")]
+        public bool isEntity = true;
+
+        [Tooltip("Pas d'ombre au sol en boutique (ex. vampire).")]
+        public bool noShadowInShop;
+
+        [Tooltip("Pas de reflet : sur une photo, il n'apparaît pas (ex. vampire, fantôme).")]
+        public bool noReflection;
+
+        [Tooltip("Translucide : un peu transparent en boutique et au comptoir, avec un léger tremblement (ex. fantôme).")]
+        public bool ghostly;
+
+        [Tooltip("Les balles le traversent : on ne peut pas l'abattre (ex. fantôme).")]
+        public bool immuneToBullets;
+
+        [Tooltip("Message quand une balle le traverse.")]
+        public string immuneMessage = "La balle le traverse…";
+
+        [Tooltip("Paie avec des pièces anciennes qui tombent en poussière la nuit (l'argent de ses achats disparaît).")]
+        public bool vanishingPayment;
+
+        [Tooltip("Si on le sert, il revient le lendemain avec autant d'amis (ex. vampire).")]
+        [Range(0, 5)] public int friendsNextDayIfServed;
+
+        [Tooltip("Se transforme en ce type après un certain temps dans la boutique (ex. parasité → zombie).")]
+        public CustomerTypeDefinition transformInto;
+
+        [Tooltip("Temps avant la transformation, en secondes réelles depuis son entrée.")]
+        [Min(1f)] public float transformSeconds = 90f;
+
+        [Tooltip("Hurle s'il reste plus de N secondes réelles au comptoir (0 = jamais) : tous les clients humains s'enfuient.")]
+        [Min(0f)] public float screamAfterSeconds;
+
+        [Tooltip("Message du hurlement.")]
+        public string screamMessage = "Un hurlement inhumain ! Les clients s'enfuient…";
+
+        [Tooltip("Réputation perdue par client humain qui s'enfuit à cause du hurlement.")]
+        [Range(0, 10)] public int screamReputationLossPerCustomer = 1;
+
+        [Tooltip("Froid ressenti au comptoir (degrés en moins sur le thermomètre).")]
+        [Range(0f, 20f)] public float coldPresence;
+
+        [Header("Photo (Polaroid)")]
+        [Tooltip("Calque de sa vraie forme sur la photo (vide = la photo montre juste son visage).")]
+        public Sprite photoTrueForm;
+
+        [Tooltip("Sa réaction quand on le photographie.")]
+        public string photoReaction = "Hé ! Pas de photos !";
+
+        [Tooltip("Chance qu'il attaque aussitôt quand on le photographie (%).")]
+        [Range(0, 100)] public int photoAttackChancePercent;
+
+        [Tooltip("Humeur perdue quand on le photographie.")]
+        [Range(0, 50)] public int photoMoodLoss = 10;
+
+        [Header("Bestiaire (carnet)")]
+        [Tooltip("Nom dans le bestiaire du carnet (vide = pas dans le bestiaire).")]
+        public string bestiaryName = "";
+
+        [Tooltip("Ce que le vendeur a noté sur cette créature.")]
+        [TextArea(2, 5)] public string bestiaryText = "";
+
         [Header("Indices légers en vue boutique")]
         [Tooltip("Temps entre deux arrêts brusques pendant qu'il marche (secondes réelles, min / max). " +
                  "0 / 0 = jamais (client normal). Un léger indice pour les entités.")]

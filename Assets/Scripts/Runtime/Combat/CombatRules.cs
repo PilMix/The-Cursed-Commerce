@@ -56,6 +56,12 @@ namespace CursedCommerce.Combat
             if (roll < zombie) return traffic.zombieCustomer;
             float mimic = traffic.mimicCustomer != null ? traffic.MimicPercent(day, daysToWin) + entityBonusPercent / 2f : 0f;
             if (roll < zombie + mimic) return traffic.mimicCustomer;
+            float total = zombie + mimic;
+            foreach (ExtraEntity extra in traffic.extraEntities)
+            {
+                total += traffic.ExtraPercent(extra, day, daysToWin);
+                if (roll < total) return extra.type;
+            }
             return traffic.normalCustomer;
         }
 

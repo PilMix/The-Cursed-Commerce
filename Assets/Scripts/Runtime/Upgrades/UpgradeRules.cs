@@ -29,6 +29,7 @@ namespace CursedCommerce.Upgrades
             if (upgrade == null || Owns(state, upgrade)) return ServiceResult.NotNeeded;
             if (!state.TrySpend(upgrade.price)) return ServiceResult.NotEnoughMoney;
             state.upgradeIds.Add(upgrade.Id);
+            if (upgrade.kind == ShopUpgradeKind.Polaroid) state.films += upgrade.filmsIncluded;
             return ServiceResult.Done;
         }
 
@@ -50,6 +51,15 @@ namespace CursedCommerce.Upgrades
         {
             ShopUpgradeDefinition unlock = UnlockFor(all, tool);
             return unlock == null || Owns(state, unlock);
+        }
+
+        /// <summary>Achète un paquet de pellicules pour le Polaroid.</summary>
+        public static ServiceResult BuyFilms(RunState state, ShopUpgradeDefinition polaroid)
+        {
+            if (polaroid == null || !Owns(state, polaroid)) return ServiceResult.NotNeeded;
+            if (!state.TrySpend(polaroid.filmPackPrice)) return ServiceResult.NotEnoughMoney;
+            state.films += polaroid.filmPackSize;
+            return ServiceResult.Done;
         }
 
         /// <summary>Dégâts réellement reçus, après la réduction du comptoir blindé (au moins 1).</summary>

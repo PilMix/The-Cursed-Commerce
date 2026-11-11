@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b95609d2775e854fa32542e8dfaefeb, type: 3}
+  m_Name: Letter_01
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
+  id: f297d13816f752d4bb05950592865771
+  title: Si tu lis ceci
+  order: 1
+  text: "Si tu lis ceci, c'est que je ne suis plus l\xE0 pour tenir le comptoir.
+    Pardonne-moi de t'avoir laiss\xE9 \xE7a. La boutique n'est pas m\xE9chante. Elle
+    a faim, c'est tout. Ne la laisse jamais avoir trop faim."

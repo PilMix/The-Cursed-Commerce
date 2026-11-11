@@ -91,6 +91,15 @@ namespace CursedCommerce.Views
             }
         }
 
+        /// <summary>Opacité du buste (fantôme translucide).</summary>
+        public void SetBustAlpha(float alpha)
+        {
+            Color color = bust.color;
+            if (Mathf.Approximately(color.a, alpha)) return;
+            color.a = alpha;
+            bust.color = color;
+        }
+
         /// <summary>Ombre sur le mur : sprite (null = aucune) et opacité.</summary>
         public void SetWallShadow(Sprite sprite, float alpha)
         {

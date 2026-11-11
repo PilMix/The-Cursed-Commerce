@@ -24,6 +24,7 @@ MonoBehaviour:
   wallTile: {fileID: 11400000, guid: 6d3f4343e50df0044b2a5b70e66367c9, type: 2}
   ambientLight: {r: 0.96, g: 1, b: 0.93, a: 1}
   boss: {fileID: 11400000, guid: a3e58fe941789d548b6ab37ff94e2cd7, type: 2}
+  temperature: 15
   customerMultiplier: 1.1
   entityPercentBonus: 0
   extraMoodLossPerSecond: 0

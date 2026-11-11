@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b95609d2775e854fa32542e8dfaefeb, type: 3}
+  m_Name: Letter_07
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
+  id: db4bbe3cb7a77b24c8ec91caef956912
+  title: L'hiver
+  order: 7
+  text: "J'ai essay\xE9 de rompre le bail. Il a envoy\xE9 l'hiver. La Chose sous
+    la neige a pris ma voix d'abord, puis le reste. Si tu me croises, ne t'arr\xEAte
+    pas."

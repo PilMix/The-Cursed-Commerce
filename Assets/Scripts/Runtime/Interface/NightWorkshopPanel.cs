@@ -64,6 +64,26 @@ namespace CursedCommerce.Interface
                     string.Format(texts.upgradeBuyFormat, upgrade.price), () => Apply(UpgradeRules.Buy(state, captured)));
             }
 
+            ShopUpgradeDefinition polaroid = UpgradeRules.Owned(state, config.shopUpgrades, ShopUpgradeKind.Polaroid);
+            if (polaroid != null)
+            {
+                AddRow(string.Format(texts.filmRowFormat, polaroid.filmPackSize, state.films),
+                    string.Format(texts.upgradeBuyFormat, polaroid.filmPackPrice), () => Apply(UpgradeRules.BuyFilms(state, polaroid)));
+            }
+
+            // Givre & Fils : rachat des objets maudits (argent facile… qui pèse sur la fin de l'histoire).
+            Campaign.CampaignDefinition campaign = config.campaign;
+            if (campaign != null && state.day >= campaign.rivalFromDay)
+            {
+                int offer = Trading.MarketRules.RivalOffer(state, config.itemCatalog, campaign.rivalPricePercent, out int units);
+                if (units > 0)
+                {
+                    AddRow(texts.rivalHeader, null, null);
+                    AddRow(string.Format(texts.rivalOfferFormat, units, offer), string.Format(texts.rivalButtonFormat, offer),
+                        () => { Trading.MarketRules.SellCursedToRival(state, config.itemCatalog, campaign.rivalPricePercent); Apply(ServiceResult.Done); });
+                }
+            }
+
             AddRow(texts.workshopRepairsHeader, null, null);
             int repairs = 0;
             foreach (StockEntry entry in new List<StockEntry>(state.stock))

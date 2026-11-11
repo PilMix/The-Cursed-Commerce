@@ -69,6 +69,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
   - {fileID: 11400000, guid: 38f3e72986c5f51409424eb3cefbd783, type: 2}
   - {fileID: 11400000, guid: 4bd015f964f2f014ba9066016384848e, type: 2}
+  isEntity: 1
+  noShadowInShop: 0
+  noReflection: 0
+  ghostly: 0
+  immuneToBullets: 0
+  immuneMessage: "La balle le traverse\u2026"
+  vanishingPayment: 0
+  friendsNextDayIfServed: 0
+  transformInto: {fileID: 0}
+  transformSeconds: 90
+  screamAfterSeconds: 0
+  screamMessage: "Un hurlement inhumain ! Les clients s'enfuient\u2026"
+  screamReputationLossPerCustomer: 1
+  coldPresence: 3
+  photoTrueForm: {fileID: 21300000, guid: 29211a0c75077a645ab1368d1171933f, type: 3}
+  photoReaction: "Grrr\u2026 Pas\u2026 de\u2026 photo\u2026"
+  photoAttackChancePercent: 30
+  photoMoodLoss: 10
+  bestiaryName: "Zombie d\xE9guis\xE9"
+  bestiaryText: "Peau verd\xE2tre, yeux vitreux, plaies. Il fait la queue comme tout
+    le monde. En abattre un en attire d'autres jusqu'au soir."
   oddPauseIntervalSeconds: {x: 3, y: 6}
   oddPauseDurationSeconds: 0.8
   stareChancePercent: 30

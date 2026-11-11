@@ -27,6 +27,10 @@ namespace CursedCommerce.Items
     [CreateAssetMenu(menuName = AssetMenuPaths.Root + "Item", fileName = "Item_")]
     public class ItemDefinition : ContentDefinition
     {
+        [Tooltip("Lettre d'histoire (vendue par le Colporteur) : l'acheter ajoute la prochaine lettre d'Armand au carnet " +
+                 "au lieu d'entrer en stock.")]
+        public bool isStoryLetter;
+
         [Header("Identité")]
         [Tooltip("Nom affiché (ex. « Montre »).")]
         public string displayName = "Objet";

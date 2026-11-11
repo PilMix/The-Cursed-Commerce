@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b95609d2775e854fa32542e8dfaefeb, type: 3}
+  m_Name: Letter_04
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
+  id: 1c0d6bcced8e0bb4e8c988a725b96396
+  title: Les Givre
+  order: 4
+  text: "Les Givre ne sont pas des concurrents. Ce sont des collecteurs. Ils rach\xE8tent
+    ce qui est maudit pour le compte de Vautrin. Ne leur vends rien, m\xEAme quand
+    le loyer t'\xE9trangle."

@@ -20,7 +20,16 @@ namespace CursedCommerce.Upgrades
         ArmoredCounter,
 
         /// <summary>Débloque un outil d'examen (loupe, lampe UV…).</summary>
-        UnlockTool
+        UnlockTool,
+
+        /// <summary>Interrupteur : une fois par jour, le noir pendant quelques secondes ; les entités ont les yeux rouges.</summary>
+        LightSwitch,
+
+        /// <summary>Polaroid : photographier le client au comptoir révèle sa vraie forme (pellicules à acheter).</summary>
+        Polaroid,
+
+        /// <summary>Thermomètre du comptoir : la température baisse près de certaines entités.</summary>
+        Thermometer
     }
 
     /// <summary>
@@ -57,6 +66,28 @@ namespace CursedCommerce.Upgrades
 
         [Tooltip("Déblocage d'outil : l'outil d'examen débloqué par cet achat.")]
         public ExaminationToolDefinition unlockedTool;
+
+        [Tooltip("Interrupteur : durée du noir, en secondes réelles.")]
+        [Range(2f, 30f)] public float lightsOutSeconds = 10f;
+
+        [Tooltip("Interrupteur : intensité de la lumière pendant le noir (0 = noir complet).")]
+        [Range(0f, 0.5f)] public float lightsOutIntensity = 0.04f;
+
+        [Tooltip("Interrupteur : yeux rouges affichés sur les entités.")]
+        public Sprite redEyesSprite;
+
+        [Tooltip("Polaroid : temps de développement de la photo, en secondes réelles.")]
+        [Range(1f, 15f)] public float developSeconds = 5f;
+
+        [Tooltip("Polaroid : chance que la photo soit floue (« ? »), qu'on ne puisse rien conclure (%).")]
+        [Range(0, 100)] public int uncertainChancePercent = 12;
+
+        [Tooltip("Polaroid : pellicules offertes à l'achat.")]
+        [Min(0)] public int filmsIncluded = 3;
+
+        [Tooltip("Polaroid : nombre de pellicules par paquet, et prix du paquet (€), à l'atelier.")]
+        [Min(1)] public int filmPackSize = 3;
+        [Min(0)] public int filmPackPrice = 30;
 
         [Tooltip("Comptoir blindé : dégâts reçus en moins (%).")]
         [Range(0, 90)] public int damageReductionPercent = 25;

@@ -115,6 +115,16 @@ namespace CursedCommerce.Interface
         [Tooltip("Petit cadenas affiché sur un outil pas encore débloqué.")]
         [SerializeField] private Sprite lockIcon;
 
+        [Tooltip("Texte du thermomètre (amélioration), caché sans elle.")]
+        [SerializeField] private TMP_Text thermometerText;
+
+        public void SetThermometer(string text, bool visible)
+        {
+            if (thermometerText == null) return;
+            if (thermometerText.gameObject.activeSelf != visible) thermometerText.gameObject.SetActive(visible);
+            if (visible) thermometerText.text = text;
+        }
+
         /// <summary>Outil disponible ou verrouillé (grisé, cadenas, explication au survol).</summary>
         public void SetToolState(ExaminationToolDefinition tool, bool unlocked, string lockedHint)
         {

@@ -194,6 +194,22 @@ namespace CursedCommerce.Customers
             TryJoinQueue(customer);
         }
 
+        /// <summary>Hurlement : tous les clients humains (hors celui-ci) s'enfuient. Renvoie leur nombre.</summary>
+        public int ScareAwayHumans(Customer screamer)
+        {
+            int fled = 0;
+            foreach (Customer customer in customers.ToArray())
+            {
+                if (customer == screamer || customer.Type.isEntity || customer.State == CustomerState.Leaving) continue;
+                SendAway(customer);
+                fled++;
+            }
+            return fled;
+        }
+
+        /// <summary>Tous les clients présents (lecture seule) : interrupteur, thermomètre…</summary>
+        public IReadOnlyList<Customer> Inside => customers;
+
         /// <summary>Le client disparaît sans conséquence (boss vaincu, qui s'évanouit).</summary>
         public void Vanish(Customer customer)
         {
@@ -305,7 +321,7 @@ namespace CursedCommerce.Customers
         /// <summary>Améliorations : le détecteur bipe quand une entité entre ; la caméra la repère parfois.</summary>
         private void OnVisitorEntered(Customer customer)
         {
-            if (customer.Type == Config.traffic.normalCustomer && customer.Boss == null) return;
+            if (!customer.Type.isEntity && customer.Boss == null) return;
             if (game.OwnedUpgrade(Upgrades.ShopUpgradeKind.DoorDetector) != null)
             {
                 AudioManager.Play(a => a.detectorBeep);
@@ -323,6 +339,9 @@ namespace CursedCommerce.Customers
         private struct PlannedVisit
         {
             public float hour;
+            public CustomerTypeDefinition type;          // visiteur imposé (vampire revenu avec ses amis)
+            public RegularCustomerDefinition doubleOf;   // Double d'un client régulier
+            public bool peddler;                         // le Colporteur et sa lettre
             public CustomerOrder order;
             public RegularCustomerDefinition regular;
             public RegularVisit visit;
@@ -345,6 +364,43 @@ namespace CursedCommerce.Customers
                 RegularVisit visit = regular.VisitOn(game.State.day);
                 if (visit != null) plannedVisits.Add(new PlannedVisit { hour = visit.arrivalHour, regular = regular, visit = visit });
             }
+
+            // Le Colporteur : il vend la prochaine lettre d'Armand, tous les N jours.
+            Campaign.CampaignDefinition campaign = Config.campaign;
+            if (campaign != null && campaign.peddler != null && campaign.letterItem != null && campaign.NextLetter(game.State) != null
+                && game.State.day >= campaign.peddlerFromDay && (game.State.day - campaign.peddlerFromDay) % campaign.peddlerEveryDays == 0)
+            {
+                plannedVisits.Add(new PlannedVisit { hour = campaign.peddlerHour, peddler = true });
+            }
+
+            // Vampires servis hier : ils reviennent avec leurs amis.
+            ExtraEntity vampire = Config.traffic.extraEntities.Find(e => e != null && e.type != null && e.type.friendsNextDayIfServed > 0);
+            for (int i = 0; i < game.State.vampireGuestsTomorrow && vampire != null; i++)
+            {
+                plannedVisits.Add(new PlannedVisit { hour = Random.Range(schedule.afternoonOpeningHour, schedule.afternoonClosingHour - 1f), type = vampire.type });
+            }
+            game.State.vampireGuestsTomorrow = 0;
+
+            // Le Double : il copie un régulier qui est déjà venu… mais qui n'est pas censé venir aujourd'hui.
+            TrafficConfig traffic = Config.traffic;
+            if (traffic.doubleCustomer != null && game.State.day >= traffic.doubleFromDay && CombatRules.Roll(traffic.doubleChancePercent, Random.value))
+            {
+                var candidates = new List<RegularCustomerDefinition>();
+                foreach (RegularCustomerDefinition regular in Config.regulars)
+                {
+                    if (regular == null || game.State.deadRegularIds.Contains(regular.Id) || regular.VisitOn(game.State.day) != null) continue;
+                    bool cameBefore = regular.visits.Exists(v => v != null && v.day < game.State.day);
+                    if (cameBefore) candidates.Add(regular);
+                }
+                if (candidates.Count > 0)
+                {
+                    plannedVisits.Add(new PlannedVisit
+                    {
+                        hour = Random.Range(schedule.morningOpeningHour + 0.5f, schedule.afternoonClosingHour - 1.5f),
+                        doubleOf = candidates[Random.Range(0, candidates.Count)]
+                    });
+                }
+            }
         }
 
         private void SpawnPlannedVisits()
@@ -358,6 +414,9 @@ namespace CursedCommerce.Customers
                 if (clock.Hour < planned.hour) continue;
                 plannedVisits.RemoveAt(i);
                 if (planned.order != null) SpawnOrderPickup(planned.order);
+                else if (planned.type != null) Spawn(planned.type);
+                else if (planned.doubleOf != null) SpawnDouble(planned.doubleOf);
+                else if (planned.peddler) SpawnPeddler();
                 else SpawnRegular(planned.regular, planned.visit);
             }
         }
@@ -373,10 +432,31 @@ namespace CursedCommerce.Customers
             customer.SetPersonalPricePercent(Mathf.CeilToInt(order.price * 100f / Mathf.Max(1, reference)) + 2);
         }
 
+        private void SpawnPeddler()
+        {
+            Campaign.CampaignDefinition campaign = Config.campaign;
+            Customer customer = SpawnScripted(campaign.peddler, campaign.letterItem, true, Config.economy.standardCondition, null, null, true);
+            if (customer != null) customer.name = "Peddler";
+        }
+
+        private void SpawnDouble(RegularCustomerDefinition original)
+        {
+            CustomerTypeDefinition type = Config.traffic.doubleCustomer;
+            ItemDefinition item = Config.itemCatalog.PickWeighted(game.State.day, false, Random.value);
+            if (item == null) return;
+            Customer customer = SpawnScripted(type, item, false, null, original.personality, RollTells(type), false);
+            if (customer == null) return;
+            customer.name = "Double_" + original.displayName;
+            customer.DoubleOf = original;
+            customer.SetPortrait(original.portrait);
+            OnVisitorEntered(customer);
+        }
+
         private void SpawnRegular(RegularCustomerDefinition regular, RegularVisit visit)
         {
             CustomerTypeDefinition type = visit.becomes != null ? visit.becomes : Config.traffic.normalCustomer;
-            Customer customer = SpawnScripted(type, visit.item, visit.isSeller, visit.condition, regular.personality, visit.tells,
+            ItemDefinition item = visit.item != null ? visit.item : Config.itemCatalog.Items[0]; // visite sans échange : objet sans importance
+            Customer customer = SpawnScripted(type, item, visit.isSeller, visit.condition, regular.personality, visit.tells,
                 visit.becomes == null);
             if (customer == null) return;
             customer.name = "Regular_" + regular.displayName;
@@ -394,6 +474,7 @@ namespace CursedCommerce.Customers
                 ? $"{type.name}_{(kind == TradeKind.CustomerSells ? "Seller" : "Buyer")}_{item.displayName}"
                 : type.name;
             customer.Setup(type, portrait, kind, item, brought, personalPercent, layout.door);
+            customer.ApplyLook();
             customers.Add(customer);
             AudioManager.Play(a => a.doorBell);
             return customer;
@@ -426,6 +507,14 @@ namespace CursedCommerce.Customers
 
         private void UpdateCustomer(Customer customer)
         {
+            customer.InsideSeconds += Time.deltaTime;
+            CustomerTypeDefinition next = customer.Type.transformInto;
+            if (next != null && customer.InsideSeconds >= customer.Type.transformSeconds)
+            {
+                customer.TransformInto(next, RollTells(next));
+                customer.ApplyLook();
+            }
+
             switch (customer.State)
             {
                 case CustomerState.Browsing:
@@ -558,6 +647,11 @@ namespace CursedCommerce.Customers
         public bool Shoot(Customer customer, int damage)
         {
             if (customer == null || customer.IsDead || !customers.Contains(customer)) return false;
+            if (customer.Type.immuneToBullets)
+            {
+                game.ShowMessage(customer.Type.immuneMessage);
+                return false;
+            }
             if (!customer.TakeHit(damage)) return false;
 
             CustomerTypeDefinition type = customer.Type;
@@ -565,6 +659,8 @@ namespace CursedCommerce.Customers
             {
                 game.State.deadRegularIds.Add(customer.Regular.Id); // un innocent : il ne reviendra plus
             }
+            if (!type.isEntity) game.State.innocentsKilled++;
+            else game.LearnCreature(type);
             CombatRules.ApplyKill(game.State, type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f);
             game.Report.RecordKill(CombatRules.KillMoney(type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f), type != Config.traffic.normalCustomer);
             game.ShowMessage(string.Format(type.killMessage, Mathf.Abs(type.moneyOnKill)));

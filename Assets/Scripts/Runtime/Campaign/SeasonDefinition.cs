@@ -35,6 +35,9 @@ namespace CursedCommerce.Campaign
         [Tooltip("Boss du mois : il vient chaque semaine (de plus en plus fort), en forme finale la dernière. Vide = pas de boss.")]
         public Combat.BossDefinition boss;
 
+        [Tooltip("Température habituelle au comptoir pendant ce mois (thermomètre), en °C.")]
+        [Range(-10f, 35f)] public float temperature = 19f;
+
         [Header("Règles spéciales")]
         [Tooltip("Multiplicateur du nombre de clients (1 = normal, 1,2 = +20 %).")]
         [Min(0f)] public float customerMultiplier = 1f;

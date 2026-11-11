@@ -29,6 +29,11 @@ namespace CursedCommerce.Controls
         [Tooltip("Ouvrir / fermer le menu pause (Échap par défaut).")]
         [SerializeField] private InputActionReference pause;
 
+        [Tooltip("Ouvrir / fermer le carnet (J par défaut).")]
+        [SerializeField] private InputActionReference journal;
+
+        public bool JournalPressedThisFrame => WasPressed(journal);
+
         [Tooltip("Déplacer le cœur pendant un combat de boss (flèches / ZQSD par défaut).")]
         [SerializeField] private InputActionReference move;
 
@@ -58,6 +63,7 @@ namespace CursedCommerce.Controls
             SetEnabled(inventory, true);
             SetEnabled(pause, true);
             SetEnabled(move, true);
+            SetEnabled(journal, true);
             SetEnabled(confirm, true);
         }
 
@@ -70,6 +76,7 @@ namespace CursedCommerce.Controls
             SetEnabled(inventory, false);
             SetEnabled(pause, false);
             SetEnabled(move, false);
+            SetEnabled(journal, false);
             SetEnabled(confirm, false);
         }
 

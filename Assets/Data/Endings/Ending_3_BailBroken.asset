@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff433e66b4c84424590e9ce6cc57daf5, type: 3}
+  m_Name: Ending_3_BailBroken
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.EndingDefinition
+  screen:
+    title: LE BAIL EST ROMPU
+    message: "Tu as tenu six mois et vaincu le Propri\xE9taire\u2026 mais Armand
+      n'est pas revenu. Le mode infini est d\xE9bloqu\xE9."
+  pages:
+  - text: "Le contrat br\xFBle. La boutique se tait. Mais la porte de l'arri\xE8re-boutique
+      reste close : Armand n'est pas revenu."
+    image: {fileID: 0}
+  - text: "Peut-\xEAtre fallait-il en savoir plus sur le bail\u2026 ou nourrir un
+      peu moins Vautrin."
+    image: {fileID: 0}
+  - text: Toi, tu restes. Quelqu'un doit tenir le comptoir.
+    image: {fileID: 0}
+  minSoldToRival: 0
+  maxSoldToRival: -1
+  minLettersFound: 0
+  maxInnocentsKilled: -1

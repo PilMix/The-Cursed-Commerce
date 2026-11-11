@@ -89,6 +89,29 @@ namespace CursedCommerce.Core
         /// <summary>Commandes de clients en attente.</summary>
         public List<CustomerOrder> orders = new List<CustomerOrder>();
 
+        /// <summary>Vampires qui reviendront demain (servis aujourd'hui).</summary>
+        public int vampireGuestsTomorrow;
+
+        /// <summary>Argent payé en pièces anciennes (fantôme) : il tombe en poussière ce soir.</summary>
+        public int vanishingCoins;
+
+        /// <summary>Pellicules du Polaroid.</summary>
+        public int films;
+
+        /// <summary>Jour où l'interrupteur a été utilisé (une fois par jour).</summary>
+        public int lightsOutDay;
+
+        /// <summary>Carnet : lettres d'Armand trouvées, créatures connues, notes sur les réguliers.</summary>
+        public List<string> foundLetterIds = new List<string>();
+        public List<string> knownCreatureIds = new List<string>();
+        public List<string> regularNotes = new List<string>();
+
+        /// <summary>Objets maudits vendus à Givre & Fils (fins multiples).</summary>
+        public int soldToRival;
+
+        /// <summary>Innocents abattus depuis le début de la partie (fins multiples).</summary>
+        public int innocentsKilled;
+
         /// <summary>Clients réguliers abattus (ils ne reviendront plus).</summary>
         public List<string> deadRegularIds = new List<string>();
 

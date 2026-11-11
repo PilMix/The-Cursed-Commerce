@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a944a048d6d1d4ab668aa86c15059e, type: 3}
+  m_Name: Regular_Ferrand
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.RegularCustomerDefinition
+  id: 4bf6cc7a8ce0e2e4c82bdfbd7a09d023
+  displayName: "Ma\xEEtre Ferrand"
+  portrait: {fileID: 21300000, guid: c078615f3ca89804dacb487e2f2615d2, type: 3}
+  personality: {fileID: 0}
+  visits:
+  - day: 7
+    greeting: "Ma\xEEtre Ferrand, huissier de M. Vautrin. Simple visite de courtoisie
+      : le loyer sera pr\xE9lev\xE9 ce soir. Ne soyez jamais en retard. Votre oncle
+      l'\xE9tait."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 14
+    greeting: "Le mois s'ach\xE8ve. M. Vautrin est satisfait\u2026 pour l'instant.
+      Le loyer augmentera, comme le pr\xE9voit le bail."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 21
+    greeting: Belle boutique. Pleine de choses qui ont faim. Le loyer, ce soir, comme
+      d'habitude.
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 28
+    greeting: "On m'a dit que vous lisiez le courrier d'Armand. F\xE2cheuse habitude.
+      Le loyer, ce soir."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 35
+    greeting: "Il fait froid, n'est-ce pas ? M. Vautrin aime l'hiver. Il dit que
+      les gens y deviennent\u2026 plus honn\xEAtes."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 42
+    greeting: "Votre oncle a voulu rompre le bail, un hiver. Demandez donc \xE0 la
+      neige ce qu'elle en pense."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 49
+    greeting: "Mes condol\xE9ances pour vos habitu\xE9s. Ils finissent tous par changer.
+      Le loyer, ce soir."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 56
+    greeting: "La boutique prend racine, \xE0 ce qu'on dit. M. Vautrin s'en r\xE9jouit
+      : bient\xF4t, elle ne pourra plus partir. Vous non plus."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 63
+    greeting: Givre & Fils vous ont fait une offre ? Acceptez. Tout le monde y gagne.
+      Surtout M. Vautrin.
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 70
+    greeting: Plus que deux semaines avant la fin du bail. Avez-vous lu la clause
+      ? Personne ne lit jamais la clause.
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 77
+    greeting: "M. Vautrin viendra en personne, \xE0 la fin de l'\xE9t\xE9. Mettez
+      une cravate."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 84
+    greeting: "C'est le dernier jour. Je ne reviendrai pas, quoi qu'il arrive ce
+      soir. Bonne chance\u2026 sinc\xE8rement."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17

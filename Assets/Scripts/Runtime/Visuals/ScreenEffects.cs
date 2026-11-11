@@ -55,6 +55,7 @@ namespace CursedCommerce.Visuals
             {
                 game.Hurted += () => Shake(hurtShake);
                 game.DayStarted += FadeIn;
+                game.ShakeRequested += Shake;
             }
             if (gun != null) gun.Fired += OnFired;
             if (flashImage != null) flashImage.color = new Color(1f, 1f, 1f, 0f);

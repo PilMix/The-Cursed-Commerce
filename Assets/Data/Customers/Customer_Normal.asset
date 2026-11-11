@@ -68,6 +68,26 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
   - {fileID: 11400000, guid: 38f3e72986c5f51409424eb3cefbd783, type: 2}
   - {fileID: 11400000, guid: 4bd015f964f2f014ba9066016384848e, type: 2}
+  isEntity: 0
+  noShadowInShop: 0
+  noReflection: 0
+  ghostly: 0
+  immuneToBullets: 0
+  immuneMessage: "La balle le traverse\u2026"
+  vanishingPayment: 0
+  friendsNextDayIfServed: 0
+  transformInto: {fileID: 0}
+  transformSeconds: 90
+  screamAfterSeconds: 0
+  screamMessage: "Un hurlement inhumain ! Les clients s'enfuient\u2026"
+  screamReputationLossPerCustomer: 1
+  coldPresence: 0
+  photoTrueForm: {fileID: 0}
+  photoReaction: "H\xE9 ! Pas de photos, s'il vous pla\xEEt."
+  photoAttackChancePercent: 0
+  photoMoodLoss: 15
+  bestiaryName: 
+  bestiaryText: 
   oddPauseIntervalSeconds: {x: 0, y: 0}
   oddPauseDurationSeconds: 0.8
   stareChancePercent: 0

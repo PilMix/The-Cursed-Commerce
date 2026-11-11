@@ -448,6 +448,117 @@ namespace CursedCommerce.EditorTools
             }
         }
 
+        /// <summary>
+        /// Nouvelles créatures et histoire : indices de visage (vampire, parasité, Double, hurleur, fantôme), vraies formes
+        /// sur les photos du Polaroid, yeux rouges de l'interrupteur, bustes du Colporteur et de l'huissier, lettre scellée.
+        /// </summary>
+        public static void RedrawCreatureArt()
+        {
+            // Indices de visage (128 → 256, alignés sur les bustes)
+            Save("Tells/tell_pale.png", 256, 256, 2, c =>
+            {
+                c.Ellipse(64, 80, 28, 36, Rgba(235, 235, 245, 120));
+                c.Rect(46, 82, 10, 6, Clear); c.Rect(72, 82, 10, 6, Clear);
+                c.Rect(30, 102, 70, 20, Clear);
+                c.Rect(58, 54, 2, 4, White); c.Rect(68, 54, 2, 4, White); // canines
+            });
+            Save("Tells/tell_veins.png", 256, 256, 2, c =>
+            {
+                Color32 vein = Rgba(70, 30, 80, 190);
+                c.Line(40, 72, 36, 60, vein); c.Line(36, 60, 40, 50, vein); c.Line(38, 66, 44, 62, vein);
+                c.Line(60, 44, 58, 34, vein); c.Line(58, 38, 54, 32, vein); c.Line(70, 44, 72, 34, vein);
+                c.Line(88, 100, 92, 90, vein); c.Line(90, 96, 86, 92, vein);
+            });
+            Save("Tells/tell_mismatch.png", 256, 256, 2, c =>
+            {
+                // Le Double : un œil d'une autre couleur, la bouche légèrement de travers.
+                c.Rect(76, 82, 4, 6, Rgb(90, 140, 70));
+                c.Rect(55, 58, 18, 2, Clear); c.Line(55, 58, 73, 61, Rgb(150, 80, 70));
+            });
+            Save("Tells/tell_jaw.png", 256, 256, 2, c =>
+            {
+                // Le Hurleur : une bouche un peu trop grande, trop sombre.
+                c.Ellipse(64, 58, 12, 4, Rgb(40, 15, 20));
+                c.Rect(54, 59, 20, 1, Rgb(230, 220, 200));
+            });
+            Save("Tells/tell_breath.png", 256, 256, 2, c =>
+            {
+                // Haleine glacée (fantôme) : une buée devant la bouche.
+                c.Ellipse(80, 56, 8, 4, Rgba(220, 235, 255, 120)); c.Ellipse(90, 60, 5, 3, Rgba(220, 235, 255, 90));
+            });
+
+            // Vraies formes sur les photos
+            Save("Views/Photo/photo_mimic.png", 256, 256, 2, c =>
+            {
+                c.Ellipse(64, 80, 30, 38, Rgba(20, 10, 25, 200));
+                for (int i = 0; i < 6; i++) c.Line(64, 50, 20 + i * 18, 4 + (i % 2) * 10, Rgba(20, 10, 25, 220));
+                c.Ellipse(50, 86, 6, 3, Rgb(255, 220, 40)); c.Ellipse(78, 86, 6, 3, Rgb(255, 220, 40));
+                c.Ellipse(64, 58, 16, 7, Rgb(60, 0, 10));
+                for (int x = 50; x < 79; x += 4) { c.Rect(x, 60, 2, 3, White); c.Rect(x + 1, 52, 2, 3, White); }
+            });
+            Save("Views/Photo/photo_zombie.png", 256, 256, 2, c =>
+            {
+                c.Ellipse(64, 80, 28, 36, Rgba(80, 140, 60, 170));
+                c.Ellipse(50, 86, 5, 3, Rgb(220, 230, 200)); c.Ellipse(78, 86, 5, 3, Rgb(220, 230, 200));
+                c.Ellipse(70, 64, 8, 5, Rgba(110, 20, 20, 220)); c.Ellipse(46, 100, 6, 4, Rgba(60, 90, 40, 220));
+            });
+            Save("Views/Photo/photo_parasite.png", 256, 256, 2, c =>
+            {
+                Color32 worm = Rgba(170, 60, 90, 230);
+                for (int i = 0; i < 7; i++) c.Line(40 + i * 8, 40 + (i % 3) * 20, 46 + i * 7, 60 + (i % 2) * 30, worm);
+                c.Ellipse(64, 70, 26, 30, Rgba(120, 40, 80, 70));
+            });
+            Save("Views/Photo/photo_double.png", 256, 256, 2, c =>
+            {
+                // Pas de visage : une surface lisse à la place.
+                c.Ellipse(64, 80, 27, 35, Rgb(225, 200, 180));
+                c.Line(40, 70, 88, 72, Rgba(150, 120, 110, 120));
+            });
+            Save("Views/Photo/photo_screamer.png", 256, 256, 2, c =>
+            {
+                c.Ellipse(64, 66, 20, 26, Rgb(25, 5, 10));
+                c.Ellipse(64, 66, 14, 20, Rgb(90, 10, 20));
+                c.Ellipse(50, 98, 5, 6, Rgb(10, 5, 10)); c.Ellipse(78, 98, 5, 6, Rgb(10, 5, 10));
+            });
+            Save("Views/Photo/photo_peddler.png", 256, 256, 2, c =>
+            {
+                c.Ellipse(64, 80, 30, 38, Rgba(10, 5, 15, 220));
+                for (int i = 0; i < 5; i++) c.Ellipse(44 + i * 10, 84 + (i % 2) * 8, 2.5f, 2.5f, Rgb(250, 200, 80));
+            });
+
+            // Yeux rouges dans le noir (interrupteur)
+            Save("UI/red_eyes.png", 12, 4, 1, c => { c.Rect(2, 1, 2, 2, Rgb(255, 40, 40)); c.Rect(8, 1, 2, 2, Rgb(255, 40, 40)); c.Set(2, 2, Rgb(255, 180, 180)); c.Set(8, 2, Rgb(255, 180, 180)); });
+
+            // Bustes : le Colporteur (capuche, yeux luisants) et Maître Ferrand (l'huissier)
+            Save("Portraits/bust_peddler.png", 256, 256, 2, c =>
+            {
+                Color32 cloak = Rgb(55, 45, 60);
+                c.Ellipse(64, 30, 56, 28, cloak); c.Rect(8, 0, 112, 30, cloak);
+                c.Ellipse(64, 84, 36, 44, cloak);
+                c.Ellipse(64, 78, 24, 30, Rgb(15, 10, 20));
+                c.Ellipse(54, 84, 3, 2, Rgb(250, 200, 80)); c.Ellipse(74, 84, 3, 2, Rgb(250, 200, 80));
+                for (int i = 0; i < 4; i++) c.Rect(30 + i * 20, 10, 10, 14, i % 2 == 0 ? Rgb(200, 180, 140) : Rgb(140, 60, 60)); // lettres et colifichets
+                c.Outline(Ink);
+            });
+            Save("Portraits/bust_bailiff.png", 256, 256, 2, c =>
+            {
+                Bust(c, Rgb(205, 200, 195), Rgb(35, 35, 40), Rgb(40, 40, 45), HairBald, false, variant: 4);
+                c.Rect(26, 110, 76, 6, Rgb(30, 30, 35)); c.Ellipse(64, 118, 22, 9, Rgb(30, 30, 35)); // chapeau melon
+                c.Ring(77, 85, 8, 7, 1.5f, Gold);
+                c.Rect(52, 58, 24, 2, Ink); // bouche mince
+                c.Outline(Ink);
+            });
+
+            // Lettre scellée (objet du Colporteur)
+            Save("Items/item_letter.png", 32, 32, 1, c =>
+            {
+                c.Rect(3, 7, 26, 18, Rgb(235, 225, 195));
+                c.Line(3, 24, 16, 14, Rgb(190, 175, 140)); c.Line(28, 24, 16, 14, Rgb(190, 175, 140));
+                c.Ellipse(16, 14, 4, 4, Rgb(170, 20, 30)); c.Ellipse(16, 14, 2, 2, Rgb(210, 50, 50));
+                c.Outline(Ink);
+            });
+        }
+
         /// <summary>Mobilier et détails de la boutique (Art/Props, pivot en bas) : rayons muraux, horloge, plantes…</summary>
         public static void RedrawShopDetails()
         {

@@ -71,6 +71,37 @@ namespace CursedCommerce.Trading
             return Mathf.Max(1, Mathf.RoundToInt(item.basePrice * PriceFactor(state, market, item)));
         }
 
+        /// <summary>Objets maudits en stock : nombre d'exemplaires et prix total proposé par Givre & Fils.</summary>
+        public static int RivalOffer(RunState state, ItemCatalog catalog, int pricePercent, out int units)
+        {
+            units = 0;
+            int total = 0;
+            foreach (StockEntry entry in state.stock)
+            {
+                ItemConditionDefinition condition = catalog.FindCondition(entry.conditionId);
+                ItemDefinition item = catalog.FindItem(entry.itemId);
+                if (condition == null || item == null || !condition.isCursed || condition.isLivingMimic) continue;
+                units += entry.quantity;
+                total += Mathf.RoundToInt(item.basePrice * pricePercent / 100f) * entry.quantity;
+            }
+            return total;
+        }
+
+        /// <summary>Vend tous les objets maudits à Givre & Fils. Renvoie l'argent gagné.</summary>
+        public static int SellCursedToRival(RunState state, ItemCatalog catalog, int pricePercent)
+        {
+            int total = RivalOffer(state, catalog, pricePercent, out int units);
+            if (units == 0) return 0;
+            state.stock.RemoveAll(entry =>
+            {
+                ItemConditionDefinition condition = catalog.FindCondition(entry.conditionId);
+                return condition != null && condition.isCursed && !condition.isLivingMimic;
+            });
+            state.AddMoney(total);
+            state.soldToRival += units;
+            return total;
+        }
+
         /// <summary>Peut-on encore prendre une commande ?</summary>
         public static bool CanTakeOrder(RunState state, MarketConfig market) => market != null && state.orders.Count < market.maxPendingOrders;
 
