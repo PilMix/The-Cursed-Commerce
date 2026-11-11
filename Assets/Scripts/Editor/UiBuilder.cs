@@ -103,6 +103,9 @@ namespace CursedCommerce.EditorTools
             var go = new GameObject(name, typeof(RectTransform));
             go.transform.SetParent(parent, false);
             var tmp = go.AddComponent<TextMeshProUGUI>();
+            // Police du jeu (pixel) si elle existe ; sinon la police par défaut de TextMeshPro.
+            var pixelFont = UnityEditor.AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Fonts/PixelifySans SDF.asset");
+            if (pixelFont != null) tmp.font = pixelFont;
             tmp.text = text;
             tmp.fontSize = fontSize;
             tmp.alignment = alignment;

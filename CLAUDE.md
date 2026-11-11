@@ -391,7 +391,10 @@ Interface — **bloc B FAIT le 2026-11-11** (sauf police pixel)
   clic sur la cible = réussi, clic à côté = raté (`Qte.wrongClickFails`), temps écoulé = raté ; la cible rétrécit
   (`Qte.targetSize` 40, `targetShrinkPerStep` 0,85). L'ancien mode clavier n'est plus utilisé.
 - ✅ **Icônes dans le HUD** (`Art/UI/icon_*.png`, 12×12, remplaçables) ; les textes du HUD ne gardent que les nombres.
-- ⏳ **Police pixel** : téléchargement d'une police libre à faire valider par l'auteur.
+- ✅ **Police pixel** : **Pixelify Sans** (Google Fonts, licence SIL OFL 1.1 — `Assets/Fonts/PixelifySans-OFL.txt`
+  à garder avec la police), accents français inclus. Police TMP `Assets/Fonts/PixelifySans SDF.asset` en mode
+  **SDF** (le mode bitmap brut devenait illisible aux petites tailles), atlas dynamique ; police par défaut de TMP
+  (`TMP Settings`) et appliquée à tous les textes des deux scènes ; `UiBuilder.Text` l'utilise automatiquement.
 
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
