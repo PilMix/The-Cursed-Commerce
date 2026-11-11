@@ -27,8 +27,8 @@ MonoBehaviour:
   defeatLine: (La chose se disperse en flocons sales.)
   maxHealth: 100
   playerDamage: {x: 8, y: 20}
-  projectileSprite: {fileID: 0}
-  projectileColor: {r: 0.95, g: 0.95, b: 1, a: 1}
+  projectileSprite: {fileID: 21300000, guid: 0fd68cae2cd9252438ffd98501607d72, type: 3}
+  projectileColor: {r: 1, g: 1, b: 1, a: 1}
   patterns:
   - name: Bond
     kind: 1

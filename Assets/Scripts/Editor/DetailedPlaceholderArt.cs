@@ -448,6 +448,17 @@ namespace CursedCommerce.EditorTools
             }
         }
 
+        /// <summary>Projectiles propres à chaque boss (16×16, en couleurs : la teinte du boss doit rester blanche).</summary>
+        public static void RedrawBossProjectiles()
+        {
+            Save("UI/proj_coin.png", 16, 16, 1, c => { c.Ellipse(8, 8, 6, 6, Shade(Gold, 0.75f)); c.Ellipse(7.5f, 8.5f, 5.5f, 5.5f, Gold); c.Rect(7, 5, 2, 6, Shade(Gold, 0.6f)); c.Set(5, 11, White); c.Outline(Ink); });
+            Save("UI/proj_mist.png", 16, 16, 1, c => { c.Ellipse(8, 8, 7, 5, Rgba(170, 165, 200, 120)); c.Ellipse(7, 9, 5, 4, Rgba(200, 195, 225, 190)); c.Ellipse(6, 9, 2.5f, 2, Rgb(235, 230, 250)); });
+            Save("UI/proj_icicle.png", 16, 16, 1, c => { for (int y = 1; y < 15; y++) { int w = Math.Max(1, (15 - y) / 3); c.Rect(8 - w / 2, y, w, 1, Rgb(170, 215, 245)); } c.Rect(7, 8, 1, 6, White); c.Outline(Rgb(40, 70, 120)); });
+            Save("UI/proj_snowball.png", 16, 16, 1, c => { c.Ellipse(8, 8, 6, 6, Rgb(225, 230, 240)); c.Ellipse(7, 9, 4, 4, Rgb(250, 252, 255)); c.Set(10, 5, Rgb(190, 200, 215)); c.Outline(Rgb(90, 100, 130)); });
+            Save("UI/proj_petal.png", 16, 16, 1, c => { c.Ellipse(8, 8, 4, 6, Rgb(245, 120, 175)); c.Ellipse(7, 9, 2, 4, Rgb(255, 180, 210)); c.Rect(8, 2, 1, 3, Rgb(90, 140, 60)); c.Outline(Rgb(120, 40, 80)); });
+            Save("UI/proj_contract.png", 16, 16, 1, c => { c.Rect(3, 2, 10, 12, Rgb(240, 232, 210)); for (int y = 5; y < 13; y += 2) c.Rect(5, y, 6, 1, Rgb(150, 140, 130)); c.Ellipse(10, 4, 2, 2, Rgb(190, 20, 30)); c.Outline(Ink); });
+        }
+
         /// <summary>Murs des 6 mois (tuiles 16×16) : briques teintées + décoration de saison.</summary>
         public static void RedrawSeasonWalls()
         {
