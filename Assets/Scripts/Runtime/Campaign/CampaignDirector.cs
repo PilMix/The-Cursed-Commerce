@@ -34,6 +34,7 @@ namespace CursedCommerce.Campaign
         private TileBase currentFloor;
         private TileBase currentWall;
         private string pendingDeliveryMessage;
+        private bool trendsChanged;
 
         /// <summary>Mois (saison) du jour en cours, ou null s'il n'y a pas de campagne.</summary>
         public SeasonDefinition CurrentSeason { get; private set; }
@@ -84,6 +85,7 @@ namespace CursedCommerce.Campaign
         public void PrepareDay(RunState state)
         {
             pendingDeliveryMessage = null;
+            trendsChanged = Trading.MarketRules.UpdateTrends(state, game.Config.market, game.Config.itemCatalog, state.day, () => Random.value);
             if (Campaign == null) return;
 
             if (state.eventDay != state.day)
@@ -140,6 +142,7 @@ namespace CursedCommerce.Campaign
             if (TodayEvent != null) game.ShowMessage(TodayEvent.announcement);
             if (TodayBoss != null) game.ShowMessage(TodayBossStrength.finalForm ? texts.bossFinalAnnouncement : texts.bossDayAnnouncement);
             if (!string.IsNullOrEmpty(pendingDeliveryMessage)) game.ShowMessage(pendingDeliveryMessage);
+            if (trendsChanged) game.ShowMessage(TrendsLine(state));
         }
 
         /// <summary>Jour de boss ? (dernier jour de chaque semaine du mois, si le mois a un boss).</summary>
@@ -154,6 +157,38 @@ namespace CursedCommerce.Campaign
             int loop = Campaign.Loop(state.day, DaysPerMonth);
             TodayBoss = CurrentSeason.boss;
             TodayBossStrength = Combat.BossRules.Strength(TodayBoss, week, week >= perMonth, loop, perMonth);
+        }
+
+        /// <summary>« Tendances de la semaine : en vogue … ; boudés … ».</summary>
+        public string TrendsLine(RunState state)
+        {
+            GameTexts texts = game.Config.texts;
+            return string.Format(texts.trendsFormat, Names(state.hotItemIds), Names(state.coldItemIds));
+        }
+
+        /// <summary>« Commandes en attente : … » (ou null s'il n'y en a pas).</summary>
+        public string OrdersLine(RunState state)
+        {
+            if (state.orders.Count == 0) return null;
+            GameTexts texts = game.Config.texts;
+            var parts = new System.Collections.Generic.List<string>();
+            foreach (CustomerOrder order in state.orders)
+            {
+                ItemDefinition item = game.Config.itemCatalog.FindItem(order.itemId);
+                if (item != null) parts.Add(string.Format(texts.orderEntryFormat, item.displayName, order.dueDay, order.price));
+            }
+            return string.Format(texts.ordersFormat, string.Join(", ", parts));
+        }
+
+        private string Names(System.Collections.Generic.List<string> ids)
+        {
+            var names = new System.Collections.Generic.List<string>();
+            foreach (string id in ids)
+            {
+                ItemDefinition item = game.Config.itemCatalog.FindItem(id);
+                if (item != null) names.Add(item.displayName);
+            }
+            return names.Count > 0 ? string.Join(", ", names) : game.Config.texts.trendsNone;
         }
 
         private void ApplyTiles(SeasonDefinition season)

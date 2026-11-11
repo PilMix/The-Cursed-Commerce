@@ -58,6 +58,22 @@ namespace CursedCommerce.Core
             return damage;
         }
 
+        /// <summary>Taille du barillet (base + paliers achetés).</summary>
+        public static int MagazineSize(RunState state, WeaponConfig weapon)
+        {
+            int size = weapon.magazineSize;
+            for (int i = 0; i < state.weaponLevel && i < weapon.upgrades.Count; i++) size += weapon.upgrades[i].magazineBonus;
+            return size;
+        }
+
+        /// <summary>Multiplicateur des frappes contre les boss (1 = sans amélioration).</summary>
+        public static float BossStrikeMultiplier(RunState state, WeaponConfig weapon)
+        {
+            int bonus = 0;
+            for (int i = 0; i < state.weaponLevel && i < weapon.upgrades.Count; i++) bonus += weapon.upgrades[i].bossStrikeBonusPercent;
+            return 1f + bonus / 100f;
+        }
+
         /// <summary>Le loyer est-il dû la nuit de ce jour ?</summary>
         public static bool IsRentDue(int day, EconomyConfig economy)
         {

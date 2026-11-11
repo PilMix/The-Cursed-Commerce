@@ -98,6 +98,22 @@ namespace CursedCommerce.Core
             hud.Refresh(State, Clock, config.texts);
         }
 
+        /// <summary>Amélioration de boutique possédée de cet effet, ou null.</summary>
+        public Upgrades.ShopUpgradeDefinition OwnedUpgrade(Upgrades.ShopUpgradeKind kind)
+        {
+            return Upgrades.UpgradeRules.Owned(State, config.shopUpgrades, kind);
+        }
+
+        /// <summary>Le vendeur est blessé : dégâts réduits par le comptoir blindé (le HUD joue le son et le voile rouge).</summary>
+        public void Hurt(int amount, DamageSource source)
+        {
+            State.TakeDamage(Upgrades.UpgradeRules.ReducedDamage(amount, OwnedUpgrade(Upgrades.ShopUpgradeKind.ArmoredCounter)), source);
+            Hurted?.Invoke();
+        }
+
+        /// <summary>Déclenché quand le vendeur est blessé (secousse d'écran, sursaut…).</summary>
+        public event Action Hurted;
+
         /// <summary>Message temporaire à l'écran (amende, prime, attaque…).</summary>
         public void ShowMessage(string text)
         {
@@ -254,6 +270,11 @@ namespace CursedCommerce.Core
             if (rentWasDue) info = string.Format(texts.rentPaidFormat, ShopServices.RentAmount(State.day, config.economy)) + "\n" + info;
             if (curseDamage > 0) info += "\n" + string.Format(texts.curseNightFormat, curseDamage);
             if (!string.IsNullOrEmpty(policeLine)) info += "\n" + policeLine;
+            if (campaignDirector != null)
+            {
+                string orders = campaignDirector.OrdersLine(State);
+                if (!string.IsNullOrEmpty(orders)) info += "\n" + orders;
+            }
 
             // Objets maudits gardés cette nuit : ils attirent plus d'entités demain.
             int entityBonus = StockService.CursedEntityBonus(State, config.itemCatalog);

@@ -31,6 +31,39 @@ namespace CursedCommerce.Customers
     {
         public CustomerTypeDefinition Type { get; private set; }
         public Sprite Portrait { get; private set; }
+
+        /// <summary>Commande que ce client vient chercher (ou null).</summary>
+        public Core.CustomerOrder Order { get; set; }
+
+        /// <summary>Client régulier et sa visite du jour (ou null).</summary>
+        public RegularCustomerDefinition Regular { get; set; }
+        public RegularVisit Visit { get; set; }
+
+        /// <summary>Outils d'expert : l'examen de son objet révèle-t-il l'état réel ?</summary>
+        public bool ExpertVerdict { get; set; }
+
+        /// <summary>Remplace le buste (client régulier).</summary>
+        public void SetPortrait(Sprite portrait) { if (portrait != null) Portrait = portrait; }
+
+        /// <summary>Remplace le tirage de prix (commande : il paiera le prix promis).</summary>
+        public void SetPersonalPricePercent(int percent) { PersonalPricePercent = percent; }
+
+        private SpriteRenderer cameraMark;
+
+        /// <summary>Caméra : affiche un symbole au-dessus de la tête (entité repérée).</summary>
+        public void ShowCameraMark(Sprite sprite)
+        {
+            if (sprite == null) return;
+            if (cameraMark == null)
+            {
+                var go = new GameObject("CameraMark");
+                go.transform.SetParent(transform, false);
+                go.transform.localPosition = new Vector3(0f, 4.5f, 0f);
+                cameraMark = go.AddComponent<SpriteRenderer>();
+                cameraMark.sortingOrder = 50;
+            }
+            cameraMark.sprite = sprite;
+        }
         public TradeKind Kind { get; private set; }
         public ItemDefinition Item { get; private set; }
 

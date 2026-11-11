@@ -29,7 +29,7 @@ MonoBehaviour:
   soldByWholesaler: 0
   conditions:
   - condition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
-    chancePercent: 75
+    chancePercent: 71
     clues: []
   - condition: {fileID: 11400000, guid: 994ea9efaefa867409d75f01bbe745a1, type: 2}
     chancePercent: 15
@@ -43,3 +43,8 @@ MonoBehaviour:
     chancePercent: 0
     clues:
     - {fileID: 11400000, guid: 1548be35a27e6a949a7466b8e66c254a, type: 2}
+  - condition: {fileID: 11400000, guid: cbc08216795c8ee44a487b17b09f62c9, type: 2}
+    chancePercent: 4
+    clues:
+    - {fileID: 11400000, guid: 23023395696ed834885119d32ee9870a, type: 2}
+    - {fileID: 11400000, guid: 1c477b263b7845e4da93db54f1be8b9d, type: 2}

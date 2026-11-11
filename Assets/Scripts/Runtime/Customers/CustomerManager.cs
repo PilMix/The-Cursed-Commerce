@@ -89,6 +89,7 @@ namespace CursedCommerce.Customers
             arrivalHours.Clear();
             pendingWaveZombies = 0;
             zombieBonusPercent = 0f;
+            PlanSpecialVisits();
             bossPending = game.CampaignDirector != null && game.CampaignDirector.TodayBoss != null;
             DayScheduleConfig schedule = Config.daySchedule;
             TrafficConfig traffic = Config.traffic;
@@ -121,6 +122,7 @@ namespace CursedCommerce.Customers
             SpawnDueVisitors();
             SpawnWave();
             SpawnBoss();
+            SpawnPlannedVisits();
 
             // Copie : la liste peut changer pendant la boucle (départs, morts).
             foreach (Customer customer in customers.ToArray()) UpdateCustomer(customer);
@@ -188,6 +190,7 @@ namespace CursedCommerce.Customers
             customer.NoTalkAttack = true;
             customer.Patience = float.MaxValue;
             customer.SetShopSprite(boss.shopSprite);
+            OnVisitorEntered(customer);
             TryJoinQueue(customer);
         }
 
@@ -214,7 +217,9 @@ namespace CursedCommerce.Customers
 
             ItemCatalog catalog = Config.itemCatalog;
             bool isSeller = Random.Range(0, 100) < type.sellerChancePercent;
-            ItemDefinition item = catalog.PickWeighted(game.State.day, isSeller, Random.value);
+            RunState state = game.State;
+            ItemDefinition item = catalog.PickWeighted(state.day, isSeller, Random.value,
+                isSeller ? (System.Func<ItemDefinition, float>)null : i => MarketRules.DemandFactor(state, Config.market, i));
             if (item == null) return;
 
             CustomerPersonality personality = type.PickPersonality(Random.value);
@@ -241,6 +246,7 @@ namespace CursedCommerce.Customers
                                         && type.allTellsBlinkFromProgress < 1f;
             customer.Personality = personality;
             if (!isSeller) game.Report.RecordDemand(item.Id);
+            OnVisitorEntered(customer);
 
             bool hasShopTells = customer.WillStare || customer.CirclesLeft > 0;
             if ((isSeller && !hasShopTells) || layout.shelfSpots.Count == 0)
@@ -294,6 +300,90 @@ namespace CursedCommerce.Customers
                 customer.WalkTo(layout.shelfSpots[0], layout);
             }
             return customer;
+        }
+
+        /// <summary>Améliorations : le détecteur bipe quand une entité entre ; la caméra la repère parfois.</summary>
+        private void OnVisitorEntered(Customer customer)
+        {
+            if (customer.Type == Config.traffic.normalCustomer && customer.Boss == null) return;
+            if (game.OwnedUpgrade(Upgrades.ShopUpgradeKind.DoorDetector) != null)
+            {
+                AudioManager.Play(a => a.detectorBeep);
+                game.ShowMessage(Config.texts.detectorAlert);
+            }
+            Upgrades.ShopUpgradeDefinition camera = game.OwnedUpgrade(Upgrades.ShopUpgradeKind.Camera);
+            if (camera != null && customer.Boss == null && CombatRules.Roll(camera.cameraRevealChancePercent, Random.value))
+            {
+                customer.ShowCameraMark(camera.cameraMarkSprite);
+            }
+        }
+
+        // ------------------------------------------------------------ Visites prévues : commandes et clients réguliers
+
+        private struct PlannedVisit
+        {
+            public float hour;
+            public CustomerOrder order;
+            public RegularCustomerDefinition regular;
+            public RegularVisit visit;
+        }
+
+        private readonly List<PlannedVisit> plannedVisits = new List<PlannedVisit>();
+
+        private void PlanSpecialVisits()
+        {
+            plannedVisits.Clear();
+            DayScheduleConfig schedule = Config.daySchedule;
+            foreach (CustomerOrder order in MarketRules.TakeDueOrders(game.State, game.State.day))
+            {
+                float hour = Random.Range(schedule.morningOpeningHour + 0.5f, schedule.afternoonClosingHour - 1.5f);
+                plannedVisits.Add(new PlannedVisit { hour = hour, order = order });
+            }
+            foreach (RegularCustomerDefinition regular in Config.regulars)
+            {
+                if (regular == null || game.State.deadRegularIds.Contains(regular.Id)) continue;
+                RegularVisit visit = regular.VisitOn(game.State.day);
+                if (visit != null) plannedVisits.Add(new PlannedVisit { hour = visit.arrivalHour, regular = regular, visit = visit });
+            }
+        }
+
+        private void SpawnPlannedVisits()
+        {
+            if (plannedVisits.Count == 0 || game.ClockPaused) return;
+            DayClock clock = game.Clock;
+            if (!clock.IsDoorOpen) return; // ils attendent la réouverture (perdus si la journée se termine)
+            for (int i = plannedVisits.Count - 1; i >= 0; i--)
+            {
+                PlannedVisit planned = plannedVisits[i];
+                if (clock.Hour < planned.hour) continue;
+                plannedVisits.RemoveAt(i);
+                if (planned.order != null) SpawnOrderPickup(planned.order);
+                else SpawnRegular(planned.regular, planned.visit);
+            }
+        }
+
+        private void SpawnOrderPickup(CustomerOrder order)
+        {
+            ItemDefinition item = Config.itemCatalog.FindItem(order.itemId);
+            if (item == null) return;
+            Customer customer = SpawnScripted(Config.traffic.normalCustomer, item, false, null, null, null, true);
+            if (customer == null) return;
+            customer.Order = order;
+            int reference = MarketRules.TrendPrice(game.State, Config.market, item);
+            customer.SetPersonalPricePercent(Mathf.CeilToInt(order.price * 100f / Mathf.Max(1, reference)) + 2);
+        }
+
+        private void SpawnRegular(RegularCustomerDefinition regular, RegularVisit visit)
+        {
+            CustomerTypeDefinition type = visit.becomes != null ? visit.becomes : Config.traffic.normalCustomer;
+            Customer customer = SpawnScripted(type, visit.item, visit.isSeller, visit.condition, regular.personality, visit.tells,
+                visit.becomes == null);
+            if (customer == null) return;
+            customer.name = "Regular_" + regular.displayName;
+            customer.Regular = regular;
+            customer.Visit = visit;
+            customer.SetPortrait(regular.portrait);
+            if (visit.becomes != null) OnVisitorEntered(customer);
         }
 
         private Customer CreateCustomer(CustomerTypeDefinition type, Sprite portrait, TradeKind kind, ItemDefinition item,
@@ -366,7 +456,7 @@ namespace CursedCommerce.Customers
                     customer.AttackTimer -= Time.deltaTime;
                     if (customer.AttackTimer > 0f) return;
                     customer.AttackTimer = customer.Type.attackIntervalSeconds;
-                    game.State.TakeDamage(customer.Type.attackDamage, DamageSource.Attack);
+                    game.Hurt(customer.Type.attackDamage, DamageSource.Attack);
                     game.ShowMessage(string.Format(customer.Type.attackMessage, customer.Type.attackDamage));
                     break;
 
@@ -471,6 +561,10 @@ namespace CursedCommerce.Customers
             if (!customer.TakeHit(damage)) return false;
 
             CustomerTypeDefinition type = customer.Type;
+            if (customer.Regular != null && type == Config.traffic.normalCustomer && !game.State.deadRegularIds.Contains(customer.Regular.Id))
+            {
+                game.State.deadRegularIds.Add(customer.Regular.Id); // un innocent : il ne reviendra plus
+            }
             CombatRules.ApplyKill(game.State, type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f);
             game.Report.RecordKill(CombatRules.KillMoney(type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f), type != Config.traffic.normalCustomer);
             game.ShowMessage(string.Format(type.killMessage, Mathf.Abs(type.moneyOnKill)));

@@ -179,6 +179,9 @@ namespace CursedCommerce.Trading
             panel.SetFeedback(string.Empty);
             ItemDefinition item = customer.Item;
             NegotiationConfig rules = Config.negotiation;
+            int reference = MarketRules.TrendPrice(State, Config.market, item); // cote du jour (tendance du marché)
+            Upgrades.ShopUpgradeDefinition expert = game.OwnedUpgrade(Upgrades.ShopUpgradeKind.ExpertTools);
+            customer.ExpertVerdict = expert != null && CombatRules.Roll(expert.verdictChancePercent, Random.value);
 
             if (customer.Kind == TradeKind.CustomerBuys)
             {
@@ -191,17 +194,28 @@ namespace CursedCommerce.Trading
                 else
                 {
                     float visibleFactor = saleCondition.visibleToBuyers ? saleCondition.ValueFactor : 1f;
-                    negotiation = Negotiation.ForBuyer(item.basePrice, visibleFactor, customer.PersonalPricePercent, State.trust, rules, ProfileOf(customer));
+                    negotiation = Negotiation.ForBuyer(reference, visibleFactor, customer.PersonalPricePercent, State.trust, rules, ProfileOf(customer));
                     panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(customer.Type.buyGreetings), item.nameWithArticle));
                 }
-                price = item.basePrice;
+                price = customer.Order != null ? customer.Order.price : reference;
+                if (customer.Order != null)
+                {
+                    panel.SetDialogue(outOfStock ? Texts.orderMissedLine : string.Format(Texts.orderPickupFormat, item.nameWithArticle, customer.Order.price));
+                }
             }
             else
             {
                 saleCondition = customer.BroughtCondition;
-                negotiation = Negotiation.ForSeller(item.basePrice, customer.PersonalPricePercent, rules, ProfileOf(customer));
+                negotiation = Negotiation.ForSeller(reference, customer.PersonalPricePercent, rules, ProfileOf(customer));
                 panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(customer.Type.sellGreetings), item.nameWithArticle, negotiation.AskPrice));
                 price = Mathf.RoundToInt(negotiation.AskPrice * rules.defaultBuybackOfferPercent / 100f);
+            }
+
+            // Client régulier : sa propre réplique, précédée de son nom.
+            if (customer.Visit != null && !string.IsNullOrEmpty(customer.Visit.greeting))
+            {
+                string line = string.Format(customer.Visit.greeting, item.nameWithArticle, negotiation != null ? negotiation.AskPrice : 0);
+                panel.SetDialogue(string.Format(Texts.regularLineFormat, customer.Regular.displayName, line));
             }
 
             presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells, customer.TellsAlwaysBlink);
@@ -284,7 +298,7 @@ namespace CursedCommerce.Trading
             {
                 margin = current.Kind == TradeKind.CustomerBuys
                     ? price - State.StockUnitCost(current.Item.Id, saleCondition.Id)
-                    : current.Item.basePrice - price;
+                    : MarketRules.TrendPrice(State, Config.market, current.Item) - price;
             }
             panel.SetMargin(margin, Texts.marginFormat, visible);
         }
@@ -338,6 +352,23 @@ namespace CursedCommerce.Trading
         {
             NegotiationConfig rules = Config.negotiation;
             AudioManager.Play(a => a.coins);
+
+            // Objet mimic : on l'a payé, mais il se jette sur le vendeur au lieu d'entrer en stock.
+            if (current.Kind == TradeKind.CustomerSells && saleCondition != null && saleCondition.isLivingMimic)
+            {
+                if (!State.TrySpend(agreedPrice))
+                {
+                    panel.SetFeedback(Texts.cannotAffordPurchase);
+                    return;
+                }
+                game.Report.RecordPurchase(agreedPrice);
+                negotiation = null;
+                RefreshMargin();
+                panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
+                StartItemFight(saleCondition);
+                return;
+            }
+
             if (current.Kind == TradeKind.CustomerBuys)
             {
                 game.Report.RecordSale(agreedPrice, State.StockUnitCost(current.Item.Id, saleCondition.Id));
@@ -350,6 +381,16 @@ namespace CursedCommerce.Trading
             else
             {
                 panel.SetFeedback(Texts.cannotAffordPurchase);
+            }
+
+            if (current.Order != null && current.Kind == TradeKind.CustomerBuys && Config.market != null)
+            {
+                State.ChangeReputation(Config.market.orderFulfilledReputation);
+                game.ShowMessage(string.Format(Texts.orderFulfilledFormat, Config.market.orderFulfilledReputation));
+            }
+            if (current.Visit != null && !string.IsNullOrEmpty(current.Visit.thanks))
+            {
+                panel.SetDialogue(string.Format(Texts.regularLineFormat, current.Regular.displayName, current.Visit.thanks));
             }
 
             // Une transaction conclue avec un mimic : il attaque (« COMMISSION FAILED » si c'est mortel).
@@ -397,6 +438,30 @@ namespace CursedCommerce.Trading
             });
         }
 
+        /// <summary>L'objet acheté est un mimic : combat en QTE contre l'objet (le client, lui, n'y est pour rien).</summary>
+        private void StartItemFight(ItemConditionDefinition mimic)
+        {
+            game.ShowMessage(Texts.mimicItemAnnounce);
+            Customer holder = current;
+            CustomerTypeDefinition profile = Config.traffic.mimicCustomer != null ? Config.traffic.mimicCustomer : holder.Type;
+            combat.StartCombat(holder, mimic.mimicAttackDamage, DamageSource.Commission, won =>
+            {
+                if (won)
+                {
+                    float bounty = game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f;
+                    int money = Mathf.RoundToInt(mimic.mimicBounty * bounty);
+                    State.AddMoney(money);
+                    game.Report.RecordKill(money, true);
+                    game.ShowMessage(string.Format(Texts.mimicItemWonFormat, money));
+                }
+                else
+                {
+                    game.ShowMessage(Texts.mimicItemEscaped);
+                }
+                if (current == holder) EndService();
+            }, profile, false);
+        }
+
         /// <summary>Fin d'échange par un refus ou un renvoi.</summary>
         private void EndAfterRefusal()
         {
@@ -408,12 +473,28 @@ namespace CursedCommerce.Trading
         {
             if (current == null || current.Boss != null) return;
             negotiation?.Abort();
+            bool ordered = false;
             if (current.Kind == TradeKind.CustomerBuys)
             {
-                game.Report.RecordLostCustomer();
-                State.ChangeReputation(outOfStock
-                    ? -Config.negotiation.reputationLossOutOfStock
-                    : -Config.negotiation.reputationLossDismissedBuyer);
+                MarketConfig market = Config.market;
+                if (current.Order != null && outOfStock && market != null)
+                {
+                    State.ChangeReputation(-market.orderMissedReputation); // il était venu exprès
+                }
+                else if (outOfStock && current.Order == null && current.Visit == null && MarketRules.CanTakeOrder(State, market)
+                         && current.Type == Config.traffic.normalCustomer && CombatRules.Roll(market.orderChancePercent, Random.value))
+                {
+                    CustomerOrder order = MarketRules.PlaceOrder(State, market, current.Item, State.day, Random.value);
+                    panel.SetDialogue(string.Format(Texts.orderPlacedFormat, current.Item.nameWithArticle, order.dueDay - State.day, order.price));
+                    ordered = true;
+                }
+                if (!ordered)
+                {
+                    game.Report.RecordLostCustomer();
+                    State.ChangeReputation(outOfStock
+                        ? -Config.negotiation.reputationLossOutOfStock
+                        : -Config.negotiation.reputationLossDismissedBuyer);
+                }
             }
             if (!outOfStock) panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.dismissedLines));
             negotiation = null;
@@ -462,7 +543,10 @@ namespace CursedCommerce.Trading
             Color tint = activeTool != null ? activeTool.objectTint : Color.white;
             presenter.ShowExamine(item.ExamineSprite, item.examineSprite != null, tint, overlays);
             string header = activeTool != null ? activeTool.displayName + " :\n" : string.Empty;
-            panel.SetClues(header + (lines.Count > 0 ? string.Join("\n", lines) : Texts.noClueWithTool));
+            string verdict = current.ExpertVerdict && saleCondition != null
+                ? "\n" + string.Format(Texts.expertVerdictFormat, saleCondition.displayName)
+                : string.Empty;
+            panel.SetClues(header + (lines.Count > 0 ? string.Join("\n", lines) : Texts.noClueWithTool) + verdict);
         }
 
         private ExaminationToolDefinition FirstTool()
@@ -520,9 +604,10 @@ namespace CursedCommerce.Trading
             bool isBuyer = current.Kind == TradeKind.CustomerBuys;
 
             int paid = saleCondition != null ? State.StockUnitCost(item.Id, saleCondition.Id) : 0;
+            int reference = MarketRules.TrendPrice(State, Config.market, item);
             panel.SetItemInfo(isBuyer
-                ? string.Format(Texts.buyerInfoFormat, item.displayName, item.newPrice, item.basePrice, paid, State.CountStock(item.Id))
-                : string.Format(Texts.sellerInfoFormat, item.displayName, item.newPrice, item.basePrice, negotiation.AskPrice));
+                ? string.Format(Texts.buyerInfoFormat, item.displayName, item.newPrice, reference, paid, State.CountStock(item.Id))
+                : string.Format(Texts.sellerInfoFormat, item.displayName, item.newPrice, reference, negotiation.AskPrice));
             RefreshMargin();
 
             bool canNegotiate = negotiation != null && !negotiation.IsClosed;

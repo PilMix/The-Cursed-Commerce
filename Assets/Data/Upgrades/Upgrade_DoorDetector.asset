@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37d8e070adfde974fb18701ade00cf36, type: 3}
+  m_Name: Upgrade_DoorDetector
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Upgrades.ShopUpgradeDefinition
+  id: e06c8bb724a426d47b0d53584c8886ea
+  displayName: "D\xE9tecteur de porte"
+  description: "bip quand une entit\xE9 entre"
+  kind: 1
+  price: 250
+  minDay: 1
+  cameraRevealChancePercent: 40
+  cameraMarkSprite: {fileID: 0}
+  verdictChancePercent: 60
+  damageReductionPercent: 25

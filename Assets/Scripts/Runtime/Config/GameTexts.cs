@@ -140,6 +140,42 @@ namespace CursedCommerce.Config
         public string combatWon = "Tu as terrassé la créature !";
         [Tooltip("{0} = PV perdus pendant le combat.")] public string combatSurvived = "La créature s'enfuit… (-{0} PV)";
 
+        [Header("Atelier (nuit)")]
+        public string workshopTitle = "Atelier";
+        public string workshopUpgradesHeader = "— Améliorations —";
+        public string workshopRepairsHeader = "— Réparations —";
+        [Tooltip("{0} = nom, {1} = description.")] public string upgradeRowFormat = "{0} : {1}";
+        [Tooltip("{0} = nom.")] public string upgradeOwnedFormat = "{0} (installé)";
+        [Tooltip("{0} = prix.")] public string upgradeBuyFormat = "{0} €";
+        [Tooltip("{0} = objet, {1} = état, {2} = quantité.")] public string repairRowFormat = "{0} ({1}) ×{2}";
+        [Tooltip("{0} = prix.")] public string repairButtonFormat = "Réparer {0} €";
+        public string noRepairs = "Rien à réparer.";
+        [Tooltip("{0} = nom de l'amélioration, {1} = prix.")] public string weaponUpgradeFormat = "Arme : {0} ({1} €)";
+
+        [Header("Améliorations en jeu")]
+        public string detectorAlert = "Bip… le détecteur de la porte a réagi.";
+        [Tooltip("{0} = état réel de l'objet.")] public string expertVerdictFormat = "Verdict de l'expert : {0}";
+
+        [Header("Marché")]
+        [Tooltip("{0} = objets en vogue, {1} = objets boudés.")] public string trendsFormat = "Tendances de la semaine : en vogue {0} ; boudés {1}.";
+        public string trendsNone = "aucun";
+        [Tooltip("{0} = liste des commandes.")] public string ordersFormat = "Commandes en attente : {0}";
+        [Tooltip("{0} = objet, {1} = jour, {2} = prix.")] public string orderEntryFormat = "{0} (jour {1}, {2} €)";
+        [Tooltip("{0} = objet (avec article), {1} = jours, {2} = prix.")]
+        public string orderPlacedFormat = "Tant pis. Mettez-moi {0} de côté, je repasse dans {1} jours : je vous en donnerai {2} €.";
+        [Tooltip("{0} = objet (avec article), {1} = prix.")]
+        public string orderPickupFormat = "Je viens chercher ma commande : {0}, pour {1} € comme convenu.";
+        public string orderMissedLine = "Vous ne l'avez toujours pas ? On ne peut vraiment pas compter sur vous.";
+        [Tooltip("{0} = réputation gagnée.")] public string orderFulfilledFormat = "Commande honorée ! Réputation +{0}";
+
+        [Header("Objets mimics")]
+        public string mimicItemAnnounce = "L'objet bouge… C'EST UN MIMIC !";
+        [Tooltip("{0} = argent gagné.")] public string mimicItemWonFormat = "Tu as détruit l'objet mimic ! +{0} €";
+        public string mimicItemEscaped = "L'objet mimic a filé sous les étagères… et s'est enfui.";
+
+        [Header("Clients réguliers")]
+        [Tooltip("{0} = nom, {1} = réplique.")] public string regularLineFormat = "{0} : {1}";
+
         [Header("Histoire")]
         public string storyContinue = "Continuer";
         public string storySkip = "Passer";

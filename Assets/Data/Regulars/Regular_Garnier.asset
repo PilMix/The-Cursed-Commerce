@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a944a048d6d1d4ab668aa86c15059e, type: 3}
+  m_Name: Regular_Garnier
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.RegularCustomerDefinition
+  id: 2637e74885cc7fd429b03a990d8c7941
+  displayName: M. Garnier
+  portrait: {fileID: 21300000, guid: 9d3e454c57034be43a5c2e48fb1bd981, type: 3}
+  personality: {fileID: 11400000, guid: 38f3e72986c5f51409424eb3cefbd783, type: 2}
+  visits:
+  - day: 8
+    greeting: Ah, le neveu d'Armand ! Je tenais l'antiquaire du coin, autrefois.
+      Je cherche une bague. Pour une vieille histoire.
+    thanks: "Armand avait bon go\xFBt. Toi aussi, apparemment."
+    isSeller: 0
+    item: {fileID: 11400000, guid: f88718324bcabc44f9e94c2a6b4c3934, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 10
+  - day: 20
+    greeting: "Il reste une photo d'Armand et moi dans cet appareil. D\xE9veloppe-la
+      si tu veux\u2026 Et regarde bien derri\xE8re nous."
+    thanks: "Il y avait un homme en costume derri\xE8re nous, sur cette photo. Il
+      n'avait pas d'ombre."
+    isSeller: 1
+    item: {fileID: 11400000, guid: 954b551b9ff160844a38d81d0715ebf4, type: 2}
+    condition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 11.5
+  - day: 33
+    greeting: Armand jouait du piano pour calmer la boutique. Si, si. Elle aime la
+      musique, ta boutique.
+    thanks: Joue-lui quelque chose ce soir. Elle sera plus douce avec toi.
+    isSeller: 0
+    item: {fileID: 11400000, guid: 0a4e76cb864bd6648a6484811f21ccb5, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 15.5
+  - day: 47
+    greeting: "Un sac de grande marque. Bon, d'accord, de \xAB grande marque \xBB.
+      Je vieillis, mes affaires aussi."
+    thanks: "Tu as l'\u0153il. Armand aurait \xE9t\xE9 fier."
+    isSeller: 1
+    item: {fileID: 11400000, guid: e84c9ed1e5e44624399eb8e836962051, type: 2}
+    condition: {fileID: 11400000, guid: ed817d5a6ecb5e8488da13f35a1938ea, type: 2}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 9
+  - day: 60
+    greeting: "Je\u2026 suis sorti apr\xE8s vingt heures. Je voulais revoir la boutique
+      d'Armand une derni\xE8re fois\u2026 J'ai si froid, petit."
+    thanks: 
+    isSeller: 0
+    item: {fileID: 11400000, guid: eec39c495e87d8d42aefb6d6c3ec7633, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 11400000, guid: f0dae06d7d520be45b4ed28e129fe26b, type: 2}
+    tells:
+    - {fileID: 11400000, guid: ac15d246af5c0864aad6eaad8ed39452, type: 2}
+    - {fileID: 11400000, guid: c0406ec5c92edc449a257c5a9ced8260, type: 2}
+    arrivalHour: 18.5

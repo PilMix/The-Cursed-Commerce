@@ -23,6 +23,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1f83ae2a39485824fa7140378b6cf76f, type: 2}
   - {fileID: 11400000, guid: 5763f6a63f7b0fa458767d9daf05cd95, type: 2}
   qte: {fileID: 11400000, guid: f7b523ecd0c4f514da3d17d9296274ac, type: 2}
+  shopUpgrades:
+  - {fileID: 11400000, guid: e06c8bb724a426d47b0d53584c8886ea, type: 2}
+  - {fileID: 11400000, guid: d78bd01c311d2824f961b61f1efb7b8e, type: 2}
+  - {fileID: 11400000, guid: 7af17994eea810d489eb481ea6570acb, type: 2}
+  - {fileID: 11400000, guid: 485a2fcb64036924484f7dd64a1a8ca4, type: 2}
+  market: {fileID: 11400000, guid: ee894949b5182814280192878ff2ae82, type: 2}
+  regulars:
+  - {fileID: 11400000, guid: 70567a59ea8f28544a5ead34d005810b, type: 2}
+  - {fileID: 11400000, guid: c7366cadc049e5246a4a9144b4776061, type: 2}
+  - {fileID: 11400000, guid: 2637e74885cc7fd429b03a990d8c7941, type: 2}
+  - {fileID: 11400000, guid: 8ccda8b6b7dabcc4f9388d11a97f1663, type: 2}
   bossFight: {fileID: 11400000, guid: ee601c6238073fb489da197dfeb8a553, type: 2}
   campaign: {fileID: 11400000, guid: 1a27fd2e8a31b7348ba730252f3e3a6f, type: 2}
   tutorial: {fileID: 11400000, guid: 8962143a6d75a8a4b93ab841ac8f3b8a, type: 2}

@@ -387,7 +387,7 @@ namespace CursedCommerce.Combat
                 if (invulnerableTimer <= 0f
                     && BossRules.Overlap(projectile.position, projectile.radius * Settings.hitboxScale, heartPos, heartRadius))
                 {
-                    game.State.TakeDamage(projectile.damage, DamageSource.Attack); // le HUD joue le son et le voile rouge
+                    game.Hurt(projectile.damage, DamageSource.Attack); // le HUD joue le son et le voile rouge
                     invulnerableTimer = Settings.invulnerabilitySeconds;
                     Recycle(i);
                     if (game.State.IsDead) return;
@@ -436,7 +436,8 @@ namespace CursedCommerce.Combat
 
         private void ResolveAttack(float cursor01)
         {
-            int damage = BossRules.AttackDamage(cursor01, boss.playerDamage, Settings.missZonePercent);
+            int damage = Mathf.RoundToInt(BossRules.AttackDamage(cursor01, boss.playerDamage, Settings.missZonePercent)
+                                          * ShopServices.BossStrikeMultiplier(game.State, game.Config.weapon));
             health = Mathf.Max(0, health - damage);
             if (damage > 0)
             {

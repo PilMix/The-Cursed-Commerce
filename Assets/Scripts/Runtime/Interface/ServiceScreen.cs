@@ -32,6 +32,9 @@ namespace CursedCommerce.Interface
         [Tooltip("Panneau du grossiste, affiché à gauche la nuit.")]
         [SerializeField] private WholesalerPanel wholesaler;
 
+        [Tooltip("Atelier (améliorations de boutique, réparations), affiché à droite la nuit.")]
+        [SerializeField] private NightWorkshopPanel workshop;
+
         [Tooltip("Panneau principal, décalé à droite quand le grossiste est affiché.")]
         [SerializeField] private RectTransform mainPanel;
 
@@ -49,6 +52,7 @@ namespace CursedCommerce.Interface
             upgradeButton.onClick.AddListener(() => Apply(ShopServices.UpgradeWeapon(state, config.weapon), config.texts.upgradeMaxed));
             continueButton.onClick.AddListener(() => onContinue?.Invoke());
             if (wholesaler != null) wholesaler.Purchased += RefreshLabels;
+            if (workshop != null) workshop.Purchased += RefreshLabels;
         }
 
         /// <summary>Affiche l'écran avec son titre, ses infos et l'action du bouton « continuer ».</summary>
@@ -59,6 +63,11 @@ namespace CursedCommerce.Interface
             {
                 if (showWholesaler) wholesaler.Open(runState, gameConfig);
                 else wholesaler.Hide();
+            }
+            if (workshop != null)
+            {
+                if (showWholesaler) workshop.Open(runState, gameConfig);
+                else workshop.Hide();
             }
             if (mainPanel != null)
             {
@@ -99,7 +108,7 @@ namespace CursedCommerce.Interface
             healLabel.text = string.Format(texts.healFormat, config.economy.healAmount, config.economy.healPrice);
 
             WeaponUpgrade next = ShopServices.NextUpgrade(state, config.weapon);
-            upgradeLabel.text = next != null ? string.Format(texts.upgradeFormat, next.damageBonus, next.price) : texts.upgradeMaxed;
+            upgradeLabel.text = next != null ? string.Format(texts.weaponUpgradeFormat, next.label, next.price) : texts.upgradeMaxed;
             upgradeButton.interactable = next != null;
             healButton.interactable = state.health < state.maxHealth;
         }

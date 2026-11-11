@@ -40,12 +40,15 @@ namespace CursedCommerce.Items
         }
 
         /// <summary>Tire un objet débloqué au hasard, pondéré par demande (acheteurs) ou apport (vendeurs).</summary>
-        public ItemDefinition PickWeighted(int day, bool forSeller, float random01)
+        public ItemDefinition PickWeighted(int day, bool forSeller, float random01) => PickWeighted(day, forSeller, random01, null);
+
+        /// <summary>Tirage pondéré, avec un multiplicateur de poids par objet (tendances du marché).</summary>
+        public ItemDefinition PickWeighted(int day, bool forSeller, float random01, System.Func<ItemDefinition, float> weightFactor)
         {
             float total = 0f;
             foreach (ItemDefinition item in items)
             {
-                if (item != null && item.IsUnlocked(day)) total += Weight(item, forSeller);
+                if (item != null && item.IsUnlocked(day)) total += Weight(item, forSeller) * (weightFactor != null ? weightFactor(item) : 1f);
             }
             if (total <= 0f) return null;
 
@@ -54,7 +57,7 @@ namespace CursedCommerce.Items
             foreach (ItemDefinition item in items)
             {
                 if (item == null || !item.IsUnlocked(day)) continue;
-                float weight = Weight(item, forSeller);
+                float weight = Weight(item, forSeller) * (weightFactor != null ? weightFactor(item) : 1f);
                 if (weight <= 0f) continue;
                 last = item;
                 roll -= weight;

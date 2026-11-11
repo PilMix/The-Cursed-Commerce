@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37d8e070adfde974fb18701ade00cf36, type: 3}
+  m_Name: Upgrade_Camera
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Upgrades.ShopUpgradeDefinition
+  id: d78bd01c311d2824f961b61f1efb7b8e
+  displayName: "Cam\xE9ra"
+  description: "un \u0153il rouge marque parfois une entit\xE9 en boutique"
+  kind: 0
+  price: 350
+  minDay: 2
+  cameraRevealChancePercent: 40
+  cameraMarkSprite: {fileID: 21300000, guid: 56aaf19d89e5f1948aefb925554737e1, type: 3}
+  verdictChancePercent: 60
+  damageReductionPercent: 25

@@ -20,7 +20,7 @@ MonoBehaviour:
   lowReputationLosesDay: 0
   reputationDefeatThreshold: 0
   rentIncreasePerMonth: 100
-  daysPerMonth: 30
+  daysPerMonth: 14
   maxHealth: 100
   healAmount: 25
   healPrice: 20

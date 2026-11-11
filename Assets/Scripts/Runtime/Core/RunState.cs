@@ -41,6 +41,19 @@ namespace CursedCommerce.Core
         public int AverageCost => quantity > 0 ? UnityEngine.Mathf.RoundToInt((float)totalCost / quantity) : 0;
     }
 
+    /// <summary>Commande d'un client : il reviendra chercher un objet à un prix convenu.</summary>
+    [Serializable]
+    public class CustomerOrder
+    {
+        public string itemId;
+
+        /// <summary>Jour où le client revient chercher l'objet.</summary>
+        public int dueDay;
+
+        /// <summary>Prix promis (€).</summary>
+        public int price;
+    }
+
     /// <summary>
     /// État d'une partie en cours : tout ce qui est sauvegardé au début de chaque journée.
     /// Classe de données pure (sans MonoBehaviour) pour être testable et sérialisable en JSON.
@@ -64,6 +77,20 @@ namespace CursedCommerce.Core
 
         /// <summary>Le tutoriel du jour 1 a-t-il été terminé (ou passé) ?</summary>
         public bool tutorialDone;
+
+        /// <summary>Améliorations de boutique achetées (identifiants).</summary>
+        public List<string> upgradeIds = new List<string>();
+
+        /// <summary>Tendances du marché : semaine de calcul, objets en vogue et boudés (identifiants).</summary>
+        public int trendWeek;
+        public List<string> hotItemIds = new List<string>();
+        public List<string> coldItemIds = new List<string>();
+
+        /// <summary>Commandes de clients en attente.</summary>
+        public List<CustomerOrder> orders = new List<CustomerOrder>();
+
+        /// <summary>Clients réguliers abattus (ils ne reviendront plus).</summary>
+        public List<string> deadRegularIds = new List<string>();
 
         /// <summary>Dernier mois dont l'histoire a été montrée (0 = aucun, pas même l'intro).</summary>
         public int storyMonthShown;

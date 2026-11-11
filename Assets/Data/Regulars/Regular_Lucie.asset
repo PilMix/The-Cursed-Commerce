@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a944a048d6d1d4ab668aa86c15059e, type: 3}
+  m_Name: Regular_Lucie
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.RegularCustomerDefinition
+  id: 8ccda8b6b7dabcc4f9388d11a97f1663
+  displayName: Lucie
+  portrait: {fileID: 21300000, guid: bc1507173ca67d34691b8df862d572df, type: 3}
+  personality: {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
+  visits:
+  - day: 10
+    greeting: "Bonjour ! J'\xE9cris un article sur les vieux commerces du quartier.
+      Cet appareil photo, il est \xE0 vendre ?"
+    thanks: "Parfait ! Je peux photographier la vitrine ? \u2026 Tiens. Il y a une
+      silhouette sur l'image."
+    isSeller: 0
+    item: {fileID: 11400000, guid: 954b551b9ff160844a38d81d0715ebf4, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 13
+  - day: 23
+    greeting: Mes photos de votre boutique sont toutes floues. Sauf dans les miroirs.
+      Prenez celui-ci, je n'ose plus le garder chez moi.
+    thanks: "Merci. Mon article avance\u2026 mais mon r\xE9dacteur refuse de le publier."
+    isSeller: 1
+    item: {fileID: 11400000, guid: eec39c495e87d8d42aefb6d6c3ec7633, type: 2}
+    condition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 16
+  - day: 37
+    greeting: "Ma radio capte une \xE9mission bizarre : une voix qui r\xE9cite les
+      clauses d'un bail. Vous en auriez une autre ?"
+    thanks: "Je vous raconterai si la nouvelle capte la m\xEAme chose."
+    isSeller: 0
+    item: {fileID: 11400000, guid: e582f850d1d8e034287f65f6c152dbd6, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 10
+  - day: 52
+    greeting: "On dit que M. Vautrin poss\xE8de tout le quartier, et que personne
+      ne l'a jamais vu de jour. Je cherche une bague\u2026 pour me prot\xE9ger, para\xEEt-il."
+    thanks: Si je ne reviens pas, mon article est dans le tiroir de mon bureau.
+    isSeller: 0
+    item: {fileID: 11400000, guid: f88718324bcabc44f9e94c2a6b4c3934, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 14.5
+  - day: 68
+    greeting: "Je\u2026 je vous rapporte l'appareil. Les photos me regardent. Rachetez-le,
+      je vous en supplie. Rachetez-le."
+    thanks: 
+    isSeller: 1
+    item: {fileID: 11400000, guid: 954b551b9ff160844a38d81d0715ebf4, type: 2}
+    condition: {fileID: 11400000, guid: f6d7feaaf9c35ad42a10bf5ad7b7dfe5, type: 2}
+    becomes: {fileID: 11400000, guid: 394db22a92c2e3c4bb6432ced471bd23, type: 2}
+    tells:
+    - {fileID: 11400000, guid: bf29f794721d74f46a9b922c3ba48b8a, type: 2}
+    - {fileID: 11400000, guid: f56919fb33f1c8247bae94938ae40b92, type: 2}
+    arrivalHour: 17.5

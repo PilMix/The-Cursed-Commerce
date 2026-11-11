@@ -11,8 +11,17 @@ namespace CursedCommerce.Config
         [Tooltip("Prix de ce palier (€).")]
         [Min(0)] public int price = 150;
 
+        [Tooltip("Nom affiché (ex. « Barillet élargi »).")]
+        public string label = "Amélioration";
+
         [Tooltip("Dégâts ajoutés à chaque tir par ce palier.")]
         [Min(0)] public int damageBonus = 1;
+
+        [Tooltip("Balles en plus dans le barillet.")]
+        [Min(0)] public int magazineBonus;
+
+        [Tooltip("Dégâts en plus des frappes contre les boss (%).")]
+        [Range(0, 200)] public int bossStrikeBonusPercent;
     }
 
     /// <summary>Arme du vendeur : munitions, rechargement, dégâts, améliorations.</summary>

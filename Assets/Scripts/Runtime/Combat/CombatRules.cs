@@ -19,13 +19,13 @@ namespace CursedCommerce.Combat
         /// <summary>Peut-on recharger (barillet incomplet et balles en réserve) ?</summary>
         public static bool CanReload(RunState state, WeaponConfig weapon)
         {
-            return state.loadedAmmo < weapon.magazineSize && state.reserveAmmo > 0;
+            return state.loadedAmmo < ShopServices.MagazineSize(state, weapon) && state.reserveAmmo > 0;
         }
 
         /// <summary>Remplit le barillet depuis la réserve.</summary>
         public static void Reload(RunState state, WeaponConfig weapon)
         {
-            int moved = Mathf.Min(weapon.magazineSize - state.loadedAmmo, state.reserveAmmo);
+            int moved = Mathf.Min(ShopServices.MagazineSize(state, weapon) - state.loadedAmmo, state.reserveAmmo);
             if (moved <= 0) return;
             state.loadedAmmo += moved;
             state.reserveAmmo -= moved;

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9291b581e5fd18b41a79a28f830cb3e4, type: 3}
+  m_Name: Condition_LivingMimic
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Items.ItemConditionDefinition
+  id: cbc08216795c8ee44a487b17b09f62c9
+  displayName: Objet mimic (vivant !)
+  valuePercent: 100
+  visibleToBuyers: 0
+  trustPenaltyOnSale: 0
+  reputationPenaltyOnSale: 0
+  isCursed: 1
+  nightDamageWhileInStock: 0
+  entityPercentBonusPerUnit: 0
+  saleOrder: 9
+  repairedCondition: {fileID: 0}
+  repairCostPercent: 30
+  isLivingMimic: 1
+  mimicAttackDamage: 25
+  mimicBounty: 40

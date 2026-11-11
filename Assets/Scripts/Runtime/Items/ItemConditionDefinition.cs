@@ -44,6 +44,23 @@ namespace CursedCommerce.Items
                  "(ex. 0 = authentique, 1 = abîmé, 2 = faux, 3 = maudit).")]
         public int saleOrder;
 
+        [Header("Réparation (la nuit)")]
+        [Tooltip("État obtenu après réparation (ex. Abîmé → Authentique). Vide = non réparable.")]
+        public ItemConditionDefinition repairedCondition;
+
+        [Tooltip("Prix d'une réparation, en % de la cote de l'objet.")]
+        [Range(0, 200)] public int repairCostPercent = 30;
+
+        [Header("Objet mimic")]
+        [Tooltip("L'objet est une créature : si on l'achète, il attaque (combat en QTE) au lieu d'entrer en stock.")]
+        public bool isLivingMimic;
+
+        [Tooltip("Objet mimic : dégâts de son attaque si tous les QTE sont ratés (PV).")]
+        [Min(0)] public int mimicAttackDamage = 25;
+
+        [Tooltip("Objet mimic : argent gagné si on le terrasse (€).")]
+        [Min(0)] public int mimicBounty = 40;
+
         /// <summary>Multiplicateur de valeur (0..2).</summary>
         public float ValueFactor => valuePercent / 100f;
     }

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37d8e070adfde974fb18701ade00cf36, type: 3}
+  m_Name: Upgrade_ArmoredCounter
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Upgrades.ShopUpgradeDefinition
+  id: 485a2fcb64036924484f7dd64a1a8ca4
+  displayName: "Comptoir blind\xE9"
+  description: "-25 % de d\xE9g\xE2ts re\xE7us"
+  kind: 3
+  price: 450
+  minDay: 5
+  cameraRevealChancePercent: 40
+  cameraMarkSprite: {fileID: 0}
+  verdictChancePercent: 60
+  damageReductionPercent: 25

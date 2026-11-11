@@ -448,6 +448,44 @@ namespace CursedCommerce.EditorTools
             }
         }
 
+        /// <summary>Bustes des 4 clients réguliers (différents des bustes tirés au hasard).</summary>
+        public static void RedrawRegularBusts()
+        {
+            Save("Portraits/bust_regular_lenoir.png", 256, 256, 2, c => Bust(c, Rgb(235, 205, 185), Rgb(110, 60, 120), Rgb(205, 205, 215), HairBun, true, earrings: true, variant: 10));
+            Save("Portraits/bust_regular_theo.png", 256, 256, 2, c => Bust(c, Rgb(215, 170, 130), Rgb(60, 120, 70), Rgb(90, 200, 120), HairSpiky, false, variant: 7));
+            Save("Portraits/bust_regular_garnier.png", 256, 256, 2, c => Bust(c, Rgb(220, 180, 150), Rgb(70, 55, 45), Rgb(235, 235, 235), HairBald, true, beard: true, variant: 4));
+            Save("Portraits/bust_regular_lucie.png", 256, 256, 2, c => Bust(c, Rgb(245, 210, 185), Rgb(40, 70, 110), Rgb(200, 80, 40), HairLong, false, variant: 1));
+        }
+
+        /// <summary>Images des nouvelles mécaniques : symbole de la caméra, indices d'objet mimic.</summary>
+        public static void RedrawMechanicsArt()
+        {
+            Save("UI/camera_mark.png", 16, 16, 1, c =>
+            {
+                c.Ellipse(8, 8, 7, 4.5f, White);
+                c.Ellipse(8, 8, 3, 3, Rgb(200, 30, 40));
+                c.Ellipse(8, 8, 1.2f, 1.2f, Ink);
+                c.Set(7, 10, White);
+                c.Outline(Ink);
+            });
+            Save("Clues/clue_mimic_eye.png", 32, 32, 1, c =>
+            {
+                // Un œil qui s'ouvre au milieu de l'objet.
+                c.Ellipse(16, 15, 6, 3.5f, Rgb(250, 240, 200));
+                c.Ellipse(16, 15, 2.5f, 2.5f, Rgb(230, 190, 30));
+                c.Rect(16, 13, 1, 5, Ink);
+                c.Line(9, 15, 12, 18, Rgb(150, 30, 40)); c.Line(23, 15, 20, 18, Rgb(150, 30, 40));
+                c.Outline(Rgb(90, 20, 30));
+            });
+            Save("Clues/clue_mimic_teeth.png", 32, 32, 1, c =>
+            {
+                // Sous la lampe UV : une rangée de dents qui luisent le long d'une fente.
+                Color32 glow = Rgb(150, 255, 210);
+                c.Rect(5, 10, 22, 1, Rgba(120, 255, 200, 120));
+                for (int x = 6; x < 26; x += 3) { c.Rect(x, 11, 2, 3, glow); c.Rect(x + 1, 7, 2, 3, glow); }
+            });
+        }
+
         /// <summary>Projectiles propres à chaque boss (16×16, en couleurs : la teinte du boss doit rester blanche).</summary>
         public static void RedrawBossProjectiles()
         {

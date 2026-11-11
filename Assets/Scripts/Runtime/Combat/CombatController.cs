@@ -32,6 +32,7 @@ namespace CursedCommerce.Combat
         private float stepTimer;
         private int damageTaken;
         private Action<bool> onFinished;
+        private bool fightAffectsAttacker = true; // false : on combat un objet, pas le client
 
         public bool IsFighting => step != Step.Idle;
 
@@ -48,10 +49,12 @@ namespace CursedCommerce.Combat
         /// Lance un combat contre <paramref name="attacker"/>. <paramref name="totalDamage"/> = dégâts si tous les QTE
         /// sont ratés. <paramref name="finished"/> reçoit true si la créature a été abattue.
         /// </summary>
-        public void StartCombat(Customer attacker, int totalDamage, DamageSource damageSource, Action<bool> finished)
+        public void StartCombat(Customer attacker, int totalDamage, DamageSource damageSource, Action<bool> finished,
+            CustomerTypeDefinition qteProfile = null, bool affectsAttacker = true)
         {
             if (IsFighting || attacker == null || game.IsRunEnded) return;
-            CustomerTypeDefinition type = attacker.Type;
+            CustomerTypeDefinition type = qteProfile != null ? qteProfile : attacker.Type;
+            fightAffectsAttacker = affectsAttacker;
             target = attacker;
             source = damageSource;
             onFinished = finished;
@@ -148,7 +151,7 @@ namespace CursedCommerce.Combat
             panel.SetResult(Texts.qteMiss);
             AudioManager.Play(a => a.qteFail);
             damageTaken += sequence.DamagePerFailure;
-            game.State.TakeDamage(sequence.DamagePerFailure, source);
+            game.Hurt(sequence.DamagePerFailure, source);
             stepTimer = Qte.pauseBetweenSeconds;
             step = Step.Pause;
         }
@@ -170,7 +173,7 @@ namespace CursedCommerce.Combat
             Customer fought = target;
             target = null;
 
-            if (!game.IsRunEnded)
+            if (!game.IsRunEnded && fightAffectsAttacker)
             {
                 if (won) customers.Shoot(fought, int.MaxValue / 2); // la créature est terrassée : mêmes effets qu'un tir mortel
                 else customers.SendAway(fought);                    // elle s'enfuit

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73a944a048d6d1d4ab668aa86c15059e, type: 3}
+  m_Name: Regular_Theo
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Customers.RegularCustomerDefinition
+  id: c7366cadc049e5246a4a9144b4776061
+  displayName: "Th\xE9o"
+  portrait: {fileID: 21300000, guid: 02587394391d2ac4fa8966ad8a288254, type: 3}
+  personality: {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
+  visits:
+  - day: 5
+    greeting: Salut ! Je retape un vieil ordi dans mon garage. T'aurais un clavier
+      ?
+    thanks: "G\xE9nial, merci ! Je repasserai."
+    isSeller: 0
+    item: {fileID: 11400000, guid: a00011aeab7ca2a4d87e8fbb80a876b2, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 14.5
+  - day: 17
+    greeting: "Re ! L'ordi d\xE9marre, mais il affiche des trucs bizarres. Des noms.
+      Il me faut une souris pour fouiller \xE7a."
+    thanks: Je te raconterai ce que je trouve.
+    isSeller: 0
+    item: {fileID: 11400000, guid: a9c1684bcefd6884692f476b3ab780e7, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 15
+  - day: 31
+    greeting: "J'ai trouv\xE9 \xE7a dans le grenier de ma grand-m\xE8re. Elle marche
+      encore ! Tu m'en donnes {1} \u20AC ?"
+    thanks: "Cool. H\xE9, ma grand-m\xE8re connaissait ton oncle. Elle dit qu'il
+      fermait toujours pile \xE0 vingt heures."
+    isSeller: 1
+    item: {fileID: 11400000, guid: 351f5698449a57c488fc29f2d0d1a649, type: 2}
+    condition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 10.5
+  - day: 48
+    greeting: "L'ordi a grill\xE9. Il a \xE9crit \xAB VAUTRIN \xBB en boucle avant
+      de cramer. Tu en as un autre ? Celui-l\xE0, je l'\xE9teindrai avant minuit."
+    thanks: "Si l'\xE9cran \xE9crit un nom, je d\xE9branche. Promis."
+    isSeller: 0
+    item: {fileID: 11400000, guid: 2b18ebbc32ec4ae458645cf5efcf1da7, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 16
+  - day: 66
+    greeting: "Je pars faire mes \xE9tudes loin d'ici. Garde mon casque, il m'a port\xE9
+      chance. Fais-moi juste un prix correct."
+    thanks: "Prends soin de toi. Et ferme bien \xE0 vingt heures, hein."
+    isSeller: 1
+    item: {fileID: 11400000, guid: 5d5e6bcd2e65de648bd0f83d6efacbbb, type: 2}
+    condition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 14

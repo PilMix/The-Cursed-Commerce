@@ -27,6 +27,7 @@ namespace CursedCommerce.Config
         [Tooltip("Petit son de voix pendant que le dialogue s'écrit.")] public AudioClip dialogueBlip;
         [Tooltip("QTE réussi.")] public AudioClip qteSuccess;
         [Tooltip("QTE raté.")] public AudioClip qteFail;
+        [Tooltip("Bip du détecteur de porte (entité entrée).")] public AudioClip detectorBeep;
 
         [Header("Voix du dialogue")]
         [Tooltip("Un son de voix toutes les N lettres écrites.")]

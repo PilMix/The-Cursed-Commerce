@@ -49,6 +49,15 @@ namespace CursedCommerce.Config
         [Tooltip("Réglages communs des combats en QTE.")]
         public QteConfig qte;
 
+        [Tooltip("Améliorations de boutique achetables la nuit.")]
+        public List<Upgrades.ShopUpgradeDefinition> shopUpgrades = new List<Upgrades.ShopUpgradeDefinition>();
+
+        [Tooltip("Réglages du marché : tendances de la semaine et commandes de clients.")]
+        public MarketConfig market;
+
+        [Tooltip("Clients réguliers (personnages nommés qui reviennent avec leur histoire).")]
+        public List<Customers.RegularCustomerDefinition> regulars = new List<Customers.RegularCustomerDefinition>();
+
         [Tooltip("Réglages communs des combats de boss (arrivée, esquive, jauge de frappe).")]
         public BossFightConfig bossFight;
 
