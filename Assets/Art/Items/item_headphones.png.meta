@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      item_headphones_0: 8824176144831618823
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

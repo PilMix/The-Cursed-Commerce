@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      boss_snow_thing_0: 3816108387136793517
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

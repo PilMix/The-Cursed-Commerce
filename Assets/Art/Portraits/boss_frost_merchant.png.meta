@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      boss_frost_merchant_0: -3104069807230338163
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

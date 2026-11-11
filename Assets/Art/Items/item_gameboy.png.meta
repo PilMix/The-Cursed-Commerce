@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      item_gameboy_0: -617822542730440710
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

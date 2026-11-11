@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      item_musicbox_0: 955909127213901714
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

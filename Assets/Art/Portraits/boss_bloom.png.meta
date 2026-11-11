@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      boss_bloom_0: -4592857269332957958
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

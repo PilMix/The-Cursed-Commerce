@@ -1,0 +1,575 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+namespace CursedCommerce.EditorTools
+{
+    /// <summary>
+    /// (Claude) Sprites temporaires « détaillés » : icônes d'objets, personnages, bustes de clients et de boss,
+    /// dessinés en code avec contours et ombrage. ÉCRASE les fichiers listés (en gardant leur GUID) :
+    /// à ne lancer que tant que ce sont encore des sprites temporaires, jamais sur les dessins de l'auteur.
+    /// Les bustes gardent la position du visage et des yeux des calques d'indices (Tells).
+    /// </summary>
+    public static class DetailedPlaceholderArt
+    {
+        private const string Root = "Assets/Art/";
+
+        public static void RedrawAll()
+        {
+            // Objets (32×32)
+            Save("Items/item_watch.png", 32, 32, 1, Watch);
+            Save("Items/item_radio.png", 32, 32, 1, Radio);
+            Save("Items/item_camera.png", 32, 32, 1, CameraIcon);
+            Save("Items/item_gameboy.png", 32, 32, 1, Handheld);
+            Save("Items/item_ring.png", 32, 32, 1, Ring);
+            Save("Items/item_mirror.png", 32, 32, 1, Mirror);
+            Save("Items/item_bag.png", 32, 32, 1, Bag);
+            Save("Items/item_musicbox.png", 32, 32, 1, MusicBox);
+            Save("Items/item_headphones.png", 32, 32, 1, Headphones);
+            Save("Items/item_piano.png", 32, 32, 1, Piano);
+            Save("Items/item_keyboard.png", 32, 32, 1, Keyboard);
+            Save("Items/item_mouse.png", 32, 32, 1, MouseIcon);
+            Save("Items/item_computer.png", 32, 32, 1, Computer);
+
+            // Personnages en boutique (32×64)
+            Save("Characters/seller.png", 32, 64, 1, c => Person(c, Rgb(70, 90, 160), Rgb(60, 50, 45), Skin, Rgb(80, 50, 30), 0, true, false));
+            Save("Characters/customer_normal.png", 32, 64, 1, c => Person(c, Rgb(150, 110, 80), Rgb(60, 70, 100), Skin, Rgb(60, 40, 25), 0, false, false));
+            Save("Characters/customer_stare.png", 32, 64, 1, c => Person(c, Rgb(150, 110, 80), Rgb(60, 70, 100), Skin, Rgb(60, 40, 25), -2, false, false));
+            Save("Characters/zombie.png", 32, 64, 1, c => Person(c, Rgb(90, 80, 70), Rgb(50, 55, 50), Rgb(125, 165, 95), Rgb(40, 45, 35), 0, false, true));
+
+            // Bustes de clients (256×256, dessinés en 128)
+            Save("Portraits/bust_customer_01.png", 256, 256, 2, c => Bust(c, Skin, Rgb(170, 130, 90), Rgb(90, 60, 35), HairShort, false));
+            Save("Portraits/bust_customer_02.png", 256, 256, 2, c => Bust(c, Rgb(240, 200, 170), Rgb(70, 120, 90), Rgb(170, 60, 40), HairLong, false));
+            Save("Portraits/bust_customer_03.png", 256, 256, 2, c => Bust(c, Rgb(210, 165, 125), Rgb(70, 90, 140), Rgb(200, 200, 200), HairBald, true));
+
+            // Boss (256×256)
+            Save("Portraits/boss_collector.png", 256, 256, 2, Collector);
+            Save("Portraits/boss_mist_lady.png", 256, 256, 2, MistLady);
+            Save("Portraits/boss_frost_merchant.png", 256, 256, 2, FrostMerchant);
+            Save("Portraits/boss_snow_thing.png", 256, 256, 2, SnowThing);
+            Save("Portraits/boss_bloom.png", 256, 256, 2, Bloom);
+            Save("Portraits/boss_landlord.png", 256, 256, 2, Landlord);
+            AssetDatabase.SaveAssets();
+        }
+
+        // ================================================================ Toile
+
+        private static readonly Color32 Clear = new Color32(0, 0, 0, 0);
+        private static readonly Color32 Ink = Rgb(28, 22, 32);
+        private static readonly Color32 Skin = Rgb(232, 190, 150);
+        private static readonly Color32 White = Rgb(245, 242, 235);
+        private static readonly Color32 Gold = Rgb(230, 185, 60);
+
+        private static Color32 Rgb(int r, int g, int b) => new Color32((byte)r, (byte)g, (byte)b, 255);
+
+        private static Color32 Shade(Color32 c, float f) =>
+            new Color32((byte)Mathf.Clamp(c.r * f, 0, 255), (byte)Mathf.Clamp(c.g * f, 0, 255), (byte)Mathf.Clamp(c.b * f, 0, 255), c.a);
+
+        private sealed class Pix
+        {
+            public readonly int W, H;
+            public readonly Color32[] P;
+
+            public Pix(int w, int h)
+            {
+                W = w;
+                H = h;
+                P = new Color32[w * h];
+            }
+
+            public Color32 Get(int x, int y) => x < 0 || y < 0 || x >= W || y >= H ? Clear : P[y * W + x];
+
+            public void Set(int x, int y, Color32 c)
+            {
+                if (x >= 0 && y >= 0 && x < W && y < H) P[y * W + x] = c;
+            }
+
+            public void Rect(int x, int y, int w, int h, Color32 c)
+            {
+                for (int j = y; j < y + h; j++)
+                    for (int i = x; i < x + w; i++) Set(i, j, c);
+            }
+
+            public static bool InEllipse(float x, float y, float cx, float cy, float rx, float ry)
+            {
+                float dx = (x + 0.5f - cx) / rx, dy = (y + 0.5f - cy) / ry;
+                return dx * dx + dy * dy <= 1f;
+            }
+
+            public void Ellipse(float cx, float cy, float rx, float ry, Color32 c)
+            {
+                for (int j = Mathf.FloorToInt(cy - ry); j <= Mathf.CeilToInt(cy + ry); j++)
+                    for (int i = Mathf.FloorToInt(cx - rx); i <= Mathf.CeilToInt(cx + rx); i++)
+                        if (InEllipse(i, j, cx, cy, rx, ry)) Set(i, j, c);
+            }
+
+            /// <summary>Anneau entre deux ellipses.</summary>
+            public void Ring(float cx, float cy, float rx, float ry, float thickness, Color32 c)
+            {
+                for (int j = Mathf.FloorToInt(cy - ry); j <= Mathf.CeilToInt(cy + ry); j++)
+                    for (int i = Mathf.FloorToInt(cx - rx); i <= Mathf.CeilToInt(cx + rx); i++)
+                        if (InEllipse(i, j, cx, cy, rx, ry) && !InEllipse(i, j, cx, cy, rx - thickness, ry - thickness)) Set(i, j, c);
+            }
+
+            /// <summary>Ombre propre : assombrit le côté droit et le bas d'une forme d'une couleur donnée.</summary>
+            public void ShadeEllipse(float cx, float cy, float rx, float ry, Color32 baseColor, float offset)
+            {
+                Color32 dark = Shade(baseColor, 0.78f);
+                for (int j = 0; j < H; j++)
+                    for (int i = 0; i < W; i++)
+                    {
+                        Color32 p = Get(i, j);
+                        if (!p.Equals(baseColor) || !InEllipse(i, j, cx, cy, rx, ry)) continue;
+                        if (!InEllipse(i, j, cx - offset, cy + offset * 0.6f, rx, ry)) Set(i, j, dark);
+                    }
+            }
+
+            public void Line(int x0, int y0, int x1, int y1, Color32 c)
+            {
+                int dx = Math.Abs(x1 - x0), dy = -Math.Abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1, err = dx + dy;
+                while (true)
+                {
+                    Set(x0, y0, c);
+                    if (x0 == x1 && y0 == y1) break;
+                    int e2 = 2 * err;
+                    if (e2 >= dy) { err += dy; x0 += sx; }
+                    if (e2 <= dx) { err += dx; y0 += sy; }
+                }
+            }
+
+            /// <summary>Contour d'un pixel autour de tout ce qui est dessiné.</summary>
+            public void Outline(Color32 c)
+            {
+                var copy = (Color32[])P.Clone();
+                for (int j = 0; j < H; j++)
+                    for (int i = 0; i < W; i++)
+                    {
+                        if (copy[j * W + i].a != 0) continue;
+                        bool near = false;
+                        for (int k = 0; k < 4 && !near; k++)
+                        {
+                            int x = i + (k == 0 ? 1 : k == 1 ? -1 : 0), y = j + (k == 2 ? 1 : k == 3 ? -1 : 0);
+                            near = x >= 0 && y >= 0 && x < W && y < H && copy[y * W + x].a != 0;
+                        }
+                        if (near) P[j * W + i] = c;
+                    }
+            }
+        }
+
+        private static void Save(string relative, int width, int height, int scale, Action<Pix> paint)
+        {
+            var small = new Pix(width / scale, height / scale);
+            paint(small);
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            var pixels = new Color32[width * height];
+            for (int y = 0; y < height; y++)
+                for (int x = 0; x < width; x++)
+                    pixels[y * width + x] = small.P[(y / scale) * small.W + x / scale];
+            texture.SetPixels32(pixels);
+            texture.Apply();
+            string assetPath = Root + relative;
+            File.WriteAllBytes(Path.GetFullPath(assetPath), texture.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(texture);
+            AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+        }
+
+        // ================================================================ Objets (32×32)
+
+        private static void Watch(Pix c)
+        {
+            Color32 strap = Rgb(110, 70, 40);
+            c.Rect(12, 1, 8, 9, strap);
+            c.Rect(12, 22, 8, 9, strap);
+            c.Rect(13, 3, 6, 1, Shade(strap, 0.7f));
+            c.Rect(13, 27, 6, 1, Shade(strap, 0.7f));
+            c.Ellipse(16, 16, 9, 9, Gold);
+            c.ShadeEllipse(16, 16, 9, 9, Gold, 2);
+            c.Ellipse(16, 16, 7, 7, White);
+            c.Line(16, 16, 16, 21, Ink);
+            c.Line(16, 16, 19, 14, Rgb(180, 40, 40));
+            c.Set(16, 22, Ink); c.Set(22, 16, Ink); c.Set(16, 10, Ink); c.Set(10, 16, Ink);
+            c.Rect(25, 15, 2, 3, Gold);
+            c.Outline(Ink);
+        }
+
+        private static void Radio(Pix c)
+        {
+            Color32 body = Rgb(190, 110, 60);
+            c.Line(22, 22, 28, 30, Rgb(160, 160, 170));
+            c.Rect(3, 6, 26, 17, body);
+            c.Rect(3, 6, 26, 3, Shade(body, 0.75f));
+            c.Ellipse(11, 15, 6, 6, Rgb(70, 50, 40));
+            for (int y = 10; y <= 20; y += 2)
+                for (int x = 6; x <= 16; x += 2)
+                    if (Pix.InEllipse(x, y, 11, 15, 5, 5)) c.Set(x, y, Rgb(140, 100, 70));
+            c.Rect(19, 16, 8, 4, Rgb(230, 220, 170));
+            c.Line(22, 16, 22, 19, Rgb(200, 40, 40));
+            c.Ellipse(21, 11, 2, 2, Rgb(80, 70, 60));
+            c.Ellipse(26, 11, 2, 2, Rgb(80, 70, 60));
+            c.Rect(5, 4, 3, 2, Ink); c.Rect(24, 4, 3, 2, Ink);
+            c.Outline(Ink);
+        }
+
+        private static void CameraIcon(Pix c)
+        {
+            Color32 body = Rgb(60, 60, 70);
+            c.Rect(3, 7, 26, 16, body);
+            c.Rect(3, 18, 26, 5, Rgb(150, 110, 70));
+            c.Rect(6, 23, 7, 3, body);
+            c.Rect(22, 23, 4, 2, Rgb(200, 60, 50));
+            c.Ellipse(16, 14, 7, 7, Rgb(150, 150, 160));
+            c.Ellipse(16, 14, 5, 5, Rgb(40, 50, 80));
+            c.Ellipse(16, 14, 3, 3, Rgb(70, 110, 170));
+            c.Rect(14, 15, 2, 2, White);
+            c.Rect(23, 9, 4, 3, Rgb(230, 230, 200));
+            c.Outline(Ink);
+        }
+
+        private static void Handheld(Pix c)
+        {
+            Color32 body = Rgb(195, 195, 190);
+            c.Rect(8, 1, 16, 30, body);
+            c.Rect(22, 1, 2, 30, Shade(body, 0.8f));
+            c.Rect(10, 16, 12, 12, Rgb(90, 90, 100));
+            c.Rect(11, 17, 10, 10, Rgb(140, 170, 80));
+            c.Rect(12, 23, 4, 2, Rgb(90, 120, 50));
+            c.Rect(11, 9, 6, 2, Ink); c.Rect(13, 7, 2, 6, Ink);
+            c.Ellipse(19, 11, 1.6f, 1.6f, Rgb(170, 30, 70));
+            c.Ellipse(21.5f, 13, 1.6f, 1.6f, Rgb(170, 30, 70));
+            c.Rect(12, 4, 2, 1, Rgb(120, 120, 120)); c.Rect(16, 4, 2, 1, Rgb(120, 120, 120));
+            c.Outline(Ink);
+        }
+
+        private static void Ring(Pix c)
+        {
+            c.Ring(16, 12, 10, 8, 3, Gold);
+            c.ShadeEllipse(16, 12, 10, 8, Gold, 2);
+            for (int y = 20; y <= 28; y++)
+            {
+                int half = y <= 24 ? y - 19 : 29 - y;
+                c.Rect(16 - half, y, half * 2, 1, Rgb(90, 170, 230));
+            }
+            c.Rect(14, 25, 2, 2, White);
+            c.Outline(Ink);
+        }
+
+        private static void Mirror(Pix c)
+        {
+            c.Rect(14, 1, 4, 10, Rgb(150, 100, 50));
+            c.Ellipse(16, 19, 10, 12, Gold);
+            c.ShadeEllipse(16, 19, 10, 12, Gold, 2);
+            c.Ellipse(16, 19, 7.5f, 9.5f, Rgb(170, 210, 230));
+            c.Line(12, 22, 15, 26, White);
+            c.Line(12, 19, 17, 26, White);
+            c.Outline(Ink);
+        }
+
+        private static void Bag(Pix c)
+        {
+            Color32 leather = Rgb(150, 70, 60);
+            c.Ring(16, 20, 8, 8, 2, Shade(leather, 0.7f));
+            for (int y = 2; y <= 20; y++)
+            {
+                int inset = (20 - y) / 6;
+                c.Rect(4 + inset, y, 24 - inset * 2, 1, leather);
+            }
+            c.Rect(4, 14, 24, 7, Shade(leather, 0.85f));
+            c.Rect(14, 12, 4, 4, Gold);
+            c.Rect(22, 3, 4, 17, Shade(leather, 0.8f));
+            c.Outline(Ink);
+        }
+
+        private static void MusicBox(Pix c)
+        {
+            Color32 wood = Rgb(140, 85, 50);
+            c.Rect(4, 3, 24, 13, wood);
+            c.Rect(4, 3, 24, 2, Shade(wood, 0.7f));
+            c.Rect(4, 15, 24, 2, Gold);
+            for (int i = 0; i < 12; i++) c.Rect(6 + i, 17 + i, 2, 2,Rgb(170, 105, 65)); // couvercle ouvert
+            c.Rect(14, 17, 2, 6, Rgb(240, 200, 210));
+            c.Ellipse(15, 24, 2, 2, Rgb(240, 200, 210));
+            c.Rect(13, 21, 5, 1, Rgb(240, 160, 190));
+            c.Rect(28, 8, 2, 2, Gold); c.Rect(30, 8, 1, 5, Gold);
+            c.Rect(11, 8, 10, 3, Shade(wood, 0.8f));
+            c.Outline(Ink);
+        }
+
+        private static void Headphones(Pix c)
+        {
+            Color32 band = Rgb(60, 60, 75);
+            c.Ring(16, 14, 12, 14, 3, band);
+            c.Rect(0, 0, 32, 13, Clear);
+            c.Rect(2, 4, 7, 12, Rgb(200, 50, 60));
+            c.Rect(23, 4, 7, 12, Rgb(200, 50, 60));
+            c.Rect(7, 5, 2, 10, Rgb(80, 80, 90));
+            c.Rect(23, 5, 2, 10, Rgb(80, 80, 90));
+            c.Rect(3, 13, 4, 2, Rgb(240, 120, 120));
+            c.Outline(Ink);
+        }
+
+        private static void Piano(Pix c)
+        {
+            Color32 wood = Rgb(70, 40, 35);
+            c.Rect(3, 2, 26, 26, wood);
+            c.Rect(3, 24, 26, 4, Shade(wood, 1.3f));
+            c.Rect(3, 10, 26, 6, White);
+            for (int x = 6; x < 29; x += 3) c.Rect(x, 10, 1, 6, Rgb(180, 175, 170));
+            for (int x = 5; x < 28; x += 3) if (x % 9 != 2) c.Rect(x, 13, 2, 3, Ink);
+            c.Rect(4, 2, 3, 7, Shade(wood, 0.7f)); c.Rect(25, 2, 3, 7, Shade(wood, 0.7f));
+            c.Rect(13, 19, 6, 3, Gold);
+            c.Outline(Ink);
+        }
+
+        private static void Keyboard(Pix c)
+        {
+            Color32 body = Rgb(70, 75, 85);
+            c.Rect(1, 9, 30, 14, body);
+            c.Rect(1, 9, 30, 2, Shade(body, 0.7f));
+            for (int row = 0; row < 3; row++)
+                for (int x = 3 + row; x < 29; x += 3)
+                    c.Rect(x, 12 + row * 3, 2, 2, Rgb(200, 200, 205));
+            c.Rect(9, 12, 13, 2, Rgb(200, 200, 205));
+            c.Line(16, 23, 16, 30, Rgb(40, 40, 45));
+            c.Outline(Ink);
+        }
+
+        private static void MouseIcon(Pix c)
+        {
+            Color32 body = Rgb(215, 215, 220);
+            c.Line(16, 25, 20, 31, Rgb(40, 40, 45));
+            c.Ellipse(16, 14, 8, 11, body);
+            c.ShadeEllipse(16, 14, 8, 11, body, 2);
+            c.Line(16, 15, 16, 24, Rgb(120, 120, 130));
+            c.Line(8, 15, 24, 15, Rgb(120, 120, 130));
+            c.Rect(15, 18, 2, 4, Rgb(80, 80, 90));
+            c.Outline(Ink);
+        }
+
+        private static void Computer(Pix c)
+        {
+            Color32 case_ = Rgb(215, 205, 175);
+            c.Rect(10, 2, 12, 3, Shade(case_, 0.8f));
+            c.Rect(14, 5, 4, 3, case_);
+            c.Rect(2, 8, 28, 22, case_);
+            c.Rect(4, 11, 24, 17, Rgb(30, 40, 70));
+            c.Rect(5, 12, 22, 15, Rgb(40, 80, 150));
+            c.Rect(7, 23, 10, 1, Rgb(150, 220, 160)); c.Rect(7, 20, 14, 1, Rgb(150, 220, 160)); c.Rect(7, 17, 6, 1, Rgb(150, 220, 160));
+            c.Rect(26, 9, 2, 1, Rgb(80, 200, 80));
+            c.Outline(Ink);
+        }
+
+        // ================================================================ Personnages (32×64)
+
+        /// <summary>Personnage en pied : jambes, buste, bras, tête, cheveux. lookOffset décale les yeux (regard).</summary>
+        private static void Person(Pix c, Color32 shirt, Color32 pants, Color32 skin, Color32 hair, int lookOffset, bool apron, bool zombie)
+        {
+            Color32 shoes = Rgb(40, 32, 30);
+            c.Rect(11, 0, 5, 3, shoes); c.Rect(17, 0, 5, 3, shoes);
+            c.Rect(11, 3, 5, 16, pants); c.Rect(17, 3, 5, 16, pants);
+            c.Rect(19, 3, 3, 16, Shade(pants, 0.8f));
+            c.Rect(9, 18, 15, 22, shirt);
+            c.Rect(20, 18, 4, 22, Shade(shirt, 0.82f));
+            if (zombie)
+            {
+                // bras tendus en avant (vers le comptoir, à gauche)
+                c.Rect(2, 33, 8, 4, shirt); c.Rect(0, 33, 3, 4, skin);
+                c.Rect(24, 31, 3, 7, shirt);
+                c.Rect(12, 22, 3, 3, Shade(shirt, 0.6f)); c.Rect(18, 27, 3, 2, Shade(shirt, 0.6f));
+                c.Rect(10, 18, 2, 2, Clear); c.Rect(21, 18, 2, 3, Clear);
+            }
+            else
+            {
+                c.Rect(6, 21, 3, 18, shirt); c.Rect(24, 21, 3, 18, Shade(shirt, 0.8f));
+                c.Rect(6, 18, 3, 3, skin); c.Rect(24, 18, 3, 3, Shade(skin, 0.85f));
+            }
+            if (apron)
+            {
+                c.Rect(11, 17, 11, 17, Rgb(230, 225, 210));
+                c.Rect(12, 25, 9, 3, Rgb(200, 195, 180));
+            }
+            c.Rect(14, 39, 5, 3, Shade(skin, 0.85f));
+            c.Ellipse(16, 49, 7, 8, skin);
+            c.ShadeEllipse(16, 49, 7, 8, skin, 1.5f);
+            c.Ellipse(16, 55, 7.5f, 3.5f, hair);
+            c.Rect(9, 49, 2, 6, hair);
+            if (!zombie) c.Rect(22, 50, 2, 5, hair);
+            Color32 eyes = zombie ? Rgb(220, 40, 40) : Ink;
+            c.Rect(12 + lookOffset, 49, 2, 2, eyes);
+            c.Rect(18 + lookOffset, 49, 2, 2, eyes);
+            c.Rect(14 + lookOffset / 2, 45, 4, 1, zombie ? Rgb(90, 30, 30) : Shade(skin, 0.6f));
+            c.Outline(Ink);
+        }
+
+        // ================================================================ Bustes (128×128, agrandis ×2)
+
+        private const int HairShort = 0, HairLong = 1, HairBald = 2;
+
+        /// <summary>
+        /// Buste de client. Le visage (x 36–92, y 44–116) et les yeux (x 46–56 et 72–82, y 82–88) restent aux positions
+        /// des calques d'indices (Tells).
+        /// </summary>
+        private static void Bust(Pix c, Color32 skin, Color32 clothes, Color32 hair, int hairStyle, bool glasses)
+        {
+            if (hairStyle == HairLong)
+            {
+                c.Ellipse(64, 82, 35, 40, hair);
+                c.Rect(29, 30, 70, 52, hair);
+            }
+            BustBody(c, skin, clothes);
+            Face(c, skin, Rgb(60, 45, 40));
+            switch (hairStyle)
+            {
+                case HairShort:
+                    c.Ellipse(64, 108, 30, 13, hair);
+                    c.Rect(35, 92, 6, 16, hair); c.Rect(87, 92, 6, 16, hair);
+                    c.Ellipse(52, 104, 14, 6, Shade(hair, 1.25f));
+                    break;
+                case HairLong:
+                    c.Ellipse(64, 110, 30, 12, hair);
+                    c.Ellipse(70, 106, 16, 6, Shade(hair, 1.25f));
+                    break;
+                default:
+                    c.Rect(34, 84, 5, 14, hair); c.Rect(89, 84, 5, 14, hair);
+                    c.Ellipse(70, 110, 10, 4, Shade(skin, 1.1f));
+                    break;
+            }
+            if (glasses)
+            {
+                c.Ring(51, 85, 8, 6, 1.4f, Ink);
+                c.Ring(77, 85, 8, 6, 1.4f, Ink);
+                c.Rect(59, 86, 10, 1, Ink);
+            }
+            c.Outline(Ink);
+        }
+
+        private static void BustBody(Pix c, Color32 skin, Color32 clothes)
+        {
+            c.Ellipse(64, 30, 54, 26, clothes);
+            c.Rect(10, 0, 108, 30, clothes);
+            c.ShadeEllipse(64, 30, 54, 26, clothes, 6);
+            c.Rect(84, 0, 34, 30, Shade(clothes, 0.78f));
+            c.Rect(55, 34, 18, 16, skin);
+            c.Rect(66, 34, 7, 16, Shade(skin, 0.8f));
+            for (int y = 28; y < 46; y++) c.Rect(64 - (46 - y) / 2 - 2, y, (46 - y) + 4, 1, Shade(clothes, 0.7f)); // col
+            c.Rect(55, 34, 18, 12, skin);
+        }
+
+        private static void Face(Pix c, Color32 skin, Color32 brows)
+        {
+            c.Ellipse(35, 80, 4, 7, skin);
+            c.Ellipse(93, 80, 4, 7, Shade(skin, 0.8f));
+            c.Ellipse(64, 80, 28, 36, skin);
+            c.ShadeEllipse(64, 80, 28, 36, skin, 5);
+            c.Rect(46, 82, 10, 6, White);
+            c.Rect(72, 82, 10, 6, White);
+            c.Rect(50, 82, 4, 6, Rgb(70, 50, 40));
+            c.Rect(76, 82, 4, 6, Rgb(70, 50, 40));
+            c.Rect(45, 91, 12, 2, brows);
+            c.Rect(71, 91, 12, 2, brows);
+            c.Rect(62, 70, 4, 9, Shade(skin, 0.8f));
+            c.Rect(55, 59, 18, 2, Rgb(150, 80, 70));
+            c.Rect(57, 57, 14, 2, Shade(skin, 0.85f));
+        }
+
+        // ================================================================ Boss
+
+        private static void BossFace(Pix c, Color32 skin, Color32 clothes, Color32 eyes)
+        {
+            BustBody(c, skin, clothes);
+            c.Ellipse(64, 80, 28, 36, skin);
+            c.ShadeEllipse(64, 80, 28, 36, skin, 6);
+            c.Rect(46, 82, 10, 6, eyes);
+            c.Rect(72, 82, 10, 6, eyes);
+            c.Rect(45, 90, 12, 2, Ink); c.Rect(71, 90, 12, 2, Ink);
+            c.Rect(62, 70, 4, 9, Shade(skin, 0.75f));
+        }
+
+        private static void Collector(Pix c)
+        {
+            Color32 skin = Rgb(175, 170, 165), coat = Rgb(45, 40, 50);
+            BossFace(c, skin, coat, Gold);
+            c.Rect(52, 58, 24, 3, Ink);
+            c.Rect(54, 55, 2, 3, White); c.Rect(60, 55, 2, 3, White); c.Rect(66, 55, 2, 3, White); c.Rect(72, 55, 2, 3, White);
+            c.Rect(26, 108, 76, 7, coat);
+            c.Rect(40, 114, 48, 14, coat);
+            c.Rect(40, 114, 48, 3, Rgb(130, 30, 40));
+            c.Ring(77, 85, 8, 7, 1.5f, Gold); c.Line(85, 85, 90, 60, Gold);
+            for (int i = 0; i < 4; i++) c.Ellipse(24 + i * 4, 16 + i * 5, 5, 3, Gold);
+            c.Outline(Ink);
+        }
+
+        private static void MistLady(Pix c)
+        {
+            Color32 skin = Rgb(215, 220, 228), dress = Rgb(80, 85, 105), veil = Rgb(150, 150, 170);
+            c.Ellipse(64, 84, 38, 44, veil);
+            c.Rect(26, 20, 76, 64, veil);
+            BossFace(c, skin, dress, Rgb(20, 20, 30));
+            c.Rect(56, 58, 16, 2, Rgb(90, 60, 90));
+            c.Rect(50, 74, 2, 8, Rgb(150, 190, 230)); c.Rect(78, 70, 2, 10, Rgb(150, 190, 230));
+            for (int y = 92; y < 124; y += 3) c.Rect(32, y, 64, 1, Shade(veil, 0.9f));
+            c.Ellipse(64, 6, 60, 8, Rgb(190, 195, 205));
+            c.Outline(Ink);
+        }
+
+        private static void FrostMerchant(Pix c)
+        {
+            Color32 skin = Rgb(170, 210, 240), coat = Rgb(60, 90, 150);
+            BossFace(c, skin, coat, White);
+            c.Rect(52, 58, 24, 3, Rgb(40, 60, 110));
+            c.Rect(46, 46, 36, 10, White); c.Rect(52, 40, 24, 8, White); // barbe de givre
+            for (int i = 0; i < 6; i++) c.Rect(38 + i * 9, 112, 6, 8 + (i % 2) * 8, Rgb(220, 245, 255));
+            c.Rect(36, 110, 56, 4, Rgb(220, 245, 255));
+            c.Rect(10, 24, 108, 4, White);
+            for (int i = 0; i < 5; i++) c.Rect(20 + i * 20, 10, 3, 6, Rgb(200, 235, 255));
+            c.Outline(Ink);
+        }
+
+        private static void SnowThing(Pix c)
+        {
+            Color32 fur = Rgb(232, 232, 238), dark = Rgb(190, 190, 205);
+            c.Ellipse(64, 50, 62, 50, fur);
+            c.Ellipse(64, 86, 40, 40, fur);
+            c.ShadeEllipse(64, 70, 62, 60, fur, 8);
+            for (int i = 0; i < 12; i++) c.Rect(8 + i * 10, 96 - (i % 3) * 6, 4, 10, dark);
+            c.Ellipse(64, 66, 22, 14, Rgb(60, 20, 30));
+            for (int i = 0; i < 6; i++) { c.Rect(46 + i * 7, 72, 4, 7, White); c.Rect(48 + i * 6, 54, 3, 6, White); }
+            c.Rect(46, 82, 10, 6, Rgb(200, 30, 40)); c.Rect(72, 82, 10, 6, Rgb(200, 30, 40));
+            c.Rect(59, 96, 10, 5, Rgb(200, 30, 40));
+            c.Outline(Ink);
+        }
+
+        private static void Bloom(Pix c)
+        {
+            Color32 skin = Rgb(150, 190, 110), dress = Rgb(70, 110, 50), petal = Rgb(250, 120, 180);
+            BossFace(c, skin, dress, petal);
+            c.Rect(54, 58, 20, 3, Rgb(60, 90, 40));
+            c.Line(40, 60, 36, 40, Rgb(60, 100, 40)); c.Line(88, 60, 94, 38, Rgb(60, 100, 40));
+            for (int i = 0; i < 5; i++)
+            {
+                int x = 34 + i * 15, y = 114 + (i % 2) * 4;
+                c.Ellipse(x, y, 6, 6, petal);
+                c.Ellipse(x, y, 2.5f, 2.5f, Gold);
+            }
+            for (int i = 0; i < 6; i++) c.Ellipse(20 + i * 18, 18 + (i % 2) * 6, 4, 4, Shade(petal, 0.85f));
+            c.Outline(Ink);
+        }
+
+        private static void Landlord(Pix c)
+        {
+            Color32 skin = Rgb(220, 180, 150), suit = Rgb(30, 30, 38);
+            c.Line(36, 110, 26, 126, Ink); c.Line(37, 110, 27, 126, Ink); c.Line(38, 108, 30, 124, Ink);
+            c.Line(92, 110, 102, 126, Ink); c.Line(91, 110, 101, 126, Ink); c.Line(90, 108, 98, 124, Ink);
+            BossFace(c, skin, suit, Rgb(230, 30, 30));
+            c.Ellipse(64, 110, 30, 10, Rgb(40, 35, 35));
+            c.Rect(50, 58, 28, 2, Ink);
+            c.Rect(50, 60, 3, 2, Ink); c.Rect(75, 60, 3, 2, Ink); // sourire
+            for (int y = 2; y < 30; y++) c.Rect(64 - (30 - y) / 4, y, (30 - y) / 2 + 1, 1, White); // chemise
+            c.Rect(61, 4, 6, 26, Rgb(170, 20, 30));
+            c.Rect(96, 8, 16, 20, White);
+            for (int y = 11; y < 26; y += 3) c.Rect(98, y, 12, 1, Rgb(150, 150, 150));
+            c.Rect(104, 12, 6, 4, Rgb(170, 20, 30));
+            c.Outline(Ink);
+        }
+    }
+}
