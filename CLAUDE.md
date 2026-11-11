@@ -488,6 +488,40 @@ Histoire (2026-11-11, proposée par Claude — à valider / réécrire par l'aut
 - Bustes de clients enrichis : chaque buste a sa variante (`BustDetails` : gilet, écharpe, capuche, collier, cravate ;
   taches de rousseur, rides, barbe naissante, joues, grain de beauté ; bouche), yeux toujours intacts.
 
+Nouvelles mécaniques (questions/réponses du 2026-11-11, avant le test de l'auteur)
+- **Campagne en mois de 14 jours** (`Economy.daysPerMonth` = 14 → 84 jours ; boss jours 7 et 14, forme finale le 14).
+- **Améliorations de boutique** (`Upgrades/ShopUpgradeDefinition`, `Data/Upgrades/`, liste `GameConfig.shopUpgrades`,
+  achetées la nuit dans l'**Atelier** `Interface/NightWorkshopPanel`, colonne de droite de l'écran de nuit ;
+  `RunState.upgradeIds`) : Détecteur de porte (bip + message quand une entité entre, 250 €), Caméra (œil rouge
+  `UI/camera_mark.png` au-dessus d'une entité, 40 %, 350 €), Outils d'expert (l'examen révèle l'état réel, 60 %,
+  300 €), Comptoir blindé (−25 % de dégâts, 450 €). Dégâts du vendeur via `GameController.Hurt` (réduction + événement
+  `Hurted`). Règles pures : `Upgrades/UpgradeRules`.
+- **Arme** : 3 paliers (`WeaponUpgrade.label`, `magazineBonus`, `bossStrikeBonusPercent`) ; `ShopServices.MagazineSize`,
+  `BossStrikeMultiplier`.
+- **Réparation** la nuit (Atelier) : `ItemConditionDefinition.repairedCondition` + `repairCostPercent` (Abîmé →
+  Authentique, 30 % de la cote ; le coût s'ajoute au prix payé).
+- **Marché** (`Config/Market.asset`, `Trading/MarketRules`) : tendances tous les 7 jours (2 objets en vogue +25 %
+  prix et ×2 demande, 2 boudés −20 % et ×0,4), tirées le matin avant la sauvegarde, annoncées ; la « cote du jour »
+  sert à la négociation et à l'affichage. **Commandes** : un acheteur en rupture passe commande (40 %), revient
+  2–4 jours plus tard (prix promis +20 %) ; honorée = réputation +2, manquée = −3. `RunState.orders`, rappel la nuit.
+- **Objets mimics** : état `Condition_LivingMimic` (4 % de chaque objet apporté, indices `Clue_MimicEye` à la loupe,
+  `Clue_MimicTeeth` sous UV) : si on l'achète, il attaque (QTE avec les réglages du type mimic, 25 PV, prime 40 € si
+  terrassé) au lieu d'entrer en stock ; le client, innocent, repart. `CombatController.StartCombat(..., affectsAttacker:false)`.
+- **4 clients réguliers** (`Customers/RegularCustomerDefinition`, `Data/Regulars/`, `GameConfig.regulars`, bustes
+  `Portraits/bust_regular_*.png`) : visites à jours fixes (réplique `{0}` objet / `{1}` prix, remerciements, objet,
+  état, et « devenu » zombie/mimic). Mme Lenoir (veuve, finit mimic J55), Théo (bricoleur, fin heureuse J66),
+  M. Garnier (antiquaire ami d'Armand, finit zombie J60), Lucie (journaliste, finit mimic J68). Abattu innocent →
+  `RunState.deadRegularIds`, ne revient plus.
+- **Effets** (`Visuals/ScreenEffects` sur `Systems`, images `TopUI/ShotFlash` et `TopUI/Fade`) : secousse quand on est
+  blessé ou qu'on tire, flash blanc du tir, fondu au début de chaque journée. **Curseur** : `Assets/Cursor/cursor.png`
+  (PlayerSettings.defaultCursor).
+- **Revolver en vue vendeur** (`CounterView/Revolver`, `Visuals/RevolverView`, images `Art/Views/Revolver/`) : repos,
+  tir (flamme, recul, fumée), rechargement ; le vendeur en boutique sursaute (`hurtFrames`) et lève son arme
+  (`shootFrames`) — `CharacterAnimator.PlayHurt/PlayShoot`. Événement `Gun.Fired`.
+- **Silhouettes des boss en boutique** (`Characters/boss_*_shop.png`, `BossDefinition.shopSprite`) et **images
+  d'examen** 128×128 des 13 objets (`Art/Items/Examine/`, `ItemDefinition.examineSprite`) ; les calques d'indices sont
+  agrandis ×4 sur une image d'examen dédiée. Dessins : `DetailedPlaceholderArt.RedrawPolishArt()` et suivants.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

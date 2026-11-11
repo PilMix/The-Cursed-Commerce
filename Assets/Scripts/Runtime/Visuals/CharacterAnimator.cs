@@ -19,6 +19,21 @@ namespace CursedCommerce.Visuals
         private bool dying;
         private bool deathDone;
         private Action onDeathDone;
+        private List<Sprite> reaction;
+        private float reactionTime;
+
+        /// <summary>Sursaut (images de blessure jouées une fois).</summary>
+        public void PlayHurt() => PlayReaction(animations != null ? animations.hurtFrames : null);
+
+        /// <summary>Tir (images de tir jouées une fois).</summary>
+        public void PlayShoot() => PlayReaction(animations != null ? animations.shootFrames : null);
+
+        private void PlayReaction(List<Sprite> frames)
+        {
+            if (frames == null || frames.Count == 0 || dying) return;
+            reaction = frames;
+            reactionTime = 0f;
+        }
 
         /// <summary>Jeu d'animations joué (null = sprite fixe).</summary>
         public CharacterAnimationSet Animations
@@ -79,6 +94,18 @@ namespace CursedCommerce.Visuals
                     callback?.Invoke();
                 }
                 return;
+            }
+
+            if (reaction != null)
+            {
+                reactionTime += Time.deltaTime;
+                int frame = Mathf.FloorToInt(reactionTime * animations.reactionFps);
+                if (frame < reaction.Count)
+                {
+                    Show(reaction[frame]);
+                    return;
+                }
+                reaction = null;
             }
 
             if (Frozen) return;

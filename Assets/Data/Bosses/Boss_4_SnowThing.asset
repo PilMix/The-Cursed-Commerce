@@ -16,7 +16,7 @@ MonoBehaviour:
   portrait: {fileID: 21300000, guid: 50b7a56265fe3fb46866035068196988, type: 3}
   accentColor: {r: 0.95, g: 0.95, b: 1, a: 1}
   disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
-  shopSprite: {fileID: 0}
+  shopSprite: {fileID: 21300000, guid: b146f8f2473a9c643a885637b7918777, type: 3}
   disguisePortrait: {fileID: 0}
   greetingLine: "\u2026"
   introLines:

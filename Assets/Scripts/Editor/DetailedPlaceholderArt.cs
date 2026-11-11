@@ -448,6 +448,200 @@ namespace CursedCommerce.EditorTools
             }
         }
 
+        // ================================================================ Visuels de finition
+
+        /// <summary>
+        /// Revolver de la vue vendeur, réactions du vendeur, silhouettes des boss en boutique, curseur,
+        /// et grandes images d'examen des 13 objets (Art/Items/Examine, 128×128, alignées sur les indices ×4).
+        /// </summary>
+        public static void RedrawPolishArt()
+        {
+            Directory.CreateDirectory(Path.GetFullPath(Root + "Views/Revolver"));
+            Save("Views/Revolver/revolver_idle_0.png", 128, 64, 2, c => Revolver(c, 0, 0, false, 0));
+            Save("Views/Revolver/revolver_idle_1.png", 128, 64, 2, c => Revolver(c, 0, 1, false, 0));
+            Save("Views/Revolver/revolver_fire_0.png", 128, 64, 2, c => Revolver(c, 0, 0, false, 2));
+            Save("Views/Revolver/revolver_fire_1.png", 128, 64, 2, c => Revolver(c, -2, 3, false, 1));
+            Save("Views/Revolver/revolver_fire_2.png", 128, 64, 2, c => Revolver(c, -1, 1, false, 3));
+            Save("Views/Revolver/revolver_reload.png", 128, 64, 2, c => Revolver(c, -2, -1, true, 0));
+
+            PersonPainter seller = (c, l, r, a) => Person(c, Rgb(70, 90, 160), Rgb(60, 50, 45), Skin, Rgb(80, 50, 30), 0, true, false, l, r, a);
+            Save("Characters/Anim/seller_hurt_0.png", 32, 64, 1, c => Squash(c, p => seller(p, 0, 0, 0), 0.95f, -3));
+            Save("Characters/Anim/seller_hurt_1.png", 32, 64, 1, c => Bob(c, p => seller(p, 0, 0, 0), 2));
+            Save("Characters/Anim/seller_shoot_0.png", 32, 64, 1, c => { seller(c, 0, 0, 0); SellerGunArm(c, false); });
+            Save("Characters/Anim/seller_shoot_1.png", 32, 64, 1, c => { seller(c, 0, 0, 0); SellerGunArm(c, true); });
+
+            Save("Characters/boss_collector_shop.png", 32, 64, 1, c => BossShop(c, 0));
+            Save("Characters/boss_mist_lady_shop.png", 32, 64, 1, c => BossShop(c, 1));
+            Save("Characters/boss_frost_merchant_shop.png", 32, 64, 1, c => BossShop(c, 2));
+            Save("Characters/boss_snow_thing_shop.png", 32, 64, 1, c => BossShop(c, 3));
+            Save("Characters/boss_bloom_shop.png", 32, 64, 1, c => BossShop(c, 4));
+            Save("Characters/boss_landlord_shop.png", 32, 64, 1, c => BossShop(c, 5));
+
+            Directory.CreateDirectory(Path.GetFullPath("Assets/Cursor"));
+            SaveRaw("Assets/Cursor/cursor.png", 32, 32, CursorArrow);
+
+            Directory.CreateDirectory(Path.GetFullPath(Root + "Items/Examine"));
+            var icons = new System.Collections.Generic.Dictionary<string, Action<Pix>>
+            {
+                { "watch", Watch }, { "radio", Radio }, { "camera", CameraIcon }, { "gameboy", Handheld }, { "ring", Ring },
+                { "mirror", Mirror }, { "bag", Bag }, { "musicbox", MusicBox }, { "headphones", Headphones }, { "piano", Piano },
+                { "keyboard", Keyboard }, { "mouse", MouseIcon }, { "computer", Computer },
+            };
+            foreach (var pair in icons)
+            {
+                Action<Pix> icon = pair.Value;
+                Save("Items/Examine/examine_" + pair.Key + ".png", 128, 128, 1, c => ExamineFromIcon(c, icon));
+            }
+        }
+
+        /// <summary>Revolver vu de profil (64×32), canon vers la droite. flash : 0 aucun, 1 fumée, 2 flamme, 3 fumée légère.</summary>
+        private static void Revolver(Pix c, int dx, int dy, bool cylinderOut, int flash)
+        {
+            Color32 metal = Rgb(78, 80, 92), light = Rgb(140, 145, 160), dark = Rgb(45, 46, 55), wood = Rgb(120, 70, 40);
+            int ox = 8 + dx, oy = 4 + dy;
+            for (int y = 0; y < 13; y++) c.Rect(ox + 1 + (12 - y) / 3, oy + y, 8, 1, y % 4 == 0 ? Shade(wood, 0.8f) : wood); // crosse
+            c.Rect(ox + 3, oy + 4, 1, 6, Shade(wood, 1.25f));
+            c.Rect(ox + 8, oy + 11, 12, 11, metal);                       // carcasse
+            c.Rect(ox + 8, oy + 21, 12, 1, light);
+            c.Ring(ox + 14, oy + 9, 4, 3.5f, 1.2f, dark);                 // pontet
+            c.Rect(ox + 14, oy + 8, 1, 3, dark);                          // détente
+            c.Rect(ox + 5, oy + 20, 4, 4, dark);                          // chien
+            c.Rect(ox + 20, oy + 15, 30, 5, metal);                       // canon
+            c.Rect(ox + 20, oy + 19, 30, 1, light);
+            c.Rect(ox + 20, oy + 15, 30, 1, dark);
+            c.Rect(ox + 48, oy + 20, 2, 2, dark);                         // guidon
+            int cy = cylinderOut ? oy + 4 : oy + 13;
+            c.Rect(ox + 10, cy, 10, 8, Shade(metal, 1.1f));               // barillet
+            for (int x = ox + 11; x < ox + 20; x += 3) c.Rect(x, cy + 1, 1, 6, dark);
+            if (cylinderOut) for (int x = ox + 11; x < ox + 20; x += 3) c.Ellipse(x + 1, cy + 4, 1.2f, 1.2f, Ink);
+            c.Outline(Ink);
+            int mx = ox + 51, my = oy + 17;
+            if (flash == 2)
+            {
+                c.Ellipse(mx + 5, my, 6, 4, Rgb(255, 200, 60));
+                c.Ellipse(mx + 4, my, 3.5f, 2.5f, Rgb(255, 250, 220));
+                c.Line(mx, my, mx + 12, my + 5, Rgb(255, 220, 90)); c.Line(mx, my, mx + 12, my - 5, Rgb(255, 220, 90));
+            }
+            else if (flash == 1 || flash == 3)
+            {
+                Color32 smoke = Rgba(200, 200, 205, flash == 1 ? 180 : 100);
+                c.Ellipse(mx + 3, my + 3, 3, 3, smoke); c.Ellipse(mx + 7, my + 6, 2.5f, 2.5f, smoke);
+            }
+        }
+
+        /// <summary>Bras du vendeur tendu vers le comptoir (à gauche), revolver au poing ; flash = coup de feu.</summary>
+        private static void SellerGunArm(Pix c, bool flash)
+        {
+            Color32 sleeve = Rgb(70, 90, 160);
+            c.Rect(1, 34, 9, 3, sleeve);
+            c.Rect(0, 33, 3, 4, Skin);
+            c.Rect(0, 37, 4, 2, Rgb(70, 72, 82));
+            if (flash) { c.Set(0, 39, Rgb(255, 230, 120)); c.Set(1, 40, Rgb(255, 200, 60)); }
+        }
+
+        /// <summary>Silhouette d'un boss déguisé en boutique : un client… presque normal.</summary>
+        private static void BossShop(Pix c, int boss)
+        {
+            switch (boss)
+            {
+                case 0: // Collecteur : manteau long, haut-de-forme, monocle
+                    Person(c, Rgb(45, 40, 50), Rgb(40, 36, 44), Rgb(175, 170, 165), Rgb(40, 36, 44), 0, false, false);
+                    c.Rect(8, 6, 17, 14, Rgb(45, 40, 50));
+                    c.Rect(9, 56, 14, 2, Rgb(30, 26, 34)); c.Rect(11, 57, 10, 7, Rgb(30, 26, 34)); c.Rect(11, 58, 10, 1, Rgb(130, 30, 40));
+                    c.Set(19, 49, Gold); c.Set(19, 48, Gold);
+                    break;
+                case 1: // Dame des Brumes : voile gris translucide, brume aux pieds
+                    Person(c, Rgb(90, 95, 115), Rgb(80, 85, 105), Rgb(215, 220, 228), Rgb(150, 150, 170), 0, false, false);
+                    c.Ellipse(16, 50, 9, 10, Rgba(170, 170, 190, 150));
+                    c.Ellipse(16, 2, 14, 3, Rgba(200, 200, 215, 170));
+                    break;
+                case 2: // Marchand de Givre : peau bleutée, barbe de givre
+                    Person(c, Rgb(60, 90, 150), Rgb(50, 70, 120), Rgb(175, 210, 240), Rgb(235, 245, 255), 0, false, false);
+                    c.Rect(12, 41, 9, 4, Rgb(240, 250, 255));
+                    c.Set(9, 39, Rgb(200, 235, 255)); c.Set(23, 39, Rgb(200, 235, 255));
+                    break;
+                case 3: // Chose sous la Neige : bien trop large sous son manteau
+                    Person(c, Rgb(110, 100, 90), Rgb(70, 65, 60), Rgb(220, 215, 210), Rgb(230, 230, 235), 0, false, false);
+                    c.Rect(3, 16, 26, 25, Rgb(110, 100, 90));
+                    c.Rect(3, 38, 26, 4, Rgb(235, 235, 240));
+                    c.Set(13, 50, Rgb(200, 30, 40)); c.Set(19, 50, Rgb(200, 30, 40));
+                    break;
+                case 4: // Floraison : teint verdâtre, fleurs dans les cheveux
+                    Person(c, Rgb(70, 110, 50), Rgb(60, 80, 45), Rgb(170, 200, 140), Rgb(90, 130, 60), 0, false, false);
+                    c.Rect(10, 57, 3, 3, Rgb(250, 120, 180)); c.Rect(19, 58, 3, 3, Rgb(250, 120, 180)); c.Set(11, 58, Gold); c.Set(20, 59, Gold);
+                    break;
+                default: // Propriétaire : costume noir, cravate rouge, petites cornes, yeux rouges
+                    Person(c, Rgb(30, 30, 38), Rgb(28, 28, 34), Rgb(220, 180, 150), Rgb(40, 35, 35), 0, false, false);
+                    c.Rect(15, 22, 3, 16, Rgb(170, 20, 30));
+                    c.Set(10, 58, Ink); c.Set(10, 59, Ink); c.Set(22, 58, Ink); c.Set(22, 59, Ink);
+                    c.Rect(12, 49, 2, 2, Rgb(220, 30, 30)); c.Rect(18, 49, 2, 2, Rgb(220, 30, 30));
+                    break;
+            }
+            c.Outline(Ink);
+        }
+
+        /// <summary>Curseur : flèche crème au contour sombre (pointe en haut à gauche).</summary>
+        private static void CursorArrow(Pix c)
+        {
+            Color32 fill = Rgb(245, 235, 210), shade = Rgb(205, 185, 150);
+            // Triangle de la pointe (rangée i = i+1 pixels de large), puis la queue en biais.
+            for (int i = 0; i < 12; i++) c.Rect(1, 30 - i, i < 11 ? i + 1 : 5, 1, i > 7 ? shade : fill);
+            for (int i = 0; i < 7; i++) c.Rect(5 + i / 2, 18 - i, 3, 1, i > 3 ? shade : fill);
+            c.Outline(Ink);
+        }
+
+        /// <summary>Image d'examen 128×128 : l'icône agrandie ×4, avec un relief (bords éclairés / ombrés) et du grain.</summary>
+        private static void ExamineFromIcon(Pix c, Action<Pix> icon)
+        {
+            var small = new Pix(32, 32);
+            icon(small);
+            var random = new System.Random(12345);
+            for (int y = 0; y < 128; y++)
+                for (int x = 0; x < 128; x++)
+                {
+                    Color32 p = small.Get(x / 4, y / 4);
+                    if (p.a == 0) continue;
+                    bool isInk = p.r == Ink.r && p.g == Ink.g && p.b == Ink.b;
+                    float f = 1f;
+                    if (!isInk)
+                    {
+                        int lx = x % 4, ly = y % 4;
+                        bool edgeTop = small.Get(x / 4, y / 4 + 1).a == 0 || IsInk(small.Get(x / 4, y / 4 + 1));
+                        bool edgeLeft = small.Get(x / 4 - 1, y / 4).a == 0 || IsInk(small.Get(x / 4 - 1, y / 4));
+                        bool edgeBottom = small.Get(x / 4, y / 4 - 1).a == 0 || IsInk(small.Get(x / 4, y / 4 - 1));
+                        bool edgeRight = small.Get(x / 4 + 1, y / 4).a == 0 || IsInk(small.Get(x / 4 + 1, y / 4));
+                        if ((edgeTop && ly == 3) || (edgeLeft && lx == 0)) f = 1.18f;
+                        if ((edgeBottom && ly == 0) || (edgeRight && lx == 3)) f = 0.8f;
+                        f *= 1f + (float)(random.NextDouble() - 0.5) * 0.08f;
+                    }
+                    c.Set(x, y, Shade(p, f));
+                }
+            // Reflet diagonal discret
+            for (int i = 0; i < 128; i++)
+                for (int w = 0; w < 3; w++)
+                {
+                    int x = 20 + i, y = 108 - i + w;
+                    if (x >= 128 || y < 0) continue;
+                    Color32 p = c.Get(x, y);
+                    if (p.a > 0 && !IsInk(p)) c.Set(x, y, Shade(p, 1.12f));
+                }
+        }
+
+        private static bool IsInk(Color32 p) => p.r == Ink.r && p.g == Ink.g && p.b == Ink.b;
+
+        /// <summary>Écrit une image hors du dossier d'art (ex. curseur, qui ne doit pas être un sprite).</summary>
+        private static void SaveRaw(string assetPath, int width, int height, Action<Pix> paint)
+        {
+            var pix = new Pix(width, height);
+            paint(pix);
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            texture.SetPixels32(pix.P);
+            texture.Apply();
+            File.WriteAllBytes(Path.GetFullPath(assetPath), texture.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(texture);
+            AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+        }
+
         /// <summary>Bustes des 4 clients réguliers (différents des bustes tirés au hasard).</summary>
         public static void RedrawRegularBusts()
         {

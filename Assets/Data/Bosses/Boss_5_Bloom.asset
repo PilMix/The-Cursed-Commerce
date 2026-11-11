@@ -16,7 +16,7 @@ MonoBehaviour:
   portrait: {fileID: 21300000, guid: bc857ed742a96c241a0859d107e783ff, type: 3}
   accentColor: {r: 1, g: 0.5, b: 0.75, a: 1}
   disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
-  shopSprite: {fileID: 0}
+  shopSprite: {fileID: 21300000, guid: a3229e32cac81b74b9fccaf155b2206e, type: 3}
   disguisePortrait: {fileID: 0}
   greetingLine: Quelle jolie boutique. Il ne lui manque que quelques fleurs.
   introLines:

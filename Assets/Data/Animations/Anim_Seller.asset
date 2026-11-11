@@ -21,3 +21,11 @@ MonoBehaviour:
   deathFrames: []
   deathFps: 6
   corpseSeconds: 1.5
+  hurtFrames:
+  - {fileID: 21300000, guid: b766004dbdd0db04097dc30ccb5db928, type: 3}
+  - {fileID: 21300000, guid: 8791129961ed3a94e8e7e79079349847, type: 3}
+  shootFrames:
+  - {fileID: 21300000, guid: 36e2a1d988c5c374b864a0a05156becd, type: 3}
+  - {fileID: 21300000, guid: 99582525b02a5d8448cac01be8f9499b, type: 3}
+  - {fileID: 21300000, guid: 99582525b02a5d8448cac01be8f9499b, type: 3}
+  reactionFps: 6

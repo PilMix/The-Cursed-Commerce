@@ -17,7 +17,7 @@ MonoBehaviour:
   nameWithArticle: un appareil photo
   description: 
   icon: {fileID: 21300000, guid: cd51a9e1c343d5a4097ecff5c00cd228, type: 3}
-  examineSprite: {fileID: 0}
+  examineSprite: {fileID: 21300000, guid: e05fb3d330ae49147aa42db2325a5a8c, type: 3}
   newPrice: 240
   basePrice: 150
   wholesalePrice: 82

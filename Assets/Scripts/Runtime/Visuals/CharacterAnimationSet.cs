@@ -36,6 +36,16 @@ namespace CursedCommerce.Visuals
         [Tooltip("Temps pendant lequel le corps reste au sol avant de disparaître, en secondes réelles.")]
         [Range(0f, 10f)] public float corpseSeconds = 1.5f;
 
+        [Header("Réactions (jouées une fois)")]
+        [Tooltip("Sursaut quand le personnage est blessé (vendeur).")]
+        public List<Sprite> hurtFrames = new List<Sprite>();
+
+        [Tooltip("Tir (vendeur qui lève son arme).")]
+        public List<Sprite> shootFrames = new List<Sprite>();
+
+        [Tooltip("Vitesse des réactions, en images par seconde.")]
+        [Range(0.5f, 24f)] public float reactionFps = 6f;
+
         private void OnValidate()
         {
             if (idleFrames.Count == 0) Debug.LogWarning($"[{name}] Animations : aucune image d'attente.", this);

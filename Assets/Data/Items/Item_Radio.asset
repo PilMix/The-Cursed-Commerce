@@ -17,7 +17,7 @@ MonoBehaviour:
   nameWithArticle: une radio
   description: 
   icon: {fileID: 21300000, guid: 85060ee6fa0b030489532561ab135fac, type: 3}
-  examineSprite: {fileID: 0}
+  examineSprite: {fileID: 21300000, guid: 2819acc7bd0035f4599656991b1164a2, type: 3}
   newPrice: 65
   basePrice: 40
   wholesalePrice: 22

@@ -70,6 +70,9 @@ namespace CursedCommerce.Views
                 if (i >= overlays.Count) overlays.Add(CreateOverlay(i));
                 overlays[i].sprite = clueOverlays[i];
                 overlays[i].gameObject.SetActive(clueOverlays[i] != null);
+                // Les indices sont dessinés sur l'icône 32×32 : on les agrandit pour une image d'examen dédiée (128×128).
+                float overlayScale = isDedicatedExamineSprite ? iconExamineScale : 1f;
+                overlays[i].transform.localScale = new Vector3(overlayScale, overlayScale, 1f);
             }
             for (int i = clueOverlays.Count; i < overlays.Count; i++) overlays[i].gameObject.SetActive(false);
         }

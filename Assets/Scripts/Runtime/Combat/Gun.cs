@@ -21,6 +21,9 @@ namespace CursedCommerce.Combat
 
         public bool IsReloading => reloadTimer > 0f;
 
+        /// <summary>Déclenché à chaque coup de feu (flash, secousse, animation du revolver).</summary>
+        public event System.Action Fired;
+
         private WeaponConfig Weapon => game.Config.weapon;
 
         private void Update()
@@ -41,6 +44,7 @@ namespace CursedCommerce.Combat
                 return false;
             }
             AudioManager.Play(a => a.gunshot);
+            Fired?.Invoke();
             customers.Shoot(target, ShopServices.CurrentDamage(state, Weapon));
             return true;
         }

@@ -16,7 +16,7 @@ MonoBehaviour:
   portrait: {fileID: 21300000, guid: a79e603eb3e9a5d46b2961bc5417fae1, type: 3}
   accentColor: {r: 0.9, g: 0.15, b: 0.2, a: 1}
   disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
-  shopSprite: {fileID: 0}
+  shopSprite: {fileID: 21300000, guid: 63804aadb1e8d9343850878382779ada, type: 3}
   disguisePortrait: {fileID: 0}
   greetingLine: Bonsoir, locataire. Simple visite d'inspection.
   introLines:

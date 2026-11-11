@@ -17,7 +17,7 @@ MonoBehaviour:
   nameWithArticle: une souris
   description: 
   icon: {fileID: 21300000, guid: 1f339f8b70519a3409934c317f316683, type: 3}
-  examineSprite: {fileID: 0}
+  examineSprite: {fileID: 21300000, guid: 1eea97fb6ee927d4d9f9244e05577c0d, type: 3}
   newPrice: 25
   basePrice: 15
   wholesalePrice: 8

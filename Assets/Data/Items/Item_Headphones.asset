@@ -17,7 +17,7 @@ MonoBehaviour:
   nameWithArticle: un casque
   description: 
   icon: {fileID: 21300000, guid: 7a5da9f495014c1449ca6bb66e92df1c, type: 3}
-  examineSprite: {fileID: 0}
+  examineSprite: {fileID: 21300000, guid: bdddf7a8fa9581b46a4bb3bf7e264681, type: 3}
   newPrice: 110
   basePrice: 70
   wholesalePrice: 38

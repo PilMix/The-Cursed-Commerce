@@ -17,7 +17,7 @@ MonoBehaviour:
   nameWithArticle: un ordinateur
   description: 
   icon: {fileID: 21300000, guid: c97ba89b0c7cc8b4186f0f43fb5d985d, type: 3}
-  examineSprite: {fileID: 0}
+  examineSprite: {fileID: 21300000, guid: ea4858527e3641942be31257d3782f69, type: 3}
   newPrice: 560
   basePrice: 350
   wholesalePrice: 192
