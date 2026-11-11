@@ -41,6 +41,12 @@ namespace CursedCommerce.Campaign
         /// <summary>Événement du jour, ou null.</summary>
         public DayEventDefinition TodayEvent { get; private set; }
 
+        /// <summary>Boss qui viendra ce soir, ou null.</summary>
+        public Combat.BossDefinition TodayBoss { get; private set; }
+
+        /// <summary>Puissance du boss de ce soir (semaine du mois, forme finale).</summary>
+        public Combat.BossStrength TodayBossStrength { get; private set; }
+
         private CampaignDefinition Campaign => game.Config.campaign;
         private int DaysPerMonth => game.Config.economy.daysPerMonth;
 
@@ -114,6 +120,7 @@ namespace CursedCommerce.Campaign
             CurrentSeason = Campaign != null ? Campaign.SeasonFor(state.day, DaysPerMonth) : null;
             TodayEvent = Campaign != null ? Campaign.FindEvent(state.eventId) : null;
 
+            PlanBoss(state);
             ApplyTiles(CurrentSeason);
             if (globalLight != null)
             {
@@ -131,7 +138,22 @@ namespace CursedCommerce.Campaign
                 game.ShowMessage(intro);
             }
             if (TodayEvent != null) game.ShowMessage(TodayEvent.announcement);
+            if (TodayBoss != null) game.ShowMessage(TodayBossStrength.finalForm ? texts.bossFinalAnnouncement : texts.bossDayAnnouncement);
             if (!string.IsNullOrEmpty(pendingDeliveryMessage)) game.ShowMessage(pendingDeliveryMessage);
+        }
+
+        /// <summary>Jour de boss ? (dernier jour de chaque semaine du mois, si le mois a un boss).</summary>
+        private void PlanBoss(RunState state)
+        {
+            TodayBoss = null;
+            BossFightConfig settings = game.Config.bossFight;
+            if (CurrentSeason == null || CurrentSeason.boss == null || settings == null) return;
+            int week = Combat.BossRules.BossWeek(state.day, DaysPerMonth, settings.bossEveryDays);
+            if (week <= 0) return;
+            int perMonth = Combat.BossRules.BossesPerMonth(DaysPerMonth, settings.bossEveryDays);
+            int loop = Campaign.Loop(state.day, DaysPerMonth);
+            TodayBoss = CurrentSeason.boss;
+            TodayBossStrength = Combat.BossRules.Strength(TodayBoss, week, week >= perMonth, loop, perMonth);
         }
 
         private void ApplyTiles(SeasonDefinition season)

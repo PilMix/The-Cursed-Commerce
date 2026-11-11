@@ -40,6 +40,7 @@ namespace CursedCommerce.Customers
         private int pendingWaveZombies;
         private float waveTimer;
         private float zombieBonusPercent; // augmente à chaque zombie abattu, remis à zéro chaque matin
+        private bool bossPending;         // un boss doit venir ce soir
 
         /// <summary>Client arrivé face au comptoir et prêt à être servi (ou null).</summary>
         public Customer CustomerAtCounter
@@ -71,7 +72,7 @@ namespace CursedCommerce.Customers
 
         private void Awake()
         {
-            game.IsShopEmpty = () => customers.Count == 0 && pendingWaveZombies == 0;
+            game.IsShopEmpty = () => customers.Count == 0 && pendingWaveZombies == 0 && !bossPending;
             game.DayStarted += PlanDay;
         }
 
@@ -88,6 +89,7 @@ namespace CursedCommerce.Customers
             arrivalHours.Clear();
             pendingWaveZombies = 0;
             zombieBonusPercent = 0f;
+            bossPending = game.CampaignDirector != null && game.CampaignDirector.TodayBoss != null;
             DayScheduleConfig schedule = Config.daySchedule;
             TrafficConfig traffic = Config.traffic;
             int count = traffic.CustomersForDay(game.State.day, game.TotalDays, game.State.reputation);
@@ -118,6 +120,7 @@ namespace CursedCommerce.Customers
 
             SpawnDueVisitors();
             SpawnWave();
+            SpawnBoss();
 
             // Copie : la liste peut changer pendant la boucle (départs, morts).
             foreach (Customer customer in customers.ToArray()) UpdateCustomer(customer);
@@ -157,6 +160,42 @@ namespace CursedCommerce.Customers
             waveTimer = Config.traffic.waveSpawnIntervalSeconds;
             pendingWaveZombies--;
             Spawn(Config.traffic.zombieCustomer);
+        }
+
+        /// <summary>Le boss du soir entre à l'heure prévue, déguisé en client, et va faire la queue.</summary>
+        private void SpawnBoss()
+        {
+            if (!bossPending || game.ClockPaused) return;
+            DayClock clock = game.Clock;
+            if (!clock.IsDoorOpen)
+            {
+                // Porte fermée avant son heure (ne devrait pas arriver) : il ne viendra pas.
+                if (clock.Hour >= Config.daySchedule.afternoonClosingHour) bossPending = false;
+                return;
+            }
+            if (Config.bossFight == null || clock.Hour < Config.bossFight.arrivalHour) return;
+            bossPending = false;
+
+            Campaign.CampaignDirector campaign = game.CampaignDirector;
+            BossDefinition boss = campaign.TodayBoss;
+            CustomerTypeDefinition disguise = boss.disguise != null ? boss.disguise : Config.traffic.normalCustomer;
+            Sprite portrait = boss.disguisePortrait != null ? boss.disguisePortrait
+                : disguise.portraits.Count > 0 ? disguise.portraits[Random.Range(0, disguise.portraits.Count)] : null;
+            Customer customer = CreateCustomer(disguise, portrait, TradeKind.CustomerBuys, null, null, 0);
+            customer.name = "Boss_" + boss.name;
+            customer.Boss = boss;
+            customer.BossStrength = campaign.TodayBossStrength;
+            customer.NoTalkAttack = true;
+            customer.Patience = float.MaxValue;
+            customer.SetShopSprite(boss.shopSprite);
+            TryJoinQueue(customer);
+        }
+
+        /// <summary>Le client disparaît sans conséquence (boss vaincu, qui s'évanouit).</summary>
+        public void Vanish(Customer customer)
+        {
+            if (customer == null || !customers.Contains(customer)) return;
+            Remove(customer);
         }
 
         // ------------------------------------------------------------ Apparition
@@ -403,6 +442,7 @@ namespace CursedCommerce.Customers
 
         private void LosePatience(Customer customer)
         {
+            if (customer.Boss != null) return; // le boss attend son heure
             customer.Patience -= Time.deltaTime;
             if (customer.Patience > 0f) return;
             game.State.ChangeReputation(-Config.negotiation.reputationLossImpatient);

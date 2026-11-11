@@ -140,6 +140,24 @@ namespace CursedCommerce.Config
         public string combatWon = "Tu as terrassé la créature !";
         [Tooltip("{0} = PV perdus pendant le combat.")] public string combatSurvived = "La créature s'enfuit… (-{0} PV)";
 
+        [Header("Boss")]
+        [Tooltip("Annonce du matin d'un jour de boss.")]
+        public string bossDayAnnouncement = "Un frisson parcourt la boutique… Quelque chose viendra ce soir, avant la fermeture.";
+        [Tooltip("Annonce du matin quand le boss vient en forme finale (fin du mois).")]
+        public string bossFinalAnnouncement = "Ce soir, la chose qui hante ce mois viendra pour de bon. Prépare-toi.";
+        [Tooltip("{0} = numéro de la semaine.")] public string bossWeekFormat = "semaine {0}";
+        public string bossFinalForm = "forme finale";
+        [Tooltip("{0} = PV restants, {1} = PV max.")] public string bossHealthFormat = "{0} / {1}";
+        [Tooltip("{0} = PV du vendeur, {1} = PV max.")] public string bossPlayerHealthFormat = "PV {0} / {1}";
+        public string bossContinuePrompt = "Espace / clic : continuer";
+        public string bossDodgePrompt = "Flèches / ZQSD : esquive !";
+        public string bossAttackPrompt = "Espace / clic au centre : frappe !";
+        [Tooltip("{0} = dégâts infligés.")] public string bossHitFormat = "-{0}";
+        public string bossMiss = "Raté !";
+        [Tooltip("{0} = argent gagné.")] public string bossRewardFormat = "Victoire ! +{0} €";
+        [Tooltip("Message en boutique. {0} = nom du boss, {1} = argent gagné.")]
+        public string bossVictoryFormat = "{0} est vaincu ! +{1} €";
+
         [Header("Tutoriel")]
         public string tutorialOk = "OK";
         public string tutorialSkip = "Passer le tutoriel";

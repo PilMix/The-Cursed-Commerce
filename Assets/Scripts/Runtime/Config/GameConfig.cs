@@ -49,6 +49,9 @@ namespace CursedCommerce.Config
         [Tooltip("Réglages communs des combats en QTE.")]
         public QteConfig qte;
 
+        [Tooltip("Réglages communs des combats de boss (arrivée, esquive, jauge de frappe).")]
+        public BossFightConfig bossFight;
+
         [Tooltip("Campagne : les mois (saisons) et les événements. Vide = une seule période de « Journée > jours pour gagner ».")]
         public Campaign.CampaignDefinition campaign;
 

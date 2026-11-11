@@ -14,6 +14,7 @@ namespace CursedCommerce.Config
         [Tooltip("Boutique ouverte (matin et après-midi).")] public AudioClip dayMusic;
         [Tooltip("Pause de midi et nuit.")] public AudioClip nightMusic;
         [Tooltip("Combat en QTE.")] public AudioClip combatMusic;
+        [Tooltip("Combat de boss (vide = musique de combat).")] public AudioClip bossMusic;
 
         [Tooltip("Durée du fondu entre deux musiques (secondes réelles).")]
         [Min(0f)] public float musicFadeSeconds = 1f;

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 841ea94361eeb21478f35c6d222f2c68, type: 3}
+  m_Name: BossFight
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.BossFightConfig
+  bossEveryDays: 7
+  arrivalHour: 19
+  boxSize: {x: 220, y: 110}
+  heartSpeed: 120
+  heartSize: 10
+  hitboxScale: 0.7
+  invulnerabilitySeconds: 1
+  maxDrainSeconds: 2
+  gaugeCrossSeconds: 1.3
+  missZonePercent: 15
+  attackResultSeconds: 1
+  heartSprite: {fileID: 21300000, guid: b411afd081ceee341a6ae708f9fb3ab3, type: 3}
+  defaultProjectileSprite: {fileID: 21300000, guid: 8c01ed10867855a4793fe8e493b32ee9, type: 3}

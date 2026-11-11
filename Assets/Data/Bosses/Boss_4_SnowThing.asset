@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
+  m_Name: Boss_4_SnowThing
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
+  displayName: La Chose sous la Neige
+  portrait: {fileID: 21300000, guid: 50b7a56265fe3fb46866035068196988, type: 3}
+  accentColor: {r: 0.95, g: 0.95, b: 1, a: 1}
+  disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+  shopSprite: {fileID: 0}
+  disguisePortrait: {fileID: 0}
+  greetingLine: "\u2026"
+  introLines:
+  - "(La chose se d\xE9plie. Bien trop grande pour \xEAtre entr\xE9e par la porte.)"
+  - (Elle a faim.)
+  finalIntroLines:
+  - "(Elle a mang\xE9 tout le mois pour devenir aussi grosse.)"
+  defeatLine: (La chose se disperse en flocons sales.)
+  maxHealth: 100
+  playerDamage: {x: 8, y: 20}
+  projectileSprite: {fileID: 0}
+  projectileColor: {r: 0.95, g: 0.95, b: 1, a: 1}
+  patterns:
+  - name: Bond
+    kind: 1
+    flavorText: Elle bondit vers toi !
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.6
+    countPerSpawn: 2
+    speed: 105
+    projectileSize: 9
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Avalanche
+    kind: 3
+    flavorText: "Une avalanche d\xE9ferle !"
+    durationSeconds: 6
+    spawnIntervalSeconds: 1
+    countPerSpawn: 1
+    speed: 85
+    projectileSize: 10
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: "Temp\xEAte"
+    kind: 0
+    flavorText: "La temp\xEAte redouble."
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.3
+    countPerSpawn: 3
+    speed: 120
+    projectileSize: 7
+    damage: 7
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 1
+  healthPercentPerWeek: 20
+  speedPercentPerWeek: 8
+  damagePercentPerWeek: 10
+  finalHealthBonusPercent: 30
+  finalSpeedBonusPercent: 10
+  moneyReward: 240
+  rewardPercentPerWeek: 25
+  finalRewardBonusPercent: 100
+  reputationReward: 5

@@ -87,6 +87,20 @@ namespace CursedCommerce.Customers
             spriteRenderer.sprite = staring && Type.stareSprite != null ? Type.stareSprite : normalSprite;
         }
 
+        /// <summary>Boss déguisé (ou null pour un client ordinaire).</summary>
+        public Combat.BossDefinition Boss { get; set; }
+
+        /// <summary>Puissance du boss pour ce soir (semaine, forme finale).</summary>
+        public Combat.BossStrength BossStrength { get; set; }
+
+        /// <summary>Remplace le sprite de boutique (déguisement d'un boss).</summary>
+        public void SetShopSprite(Sprite sprite)
+        {
+            if (spriteRenderer == null || sprite == null) return;
+            spriteRenderer.sprite = sprite;
+            normalSprite = sprite;
+        }
+
         /// <summary>N'attaque jamais pendant la discussion (visiteur du tutoriel).</summary>
         public bool NoTalkAttack { get; set; }
 

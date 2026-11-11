@@ -18,6 +18,7 @@ MonoBehaviour:
   floorTile: {fileID: 11400000, guid: aecc0eb92d9d18a49b4a2f69b7863536, type: 2}
   wallTile: {fileID: 0}
   ambientLight: {r: 1, g: 0.93, b: 0.84, a: 1}
+  boss: {fileID: 11400000, guid: 40b173b79bf688c4cb53ab9f7f0db841, type: 2}
   customerMultiplier: 1
   entityPercentBonus: 0
   extraMoodLossPerSecond: 0

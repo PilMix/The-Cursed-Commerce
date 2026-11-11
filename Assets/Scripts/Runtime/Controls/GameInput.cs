@@ -29,6 +29,17 @@ namespace CursedCommerce.Controls
         [Tooltip("Ouvrir / fermer le menu pause (Échap par défaut).")]
         [SerializeField] private InputActionReference pause;
 
+        [Tooltip("Déplacer le cœur pendant un combat de boss (flèches / ZQSD par défaut).")]
+        [SerializeField] private InputActionReference move;
+
+        [Tooltip("Valider / frapper pendant un combat de boss (Espace ou Entrée par défaut).")]
+        [SerializeField] private InputActionReference confirm;
+
+        /// <summary>Direction de déplacement (combat de boss), longueur ≤ 1.</summary>
+        public Vector2 MoveVector => move != null && move.action != null ? move.action.ReadValue<Vector2>() : Vector2.zero;
+
+        public bool ConfirmPressedThisFrame => WasPressed(confirm);
+
         /// <summary>Position du curseur à l'écran (pixels de la fenêtre).</summary>
         public Vector2 PointerScreenPosition => point != null ? point.action.ReadValue<Vector2>() : Vector2.zero;
 
@@ -46,6 +57,8 @@ namespace CursedCommerce.Controls
             SetEnabled(switchView, true);
             SetEnabled(inventory, true);
             SetEnabled(pause, true);
+            SetEnabled(move, true);
+            SetEnabled(confirm, true);
         }
 
         private void OnDisable()
@@ -56,6 +69,8 @@ namespace CursedCommerce.Controls
             SetEnabled(switchView, false);
             SetEnabled(inventory, false);
             SetEnabled(pause, false);
+            SetEnabled(move, false);
+            SetEnabled(confirm, false);
         }
 
         private void OnValidate()

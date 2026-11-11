@@ -30,6 +30,15 @@ namespace CursedCommerce.Trading
         [Tooltip("Combats en QTE déclenchés par les attaques des entités.")]
         [SerializeField] private CombatController combat;
 
+        [Tooltip("Combats de boss (écran d'esquive).")]
+        [SerializeField] private BossFightController bossFight;
+
+        [Tooltip("Délai entre l'arrivée en vue vendeur face à un boss et le début du combat (secondes réelles), " +
+                 "le temps de lire sa réplique.")]
+        [Min(0f)] [SerializeField] private float bossRevealDelay = 2f;
+
+        private float bossRevealTimer = -1f;
+
         [Tooltip("Bouton « PARLER » affiché en vue boutique quand un client attend au comptoir : passe en vue vendeur.")]
         [SerializeField] private UnityEngine.UI.Button talkButton;
 
@@ -119,7 +128,8 @@ namespace CursedCommerce.Trading
             if (game.State == null) return;
             Customer atCounter = game.IsRunEnded ? null : customers.CustomerAtCounter;
             if (atCounter != null && atCounter != current) BeginService(atCounter);
-            panel.SetShootAvailable(current != null && game.IsShopActive);
+            panel.SetShootAvailable(current != null && current.Boss == null && game.IsShopActive);
+            UpdateBossReveal();
             UpdateTalkAttack();
             UpdateMood();
 
@@ -156,6 +166,11 @@ namespace CursedCommerce.Trading
 
         private void BeginService(Customer customer)
         {
+            if (customer.Boss != null)
+            {
+                BeginBossEncounter(customer);
+                return;
+            }
             current = customer;
             examining = false;
             activeTool = null;
@@ -192,6 +207,33 @@ namespace CursedCommerce.Trading
             presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells, customer.TellsAlwaysBlink);
             SetPrice(price);
             RefreshPanel();
+        }
+
+        /// <summary>Boss déguisé au comptoir : une réplique, puis le combat dès que le joueur vient lui parler.</summary>
+        private void BeginBossEncounter(Customer customer)
+        {
+            current = customer;
+            examining = false;
+            outOfStock = false;
+            negotiation = null;
+            bossRevealTimer = -1f;
+            ShowNobody(customer.Boss.greetingLine);
+            presenter.ShowCustomer(customer.Portrait, null, customer.Tells, false);
+        }
+
+        private void UpdateBossReveal()
+        {
+            if (current == null || current.Boss == null || bossFight == null || bossFight.IsFighting) return;
+            if (viewManager.CurrentView != ViewId.Counter || !game.IsShopActive)
+            {
+                bossRevealTimer = -1f;
+                return;
+            }
+            if (bossRevealTimer < 0f) bossRevealTimer = bossRevealDelay;
+            bossRevealTimer -= Time.deltaTime;
+            if (bossRevealTimer > 0f) return;
+            bossRevealTimer = -1f;
+            bossFight.StartFight(current, won => { /* vaincu : OnCustomerRemoved libère le comptoir */ });
         }
 
         /// <summary>Le client repart : la dernière réplique reste affichée jusqu'au client suivant.</summary>
@@ -364,7 +406,7 @@ namespace CursedCommerce.Trading
 
         private void Dismiss()
         {
-            if (current == null) return;
+            if (current == null || current.Boss != null) return;
             negotiation?.Abort();
             if (current.Kind == TradeKind.CustomerBuys)
             {
@@ -381,7 +423,7 @@ namespace CursedCommerce.Trading
 
         private void SetExamineMode(bool examine)
         {
-            if (current == null) return;
+            if (current == null || current.Boss != null) return;
             examining = examine && current.Kind == TradeKind.CustomerSells;
             if (examining)
             {

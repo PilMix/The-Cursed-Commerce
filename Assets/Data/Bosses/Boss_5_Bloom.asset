@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
+  m_Name: Boss_5_Bloom
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
+  displayName: La Floraison
+  portrait: {fileID: 21300000, guid: bc857ed742a96c241a0859d107e783ff, type: 3}
+  accentColor: {r: 1, g: 0.5, b: 0.75, a: 1}
+  disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+  shopSprite: {fileID: 0}
+  disguisePortrait: {fileID: 0}
+  greetingLine: Quelle jolie boutique. Il ne lui manque que quelques fleurs.
+  introLines:
+  - Tout ce qui pourrit finit par fleurir.
+  - "Et tu sens d\xE9j\xE0 un peu la terre\u2026"
+  finalIntroLines:
+  - "Le printemps touche \xE0 sa fin. Il est temps de r\xE9colter."
+  defeatLine: "Je\u2026 repousserai\u2026"
+  maxHealth: 110
+  playerDamage: {x: 8, y: 20}
+  projectileSprite: {fileID: 0}
+  projectileColor: {r: 1, g: 0.5, b: 0.75, a: 1}
+  patterns:
+  - name: Spores
+    kind: 4
+    flavorText: Des spores tourbillonnent.
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.2
+    countPerSpawn: 3
+    speed: 75
+    projectileSize: 7
+    damage: 6
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: "P\xE9tales"
+    kind: 2
+    flavorText: "Une gerbe de p\xE9tales tranchants !"
+    durationSeconds: 6
+    spawnIntervalSeconds: 1.1
+    countPerSpawn: 6
+    speed: 70
+    projectileSize: 7
+    damage: 6
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Ronces
+    kind: 1
+    flavorText: Des ronces jaillissent de partout.
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.55
+    countPerSpawn: 2
+    speed: 100
+    projectileSize: 8
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 1
+  healthPercentPerWeek: 20
+  speedPercentPerWeek: 8
+  damagePercentPerWeek: 10
+  finalHealthBonusPercent: 30
+  finalSpeedBonusPercent: 10
+  moneyReward: 270
+  rewardPercentPerWeek: 25
+  finalRewardBonusPercent: 100
+  reputationReward: 5

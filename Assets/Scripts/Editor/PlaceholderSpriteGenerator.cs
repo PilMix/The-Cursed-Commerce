@@ -95,6 +95,16 @@ namespace CursedCommerce.EditorTools
             new Spec("UI/icon_health.png", 12, 12, c => PaintIcon(c, new Color32(220, 50, 60, 255), 4)),
             new Spec("UI/icon_ammo.png", 12, 12, c => PaintIcon(c, new Color32(200, 160, 90, 255), 5)),
             new Spec("UI/qte_target.png", 32, 32, PaintQteTarget),
+            new Spec("UI/boss_heart.png", 16, 16, PaintHeart),
+            new Spec("UI/boss_projectile.png", 16, 16, PaintOrb),
+
+            // Boss (bustes 256×256, dessinés en 128 puis agrandis ×2).
+            new Spec("Portraits/boss_collector.png", 256, 256, c => PaintBossBust(c, new Color32(170, 165, 160, 255), new Color32(40, 35, 45, 255), new Color32(240, 200, 60, 255), 0), 2),
+            new Spec("Portraits/boss_mist_lady.png", 256, 256, c => PaintBossBust(c, new Color32(215, 220, 225, 255), new Color32(90, 95, 110, 255), new Color32(20, 20, 30, 255), 1), 2),
+            new Spec("Portraits/boss_frost_merchant.png", 256, 256, c => PaintBossBust(c, new Color32(170, 210, 240, 255), new Color32(60, 90, 150, 255), new Color32(240, 250, 255, 255), 2), 2),
+            new Spec("Portraits/boss_snow_thing.png", 256, 256, c => PaintBossBust(c, new Color32(235, 235, 240, 255), new Color32(200, 200, 210, 255), new Color32(200, 30, 40, 255), 3), 2),
+            new Spec("Portraits/boss_bloom.png", 256, 256, c => PaintBossBust(c, new Color32(150, 190, 110, 255), new Color32(70, 110, 50, 255), new Color32(250, 120, 180, 255), 4), 2),
+            new Spec("Portraits/boss_landlord.png", 256, 256, c => PaintBossBust(c, new Color32(220, 180, 150, 255), new Color32(30, 30, 35, 255), new Color32(230, 30, 30, 255), 5), 2),
 
             // Vue vendeur 640×360.
             new Spec("Views/counter_view_background.png", 640, 360, PaintCounterBackground),
@@ -311,6 +321,74 @@ namespace CursedCommerce.EditorTools
             c.Fill(46, 82, 10, 6, EyeDark);                                             // yeux
             c.Fill(72, 82, 10, 6, EyeDark);
             c.Fill(54, 58, 20, 3, new Color32(150, 80, 70, 255));                       // bouche
+        }
+
+        /// <summary>Cœur rouge du combat de boss.</summary>
+        private static void PaintHeart(Canvas c)
+        {
+            var red = new Color32(230, 40, 60, 255);
+            for (int y = 0; y < 16; y++)
+            {
+                for (int x = 0; x < 16; x++)
+                {
+                    float fx = x + 0.5f, fy = y + 0.5f;
+                    bool lobes = (fx - 5f) * (fx - 5f) + (fy - 10.5f) * (fy - 10.5f) <= 16f
+                                 || (fx - 11f) * (fx - 11f) + (fy - 10.5f) * (fy - 10.5f) <= 16f;
+                    bool point = fy <= 10.5f && Mathf.Abs(fx - 8f) <= (fy - 1f) * 0.8f;
+                    if (lobes || point) c.Fill(x, y, 1, 1, red);
+                }
+            }
+        }
+
+        /// <summary>Projectile : rond blanc (teinté par la couleur du boss).</summary>
+        private static void PaintOrb(Canvas c)
+        {
+            for (int y = 0; y < 16; y++)
+            {
+                for (int x = 0; x < 16; x++)
+                {
+                    float d = Mathf.Sqrt((x - 7.5f) * (x - 7.5f) + (y - 7.5f) * (y - 7.5f));
+                    if (d <= 7.5f) c.Fill(x, y, 1, 1, d <= 4f ? new Color32(255, 255, 255, 255) : new Color32(220, 220, 220, 255));
+                }
+            }
+        }
+
+        /// <summary>Buste temporaire d'un boss : visage, vêtement, yeux, et un signe distinctif selon <paramref name="style"/>.</summary>
+        private static void PaintBossBust(Canvas c, Color32 skin, Color32 clothes, Color32 eyes, int style)
+        {
+            c.BoxWithOutline(10, 0, 108, 44, clothes, Outline);     // épaules
+            c.BoxWithOutline(54, 38, 20, 10, skin, Outline);        // cou
+            c.BoxWithOutline(34, 46, 60, 70, skin, Outline);        // tête
+            c.Fill(44, 84, 12, 7, eyes);                            // yeux
+            c.Fill(72, 84, 12, 7, eyes);
+            c.Fill(50, 60, 28, 4, Outline);                         // bouche
+            switch (style)
+            {
+                case 0: // haut-de-forme
+                    c.BoxWithOutline(30, 112, 68, 6, clothes, Outline);
+                    c.BoxWithOutline(42, 116, 44, 12, clothes, Outline);
+                    break;
+                case 1: // voile
+                    c.Fill(30, 96, 68, 24, new Color32(150, 150, 165, 200));
+                    c.Fill(26, 50, 8, 50, new Color32(150, 150, 165, 200));
+                    c.Fill(94, 50, 8, 50, new Color32(150, 150, 165, 200));
+                    break;
+                case 2: // couronne de glace
+                    for (int i = 0; i < 5; i++) c.Fill(38 + i * 12, 114, 6, 12 - (i % 2) * 5, new Color32(220, 245, 255, 255));
+                    break;
+                case 3: // fourrure et crocs
+                    c.Fill(28, 104, 72, 16, clothes);
+                    for (int i = 0; i < 4; i++) c.Fill(52 + i * 7, 54, 4, 6, new Color32(250, 250, 250, 255));
+                    break;
+                case 4: // fleurs
+                    for (int i = 0; i < 4; i++) c.BoxWithOutline(34 + i * 16, 112, 10, 10, eyes, Outline);
+                    break;
+                default: // cravate et cornes
+                    c.Fill(60, 4, 8, 34, new Color32(160, 20, 30, 255));
+                    c.Fill(36, 112, 8, 14, Outline);
+                    c.Fill(84, 112, 8, 14, Outline);
+                    break;
+            }
         }
 
         private static void PaintTellSweat(Canvas c)

@@ -414,6 +414,27 @@ Structure — **bloc C FAIT le 2026-11-11**
   (`infiniteEntityBonusPerLoop`), pas de victoire, l'écran de fin affiche le nombre de jours tenus.
 - HUD : « Jour N — Saison » ; les messages temporaires passent en file d'attente (plus d'écrasement).
 
+Boss — **bloc D FAIT le 2026-11-11** (choix de l'auteur : esquive pure, 1 boss par saison, arrivée le soir du 7e jour,
+contenu proposé par Claude)
+- **1 boss par mois** (`SeasonDefinition.boss`, assets `Data/Bosses/`, `BossDefinition`, menu `Create > Cursed Commerce > Boss`).
+  Il vient les jours 7, 14, 21, 28 de chaque mois (`Config/BossFight.asset` : `bossEveryDays` 7, `arrivalHour` 19h),
+  de plus en plus fort chaque semaine (PV, vitesse, dégâts, prime en % par semaine) ; la 4e fois = **forme finale**
+  (bonus en plus, vagues `finalFormOnly`, répliques `finalIntroLines`). En mode infini, chaque tour ajoute 4 semaines.
+- Arrivée : annonce le matin, entre déguisé (`disguise` = client normal, `shopSprite` / `disguisePortrait` facultatifs),
+  fait la queue sans s'impatienter ; la fermeture attend qu'il soit vaincu. Au comptoir : réplique `greetingLine`,
+  pas de négociation ni de TIRER ; 2 s après l'ouverture de la vue vendeur (`CounterService.bossRevealDelay`), le combat.
+- **Combat** (`Combat/BossFightController`, écran `UI/BossFightScreen`, objet `Systems`) : répliques d'intro (Espace / clic),
+  puis alternance **esquive** (cœur dans une boîte, flèches / ZQSD — actions `Gameplay/Move` et `Gameplay/Confirm`)
+  et **frappe** (jauge de timing : dégâts `playerDamage` min–max selon la précision, zone ratée aux bords).
+  Vagues (`BossPattern`) : Pluie, Visée, Éventail, Mur (avec trou), Spirale — toutes réglables (durée, cadence, nombre,
+  vitesse, taille, dégâts). Projectile reçu = PV perdus + invincibilité 1 s. Mort = `YOU DIED` (rejouer la journée).
+  Victoire = prime (× nuit sanglante) + réputation, le boss disparaît. Règles pures dans `Combat/BossRules` (testées).
+- Les 6 boss (placeholders `Art/Portraits/boss_*.png` 256×256, `Art/UI/boss_heart.png`, `boss_projectile.png`) :
+  Le Collecteur (automne, la dette de la boutique), La Dame des Brumes, Le Marchand de Givre, La Chose sous la Neige,
+  La Floraison, **Le Propriétaire** (été : la boutique et ses malédictions lui appartiennent — amorce d'histoire, à
+  valider par l'auteur). PV 70 → 120, primes 150 → 300 €.
+- `AudioConfig.bossMusic` (vide = musique de combat).
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.
