@@ -24,7 +24,7 @@ MonoBehaviour:
   talkAttackIntervalSeconds: 4
   talkAttackDamage: 15
   attackOnDealChancePercent: 100
-  dealAttackDamage: 35
+  dealAttackDamage: 30
   attackOnRefusalChancePercent: 30
   refusalAttackDamage: 20
   attackMessage: 

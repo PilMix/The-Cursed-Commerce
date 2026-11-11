@@ -16,10 +16,18 @@ MonoBehaviour:
   displayName: Lampe UV
   description: "r\xE9v\xE8le les marques invisibles des objets maudits"
   kind: 4
-  price: 300
+  price: 260
   minDay: 29
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60
   unlockedTool: {fileID: 11400000, guid: e75bf5921c1840c418663ae942290916, type: 2}
+  lightsOutSeconds: 10
+  lightsOutIntensity: 0.04
+  redEyesSprite: {fileID: 0}
+  developSeconds: 5
+  uncertainChancePercent: 12
+  filmsIncluded: 3
+  filmPackSize: 3
+  filmPackPrice: 30
   damageReductionPercent: 25

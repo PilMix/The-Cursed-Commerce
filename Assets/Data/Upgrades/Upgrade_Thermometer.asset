@@ -17,7 +17,7 @@ MonoBehaviour:
   description: "la temp\xE9rature baisse pr\xE8s de certaines cr\xE9atures"
   kind: 7
   price: 200
-  minDay: 29
+  minDay: 36
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60

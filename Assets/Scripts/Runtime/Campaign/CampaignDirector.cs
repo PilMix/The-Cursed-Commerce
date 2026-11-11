@@ -143,6 +143,7 @@ namespace CursedCommerce.Campaign
             if (TodayBoss != null) game.ShowMessage(TodayBossStrength.finalForm ? texts.bossFinalAnnouncement : texts.bossDayAnnouncement);
             if (!string.IsNullOrEmpty(pendingDeliveryMessage)) game.ShowMessage(pendingDeliveryMessage);
             if (trendsChanged) game.ShowMessage(TrendsLine(state));
+            AnnounceNewThings(state);
         }
 
         /// <summary>Jour de boss ? (dernier jour de chaque semaine du mois, si le mois a un boss).</summary>
@@ -156,7 +157,37 @@ namespace CursedCommerce.Campaign
             int perMonth = Combat.BossRules.BossesPerMonth(DaysPerMonth, settings.bossEveryDays);
             int loop = Campaign.Loop(state.day, DaysPerMonth);
             TodayBoss = CurrentSeason.boss;
-            TodayBossStrength = Combat.BossRules.Strength(TodayBoss, week, week >= perMonth, loop, perMonth);
+            Combat.BossStrength strength = Combat.BossRules.Strength(TodayBoss, week, week >= perMonth, loop, perMonth);
+            if (game.Difficulty != null) strength.health = Mathf.Max(1, Mathf.RoundToInt(strength.health * game.Difficulty.bossHealthMultiplier));
+            TodayBossStrength = strength;
+        }
+
+        /// <summary>
+        /// Rumeurs et nouveautés du jour : une créature qui fait sa première apparition, une amélioration qui arrive à
+        /// l'atelier, les commandes qui deviennent possibles. Le jeu s'enrichit ainsi petit à petit.
+        /// </summary>
+        private void AnnounceNewThings(RunState state)
+        {
+            GameConfig config = game.Config;
+            int delay = game.Difficulty != null ? game.Difficulty.creatureDelayDays : 0;
+            TrafficConfig traffic = config.traffic;
+            if (state.day == traffic.mimicFromDay + delay) Say(traffic.mimicIntroMessage);
+            if (state.day == traffic.zombieFromDay + delay) Say(traffic.zombieIntroMessage);
+            if (state.day == traffic.doubleFromDay + delay) Say(traffic.doubleIntroMessage);
+            foreach (ExtraEntity extra in traffic.extraEntities)
+            {
+                if (extra != null && state.day == extra.fromDay + delay) Say(extra.introMessage);
+            }
+            if (config.market != null && state.day == config.market.ordersFromDay) Say(config.market.ordersIntroMessage);
+            foreach (Upgrades.ShopUpgradeDefinition upgrade in config.shopUpgrades)
+            {
+                if (upgrade != null && state.day == upgrade.minDay) Say(string.Format(config.texts.newInWorkshopFormat, upgrade.displayName));
+            }
+        }
+
+        private void Say(string message)
+        {
+            if (!string.IsNullOrEmpty(message)) game.ShowMessage(message);
         }
 
         /// <summary>« Tendances de la semaine : en vogue … ; boudés … ».</summary>

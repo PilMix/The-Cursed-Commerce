@@ -16,8 +16,8 @@ MonoBehaviour:
   displayName: Interrupteur
   description: "1 fois par jour, 10 s de noir : les entit\xE9s ont les yeux rouges"
   kind: 5
-  price: 300
-  minDay: 4
+  price: 250
+  minDay: 8
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60

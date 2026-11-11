@@ -22,11 +22,11 @@ MonoBehaviour:
   attackIntervalSeconds: 2
   talkAttackChancePercent: 10
   talkAttackIntervalSeconds: 4
-  talkAttackDamage: 15
+  talkAttackDamage: 12
   attackOnDealChancePercent: 100
-  dealAttackDamage: 35
+  dealAttackDamage: 30
   attackOnRefusalChancePercent: 30
-  refusalAttackDamage: 20
+  refusalAttackDamage: 18
   attackMessage: 
   qteCount: 3
   qteFirstWindowSeconds: 6

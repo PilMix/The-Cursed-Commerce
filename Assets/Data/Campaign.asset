@@ -60,7 +60,7 @@ MonoBehaviour:
   peddler: {fileID: 11400000, guid: 7eb82705492aeb44a93cc2117b6c41ff, type: 2}
   letterItem: {fileID: 11400000, guid: d00158ae4a1825f4893b67a22e3284cd, type: 2}
   peddlerEveryDays: 6
-  peddlerFromDay: 4
+  peddlerFromDay: 6
   peddlerHour: 11
   rivalFromDay: 29
   rivalPricePercent: 70

@@ -14,6 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.DifficultyProfile
   id: 1f83ae2a39485824fa7140378b6cf76f
   displayName: Normal
-  description: 'Les indices ne mentent jamais : un client qui transpire cache quelque
-    chose.'
+  description: "L'exp\xE9rience pr\xE9vue : un client normal ne montre jamais d'indice
+    ; tout indice trahit une cr\xE9ature."
   falseTellChancePercent: 0
+  startingMoneyMultiplier: 1
+  rentMultiplier: 1
+  entityPercentMultiplier: 1
+  creatureDelayDays: 0
+  tellRevealMultiplier: 1
+  damageTakenMultiplier: 1
+  qteTimeMultiplier: 1
+  bossHealthMultiplier: 1

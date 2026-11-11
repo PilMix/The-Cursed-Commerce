@@ -18,7 +18,7 @@ MonoBehaviour:
     offertes)"
   kind: 6
   price: 250
-  minDay: 6
+  minDay: 12
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60

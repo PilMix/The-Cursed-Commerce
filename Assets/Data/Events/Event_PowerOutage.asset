@@ -18,7 +18,7 @@ MonoBehaviour:
     : ouvre l'\u0153il."
   kind: 2
   chancePercent: 5
-  minDay: 5
+  minDay: 15
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40
   cursedCondition: {fileID: 0}

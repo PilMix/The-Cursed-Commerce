@@ -12,18 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c3129bc633d78941b8e4d9b9e32b948, type: 3}
   m_Name: Economy
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.EconomyConfig
-  startingMoney: 350
-  rentAmount: 300
+  startingMoney: 400
+  rentAmount: 250
   rentIntervalDays: 7
   startingTrust: 50
   startingReputation: 50
   lowReputationLosesDay: 0
   reputationDefeatThreshold: 0
-  rentIncreasePerMonth: 150
+  rentIncreasePerMonth: 100
   daysPerMonth: 14
   maxHealth: 100
   healAmount: 25
-  healPrice: 30
+  healPrice: 25
   standardCondition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
   startingStock:
   - item: {fileID: 11400000, guid: a9c1684bcefd6884692f476b3ab780e7, type: 2}
@@ -40,5 +40,5 @@ MonoBehaviour:
     quantity: 1
   - item: {fileID: 11400000, guid: 351f5698449a57c488fc29f2d0d1a649, type: 2}
     quantity: 1
-  dailyCharges: 15
+  dailyCharges: 10
   dailyChargesIncreasePerMonth: 5

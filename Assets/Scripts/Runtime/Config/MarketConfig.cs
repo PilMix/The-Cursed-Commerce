@@ -6,6 +6,16 @@ namespace CursedCommerce.Config
     [CreateAssetMenu(menuName = AssetMenuPaths.Settings + "Marché", fileName = "Market")]
     public class MarketConfig : ScriptableObject
     {
+        [Header("Arrivée progressive")]
+        [Tooltip("Premier jour des tendances du marché (avant : prix stables, pour garder les débuts simples).")]
+        [Min(1)] public int trendsFromDay = 15;
+
+        [Tooltip("Premier jour où les clients peuvent passer commande.")]
+        [Min(1)] public int ordersFromDay = 6;
+
+        [Tooltip("Annonce du matin quand les commandes deviennent possibles.")]
+        [TextArea(1, 3)] public string ordersIntroMessage = "";
+
         [Header("Tendances")]
         [Tooltip("Les tendances changent tous les N jours (affichées le matin et la nuit).")]
         [Range(1, 30)] public int trendEveryDays = 7;

@@ -20,6 +20,12 @@ namespace CursedCommerce.Trading
         public static bool UpdateTrends(RunState state, MarketConfig market, ItemCatalog catalog, int day, Func<float> random01)
         {
             if (market == null || catalog == null) return false;
+            if (day < market.trendsFromDay)
+            {
+                state.hotItemIds.Clear();
+                state.coldItemIds.Clear();
+                return false;
+            }
             int week = TrendWeek(day, market);
             if (state.trendWeek == week) return false;
             state.trendWeek = week;

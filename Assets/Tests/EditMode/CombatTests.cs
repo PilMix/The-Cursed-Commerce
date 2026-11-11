@@ -22,6 +22,7 @@ namespace CursedCommerce.Tests
             economy = ScriptableObject.CreateInstance<EconomyConfig>();
             weapon = ScriptableObject.CreateInstance<WeaponConfig>();
             traffic = ScriptableObject.CreateInstance<TrafficConfig>();
+            traffic.zombieFromDay = 1; traffic.mimicFromDay = 1; // arrivée progressive désactivée pour ces tests
             normal = ScriptableObject.CreateInstance<CustomerTypeDefinition>();
             zombie = ScriptableObject.CreateInstance<CustomerTypeDefinition>();
             mimic = ScriptableObject.CreateInstance<CustomerTypeDefinition>();

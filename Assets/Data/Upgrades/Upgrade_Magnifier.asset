@@ -16,10 +16,18 @@ MonoBehaviour:
   displayName: Loupe
   description: "fouille l'objet pour trouver les d\xE9fauts et les faux"
   kind: 4
-  price: 200
+  price: 180
   minDay: 15
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60
   unlockedTool: {fileID: 11400000, guid: 78d67d3995d1ed441a575a73cd755794, type: 2}
+  lightsOutSeconds: 10
+  lightsOutIntensity: 0.04
+  redEyesSprite: {fileID: 0}
+  developSeconds: 5
+  uncertainChancePercent: 12
+  filmsIncluded: 3
+  filmPackSize: 3
+  filmPackPrice: 30
   damageReductionPercent: 25

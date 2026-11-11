@@ -24,6 +24,7 @@ namespace CursedCommerce.Core
             RunState state = RunState.CreateNew(config.economy, config.weapon);
             DifficultyProfile difficulty = PendingDifficulty != null ? PendingDifficulty : config.difficulty;
             state.difficultyId = difficulty != null ? difficulty.Id : null;
+            if (difficulty != null) state.money = UnityEngine.Mathf.RoundToInt(state.money * difficulty.startingMoneyMultiplier);
             state.infinite = PendingInfinite;
             return state;
         }

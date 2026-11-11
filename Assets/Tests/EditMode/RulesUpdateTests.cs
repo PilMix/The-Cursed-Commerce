@@ -91,6 +91,7 @@ namespace CursedCommerce.Tests
         public void EntityBonus_IsSplitBetweenZombiesAndMimics()
         {
             var traffic = ScriptableObject.CreateInstance<TrafficConfig>();
+            traffic.zombieFromDay = 1; traffic.mimicFromDay = 1;
             var normal = ScriptableObject.CreateInstance<CustomerTypeDefinition>();
             var zombie = ScriptableObject.CreateInstance<CustomerTypeDefinition>();
             var mimic = ScriptableObject.CreateInstance<CustomerTypeDefinition>();

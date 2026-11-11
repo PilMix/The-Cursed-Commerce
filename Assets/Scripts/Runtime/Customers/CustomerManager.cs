@@ -144,7 +144,10 @@ namespace CursedCommerce.Customers
                 if (customers.Count >= Config.traffic.maxCustomersInShop) return; // on attend qu'une place se libère
                 arrivalHours.RemoveAt(0);
                 int campaignBonus = game.CampaignDirector != null ? game.CampaignDirector.EntityPercentBonus : 0;
-                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, game.TotalDays, Random.value, zombieBonusPercent, game.State.entityBonusPercent + campaignBonus));
+                DifficultyProfile difficulty = game.Difficulty;
+                Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, game.TotalDays, Random.value, zombieBonusPercent,
+                    game.State.entityBonusPercent + campaignBonus,
+                    difficulty != null ? difficulty.entityPercentMultiplier : 1f, difficulty != null ? difficulty.creatureDelayDays : 0));
             }
         }
 
@@ -383,7 +386,8 @@ namespace CursedCommerce.Customers
 
             // Le Double : il copie un régulier qui est déjà venu… mais qui n'est pas censé venir aujourd'hui.
             TrafficConfig traffic = Config.traffic;
-            if (traffic.doubleCustomer != null && game.State.day >= traffic.doubleFromDay && CombatRules.Roll(traffic.doubleChancePercent, Random.value))
+            int delay = game.Difficulty != null ? game.Difficulty.creatureDelayDays : 0;
+            if (traffic.doubleCustomer != null && game.State.day >= traffic.doubleFromDay + delay && CombatRules.Roll(traffic.doubleChancePercent, Random.value))
             {
                 var candidates = new List<RegularCustomerDefinition>();
                 foreach (RegularCustomerDefinition regular in Config.regulars)

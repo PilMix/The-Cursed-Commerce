@@ -15,37 +15,53 @@ MonoBehaviour:
   normalCustomer: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
   zombieCustomer: {fileID: 11400000, guid: f0dae06d7d520be45b4ed28e129fe26b, type: 2}
   mimicCustomer: {fileID: 11400000, guid: 394db22a92c2e3c4bb6432ced471bd23, type: 2}
-  zombiePercentFirstDay: 10
-  zombiePercentLastDay: 20
-  mimicPercentFirstDay: 8
-  mimicPercentLastDay: 15
+  zombiePercentFirstDay: 6
+  zombiePercentLastDay: 15
+  mimicPercentFirstDay: 6
+  mimicPercentLastDay: 12
+  zombieFromDay: 4
+  zombieIntroMessage: "Rumeur : des gens au teint verd\xE2tre tra\xEEnent dans le
+    quartier. M\xE9fie-toi de ceux qui ont les yeux vitreux."
+  mimicFromDay: 2
+  mimicIntroMessage: "Rumeur : certains clients ne sont pas ce qu'ils pr\xE9tendent.
+    Regarde bien leur visage au comptoir\u2026"
+  doubleIntroMessage: "Rumeur : on aurait vu certains de tes habitu\xE9s \xE0 deux
+    endroits \xE0 la fois\u2026"
   extraEntities:
   - type: {fileID: 11400000, guid: b16219798e4e9124387de5e7f0fef3ae, type: 2}
-    fromDay: 8
+    fromDay: 10
     percentFirstDay: 3
     percentLastDay: 6
+    introMessage: "Rumeur : une \xE9trange maladie se r\xE9pand. Les malades transpirent\u2026
+      puis changent."
   - type: {fileID: 11400000, guid: 43aef808b3c253d449098ded8f7f3128, type: 2}
-    fromDay: 12
-    percentFirstDay: 3
-    percentLastDay: 5
-  - type: {fileID: 11400000, guid: 79e9d8bb1bf25294bac5707d0fe2ae9d, type: 2}
     fromDay: 15
     percentFirstDay: 3
     percentLastDay: 5
+    introMessage: "Rumeur : un hurlement a vid\xE9 la boulangerie d'en face. Ne fais
+      pas attendre ceux qui ont la bouche trop grande."
+  - type: {fileID: 11400000, guid: 79e9d8bb1bf25294bac5707d0fe2ae9d, type: 2}
+    fromDay: 18
+    percentFirstDay: 3
+    percentLastDay: 5
+    introMessage: 'Rumeur : de riches clients du soir paient sans compter. On dit
+      qu''ils n''ont pas d''ombre.'
   - type: {fileID: 11400000, guid: 92bd60fbf2e97104d99f9870a5b2b55c, type: 2}
-    fromDay: 22
+    fromDay: 29
     percentFirstDay: 2
     percentLastDay: 4
+    introMessage: "Rumeur : des pi\xE8ces anciennes circulent en ville\u2026 et tombent
+      en poussi\xE8re la nuit."
   doubleCustomer: {fileID: 11400000, guid: d04d29bc2a0b8094e894f018e47cf16c, type: 2}
-  doubleChancePercent: 15
-  doubleFromDay: 18
+  doubleChancePercent: 12
+  doubleFromDay: 22
   zombiePercentBonusPerKill: 5
   waveChancePercent: 25
   waveSizeFirstDay: {x: 2, y: 3}
   waveSizeLastDay: {x: 3, y: 5}
   waveSpawnIntervalSeconds: 1.2
-  customersFirstDay: 12
-  customersLastDay: 20
+  customersFirstDay: 10
+  customersLastDay: 18
   reputationMultiplierAt0: 0.1
   reputationMultiplierAt100: 1.5
   arrivalJitterPercent: 30

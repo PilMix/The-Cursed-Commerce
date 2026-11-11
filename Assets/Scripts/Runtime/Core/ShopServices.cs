@@ -97,11 +97,11 @@ namespace CursedCommerce.Core
         /// Prélève le loyer s'il est dû ce soir. Renvoie false si l'argent ne suffit pas (faillite) :
         /// l'argent n'est alors pas modifié.
         /// </summary>
-        public static bool TryPayRentIfDue(RunState state, EconomyConfig economy, out bool wasDue)
+        public static bool TryPayRentIfDue(RunState state, EconomyConfig economy, out bool wasDue, float rentMultiplier = 1f)
         {
             wasDue = IsRentDue(state.day, economy);
             if (!wasDue) return true;
-            return state.TrySpend(RentAmount(state.day, economy));
+            return state.TrySpend(RentAmount(state.day, economy, rentMultiplier));
         }
 
         /// <summary>Mois de jeu (1 = premier mois) correspondant à ce jour.</summary>
@@ -111,9 +111,10 @@ namespace CursedCommerce.Core
         }
 
         /// <summary>Loyer en vigueur ce jour-là : loyer de base + hausse par mois écoulé.</summary>
-        public static int RentAmount(int day, EconomyConfig economy)
+        public static int RentAmount(int day, EconomyConfig economy, float rentMultiplier = 1f)
         {
-            return economy.rentAmount + (MonthOf(day, economy) - 1) * economy.rentIncreasePerMonth;
+            int rent = economy.rentAmount + (MonthOf(day, economy) - 1) * economy.rentIncreasePerMonth;
+            return Mathf.RoundToInt(rent * rentMultiplier / 5f) * 5; // arrondi à 5 €
         }
     }
 }

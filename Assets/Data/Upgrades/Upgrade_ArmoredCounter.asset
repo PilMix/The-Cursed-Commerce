@@ -16,10 +16,18 @@ MonoBehaviour:
   displayName: "Comptoir blind\xE9"
   description: "-25 % de d\xE9g\xE2ts re\xE7us"
   kind: 3
-  price: 500
-  minDay: 5
+  price: 400
+  minDay: 20
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60
   unlockedTool: {fileID: 0}
+  lightsOutSeconds: 10
+  lightsOutIntensity: 0.04
+  redEyesSprite: {fileID: 0}
+  developSeconds: 5
+  uncertainChancePercent: 12
+  filmsIncluded: 3
+  filmPackSize: 3
+  filmPackPrice: 30
   damageReductionPercent: 25

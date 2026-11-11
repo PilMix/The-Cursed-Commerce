@@ -16,10 +16,18 @@ MonoBehaviour:
   displayName: "D\xE9tecteur de porte"
   description: "bip quand une entit\xE9 entre"
   kind: 1
-  price: 250
-  minDay: 1
+  price: 200
+  minDay: 3
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60
   unlockedTool: {fileID: 0}
+  lightsOutSeconds: 10
+  lightsOutIntensity: 0.04
+  redEyesSprite: {fileID: 0}
+  developSeconds: 5
+  uncertainChancePercent: 12
+  filmsIncluded: 3
+  filmPackSize: 3
+  filmPackPrice: 30
   damageReductionPercent: 25

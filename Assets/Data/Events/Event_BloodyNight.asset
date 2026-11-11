@@ -18,7 +18,7 @@ MonoBehaviour:
     mais les primes sont doubl\xE9es."
   kind: 3
   chancePercent: 3
-  minDay: 10
+  minDay: 22
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40
   cursedCondition: {fileID: 0}

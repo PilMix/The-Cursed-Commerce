@@ -208,6 +208,9 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = paquet, {1} = pellicules en stock.")] public string filmRowFormat = "Pellicules ×{0} (tu en as {1})";
         [Tooltip("{0} = température (°C).")] public string thermometerFormat = "Thermomètre : {0:0.0} °C";
 
+        [Header("Nouveautés")]
+        [Tooltip("{0} = nom de l'amélioration.")] public string newInWorkshopFormat = "Nouveau à l'atelier ce soir : {0}.";
+
         [Header("Carnet et histoire")]
         [Tooltip("{0} = titre de la lettre.")] public string letterFoundFormat = "Une lettre d'Armand ! « {0} » — elle est dans ton carnet (J).";
         [Tooltip("{0} = jour, {1} = nom, {2} = réplique.")] public string regularNoteFormat = "Jour {0} — {1} : « {2} »";

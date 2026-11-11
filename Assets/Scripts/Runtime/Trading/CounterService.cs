@@ -266,7 +266,7 @@ namespace CursedCommerce.Trading
             presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells, customer.TellsAlwaysBlink);
             if (customer.Type.tellRevealSeconds > 0f && !customer.NoTalkAttack)
             {
-                presenter.SetVisibleTellCount(Mathf.FloorToInt(customer.CounterSeconds / customer.Type.tellRevealSeconds));
+                presenter.SetVisibleTellCount(Mathf.FloorToInt(customer.CounterSeconds / (customer.Type.tellRevealSeconds * TellRevealScale)));
             }
             SetPrice(price);
             RefreshPanel();
@@ -566,6 +566,7 @@ namespace CursedCommerce.Trading
                     State.ChangeReputation(-market.orderMissedReputation); // il était venu exprès
                 }
                 else if (outOfStock && current.Order == null && current.Visit == null && MarketRules.CanTakeOrder(State, market)
+                         && State.day >= market.ordersFromDay
                          && current.Type == Config.traffic.normalCustomer && CombatRules.Roll(market.orderChancePercent, Random.value))
                 {
                     CustomerOrder order = MarketRules.PlaceOrder(State, market, current.Item, State.day, Random.value);
@@ -645,7 +646,7 @@ namespace CursedCommerce.Trading
             }
             if (type.tellRevealSeconds > 0f && !current.NoTalkAttack && !examining)
             {
-                presenter.SetVisibleTellCount(Mathf.FloorToInt(current.CounterSeconds / type.tellRevealSeconds));
+                presenter.SetVisibleTellCount(Mathf.FloorToInt(current.CounterSeconds / (type.tellRevealSeconds * TellRevealScale)));
             }
             if (type.wallShadow != null)
             {
@@ -690,6 +691,8 @@ namespace CursedCommerce.Trading
             Campaign.SeasonDefinition season = game.CampaignDirector != null ? game.CampaignDirector.CurrentSeason : null;
             return season != null ? season.temperature : 19f;
         }
+
+        private float TellRevealScale => game.Difficulty != null ? game.Difficulty.tellRevealMultiplier : 1f;
 
         /// <summary>Outils verrouillés tant que leur amélioration n'est pas achetée (grisés, cadenas, infobulle).</summary>
         private void RefreshToolLocks()

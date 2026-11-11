@@ -14,6 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.DifficultyProfile
   id: 5763f6a63f7b0fa458767d9daf05cd95
   displayName: Difficile
-  description: 'Certains clients normaux sont nerveux : un indice seul ne suffit
-    plus.'
+  description: "Des clients normaux peuvent transpirer ou avoir un tic, les cr\xE9atures
+    arrivent plus t\xF4t et plus nombreuses, le loyer est plus cher, les coups font
+    plus mal."
   falseTellChancePercent: 25
+  startingMoneyMultiplier: 0.8
+  rentMultiplier: 1.2
+  entityPercentMultiplier: 1.3
+  creatureDelayDays: -2
+  tellRevealMultiplier: 1.3
+  damageTakenMultiplier: 1.3
+  qteTimeMultiplier: 0.8
+  bossHealthMultiplier: 1.25

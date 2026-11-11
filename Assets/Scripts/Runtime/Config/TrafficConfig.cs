@@ -15,6 +15,9 @@ namespace CursedCommerce.Config
         [Tooltip("Part des arrivées (%) à son premier jour et au dernier jour de la campagne.")]
         [Range(0, 50)] public float percentFirstDay = 3f;
         [Range(0, 50)] public float percentLastDay = 6f;
+
+        [Tooltip("Rumeur annoncée le matin de sa première apparition (vide = aucune).")]
+        [TextArea(1, 3)] public string introMessage = "";
     }
 
     /// <summary>Fréquentation de la boutique : nombre de clients par jour, effet de la réputation.</summary>
@@ -37,6 +40,17 @@ namespace CursedCommerce.Config
         [Range(0, 100)] public int mimicPercentFirstDay = 8;
         [Range(0, 100)] public int mimicPercentLastDay = 15;
 
+        [Header("Arrivée progressive des zombies et des mimics")]
+        [Tooltip("Premier jour où des zombies peuvent venir.")]
+        [Min(1)] public int zombieFromDay = 4;
+        [TextArea(1, 3)] public string zombieIntroMessage = "";
+
+        [Tooltip("Premier jour où des mimics peuvent venir (le tutoriel en montre un dès le jour 1).")]
+        [Min(1)] public int mimicFromDay = 2;
+        [TextArea(1, 3)] public string mimicIntroMessage = "";
+
+        [TextArea(1, 3)] public string doubleIntroMessage = "";
+
         [Header("Autres entités (vampire, parasité, fantôme, hurleur…)")]
         [Tooltip("Entités en plus des zombies et des mimics, chacune avec sa part des arrivées et son premier jour.")]
         public System.Collections.Generic.List<ExtraEntity> extraEntities = new System.Collections.Generic.List<ExtraEntity>();
@@ -49,9 +63,9 @@ namespace CursedCommerce.Config
 
         [Min(1)] public int doubleFromDay = 18;
 
-        public float ExtraPercent(ExtraEntity extra, int day, int daysToWin)
+        public float ExtraPercent(ExtraEntity extra, int day, int daysToWin, int delayDays = 0)
         {
-            if (extra == null || extra.type == null || day < extra.fromDay) return 0f;
+            if (extra == null || extra.type == null || day < extra.fromDay + delayDays) return 0f;
             return Mathf.Lerp(extra.percentFirstDay, extra.percentLastDay, Progress(day, daysToWin));
         }
 

@@ -22,11 +22,11 @@ MonoBehaviour:
   attackIntervalSeconds: 2
   talkAttackChancePercent: 15
   talkAttackIntervalSeconds: 4
-  talkAttackDamage: 15
+  talkAttackDamage: 12
   attackOnDealChancePercent: 60
-  dealAttackDamage: 30
+  dealAttackDamage: 20
   attackOnRefusalChancePercent: 40
-  refusalAttackDamage: 25
+  refusalAttackDamage: 15
   attackMessage: Un zombie te mord ! -{0} PV
   qteCount: 3
   qteFirstWindowSeconds: 5

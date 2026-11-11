@@ -49,17 +49,19 @@ namespace CursedCommerce.Combat
         /// <paramref name="zombieBonusPercent"/> : zombies abattus aujourd'hui ;
         /// <paramref name="entityBonusPercent"/> : objets maudits gardés la nuit (réparti à moitié zombies, moitié mimics).
         public static CustomerTypeDefinition PickArrivalType(TrafficConfig traffic, int day, int daysToWin, float random01,
-            float zombieBonusPercent = 0f, float entityBonusPercent = 0f)
+            float zombieBonusPercent = 0f, float entityBonusPercent = 0f, float entityMultiplier = 1f, int delayDays = 0)
         {
             float roll = random01 * 100f;
-            float zombie = traffic.zombieCustomer != null ? traffic.ZombiePercent(day, daysToWin) + zombieBonusPercent + entityBonusPercent / 2f : 0f;
+            bool zombiesHere = traffic.zombieCustomer != null && day >= traffic.zombieFromDay + delayDays;
+            bool mimicsHere = traffic.mimicCustomer != null && day >= traffic.mimicFromDay + delayDays;
+            float zombie = zombiesHere ? (traffic.ZombiePercent(day, daysToWin) + zombieBonusPercent + entityBonusPercent / 2f) * entityMultiplier : 0f;
             if (roll < zombie) return traffic.zombieCustomer;
-            float mimic = traffic.mimicCustomer != null ? traffic.MimicPercent(day, daysToWin) + entityBonusPercent / 2f : 0f;
+            float mimic = mimicsHere ? (traffic.MimicPercent(day, daysToWin) + entityBonusPercent / 2f) * entityMultiplier : 0f;
             if (roll < zombie + mimic) return traffic.mimicCustomer;
             float total = zombie + mimic;
             foreach (ExtraEntity extra in traffic.extraEntities)
             {
-                total += traffic.ExtraPercent(extra, day, daysToWin);
+                total += traffic.ExtraPercent(extra, day, daysToWin, delayDays) * entityMultiplier;
                 if (roll < total) return extra.type;
             }
             return traffic.normalCustomer;

@@ -18,7 +18,7 @@ MonoBehaviour:
     faux et des objets maudits !"
   kind: 0
   chancePercent: 6
-  minDay: 4
+  minDay: 10
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40
   cursedCondition: {fileID: 0}

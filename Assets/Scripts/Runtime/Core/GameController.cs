@@ -98,6 +98,9 @@ namespace CursedCommerce.Core
             hud.Refresh(State, Clock, config.texts);
         }
 
+        /// <summary>Multiplicateur du loyer selon la difficulté.</summary>
+        public float RentMultiplier => Difficulty != null ? Difficulty.rentMultiplier : 1f;
+
         /// <summary>Amélioration de boutique possédée de cet effet, ou null.</summary>
         public Upgrades.ShopUpgradeDefinition OwnedUpgrade(Upgrades.ShopUpgradeKind kind)
         {
@@ -107,7 +110,9 @@ namespace CursedCommerce.Core
         /// <summary>Le vendeur est blessé : dégâts réduits par le comptoir blindé (le HUD joue le son et le voile rouge).</summary>
         public void Hurt(int amount, DamageSource source)
         {
-            State.TakeDamage(Upgrades.UpgradeRules.ReducedDamage(amount, OwnedUpgrade(Upgrades.ShopUpgradeKind.ArmoredCounter)), source);
+            float scale = Difficulty != null ? Difficulty.damageTakenMultiplier : 1f;
+            int scaled = Mathf.Max(1, Mathf.RoundToInt(amount * scale));
+            State.TakeDamage(Upgrades.UpgradeRules.ReducedDamage(scaled, OwnedUpgrade(Upgrades.ShopUpgradeKind.ArmoredCounter)), source);
             Hurted?.Invoke();
         }
 
@@ -251,7 +256,7 @@ namespace CursedCommerce.Core
             GameTexts texts = config.texts;
             int daysUntil = ShopServices.DaysUntilRent(State.day, config.economy);
             string info = string.Format(texts.rentUpcomingFormat,
-                ShopServices.RentAmount(State.day + daysUntil, config.economy), daysUntil);
+                ShopServices.RentAmount(State.day + daysUntil, config.economy, RentMultiplier), daysUntil);
             serviceScreen.Open(State, config, texts.lunchBreakTitle, info, texts.resumeAfternoon, () =>
             {
                 serviceScreen.Hide();
@@ -285,12 +290,12 @@ namespace CursedCommerce.Core
             }
 
             // Amendes impayées ou loyer impossible à régler : faillite.
-            if (State.money < 0 || !ShopServices.TryPayRentIfDue(State, config.economy, out bool rentWasDue))
+            if (State.money < 0 || !ShopServices.TryPayRentIfDue(State, config.economy, out bool rentWasDue, RentMultiplier))
             {
                 EndRun(RunEnding.NoMoneyLeft);
                 return;
             }
-            if (rentWasDue) Report.RecordRent(ShopServices.RentAmount(State.day, config.economy));
+            if (rentWasDue) Report.RecordRent(ShopServices.RentAmount(State.day, config.economy, RentMultiplier));
 
             // Objets maudits en stock : ils tourmentent le vendeur pendant la nuit.
             int curseDamage = StockService.NightCurseDamage(State, config.itemCatalog);
@@ -315,8 +320,8 @@ namespace CursedCommerce.Core
             int daysUntilNextRent = rentWasDue
                 ? config.economy.rentIntervalDays
                 : ShopServices.DaysUntilRent(State.day, config.economy);
-            string info = string.Format(texts.rentUpcomingFormat, ShopServices.RentAmount(State.day + daysUntilNextRent, config.economy), daysUntilNextRent);
-            if (rentWasDue) info = string.Format(texts.rentPaidFormat, ShopServices.RentAmount(State.day, config.economy)) + "\n" + info;
+            string info = string.Format(texts.rentUpcomingFormat, ShopServices.RentAmount(State.day + daysUntilNextRent, config.economy, RentMultiplier), daysUntilNextRent);
+            if (rentWasDue) info = string.Format(texts.rentPaidFormat, ShopServices.RentAmount(State.day, config.economy, RentMultiplier)) + "\n" + info;
             if (curseDamage > 0) info += "\n" + string.Format(texts.curseNightFormat, curseDamage);
             if (!string.IsNullOrEmpty(policeLine)) info += "\n" + policeLine;
             if (!string.IsNullOrEmpty(dustLine)) info += "\n" + dustLine;

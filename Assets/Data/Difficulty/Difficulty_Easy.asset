@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8483d77cf94644f439fdf3fcca565d99, type: 3}
+  m_Name: Difficulty_Easy
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.DifficultyProfile
+  id: 426b7646eda0ba6488a2f6bac5dd8578
+  displayName: Facile
+  description: "Pour d\xE9couvrir l'histoire : plus d'argent, loyer r\xE9duit, moins
+    de cr\xE9atures (qui arrivent plus tard), indices visibles plus vite, combats
+    plus cl\xE9ments."
+  falseTellChancePercent: 0
+  startingMoneyMultiplier: 1.5
+  rentMultiplier: 0.75
+  entityPercentMultiplier: 0.7
+  creatureDelayDays: 3
+  tellRevealMultiplier: 0.6
+  damageTakenMultiplier: 0.6
+  qteTimeMultiplier: 1.4
+  bossHealthMultiplier: 0.75

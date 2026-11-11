@@ -59,7 +59,8 @@ namespace CursedCommerce.Combat
             source = damageSource;
             onFinished = finished;
             damageTaken = 0;
-            sequence = new QteSequence(type.qteCount, type.qteFirstWindowSeconds, type.qteSpeedupFactor, totalDamage);
+            float qteScale = game.Difficulty != null ? game.Difficulty.qteTimeMultiplier : 1f;
+            sequence = new QteSequence(type.qteCount, type.qteFirstWindowSeconds * qteScale, type.qteSpeedupFactor, totalDamage);
 
             game.InCombat = true;
             AudioManager.Music(a => a.combatMusic);

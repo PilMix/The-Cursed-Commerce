@@ -15,7 +15,7 @@ MonoBehaviour:
   magazineSize: 6
   startingReserveAmmo: 12
   ammoBundleSize: 6
-  ammoBundlePrice: 30
+  ammoBundlePrice: 25
   reloadSeconds: 1.5
   baseDamage: 1
   upgrades:

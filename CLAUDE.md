@@ -577,6 +577,22 @@ Créatures, améliorations et histoire (choix de l'auteur, 2026-11-11)
   (≥ 6 objets vendus à Givre), « ARMAND EST LIBRE » (≥ 6 lettres, 0 vente à Givre, ≤ 2 innocents abattus),
   « LE BAIL EST ROMPU » (sinon). `RunState.innocentsKilled`.
 
+Rééquilibrage général (2026-11-11) — **PRIORITAIRE sur les chiffres des sections précédentes**
+- **3 difficultés** (`Data/Difficulty/`, champs de `DifficultyProfile` appliqués par le code) :
+  Facile (argent ×1,5, loyer ×0,75, créatures ×0,7 et +3 jours, indices ×0,6 du temps, dégâts ×0,6, QTE ×1,4,
+  boss ×0,75), Normal (×1, pas de faux indices), Difficile (argent ×0,8, loyer ×1,2, créatures ×1,3 et −2 jours,
+  indices ×1,3, dégâts ×1,3, QTE ×0,8, boss ×1,25, 25 % de faux indices). Loyer arrondi à 5 €.
+- **Calendrier d'introduction** (Normal ; décalé selon la difficulté), chaque nouveauté annoncée le matin par une
+  rumeur (`introMessage`) ou « Nouveau à l'atelier ce soir » :
+  J1 tutoriel · J2 mimics · J3 détecteur · J4 zombies, livraison mystère · J6 commandes, Colporteur · J7 1er boss ·
+  J8 interrupteur · J10 parasité, police · J12 Polaroid · J15 hurleur, loupe, tendances du marché, panne de courant ·
+  J18 vampire · J20 comptoir blindé · J22 Double, caméra, nuit sanglante · J25 outils d'expert · J29 fantôme,
+  lampe UV, Givre & Fils · J36 thermomètre. (`Traffic.zombieFromDay/mimicFromDay`, `extraEntities[].fromDay`,
+  `Market.trendsFromDay/ordersFromDay`, `minDay` des événements et des améliorations.)
+- **Économie** (Normal) : départ 400 €, loyer 250 €/semaine +100 €/mois, charges 10 €/soir +5 €/mois, soin 25 € (25 PV),
+  balles 25 € les 6 ; 10 → 18 clients/jour ; zombies 6 → 15 %, mimics 6 → 12 %.
+- Dégâts adoucis : mimic 30 (vente) / 12 (discussion) / 18 (refus) ; zombie 20 / 12 / 15 ; premier boss 60 PV.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.
