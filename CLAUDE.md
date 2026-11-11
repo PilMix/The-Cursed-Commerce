@@ -452,6 +452,12 @@ Sprites temporaires détaillés (2026-11-11, à la demande de l'auteur)
   gardés) : ne plus le lancer une fois que l'auteur a mis ses dessins. Les bustes gardent visage et yeux alignés sur
   les calques d'indices.
 
+Build — **bloc E FAIT le 2026-11-11**
+- Build Windows 64 bits (Mono, non « development ») : `Builds/Windows/TheCursedCommerce.exe` (dossier ignoré par Git,
+  ≈ 105 Mo, ≈ 2 min 30). Scènes : MainMenu (0), Game (1). Société « PilMix », version 0.1, plein écran fenêtré.
+- Refaire un build : menu `File > Build Profiles` (Windows) ou via MCP `manage_build` (action build, target windows64).
+- Les sauvegardes du build sont dans `%USERPROFILE%\AppData\LocalLow\PilMix\The Cursed Commerce\`.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.
