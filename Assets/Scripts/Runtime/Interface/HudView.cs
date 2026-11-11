@@ -98,8 +98,59 @@ namespace CursedCommerce.Interface
 
         private static void SetTip(HoverTooltip tip, string text) { if (tip != null) tip.text = text; }
 
+        [Header("Objectif du jour et variations")]
+        [Tooltip("Texte de l'objectif du jour (sous la barre du haut).")]
+        [SerializeField] private TMP_Text objectiveText;
+
+        [Tooltip("Durée d'affichage d'une variation (+12 €, -1…), en secondes réelles.")]
+        [Min(0.2f)] [SerializeField] private float deltaSeconds = 1.8f;
+
+        private readonly TMP_Text[] deltaTexts = new TMP_Text[3];
+        private readonly float[] deltaTimers = new float[3];
+        private readonly int[] lastValues = { int.MinValue, int.MinValue, int.MinValue };
+
+        /// <summary>Texte de l'objectif du jour (null = aucun).</summary>
+        public string ObjectiveLine { get; set; }
+
+        /// <summary>Petite variation flottante sous un compteur (argent, confiance, réputation).</summary>
+        private void ShowDelta(int index, TMP_Text anchor, int value)
+        {
+            if (anchor == null) return;
+            if (lastValues[index] != int.MinValue && value != lastValues[index])
+            {
+                if (deltaTexts[index] == null)
+                {
+                    deltaTexts[index] = Instantiate(anchor, anchor.transform.parent);
+                    deltaTexts[index].name = "Delta";
+                    var rect = (RectTransform)deltaTexts[index].transform;
+                    rect.anchoredPosition += new Vector2(0f, -14f);
+                    deltaTexts[index].raycastTarget = false;
+                }
+                int delta = value - lastValues[index];
+                deltaTexts[index].text = (delta > 0 ? "+" : "") + delta;
+                deltaTexts[index].color = delta > 0 ? new Color(0.45f, 0.9f, 0.45f) : new Color(1f, 0.45f, 0.45f);
+                deltaTexts[index].gameObject.SetActive(true);
+                deltaTimers[index] = deltaSeconds;
+            }
+            lastValues[index] = value;
+            if (deltaTexts[index] != null && deltaTimers[index] > 0f)
+            {
+                deltaTimers[index] -= Time.unscaledDeltaTime;
+                if (deltaTimers[index] <= 0f) deltaTexts[index].gameObject.SetActive(false);
+            }
+        }
+
         public void Refresh(RunState state, DayClock clock, GameTexts texts)
         {
+            ShowDelta(0, moneyText, state.money);
+            ShowDelta(1, trustText, state.trust);
+            ShowDelta(2, reputationText, state.reputation);
+            if (objectiveText != null)
+            {
+                bool show = !string.IsNullOrEmpty(ObjectiveLine);
+                if (objectiveText.gameObject.activeSelf != show) objectiveText.gameObject.SetActive(show);
+                if (show) objectiveText.text = ObjectiveLine;
+            }
             if (!tipsSet)
             {
                 SetTip(dayTip, texts.tipDay); SetTip(clockTip, texts.tipClock); SetTip(phaseTip, texts.tipPhase);

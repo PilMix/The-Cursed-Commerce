@@ -51,6 +51,44 @@ namespace CursedCommerce.Campaign
         [Tooltip("Prix de rachat, en % de la cote de chaque objet maudit.")]
         [Range(0, 300)] public int rivalPricePercent = 70;
 
+        [Header("Objectifs du jour")]
+        [Tooltip("Objectifs possibles (un tiré chaque matin parmi ceux disponibles).")]
+        public List<DailyObjectiveDefinition> objectives = new List<DailyObjectiveDefinition>();
+
+        [Tooltip("Chance qu'il y ait un objectif ce jour-là (%).")]
+        [Range(0, 100)] public int objectiveChancePercent = 80;
+
+        public DailyObjectiveDefinition FindObjective(string id)
+        {
+            foreach (DailyObjectiveDefinition objective in objectives)
+            {
+                if (objective != null && objective.Id == id) return objective;
+            }
+            return null;
+        }
+
+        /// <summary>Tire l'objectif du jour parmi ceux disponibles (jour atteint, amélioration possédée).</summary>
+        public DailyObjectiveDefinition RollObjective(Core.RunState state, System.Func<float> random01)
+        {
+            if (random01() * 100f >= objectiveChancePercent) return null;
+            var pool = new List<DailyObjectiveDefinition>();
+            float total = 0f;
+            foreach (DailyObjectiveDefinition objective in objectives)
+            {
+                if (objective == null || state.day < objective.minDay || objective.weight <= 0f) continue;
+                if (objective.requiredUpgrade != null && !state.upgradeIds.Contains(objective.requiredUpgrade.Id)) continue;
+                pool.Add(objective);
+                total += objective.weight;
+            }
+            float roll = random01() * total;
+            foreach (DailyObjectiveDefinition objective in pool)
+            {
+                roll -= objective.weight;
+                if (roll < 0f) return objective;
+            }
+            return pool.Count > 0 ? pool[pool.Count - 1] : null;
+        }
+
         [Header("Fins")]
         [Tooltip("Fins possibles, essayées dans l'ordre : la première dont les conditions sont remplies est jouée.")]
         public List<EndingDefinition> endings = new List<EndingDefinition>();

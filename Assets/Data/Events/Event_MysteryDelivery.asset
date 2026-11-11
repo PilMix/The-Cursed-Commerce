@@ -16,7 +16,7 @@ MonoBehaviour:
   displayName: "Livraison myst\xE8re"
   announcement: "Un colis sans exp\xE9diteur t'attendait devant la porte."
   kind: 1
-  chancePercent: 6
+  chancePercent: 8
   minDay: 4
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40

@@ -17,7 +17,7 @@ MonoBehaviour:
   announcement: "La police passera ce soir fouiller le stock. D\xE9barrasse-toi des
     faux et des objets maudits !"
   kind: 0
-  chancePercent: 6
+  chancePercent: 7
   minDay: 10
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40

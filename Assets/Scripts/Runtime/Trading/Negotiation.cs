@@ -96,6 +96,9 @@ namespace CursedCommerce.Trading
             return new Negotiation(TradeKind.CustomerSells, limit, ask, config, profile);
         }
 
+        /// <summary>Écart (en %) entre la dernière offre du joueur et ce que le client acceptait (positif = trop loin).</summary>
+        public float LastGapPercent { get; private set; }
+
         /// <summary>Le joueur propose un prix.</summary>
         public OfferOutcome Propose(int price)
         {
@@ -106,6 +109,7 @@ namespace CursedCommerce.Trading
             float gapPercent = Kind == TradeKind.CustomerBuys
                 ? 100f * (price - SecretLimit) / SecretLimit
                 : 100f * (SecretLimit - price) / SecretLimit;
+            LastGapPercent = gapPercent;
 
             if (gapPercent <= 0f)
             {

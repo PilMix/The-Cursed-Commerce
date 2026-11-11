@@ -17,7 +17,7 @@ MonoBehaviour:
   announcement: "Panne de courant ! La boutique est plong\xE9e dans la p\xE9nombre
     : ouvre l'\u0153il."
   kind: 2
-  chancePercent: 5
+  chancePercent: 6
   minDay: 15
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40

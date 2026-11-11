@@ -208,6 +208,33 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = paquet, {1} = pellicules en stock.")] public string filmRowFormat = "Pellicules ×{0} (tu en as {1})";
         [Tooltip("{0} = température (°C).")] public string thermometerFormat = "Thermomètre : {0:0.0} °C";
 
+        [Header("Objectifs du jour et avance rapide")]
+        [Tooltip("{0} = objectif, {1} = récompense.")] public string objectiveAnnounceFormat = "Objectif du jour : {0} ({1})";
+        [Tooltip("{0} = €, {1} = réputation.")] public string objectiveRewardFormat = "+{0} €, réputation +{1}";
+        [Tooltip("{0} = récompense.")] public string objectiveDoneFormat = "Objectif du jour atteint ! {0}";
+        [Tooltip("{0} = objectif, {1} = progression, {2} = but.")] public string objectiveHudFormat = "Objectif : {0} ({1}/{2})";
+        [Tooltip("{0} = objectif.")] public string objectiveHudNightFormat = "Objectif : {0} (vérifié ce soir)";
+        [Tooltip("{0} = objectif.")] public string objectiveHudDoneFormat = "Objectif atteint : {0}";
+        [Tooltip("{0} = objectif.")] public string objectiveNightDoneFormat = "Objectif du jour réussi : {0}";
+        [Tooltip("{0} = objectif.")] public string objectiveNightFailedFormat = "Objectif du jour manqué : {0}";
+        public string fastForwardOff = ">> Accélérer (F)";
+        public string fastForwardOn = ">> Accéléré ! (F)";
+
+        [Header("Explications (économie lisible)")]
+        public string reasonFairPrice = "prix juste";
+        public string reasonOverpriced = "prix trop élevé";
+        public string reasonBadItem = "objet douteux revendu";
+        public string reasonSatisfied = "client content";
+        public string reasonVexed = "client vexé";
+        public string reasonDismissed = "client renvoyé";
+        public string reasonOutOfStock = "objet en rupture";
+        [Tooltip("{0} = écart en %.")] public string refusalGapFormat = "Ton prix était environ {0} % trop loin de ce qu'il acceptait.";
+        public string trustLabel = "Confiance";
+        public string reputationLabel = "Réputation";
+        public string impatientLeftMessage = "Un client est parti, lassé d'attendre (réputation -1).";
+        [Tooltip("{0} = valeur du matin, {1} = valeur du soir, {2} = écart signé.")] public string reportTrustFormat = "Confiance : {0} → {1} ({2})";
+        [Tooltip("{0} = valeur du matin, {1} = valeur du soir, {2} = écart signé.")] public string reportReputationFormat = "Réputation : {0} → {1} ({2})";
+
         [Header("Nouveautés")]
         [Tooltip("{0} = nom de l'amélioration.")] public string newInWorkshopFormat = "Nouveau à l'atelier ce soir : {0}.";
 

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d61d7f30c82b942499143641a6820b30, type: 3}
+  m_Name: Objective_Kill
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.DailyObjectiveDefinition
+  id: 86bc93ec8d883824abd9492657d5d113
+  description: "Abats {0} cr\xE9ature(s)"
+  kind: 2
+  target: 1
+  rewardMoney: 50
+  rewardReputation: 1
+  minDay: 5
+  requiredUpgrade: {fileID: 0}
+  weight: 1.5

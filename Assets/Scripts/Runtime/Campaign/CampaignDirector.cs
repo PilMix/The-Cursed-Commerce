@@ -42,6 +42,60 @@ namespace CursedCommerce.Campaign
         /// <summary>Événement du jour, ou null.</summary>
         public DayEventDefinition TodayEvent { get; private set; }
 
+        /// <summary>Objectif du jour, ou null.</summary>
+        public DailyObjectiveDefinition TodayObjective { get; private set; }
+
+        /// <summary>Progression d'un objectif de journée (vente, rachat, créature abattue…).</summary>
+        public void Progress(ObjectiveKind kind, int amount = 1)
+        {
+            RunState state = game.State;
+            if (TodayObjective == null || state.objectiveDone || TodayObjective.kind != kind || TodayObjective.CheckedAtNight) return;
+            state.objectiveProgress += amount;
+            if (state.objectiveProgress >= TodayObjective.target) Complete(state);
+        }
+
+        /// <summary>Le soir : objectifs vérifiés à la fermeture (gain du jour, aucun innocent abattu). Renvoie une ligne pour la nuit.</summary>
+        public string CheckObjectiveAtNight(DayReport report)
+        {
+            RunState state = game.State;
+            if (TodayObjective == null) return null;
+            if (!state.objectiveDone && TodayObjective.CheckedAtNight)
+            {
+                bool ok = TodayObjective.kind == ObjectiveKind.EarnMoney
+                    ? report.Net(state.money) >= TodayObjective.target
+                    : report.InnocentsKilled == 0;
+                if (ok) Complete(state);
+            }
+            GameTexts texts = game.Config.texts;
+            return state.objectiveDone
+                ? string.Format(texts.objectiveNightDoneFormat, TodayObjective.Text)
+                : string.Format(texts.objectiveNightFailedFormat, TodayObjective.Text);
+        }
+
+        private void Complete(RunState state)
+        {
+            state.objectiveDone = true;
+            state.AddMoney(TodayObjective.rewardMoney);
+            state.ChangeReputation(TodayObjective.rewardReputation);
+            game.ShowMessage(string.Format(game.Config.texts.objectiveDoneFormat, ObjectiveRewardText(TodayObjective)));
+        }
+
+        private string ObjectiveRewardText(DailyObjectiveDefinition objective)
+        {
+            return string.Format(game.Config.texts.objectiveRewardFormat, objective.rewardMoney, objective.rewardReputation);
+        }
+
+        /// <summary>Texte de l'objectif pour le HUD (avec la progression), ou null.</summary>
+        public string ObjectiveHudText()
+        {
+            RunState state = game.State;
+            if (TodayObjective == null || state == null) return null;
+            if (state.objectiveDone) return string.Format(game.Config.texts.objectiveHudDoneFormat, TodayObjective.Text);
+            return TodayObjective.CheckedAtNight
+                ? string.Format(game.Config.texts.objectiveHudNightFormat, TodayObjective.Text)
+                : string.Format(game.Config.texts.objectiveHudFormat, TodayObjective.Text, state.objectiveProgress, TodayObjective.target);
+        }
+
         /// <summary>Boss qui viendra ce soir, ou null.</summary>
         public Combat.BossDefinition TodayBoss { get; private set; }
 
@@ -85,6 +139,14 @@ namespace CursedCommerce.Campaign
         public void PrepareDay(RunState state)
         {
             pendingDeliveryMessage = null;
+            if (Campaign != null && state.objectiveDay != state.day)
+            {
+                DailyObjectiveDefinition objective = Campaign.RollObjective(state, () => Random.value);
+                state.objectiveId = objective != null ? objective.Id : null;
+                state.objectiveDay = state.day;
+                state.objectiveProgress = 0;
+                state.objectiveDone = false;
+            }
             trendsChanged = Trading.MarketRules.UpdateTrends(state, game.Config.market, game.Config.itemCatalog, state.day, () => Random.value);
             if (Campaign == null) return;
 
@@ -144,6 +206,9 @@ namespace CursedCommerce.Campaign
             if (!string.IsNullOrEmpty(pendingDeliveryMessage)) game.ShowMessage(pendingDeliveryMessage);
             if (trendsChanged) game.ShowMessage(TrendsLine(state));
             AnnounceNewThings(state);
+            TodayObjective = Campaign != null ? Campaign.FindObjective(state.objectiveId) : null;
+            if (TodayObjective != null) game.ShowMessage(string.Format(game.Config.texts.objectiveAnnounceFormat, TodayObjective.Text,
+                ObjectiveRewardText(TodayObjective)));
         }
 
         /// <summary>Jour de boss ? (dernier jour de chaque semaine du mois, si le mois a un boss).</summary>

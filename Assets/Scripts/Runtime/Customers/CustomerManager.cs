@@ -630,6 +630,7 @@ namespace CursedCommerce.Customers
             if (customer.Patience > 0f) return;
             game.State.ChangeReputation(-Config.negotiation.reputationLossImpatient);
             game.Report.RecordLostCustomer();
+            game.ShowMessage(Config.texts.impatientLeftMessage);
             SendAway(customer);
         }
 
@@ -664,7 +665,11 @@ namespace CursedCommerce.Customers
                 game.State.deadRegularIds.Add(customer.Regular.Id); // un innocent : il ne reviendra plus
             }
             if (!type.isEntity) game.State.innocentsKilled++;
-            else game.LearnCreature(type);
+            else
+            {
+                game.LearnCreature(type);
+                if (game.CampaignDirector != null) game.CampaignDirector.Progress(Campaign.ObjectiveKind.KillEntities);
+            }
             CombatRules.ApplyKill(game.State, type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f);
             game.Report.RecordKill(CombatRules.KillMoney(type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f), type != Config.traffic.normalCustomer);
             game.ShowMessage(string.Format(type.killMessage, Mathf.Abs(type.moneyOnKill)));

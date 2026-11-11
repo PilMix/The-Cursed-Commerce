@@ -374,12 +374,16 @@ namespace CursedCommerce.Trading
                 case OfferOutcome.CounterOffer:
                     if (type.erraticMoodJump > 0) negotiation.JumpMood(Random.Range(-type.erraticMoodJump, type.erraticMoodJump + 1));
                     panel.SetDialogue(string.Format(CustomerTypeDefinition.Pick(type.counterOfferLines), negotiation.PendingCounterOffer));
+                    panel.SetFeedback(string.Format(Texts.refusalGapFormat, Mathf.RoundToInt(negotiation.LastGapPercent)));
                     RefreshPanel();
                     break;
                 default:
                     panel.SetDialogue(CustomerTypeDefinition.Pick(type.refuseLines));
+                    Snapshot();
                     State.ChangeTrust(-Config.negotiation.trustLossRefused);
                     State.ChangeReputation(-Config.negotiation.reputationLossRefused);
+                    ExplainChanges(string.Empty, Texts.reasonVexed, string.Empty, Texts.reasonVexed,
+                        string.Format(Texts.refusalGapFormat, Mathf.RoundToInt(negotiation.LastGapPercent)));
                     game.Report.RecordLostCustomer();
                     EndAfterRefusal();
                     break;
@@ -403,6 +407,7 @@ namespace CursedCommerce.Trading
         {
             NegotiationConfig rules = Config.negotiation;
             AudioManager.Play(a => a.coins);
+            Snapshot();
 
             // Lettre d'histoire (Colporteur) : elle va dans le carnet, pas dans le stock.
             if (current.Kind == TradeKind.CustomerSells && current.Item.isStoryLetter)
@@ -436,6 +441,12 @@ namespace CursedCommerce.Trading
                 return;
             }
 
+            Campaign.CampaignDirector director = game.CampaignDirector;
+            if (director != null)
+            {
+                director.Progress(current.Kind == TradeKind.CustomerBuys ? Campaign.ObjectiveKind.SellItems : Campaign.ObjectiveKind.BuyItems);
+                if (negotiation != null && negotiation.IsSatisfied) director.Progress(Campaign.ObjectiveKind.SatisfyCustomers);
+            }
             if (current.Kind == TradeKind.CustomerBuys)
             {
                 game.Report.RecordSale(agreedPrice, State.StockUnitCost(current.Item.Id, saleCondition.Id));
@@ -461,6 +472,9 @@ namespace CursedCommerce.Trading
                     game.ShowMessage(Texts.vampireServedMessage);
                 }
             }
+
+            ExplainChanges(Texts.reasonFairPrice, current.Kind == TradeKind.CustomerBuys ? Texts.reasonOverpriced : Texts.reasonBadItem,
+                Texts.reasonSatisfied, Texts.reasonBadItem);
 
             if (current.Order != null && current.Kind == TradeKind.CustomerBuys && Config.market != null)
             {
@@ -558,6 +572,7 @@ namespace CursedCommerce.Trading
             }
             negotiation?.Abort();
             bool ordered = false;
+            Snapshot();
             if (current.Kind == TradeKind.CustomerBuys)
             {
                 MarketConfig market = Config.market;
@@ -582,6 +597,7 @@ namespace CursedCommerce.Trading
                 }
             }
             if (!outOfStock) panel.SetDialogue(CustomerTypeDefinition.Pick(current.Type.dismissedLines));
+            ExplainChanges(string.Empty, string.Empty, string.Empty, outOfStock ? Texts.reasonOutOfStock : Texts.reasonDismissed);
             negotiation = null;
             panel.SetTalkControls(false, string.Empty, null, false, string.Empty);
             EndAfterRefusal();
@@ -692,6 +708,31 @@ namespace CursedCommerce.Trading
             return season != null ? season.temperature : 19f;
         }
 
+        private int trustBefore;
+        private int reputationBefore;
+
+        /// <summary>Mémorise confiance et réputation avant une action, pour en expliquer ensuite les changements.</summary>
+        private void Snapshot()
+        {
+            trustBefore = State.trust;
+            reputationBefore = State.reputation;
+        }
+
+        /// <summary>
+        /// Explique au joueur ce que l'action vient de changer : « Confiance +2 (prix juste) · Réputation +1 (client content) ».
+        /// </summary>
+        private void ExplainChanges(string trustUpReason, string trustDownReason, string repUpReason, string repDownReason, string extra = null)
+        {
+            var parts = new List<string>();
+            int trust = State.trust - trustBefore;
+            int rep = State.reputation - reputationBefore;
+            if (trust != 0) parts.Add(string.Format("{0} {1:+0;-0} ({2})", Texts.trustLabel, trust, trust > 0 ? trustUpReason : trustDownReason));
+            if (rep != 0) parts.Add(string.Format("{0} {1:+0;-0} ({2})", Texts.reputationLabel, rep, rep > 0 ? repUpReason : repDownReason));
+            string text = string.Join(" · ", parts);
+            if (!string.IsNullOrEmpty(extra)) text = string.IsNullOrEmpty(text) ? extra : extra + "\n" + text;
+            if (!string.IsNullOrEmpty(text)) panel.SetFeedback(text);
+        }
+
         private float TellRevealScale => game.Difficulty != null ? game.Difficulty.tellRevealMultiplier : 1f;
 
         /// <summary>Outils verrouillés tant que leur amélioration n'est pas achetée (grisés, cadenas, infobulle).</summary>
@@ -719,6 +760,7 @@ namespace CursedCommerce.Trading
 
         private void StartSearch()
         {
+            if (game.CampaignDirector != null) game.CampaignDirector.Progress(Campaign.ObjectiveKind.SearchItems);
             ExaminationToolDefinition tool = activeTool;
             search.Begin(tool, CluesFor(tool), foundClues, clue => ShowExamination(keepSearchAlpha: true), () =>
             {

@@ -29,6 +29,11 @@ namespace CursedCommerce.Controls
         [Tooltip("Ouvrir / fermer le menu pause (Échap par défaut).")]
         [SerializeField] private InputActionReference pause;
 
+        [Tooltip("Avance rapide en vue boutique (F par défaut).")]
+        [SerializeField] private InputActionReference fastForward;
+
+        public bool FastForwardPressedThisFrame => WasPressed(fastForward);
+
         [Tooltip("Ouvrir / fermer le carnet (J par défaut).")]
         [SerializeField] private InputActionReference journal;
 
@@ -64,6 +69,7 @@ namespace CursedCommerce.Controls
             SetEnabled(pause, true);
             SetEnabled(move, true);
             SetEnabled(journal, true);
+            SetEnabled(fastForward, true);
             SetEnabled(confirm, true);
         }
 
@@ -77,6 +83,7 @@ namespace CursedCommerce.Controls
             SetEnabled(pause, false);
             SetEnabled(move, false);
             SetEnabled(journal, false);
+            SetEnabled(fastForward, false);
             SetEnabled(confirm, false);
         }
 

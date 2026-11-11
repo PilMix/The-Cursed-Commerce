@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d61d7f30c82b942499143641a6820b30, type: 3}
+  m_Name: Objective_Earn
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.DailyObjectiveDefinition
+  id: 948fe58b1dccc164bbdcbf15ffb075f0
+  description: "Gagne au moins {0} \u20AC aujourd'hui"
+  kind: 6
+  target: 120
+  rewardMoney: 60
+  rewardReputation: 1
+  minDay: 4
+  requiredUpgrade: {fileID: 0}
+  weight: 1

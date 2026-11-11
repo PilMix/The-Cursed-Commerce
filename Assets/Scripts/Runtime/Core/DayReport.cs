@@ -26,8 +26,14 @@ namespace CursedCommerce.Core
 
         private readonly Dictionary<string, int> demand = new Dictionary<string, int>();
 
-        public void Reset(int startMoney)
+        /// <summary>Confiance et réputation du matin (pour le bilan).</summary>
+        public int StartTrust { get; private set; }
+        public int StartReputation { get; private set; }
+
+        public void Reset(int startMoney, int startTrust = 50, int startReputation = 50)
         {
+            StartTrust = startTrust;
+            StartReputation = startReputation;
             StartMoney = startMoney;
             Sales = SalesRevenue = SalesMargin = Purchases = PurchasesSpent = 0;
             Bounties = Fines = EntitiesKilled = InnocentsKilled = CustomersLost = Rent = Charges = 0;

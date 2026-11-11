@@ -89,6 +89,12 @@ namespace CursedCommerce.Core
         /// <summary>Commandes de clients en attente.</summary>
         public List<CustomerOrder> orders = new List<CustomerOrder>();
 
+        /// <summary>Objectif du jour : identifiant, jour du tirage, progression, atteint ou non.</summary>
+        public string objectiveId;
+        public int objectiveDay;
+        public int objectiveProgress;
+        public bool objectiveDone;
+
         /// <summary>Vampires qui reviendront demain (servis aujourd'hui).</summary>
         public int vampireGuestsTomorrow;
 

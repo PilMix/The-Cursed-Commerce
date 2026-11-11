@@ -593,6 +593,20 @@ Rééquilibrage général (2026-11-11) — **PRIORITAIRE sur les chiffres des se
   balles 25 € les 6 ; 10 → 18 clients/jour ; zombies 6 → 15 %, mimics 6 → 12 %.
 - Dégâts adoucis : mimic 30 (vente) / 12 (discussion) / 18 (refus) ; zombie 20 / 12 / 15 ; premier boss 60 PV.
 
+Contre la répétition, le « grind » et l'économie illisible (retours joueurs, points 1 à 3, 2026-11-11)
+- **Objectifs du jour** (`Campaign/DailyObjectiveDefinition`, `Data/Objectives/`, liste `Campaign.objectives`, 80 % des
+  jours) : vendre N objets, racheter, contenter des clients, gagner N € (vérifié le soir avant charges et loyer),
+  aucun innocent abattu, abattre une créature, fouiller (dès J15, loupe), photographier (dès J12, Polaroid).
+  Tiré le matin avant la sauvegarde (`RunState.objectiveId/Day/Progress/Done`), annoncé, affiché sous le HUD
+  (`HUD/ObjectiveText`), récompense immédiate (€ + réputation). `CampaignDirector.Progress(kind)`.
+- **Avance rapide** (`Visuals/FastForwardController`, bouton `UI/FastForwardButton` en bas à gauche, touche F, ×2,5) :
+  seulement en vue boutique pendant l'ouverture ; coupée au comptoir, en combat, à la fermeture ; la pause reste prioritaire.
+- **Économie lisible** : au comptoir, chaque vente / rachat / refus / renvoi explique ses effets (« Confiance +2 (prix
+  juste) · Réputation +1 (client content) ») ; refus et contre-offres indiquent l'écart en % (`Negotiation.LastGapPercent`) ;
+  variations flottantes (+12 €, −1…) sous l'argent, la confiance et la réputation du HUD ; message quand un client part
+  lassé d'attendre ; bilan du soir avec confiance et réputation du matin → du soir.
+- Événements un peu plus fréquents (livraison 8 %, police 7 %, panne 6 %, nuit sanglante 4 % ≈ 1 jour sur 4).
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

@@ -64,6 +64,16 @@ MonoBehaviour:
   peddlerHour: 11
   rivalFromDay: 29
   rivalPricePercent: 70
+  objectives:
+  - {fileID: 11400000, guid: 8a06d81141f7d63459e13bbda9b2296d, type: 2}
+  - {fileID: 11400000, guid: 26d2ab713b0e00f4ab91b2b2a63277f3, type: 2}
+  - {fileID: 11400000, guid: eaf71be34265af94eae5f46427a47caf, type: 2}
+  - {fileID: 11400000, guid: 948fe58b1dccc164bbdcbf15ffb075f0, type: 2}
+  - {fileID: 11400000, guid: 340b909e5e9734d4a8d05642870e6a7e, type: 2}
+  - {fileID: 11400000, guid: 86bc93ec8d883824abd9492657d5d113, type: 2}
+  - {fileID: 11400000, guid: c833712786e584b408880d1b47fa5cdf, type: 2}
+  - {fileID: 11400000, guid: c64f27a58977f69448552202c12bae5a, type: 2}
+  objectiveChancePercent: 80
   endings:
   - {fileID: 11400000, guid: 29f2f168a66c650428b2cebe2761f789, type: 2}
   - {fileID: 11400000, guid: c9c10d6dbba9e2e41af11ed7f038b14e, type: 2}

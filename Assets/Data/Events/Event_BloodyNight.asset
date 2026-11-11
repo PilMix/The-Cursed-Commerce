@@ -17,7 +17,7 @@ MonoBehaviour:
   announcement: "Nuit sanglante : les cr\xE9atures sont nombreuses aujourd'hui\u2026
     mais les primes sont doubl\xE9es."
   kind: 3
-  chancePercent: 3
+  chancePercent: 4
   minDay: 22
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40

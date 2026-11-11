@@ -110,7 +110,11 @@ namespace CursedCommerce.Visuals
         private void Finish()
         {
             GameTextsCaption();
-            if (!uncertain && subject != null && subject.Type.isEntity) game.LearnCreature(subject.Type);
+            if (!uncertain && subject != null && subject.Type.isEntity)
+            {
+                game.LearnCreature(subject.Type);
+                if (game.CampaignDirector != null) game.CampaignDirector.Progress(Campaign.ObjectiveKind.PhotographEntities);
+            }
         }
 
         private void GameTextsCaption()

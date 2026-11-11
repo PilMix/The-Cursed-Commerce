@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d61d7f30c82b942499143641a6820b30, type: 3}
+  m_Name: Objective_Photo
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.DailyObjectiveDefinition
+  id: c64f27a58977f69448552202c12bae5a
+  description: "Photographie {0} cr\xE9ature"
+  kind: 4
+  target: 1
+  rewardMoney: 60
+  rewardReputation: 2
+  minDay: 12
+  requiredUpgrade: {fileID: 11400000, guid: b34e1a86600c8624f845728f2c6a6ce1, type: 2}
+  weight: 1.2

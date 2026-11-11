@@ -95,6 +95,7 @@ namespace CursedCommerce.Core
             }
             lastHealth = State.health;
             CheckDefeat();
+            if (campaignDirector != null) hud.ObjectiveLine = campaignDirector.ObjectiveHudText();
             hud.Refresh(State, Clock, config.texts);
         }
 
@@ -185,7 +186,7 @@ namespace CursedCommerce.Core
             if (campaignDirector != null) campaignDirector.PrepareDay(State); // événement du jour, avant la sauvegarde
             List<Campaign.StoryPage> story = StoryForToday();
             SaveSystem.Save(State);
-            Report.Reset(State.money);
+            Report.Reset(State.money, State.trust, State.reputation);
 
             if (story.Count > 0 && storyScreen != null)
             {
@@ -269,6 +270,9 @@ namespace CursedCommerce.Core
         {
             LockOnShopView();
 
+            // Objectif du jour vérifié avant les charges et le loyer.
+            string objectiveLine = campaignDirector != null ? campaignDirector.CheckObjectiveAtNight(Report) : null;
+
             // Événement : visite de la police (amende avant le loyer).
             string policeLine = campaignDirector != null ? campaignDirector.OnNightStart(State, Report) : null;
 
@@ -325,6 +329,7 @@ namespace CursedCommerce.Core
             if (curseDamage > 0) info += "\n" + string.Format(texts.curseNightFormat, curseDamage);
             if (!string.IsNullOrEmpty(policeLine)) info += "\n" + policeLine;
             if (!string.IsNullOrEmpty(dustLine)) info += "\n" + dustLine;
+            if (!string.IsNullOrEmpty(objectiveLine)) info += "\n" + objectiveLine;
             if (campaignDirector != null)
             {
                 string orders = campaignDirector.OrdersLine(State);

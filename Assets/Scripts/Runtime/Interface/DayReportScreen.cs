@@ -39,6 +39,8 @@ namespace CursedCommerce.Interface
             body.AppendLine(string.Format(texts.reportFinesFormat, report.Fines));
             body.AppendLine(string.Format(texts.reportKillsFormat, report.EntitiesKilled, report.InnocentsKilled));
             body.AppendLine(string.Format(texts.reportLostFormat, report.CustomersLost));
+            body.AppendLine(string.Format(texts.reportTrustFormat, report.StartTrust, state.trust, (state.trust - report.StartTrust).ToString("+0;-0;0")));
+            body.AppendLine(string.Format(texts.reportReputationFormat, report.StartReputation, state.reputation, (state.reputation - report.StartReputation).ToString("+0;-0;0")));
             if (report.Charges > 0) body.AppendLine(string.Format(texts.reportChargesFormat, report.Charges));
             if (report.Rent > 0) body.AppendLine(string.Format(texts.reportRentFormat, report.Rent));
             body.AppendLine();
