@@ -247,6 +247,7 @@ namespace CursedCommerce.Trading
                 string line = string.Format(customer.Visit.greeting, item.nameWithArticle, negotiation != null ? negotiation.AskPrice : 0);
                 panel.SetDialogue(string.Format(Texts.regularLineFormat, customer.Regular.displayName, line));
                 game.NoteRegular(customer.Regular.displayName, line);
+                game.MeetRegular(customer.Regular);
             }
 
             // Simple visite (huissier) : pas d'achat ni de vente, juste « Au revoir ».

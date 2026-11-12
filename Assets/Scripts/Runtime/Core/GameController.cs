@@ -137,6 +137,33 @@ namespace CursedCommerce.Core
             return true;
         }
 
+        /// <summary>Résumé de la journée en cours (page du registre ; aussi utilisé pour la page « aujourd'hui »).</summary>
+        public DayRecord BuildDayRecord()
+        {
+            DayRecord record = Report.ToRecord(State);
+            if (campaignDirector != null)
+            {
+                record.seasonName = campaignDirector.CurrentSeason != null ? campaignDirector.CurrentSeason.displayName : null;
+                record.eventName = campaignDirector.TodayEvent != null ? campaignDirector.TodayEvent.displayName : null;
+                record.objectiveText = campaignDirector.TodayObjective != null ? campaignDirector.TodayObjective.Text : null;
+            }
+            record.objectiveDone = State.objectiveDone;
+            return record;
+        }
+
+        /// <summary>Registre : une créature (ou un boss) de plus abattue.</summary>
+        public void CountKill(string id) => RunState.Increment(State.killCounts, id);
+
+        /// <summary>Registre : visite d'un client régulier (comptée une fois par jour).</summary>
+        public void MeetRegular(Customers.RegularCustomerDefinition regular)
+        {
+            if (regular == null || lastRegularMet == regular.Id + "@" + State.day) return;
+            lastRegularMet = regular.Id + "@" + State.day;
+            RunState.Increment(State.regularVisits, regular.Id);
+        }
+
+        private string lastRegularMet;
+
         /// <summary>Note une visite de client régulier dans le carnet (une fois par visite).</summary>
         public void NoteRegular(string name, string line)
         {
@@ -300,6 +327,10 @@ namespace CursedCommerce.Core
                 return;
             }
             if (rentWasDue) Report.RecordRent(ShopServices.RentAmount(State.day, config.economy, RentMultiplier));
+
+            // Registre : la page de la journée est écrite (une seule par jour, même si la journée a été rejouée).
+            State.history.RemoveAll(r => r.day == State.day);
+            State.history.Add(BuildDayRecord());
 
             // Objets maudits en stock : ils tourmentent le vendeur pendant la nuit.
             int curseDamage = StockService.NightCurseDamage(State, config.itemCatalog);

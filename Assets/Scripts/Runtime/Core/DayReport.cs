@@ -83,6 +83,23 @@ namespace CursedCommerce.Core
 
         public int DemandFor(string itemId) => demand.TryGetValue(itemId, out int count) ? count : 0;
 
+        /// <summary>Résumé de la journée pour le registre (les textes sont remplis par l'appelant).</summary>
+        public DayRecord ToRecord(RunState state)
+        {
+            return new DayRecord
+            {
+                day = state.day,
+                sales = Sales, salesRevenue = SalesRevenue, salesMargin = SalesMargin,
+                purchases = Purchases, purchasesSpent = PurchasesSpent,
+                bounties = Bounties, fines = Fines,
+                entitiesKilled = EntitiesKilled, innocentsKilled = InnocentsKilled, customersLost = CustomersLost,
+                rent = Rent, charges = Charges,
+                startMoney = StartMoney, endMoney = state.money,
+                startTrust = StartTrust, endTrust = state.trust,
+                startReputation = StartReputation, endReputation = state.reputation,
+            };
+        }
+
         /// <summary>Gain (ou perte) net de la journée.</summary>
         public int Net(int currentMoney) => currentMoney - StartMoney;
     }

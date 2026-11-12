@@ -84,7 +84,7 @@ namespace CursedCommerce.Campaign
             game.ShowMessage(string.Format(game.Config.texts.objectiveDoneFormat, ObjectiveRewardText(TodayObjective)));
         }
 
-        private string ObjectiveRewardText(DailyObjectiveDefinition objective)
+        public string ObjectiveRewardText(DailyObjectiveDefinition objective)
         {
             return string.Format(game.Config.texts.objectiveRewardFormat, objective.rewardMoney, objective.rewardReputation);
         }
@@ -212,8 +212,7 @@ namespace CursedCommerce.Campaign
             if (trendsChanged) game.ShowMessage(TrendsLine(state));
             AnnounceNewThings(state);
             TodayObjective = Campaign != null ? Campaign.FindObjective(state.objectiveId) : null;
-            if (TodayObjective != null) game.ShowMessage(string.Format(game.Config.texts.objectiveAnnounceFormat, TodayObjective.Text,
-                ObjectiveRewardText(TodayObjective)));
+            // L'objectif s'affiche dans son cadre en haut à gauche (et dans le registre) : pas de message en double.
         }
 
         /// <summary>Jour de boss ? (dernier jour de chaque semaine du mois, si le mois a un boss).</summary>

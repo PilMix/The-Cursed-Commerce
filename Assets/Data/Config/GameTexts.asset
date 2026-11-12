@@ -223,7 +223,7 @@ MonoBehaviour:
   reportReputationFormat: "R\xE9putation : {0} \xBB {1} ({2})"
   newInWorkshopFormat: "Nouveau \xE0 l'atelier ce soir : {0}."
   letterFoundFormat: "Une lettre d'Armand ! \xAB {0} \xBB \u2014 elle est dans ton
-    carnet (J)."
+    registre (J)."
   regularNoteFormat: "Jour {0} \u2014 {1} : \xAB {2} \xBB"
   goodbye: Au revoir
   journalTitle: Carnet
@@ -241,7 +241,7 @@ MonoBehaviour:
   rivalButtonFormat: "+{0} \u20AC"
   vanishingCoinsFormat: "Les pi\xE8ces anciennes de la caisse sont tomb\xE9es en
     poussi\xE8re : -{0} \u20AC."
-  journalNewCreatureFormat: "Nouvelle cr\xE9ature dans ton carnet : {0}"
+  journalNewCreatureFormat: "Nouvelle cr\xE9ature dans ton registre : {0}"
   vampireServedMessage: "Il a l'air ravi\u2026 \xAB Je reviendrai demain. Avec des
     amis. \xBB"
   regularLineFormat: '{0} : {1}'

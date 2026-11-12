@@ -478,6 +478,7 @@ namespace CursedCommerce.Combat
             game.State.AddMoney(moneyWon);
             game.State.ChangeReputation(boss.reputationReward);
             game.Report.RecordKill(moneyWon, true);
+            game.CountKill(boss.name);
             resultText.text = string.Format(Texts.bossRewardFormat, moneyWon);
             AudioManager.Play(a => a.coins);
             step = Step.Victory;

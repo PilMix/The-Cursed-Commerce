@@ -681,6 +681,7 @@ namespace CursedCommerce.Customers
             if (!type.isEntity) game.State.innocentsKilled++;
             else
             {
+                game.CountKill(type.name);
                 game.LearnCreature(type);
                 if (game.CampaignDirector != null) game.CampaignDirector.Progress(Campaign.ObjectiveKind.KillEntities);
             }

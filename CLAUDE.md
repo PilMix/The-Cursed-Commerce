@@ -565,8 +565,7 @@ Créatures, améliorations et histoire (choix de l'auteur, 2026-11-11)
   attaque possible).
 - **Thermomètre** (J29, 200 €) : température du mois (`SeasonDefinition.temperature`) moins le froid de l'entité.
   Chat / chien de la boutique : reporté (l'auteur veut le voir plus tard dans la partie).
-- **Carnet** (touche J, `Interface/JournalPanel`) : lettres d'Armand, bestiaire (créature abattue ou photographiée),
-  notes sur les réguliers.
+- **Carnet** : remplacé par le **Registre** (voir « Retours de l'auteur, 8e série »).
 - **8 lettres d'Armand** (`Data/Letters/`, `LetterDefinition`) : 5 % de chance dans un objet racheté, ou vendues par le
   **Colporteur** (créature pacifique, J4 puis tous les 6 jours, objet `Item_SealedLetter` marqué `isStoryLetter`).
 - **Maître Ferrand**, huissier de Vautrin (`Regular_Ferrand`, visites `noTrade` les jours de loyer, répliques de plus en
@@ -678,6 +677,22 @@ Retours de l'auteur, 7e série (2026-11-11)
 - Messages temporaires placés sous l'objectif du jour quand il est affiché (`HudView.PlaceMessage`).
 - Lumière : `CampaignDirector.baseLightIntensity` (1,3) ; la panne de courant la multiplie (0,45).
 - Piège : `sed` sur `GameTexts.asset` avec `\xBB` écrit un octet brut et casse le YAML → éditer en Python (octets).
+
+Retours de l'auteur, 8e série (2026-11-12)
+- Plus d'annonce « Objectif du jour : … » le matin : l'objectif n'est affiché que dans son cadre (et le registre).
+- **Registre** (remplace le carnet `JournalPanel`) : `Interface/LedgerBook` (objet `UI/Ledger`), livre ouvert à deux pages
+  (`Art/UI/Ledger/book.png` 528×320, onglets `tab.png`), ouvert par la touche **J** ou en cliquant la **feuille du
+  comptoir** (`ShopView/.../LedgerSheet`, `Views/LedgerProp` : survol éclairé + infobulle, `Art/Props/ledger_sheet.png`).
+  Onglets : **Journées** (une page par jour : événement, objectif réussi / manqué / en cours, ventes, rachats, primes,
+  amendes, créatures, innocents, clients perdus, loyer + charges, confiance et réputation, bilan net ; la journée en
+  cours est « en direct »), **Clients** (une page par client : ordinaires, habitués, créatures, boss ; les inconnus
+  sont des silhouettes « ??? »), **Bilan** (totaux de la partie, meilleure journée, objectifs, lettres, chasse par
+  créature), **Lettres** (lettres d'Armand, scellées tant qu'elles ne sont pas trouvées). Le jeu continue pendant la
+  lecture ; un combat referme le livre. Textes `ledger*` dans `GameTexts` ; `BossDefinition.ledgerText` (vide = sa
+  dernière réplique).
+- Données sauvegardées : `RunState.history` (`DayRecord`, écrit chaque soir par `GameController.BuildDayRecord`),
+  `killCounts` et `regularVisits` (`IdCount`). Les parties commencées avant n'ont pas l'historique des jours passés.
+- `Editor/LedgerSceneBuilder.Build()` remonte le livre et la feuille dans la scène (utilisé par Claude via MCP).
 
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →

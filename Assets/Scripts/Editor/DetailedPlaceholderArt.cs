@@ -1790,6 +1790,89 @@ namespace CursedCommerce.EditorTools
         /// équerres de laiton et objets de boutique dans les coins), cadres 9-slice et icônes 32×32 des achats.
         /// Tout est dans Art/UI/Shop/.
         /// </summary>
+        /// <summary>
+        /// Registre de la boutique : livre ouvert (528×320, deux pages crème sur une couverture de cuir), onglet
+        /// (9-slice, teinté par le code) et feuille posée sur le comptoir (cliquable en vue boutique).
+        /// </summary>
+        public static void RedrawLedgerArt()
+        {
+            Directory.CreateDirectory(Path.GetFullPath(Root + "UI/Ledger"));
+            Save("UI/Ledger/book.png", 528, 320, 1, LedgerBookArt);
+            Save("UI/Ledger/tab.png", 24, 16, 1, c =>
+            {
+                c.Rect(1, 0, 22, 15, Rgb(20, 16, 18));
+                c.Rect(2, 0, 20, 14, Rgb(225, 225, 225));
+                c.Rect(2, 13, 20, 1, Rgb(255, 255, 255));
+                c.Rect(2, 0, 1, 14, Rgb(240, 240, 240));
+                c.Rect(21, 0, 1, 14, Rgb(170, 170, 170));
+                c.Set(1, 14, Clear); c.Set(22, 14, Clear); c.Set(2, 13, Rgb(20, 16, 18)); c.Set(21, 13, Rgb(20, 16, 18));
+            });
+            Save("Props/ledger_sheet.png", 20, 22, 1, c =>
+            {
+                c.Rect(2, 2, 14, 18, White);
+                for (int y = 5; y < 18; y += 3) c.Rect(4, y, 10, 1, Rgb(150, 160, 190));
+                c.Rect(2, 2, 14, 1, Shade(White, 0.85f));
+                c.Line(14, 0, 19, 11, Rgb(220, 180, 50));
+                c.Set(14, 0, Rgb(60, 50, 40));
+                c.Outline(Ink);
+            });
+        }
+
+        private static void LedgerBookArt(Pix c)
+        {
+            int w = c.W, h = c.H;
+            Color32 leather = Rgb(86, 34, 30), leatherDark = Rgb(56, 22, 22), stitch = Rgb(190, 140, 80);
+            Color32 paper = Rgb(236, 224, 196), paperEdge = Rgb(205, 190, 158);
+            // Couverture
+            c.Rect(0, 8, w, h - 8, leatherDark);
+            c.Rect(2, 10, w - 4, h - 12, leather);
+            for (int x = 8; x < w - 8; x += 6) { c.Rect(x, 13, 3, 1, stitch); c.Rect(x, h - 5, 3, 1, stitch); }
+            for (int y = 16; y < h - 6; y += 6) { c.Rect(5, y, 1, 3, stitch); c.Rect(w - 6, y, 1, 3, stitch); }
+            foreach (var p in new[] { (0, 8), (w - 12, 8), (0, h - 12), (w - 12, h - 12) })
+            {
+                c.Rect(p.Item1, p.Item2, 12, 12, Rgb(176, 136, 62));
+                c.Rect(p.Item1 + 2, p.Item2 + 2, 8, 8, Rgb(214, 172, 86));
+                c.Set(p.Item1 + 5, p.Item2 + 5, Rgb(120, 90, 40));
+            }
+            // Tranche des pages (sous les pages)
+            for (int i = 0; i < 4; i++)
+            {
+                c.Rect(18 - i, 16 + i, w / 2 - 18 + i, 1, i % 2 == 0 ? paperEdge : Shade(paperEdge, 0.85f));
+                c.Rect(w / 2, 16 + i, w / 2 - 18 + i, 1, i % 2 == 0 ? paperEdge : Shade(paperEdge, 0.85f));
+            }
+            // Pages : crème, plus sombres vers la reliure et un peu vers le bord extérieur
+            int top = h - 14, bottom = 20, mid = w / 2;
+            for (int x = 16; x < w - 16; x++)
+            {
+                float fromSpine = Mathf.Abs(x + 0.5f - mid) / (mid - 16);
+                float shade = 1f - 0.16f * Mathf.Pow(1f - fromSpine, 6f) - 0.05f * Mathf.Pow(fromSpine, 8f);
+                Color32 col = Shade(paper, shade);
+                for (int y = bottom; y < top; y++) c.Set(x, y, col);
+            }
+            // Taches et usure discrètes
+            var rnd = new System.Random(7);
+            for (int i = 0; i < 60; i++)
+            {
+                int x = rnd.Next(20, w - 20), y = rnd.Next(bottom + 2, top - 2);
+                if (Mathf.Abs(x - mid) < 6) continue;
+                c.Set(x, y, Shade(c.Get(x, y), 0.94f));
+            }
+            // Reliure
+            c.Rect(mid - 1, bottom - 2, 2, top - bottom + 4, Rgb(120, 96, 70));
+            c.Rect(mid, bottom - 2, 1, top - bottom + 4, Rgb(90, 70, 52));
+            // Bords des pages
+            c.Rect(16, top, w - 32, 1, Shade(paper, 1.04f));
+            c.Rect(16, bottom - 1, w - 32, 1, Shade(paperEdge, 0.8f));
+            c.Rect(15, bottom, 1, top - bottom, Shade(paperEdge, 0.8f));
+            c.Rect(w - 16, bottom, 1, top - bottom, Shade(paperEdge, 0.8f));
+            // Marque-page qui dépasse en bas
+            Color32 ribbon = Rgb(150, 30, 40);
+            c.Rect(mid + 26, 0, 6, bottom, ribbon);
+            c.Rect(mid + 27, 0, 1, bottom, Shade(ribbon, 1.25f));
+            c.Set(mid + 26, 0, Clear); c.Set(mid + 31, 0, Clear); c.Set(mid + 28, 0, Clear); c.Set(mid + 29, 0, Clear);
+            c.Rect(mid + 26, bottom - 1, 6, 1, Shade(ribbon, 0.7f));
+        }
+
         public static void RedrawNightShopArt()
         {
             Directory.CreateDirectory(Path.GetFullPath(Root + "UI/Shop"));

@@ -86,6 +86,9 @@ namespace CursedCommerce.Combat
         [Tooltip("Buste du boss démasqué (256×256), affiché pendant le combat.")]
         public Sprite portrait;
 
+        [Tooltip("Note du registre, affichée une fois le boss vaincu (vide = sa dernière réplique).")]
+        [TextArea(2, 5)] public string ledgerText = "";
+
         [Tooltip("Couleur d'accent (nom, barre de vie).")]
         public Color accentColor = new Color(0.85f, 0.2f, 0.25f);
 

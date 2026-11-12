@@ -54,6 +54,48 @@ namespace CursedCommerce.Core
         public int price;
     }
 
+    /// <summary>Résumé d'une journée terminée, gardé pour le registre (une page par jour).</summary>
+    [Serializable]
+    public class DayRecord
+    {
+        public int day;
+        public string seasonName;
+        public string eventName;
+
+        /// <summary>Texte de l'objectif du jour (vide = aucun) et résultat.</summary>
+        public string objectiveText;
+        public bool objectiveDone;
+
+        public int sales;
+        public int salesRevenue;
+        public int salesMargin;
+        public int purchases;
+        public int purchasesSpent;
+        public int bounties;
+        public int fines;
+        public int entitiesKilled;
+        public int innocentsKilled;
+        public int customersLost;
+        public int rent;
+        public int charges;
+        public int startMoney;
+        public int endMoney;
+        public int startTrust;
+        public int endTrust;
+        public int startReputation;
+        public int endReputation;
+
+        public int Net => endMoney - startMoney;
+    }
+
+    /// <summary>Compteur par identifiant (créatures abattues, visites…), sérialisable en JSON.</summary>
+    [Serializable]
+    public class IdCount
+    {
+        public string id;
+        public int count;
+    }
+
     /// <summary>
     /// État d'une partie en cours : tout ce qui est sauvegardé au début de chaque journée.
     /// Classe de données pure (sans MonoBehaviour) pour être testable et sérialisable en JSON.
@@ -136,6 +178,35 @@ namespace CursedCommerce.Core
 
         /// <summary>La livraison mystère du jour a-t-elle déjà été ajoutée au stock ?</summary>
         public bool eventDeliveryDone;
+
+        /// <summary>Registre : résumé de chaque journée terminée.</summary>
+        public List<DayRecord> history = new List<DayRecord>();
+
+        /// <summary>Registre : créatures et boss abattus (identifiant → nombre).</summary>
+        public List<IdCount> killCounts = new List<IdCount>();
+
+        /// <summary>Registre : visites des clients réguliers (identifiant → nombre).</summary>
+        public List<IdCount> regularVisits = new List<IdCount>();
+
+        /// <summary>Ajoute 1 au compteur <paramref name="id"/> de la liste.</summary>
+        public static void Increment(List<IdCount> counts, string id)
+        {
+            if (string.IsNullOrEmpty(id)) return;
+            foreach (IdCount entry in counts)
+            {
+                if (entry.id != id) continue;
+                entry.count++;
+                return;
+            }
+            counts.Add(new IdCount { id = id, count = 1 });
+        }
+
+        /// <summary>Valeur du compteur <paramref name="id"/> (0 s'il n'existe pas).</summary>
+        public static int CountOf(List<IdCount> counts, string id)
+        {
+            foreach (IdCount entry in counts) if (entry.id == id) return entry.count;
+            return 0;
+        }
 
         /// <summary>Origine des derniers dégâts subis (non sauvegardé).</summary>
         [NonSerialized] public DamageSource lastDamageSource;

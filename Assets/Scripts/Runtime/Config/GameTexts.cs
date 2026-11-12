@@ -292,6 +292,58 @@ namespace CursedCommerce.Config
         public string journalEmptyLetters = "Aucune lettre pour l'instant. Armand cachait parfois des lettres dans ses objets… et quelqu'un d'étrange en vend.";
         public string journalEmptyBestiary = "Aucune créature identifiée. Abats-en une, ou photographie-la, pour la noter ici.";
         public string journalEmptyRegulars = "Tu ne connais encore aucun habitué.";
+
+        [Header("Registre (livre ouvert depuis la feuille du comptoir ou la touche J)")]
+        public string ledgerTitle = "Registre de la boutique";
+        public string ledgerDaysTab = "Journées";
+        public string ledgerClientsTab = "Clients";
+        public string ledgerStatsTab = "Bilan";
+        public string ledgerLettersTab = "Lettres";
+        public string ledgerClose = "Fermer (J)";
+        [Tooltip("Infobulle de la feuille posée sur le comptoir.")]
+        public string ledgerTooltip = "Registre (J) : journées, clients rencontrés, bilan, lettres";
+        [Tooltip("{0} = page de gauche, {1} = nombre de pages.")] public string ledgerPageFormat = "{0} / {1}";
+        [Tooltip("{0} = jour.")] public string ledgerDayTitleFormat = "Jour {0}";
+        public string ledgerToday = "aujourd'hui, en cours";
+        [Tooltip("{0} = événement.")] public string ledgerEventFormat = "Événement : {0}";
+        public string ledgerNoObjective = "Pas d'objectif ce jour-là.";
+        [Tooltip("{0} = objectif.")] public string ledgerObjectiveFormat = "Objectif : {0}";
+        [Tooltip("{0} = récompense.")] public string ledgerObjectiveDone = "Réussi ! ({0})";
+        public string ledgerObjectiveFailed = "Manqué.";
+        [Tooltip("{0} = récompense.")] public string ledgerObjectivePending = "En cours. Récompense : {0}";
+        [Tooltip("{0} ventes, {1} recette, {2} marge (avec signe), {3} rachats, {4} dépensé, {5} primes, {6} amendes, " +
+                 "{7} créatures, {8} innocents, {9} clients perdus, {10} loyer + charges, {11}/{12} confiance, {13}/{14} réputation.")]
+        [TextArea(4, 12)] public string ledgerDayStatsFormat =
+            "Ventes : {0} ({1} €, marge {2} €)\nRachats : {3} (-{4} €)\nPrimes : +{5} €   Amendes : -{6} €\n" +
+            "Créatures abattues : {7}   Innocents : {8}\nClients perdus : {9}\nLoyer et charges : -{10} €\n" +
+            "Confiance : {11} » {12}   Réputation : {13} » {14}";
+        [Tooltip("{0} = gain net avec signe.")] public string ledgerNetFormat = "Bilan de la journée : {0} €";
+        public string ledgerBlankPage = "Page blanche.";
+        public string ledgerUnknownName = "???";
+        public string ledgerUnknownCreature = "Une créature que tu n'as pas encore identifiée. Abats-la ou photographie-la pour la noter ici.";
+        public string ledgerUnknownRegular = "Un habitué que tu n'as pas encore rencontré.";
+        public string ledgerUnknownBoss = "Quelque chose viendra, un soir…";
+        [Tooltip("{0} = nombre.")] public string ledgerVisitsFormat = "Visites : {0}";
+        [Tooltip("{0} = nombre.")] public string ledgerKillsFormat = "Abattus : {0}";
+        [Tooltip("{0} = nombre.")] public string ledgerBossDefeatedFormat = "Vaincu {0} fois";
+        public string ledgerRegularGone = "Ne reviendra plus jamais.";
+        public string ledgerNormalTitle = "Les clients ordinaires";
+        [TextArea(2, 5)] public string ledgerNormalText = "Des gens normaux, la plupart du temps. Les abattre coûte cher : amende de la police, confiance et réputation en baisse.";
+        [Tooltip("{0} = nombre.")] public string ledgerInnocentsFormat = "Innocents abattus : {0}";
+        public string ledgerStatsShopTitle = "La boutique";
+        public string ledgerStatsHuntTitle = "La chasse";
+        [Tooltip("{0} jours, {1} ventes, {2} recette, {3} marge, {4} rachats, {5} dépensé, {6} clients perdus, " +
+                 "{7}/{8} objectifs, {9} meilleure journée, {10}/{11} lettres.")]
+        [TextArea(4, 12)] public string ledgerStatsFormat =
+            "Jours tenus : {0}\nVentes : {1} ({2} €)\nMarge totale : {3} €\nRachats : {4} ({5} €)\n" +
+            "Clients perdus : {6}\nObjectifs réussis : {7} / {8}\nMeilleure journée : {9}\nLettres d'Armand : {10} / {11}";
+        [Tooltip("{0} = jour, {1} = gain.")] public string ledgerBestDayFormat = "jour {0} (+{1} €)";
+        public string ledgerNone = "aucune";
+        [Tooltip("{0} primes, {1} amendes, {2} innocents.")]
+        [TextArea(2, 6)] public string ledgerHuntFormat = "Primes gagnées : {0} €\nAmendes payées : {1} €\nInnocents abattus : {2}\n";
+        public string ledgerHuntEmpty = "Aucune créature abattue pour l'instant.";
+        public string ledgerLetterLocked = "Lettre scellée";
+        public string ledgerLetterLockedText = "Une lettre d'Armand reste à trouver. Il les cachait dans ses objets… et quelqu'un d'étrange en vend.";
         public string rivalHeader = "— Givre & Fils —";
         [Tooltip("{0} = nombre d'objets maudits, {1} = prix total.")] public string rivalOfferFormat = "Ils rachètent tes {0} objet(s) maudit(s)";
         [Tooltip("{0} = prix total.")] public string rivalButtonFormat = "+{0} €";
