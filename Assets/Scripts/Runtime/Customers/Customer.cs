@@ -306,15 +306,8 @@ namespace CursedCommerce.Customers
             path.Clear();
             path.AddRange(layout.FindPath(Node, target));
             Node = target;
-            // Points intermédiaires légèrement décalés : trajets moins mécaniques (la destination reste exacte).
-            float jitter = Type != null ? Type.pathJitter : 0f;
-            for (int i = 0; i < path.Count - 1; i++)
-            {
-                path[i] += new Vector3(Random.Range(-jitter, jitter), Random.Range(-jitter, jitter) * 0.6f, 0f);
-            }
         }
 
-        private Vector3 velocity;
         private float speedFactor = 1f;
 
         private void Update()
@@ -345,30 +338,16 @@ namespace CursedCommerce.Customers
                 }
             }
 
-            // Marche « naturelle » : accélération, virages arrondis (on coupe un peu les points intermédiaires),
-            // freinage à l'approche de la destination, vitesse propre à chaque client.
+            // Marche en ligne droite à vitesse constante ; chaque client a son propre pas (plus ou moins rapide).
             if (speedFactor == 1f && Type.walkSpeedVariation > 0f)
                 speedFactor = 1f + Random.Range(-Type.walkSpeedVariation, Type.walkSpeedVariation);
             Vector3 next = path[0];
-            bool last = path.Count == 1;
-            Vector3 toNext = next - transform.position;
-            float distance = toNext.magnitude;
-            float maxSpeed = Type.walkSpeed * speedFactor;
-            if (last) maxSpeed *= Mathf.Clamp(distance / 0.8f, 0.25f, 1f);
-            Vector3 desired = distance > 0.0001f ? toNext / distance * maxSpeed : Vector3.zero;
-            velocity = Vector3.MoveTowards(velocity, desired, Type.walkAcceleration * Time.deltaTime);
-            Vector3 step = velocity * Time.deltaTime;
-            if (step.magnitude >= distance || distance < (last ? 0.02f : 0.35f))
+            transform.position = Vector3.MoveTowards(transform.position, next, Type.walkSpeed * speedFactor * Time.deltaTime);
+            if ((transform.position - next).sqrMagnitude < 0.0001f)
             {
-                if (last)
-                {
-                    transform.position = next;
-                    velocity = Vector3.zero;
-                }
-                else transform.position += step;
+                transform.position = next;
                 path.RemoveAt(0);
             }
-            else transform.position += step;
         }
     }
 }

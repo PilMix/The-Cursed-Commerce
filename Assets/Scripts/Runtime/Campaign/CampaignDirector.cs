@@ -19,6 +19,10 @@ namespace CursedCommerce.Campaign
         [Tooltip("Lumière globale 2D de la scène (ambiance des saisons, panne de courant).")]
         [SerializeField] private Light2D globalLight;
 
+        [Tooltip("Intensité normale de la lumière de la boutique (1 = neutre, plus = pièce plus claire). " +
+                 "Une panne de courant la multiplie par l'intensité de l'événement.")]
+        [Range(0.5f, 2f)] [SerializeField] private float baseLightIntensity = 1.3f;
+
         [Tooltip("Tilemap du sol de la boutique (décor des saisons).")]
         [SerializeField] private Tilemap floorMap;
 
@@ -189,7 +193,8 @@ namespace CursedCommerce.Campaign
             if (globalLight != null)
             {
                 globalLight.color = CurrentSeason != null ? CurrentSeason.ambientLight : Color.white;
-                globalLight.intensity = TodayEvent != null && TodayEvent.kind == DayEventKind.PowerOutage ? TodayEvent.lightIntensity : 1f;
+                globalLight.intensity = TodayEvent != null && TodayEvent.kind == DayEventKind.PowerOutage
+                    ? TodayEvent.lightIntensity * baseLightIntensity : baseLightIntensity;
             }
 
             // Annonces : nouveau mois, événement, livraison.

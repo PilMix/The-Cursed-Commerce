@@ -158,12 +158,6 @@ namespace CursedCommerce.Customers
         [Tooltip("Variation de vitesse d'un client à l'autre (0,15 = ±15 %) : tout le monde ne marche pas au même pas.")]
         [Range(0f, 0.5f)] public float walkSpeedVariation = 0.15f;
 
-        [Tooltip("Écart aléatoire autour des points de passage (unités) : les trajets ne sont jamais tout à fait les mêmes.")]
-        [Range(0f, 1f)] public float pathJitter = 0.35f;
-
-        [Tooltip("Accélération / freinage (unités par seconde²) : démarrage et arrêt en douceur, virages arrondis.")]
-        [Min(0.5f)] public float walkAcceleration = 9f;
-
         [Tooltip("Probabilité (%) qu'un client de ce type vienne VENDRE un objet (sinon il vient acheter).")]
         [Range(0, 100)] public int sellerChancePercent = 35;
 

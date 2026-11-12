@@ -672,9 +672,11 @@ Retours de l'auteur, 7e série (2026-11-11)
 - **Clignement des yeux** : `CharacterLook.blinkSprite` (calques `Art/Portraits/Blink/*_blink.png`, paupières couleur
   peau, dessinés par `RedrawLooks`) ; `CounterViewPresenter` les affiche de temps en temps (parfois deux fois). Les
   indices (yeux jaunes…) restent au-dessus : un mimic ne ferme pas les yeux.
-- **Marche plus naturelle** (`Customer.Update`) : accélération / freinage, virages arrondis, points de passage
-  légèrement décalés, vitesse propre à chaque client — réglages `walkSpeedVariation`, `pathJitter`,
-  `walkAcceleration` du type de client.
+- **Marche** : ligne droite à vitesse constante (l'essai accélération / virages arrondis « glissait », retiré à la
+  demande de l'auteur) ; seule la vitesse varie d'un client à l'autre (`walkSpeedVariation`).
+- Négociation : boutons −10/−1/+1/+10 étroits (28 px), le prix prend la place libre.
+- Messages temporaires placés sous l'objectif du jour quand il est affiché (`HudView.PlaceMessage`).
+- Lumière : `CampaignDirector.baseLightIntensity` (1,3) ; la panne de courant la multiplie (0,45).
 - Piège : `sed` sur `GameTexts.asset` avec `\xBB` écrit un octet brut et casse le YAML → éditer en Python (octets).
 
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,

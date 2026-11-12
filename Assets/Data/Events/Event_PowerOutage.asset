@@ -22,6 +22,6 @@ MonoBehaviour:
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40
   cursedCondition: {fileID: 0}
-  lightIntensity: 0.3
+  lightIntensity: 0.45
   entityPercentBonus: 30
   bountyMultiplier: 2

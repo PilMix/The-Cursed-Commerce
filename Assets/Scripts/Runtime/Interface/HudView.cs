@@ -132,7 +132,15 @@ namespace CursedCommerce.Interface
             if (messagePlate == null) return;
             if (float.IsNaN(messageBase.x)) messageBase = messagePlate.anchoredPosition;
             bool counter = viewManager != null && viewManager.CurrentView == Views.ViewId.Counter;
-            messagePlate.anchoredPosition = messageBase + new Vector2(counter ? counterMessageShift : 0f, -messageOffset);
+            float offset = messageOffset;
+            // Objectif affiché en haut à gauche : les messages passent juste en dessous pour ne pas le chevaucher.
+            if (objectiveText != null && objectiveText.gameObject.activeInHierarchy
+                && objectiveText.transform.parent is RectTransform objectivePlate)
+            {
+                float objectiveBottom = objectivePlate.anchoredPosition.y - objectivePlate.rect.height - 3f;
+                offset = Mathf.Max(offset, messageBase.y - objectiveBottom);
+            }
+            messagePlate.anchoredPosition = messageBase + new Vector2(counter ? counterMessageShift : 0f, -offset);
         }
 
         /// <summary>Objectif masqué (ex. pendant la bulle du tutoriel, pour ne pas se chevaucher).</summary>
