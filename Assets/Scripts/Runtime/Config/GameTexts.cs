@@ -319,6 +319,8 @@ namespace CursedCommerce.Config
             "Confiance : {11} » {12}   Réputation : {13} » {14}";
         [Tooltip("{0} = gain net avec signe.")] public string ledgerNetFormat = "Bilan de la journée : {0} €";
         public string ledgerBlankPage = "Page blanche.";
+        [Tooltip("Page d'un jour sans notes (partie commencée avant l'arrivée du registre).")]
+        public string ledgerMissingDay = "Rien n'a été noté ce jour-là : cette partie a commencé avant que tu tiennes ce registre.";
         public string ledgerUnknownName = "???";
         public string ledgerUnknownCreature = "Une créature que tu n'as pas encore identifiée. Abats-la ou photographie-la pour la noter ici.";
         public string ledgerUnknownRegular = "Un habitué que tu n'as pas encore rencontré.";

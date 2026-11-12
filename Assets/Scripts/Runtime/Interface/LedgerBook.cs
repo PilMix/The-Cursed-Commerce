@@ -185,8 +185,17 @@ namespace CursedCommerce.Interface
             var records = new List<DayRecord>(game.State.history);
             records.Sort((a, b) => a.day.CompareTo(b.day));
             bool todayWritten = records.Count > 0 && records[records.Count - 1].day >= game.State.day;
-            if (!todayWritten && game.IsShopActive) records.Add(game.BuildDayRecord());
-            foreach (DayRecord record in records) pages.Add(DayPage(record, record.day == game.State.day && !todayWritten));
+            bool live = !todayWritten; // la journée en cours (la page du soir est écrite à la tombée de la nuit)
+            if (live) records.Add(game.BuildDayRecord());
+            // Une page par jour depuis le jour 1, même pour les jours sans notes (partie commencée avant le registre).
+            int lastDay = Mathf.Max(records.Count > 0 ? records[records.Count - 1].day : 0, live ? game.State.day : game.State.day - 1);
+            for (int day = 1; day <= lastDay; day++)
+            {
+                DayRecord record = records.Find(r => r.day == day);
+                pages.Add(record != null
+                    ? DayPage(record, live && day == game.State.day)
+                    : new Page { title = string.Format(Texts.ledgerDayTitleFormat, day), body = Texts.ledgerMissingDay });
+            }
         }
 
         private Page DayPage(DayRecord r, bool live)
@@ -312,7 +321,7 @@ namespace CursedCommerce.Interface
             RunState state = game.State;
             var records = new List<DayRecord>(state.history);
             bool todayWritten = records.Any(r => r.day >= state.day);
-            if (!todayWritten && game.IsShopActive) records.Add(game.BuildDayRecord()); // la journée en cours compte aussi
+            if (!todayWritten) records.Add(game.BuildDayRecord()); // la journée en cours compte aussi
             int sales = records.Sum(r => r.sales), revenue = records.Sum(r => r.salesRevenue), margin = records.Sum(r => r.salesMargin);
             int purchases = records.Sum(r => r.purchases), spent = records.Sum(r => r.purchasesSpent);
             int lost = records.Sum(r => r.customersLost);

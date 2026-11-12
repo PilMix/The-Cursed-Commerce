@@ -691,7 +691,8 @@ Retours de l'auteur, 8e série (2026-11-12)
   lecture ; un combat referme le livre. Textes `ledger*` dans `GameTexts` ; `BossDefinition.ledgerText` (vide = sa
   dernière réplique).
 - Données sauvegardées : `RunState.history` (`DayRecord`, écrit chaque soir par `GameController.BuildDayRecord`),
-  `killCounts` et `regularVisits` (`IdCount`). Les parties commencées avant n'ont pas l'historique des jours passés.
+  `killCounts` et `regularVisits` (`IdCount`). Les parties commencées avant n'ont pas l'historique des jours passés :
+  le registre affiche quand même une page par jour (texte `ledgerMissingDay`), du jour 1 au jour en cours.
 - `Editor/LedgerSceneBuilder.Build()` remonte le livre et la feuille dans la scène (utilisé par Claude via MCP).
 
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
