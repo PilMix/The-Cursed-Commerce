@@ -98,7 +98,8 @@ Les avis des jeux du même genre reprochent surtout la **répétition** : il en 
 - 🎨 Remplacer ces sons par de vrais sons (même nom de fichier) quand tu veux.
 - 🟢 Pas encore de sons : pas des clients, porte qui se ferme, combat de boss (projectiles), sons propres à chaque
   créature (grognement du zombie, rire du mimic…).
-- 🎨 Musiques : menu, journée, nuit, combat, boss (+ une par saison ?).
+- 🎨 Musiques : menu, journée, nuit, combat, boss ; emplacements prêts aussi par mois (jour / nuit) et par boss
+  (+ forme finale). Mode d'emploi : `Assets/Audio/Music/LISEZ-MOI.txt`.
 
 ## 6. Interface et confort
 

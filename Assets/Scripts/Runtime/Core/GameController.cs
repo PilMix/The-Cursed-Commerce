@@ -289,7 +289,10 @@ namespace CursedCommerce.Core
         {
             bool open = Clock != null && (Clock.Phase == DayPhase.Morning || Clock.Phase == DayPhase.Afternoon
                                           || Clock.Phase == DayPhase.MorningClosing || Clock.Phase == DayPhase.AfternoonClosing);
-            AudioManager.Music(a => open ? a.dayMusic : a.nightMusic);
+            // La saison peut avoir ses propres musiques ; sinon, celles de Audio.asset.
+            Campaign.SeasonDefinition season = campaignDirector != null ? campaignDirector.CurrentSeason : null;
+            AudioClip seasonMusic = season == null ? null : open ? season.dayMusic : season.nightMusic;
+            AudioManager.Music(a => seasonMusic != null ? seasonMusic : open ? a.dayMusic : a.nightMusic);
         }
 
         private void OnPhaseChanged(DayPhase phase)

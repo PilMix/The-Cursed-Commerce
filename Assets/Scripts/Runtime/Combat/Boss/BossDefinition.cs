@@ -105,6 +105,13 @@ namespace CursedCommerce.Combat
         [Tooltip("Réplique au comptoir, avant le combat.")]
         [TextArea(1, 3)] public string greetingLine = "Bonsoir… Vous fermez bientôt, n'est-ce pas ?";
 
+        [Header("Musique")]
+        [Tooltip("Musique du combat contre ce boss. Vide = « Boss Music » de Audio.asset (ou, à défaut, « Combat Music »).")]
+        public AudioClip music;
+
+        [Tooltip("Musique du combat en forme finale (dernière semaine du mois). Vide = la musique ci-dessus.")]
+        public AudioClip finalFormMusic;
+
         [Header("Dialogues du combat")]
         [Tooltip("Répliques au début du combat (le joueur passe à la suivante avec Espace ou un clic).")]
         [TextArea(1, 3)] public List<string> introLines = new List<string> { "Enfin, nous voilà seuls." };

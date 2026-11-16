@@ -324,6 +324,9 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
   `endSting`) et boucles (`shopAmbience` horloge, `heartbeat` sous `heartbeatBelowHealthPercent`, `powerHum` en panne)
   gérées par `GameController.UpdateAmbience` via `AudioManager.Loop` (coupées en pause / fin de partie).
   Le clic des boutons est joué par `AudioManager` pour tout bouton ou case interactif sous la souris.
+- **Musiques de l'auteur** dans `Assets/Audio/Music/` (mode d'emploi : `LISEZ-MOI.txt` du dossier). Priorités :
+  `SeasonDefinition.dayMusic/nightMusic` » `AudioConfig.dayMusic/nightMusic` (`GameController.RefreshMusic`) ;
+  `BossDefinition.finalFormMusic` (forme finale) » `BossDefinition.music` » `AudioConfig.bossMusic` » `combatMusic`.
 - `Core/AudioManager` (objet `Audio` dans chaque scène) : musique avec fondu, effets, volumes de `GameSettings`.
   API : `AudioManager.Play(a => a.gunshot)`, `AudioManager.Music(a => a.dayMusic)`. Musique de jour pendant
   l'ouverture, de nuit en pause et la nuit, de combat pendant les QTE.

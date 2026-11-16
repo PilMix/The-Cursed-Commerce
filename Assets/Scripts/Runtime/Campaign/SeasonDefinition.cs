@@ -31,6 +31,13 @@ namespace CursedCommerce.Campaign
         [Tooltip("Couleur de la lumière ambiante (blanc = normale).")]
         public Color ambientLight = Color.white;
 
+        [Header("Musiques du mois (vide = musique par défaut de Audio.asset)")]
+        [Tooltip("Musique de la boutique ouverte pendant ce mois. Vide = « Day Music » de Audio.asset.")]
+        public AudioClip dayMusic;
+
+        [Tooltip("Musique de la pause de midi et de la nuit pendant ce mois. Vide = « Night Music » de Audio.asset.")]
+        public AudioClip nightMusic;
+
         [Header("Boss")]
         [Tooltip("Boss du mois : il vient chaque semaine (de plus en plus fort), en forme finale la dernière. Vide = pas de boss.")]
         public Combat.BossDefinition boss;

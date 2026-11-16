@@ -1,0 +1,24 @@
+MUSIQUES DU JEU — mode d'emploi
+
+1. Copie tes morceaux dans ce dossier (Assets/Audio/Music/). Format conseillé : .ogg (.wav et .mp3 marchent aussi).
+2. Dans Unity, clique sur chaque morceau et règle dans l'Inspector : Load Type = Streaming, puis Apply.
+3. Glisse les morceaux dans les champs prévus (tous facultatifs : un champ vide = musique par défaut, ou silence).
+
+Musiques par défaut — Assets/Data/Config/Audio.asset, partie « Musiques » :
+  - Menu Music    : page d'accueil
+  - Day Music     : boutique ouverte (matin et après-midi)
+  - Night Music   : pause de midi et nuit
+  - Combat Music  : combat contre une créature
+  - Boss Music    : combat de boss (vide = Combat Music)
+
+Musiques d'un mois — Assets/Data/Seasons/<mois>.asset, partie « Musiques du mois » :
+  - Day Music     : boutique ouverte pendant ce mois (vide = Day Music de Audio.asset)
+  - Night Music   : pause et nuit pendant ce mois (vide = Night Music de Audio.asset)
+
+Musique d'un boss — Assets/Data/Bosses/<boss>.asset, partie « Musique » :
+  - Music            : combat contre ce boss (vide = Boss Music de Audio.asset)
+  - Final Form Music : combat en forme finale, dernière semaine du mois (vide = Music)
+
+Les musiques tournent en boucle avec un fondu entre deux morceaux (Music Fade Seconds dans Audio.asset) :
+prévois une fin qui s'enchaîne sans silence avec le début.
+Pour remplacer un morceau : écrase le fichier en gardant le même nom, le lien est conservé.

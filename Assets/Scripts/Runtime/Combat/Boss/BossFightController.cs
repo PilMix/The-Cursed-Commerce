@@ -116,7 +116,9 @@ namespace CursedCommerce.Combat
             if (strength.finalForm) introLines.AddRange(boss.finalIntroLines);
 
             game.InCombat = true;
-            AudioManager.Music(a => a.bossMusic != null ? a.bossMusic : a.combatMusic);
+            // Musique : forme finale du boss » musique du boss » musique de boss commune » musique de combat.
+            AudioClip ownMusic = strength.finalForm && boss.finalFormMusic != null ? boss.finalFormMusic : boss.music;
+            AudioManager.Music(a => ownMusic != null ? ownMusic : a.bossMusic != null ? a.bossMusic : a.combatMusic);
             root.SetActive(true);
 
             portrait.sprite = boss.portrait;
