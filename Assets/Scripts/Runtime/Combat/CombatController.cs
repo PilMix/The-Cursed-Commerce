@@ -197,8 +197,10 @@ namespace CursedCommerce.Combat
 
             if (!game.IsRunEnded && fightAffectsAttacker)
             {
-                if (won) customers.Shoot(fought, int.MaxValue / 2); // la créature est terrassée : mêmes effets qu'un tir mortel
-                else customers.SendAway(fought);                    // elle s'enfuit
+                // Terrassée : mêmes effets qu'un tir mortel. Une créature insensible aux balles (fantôme…) ne peut pas
+                // mourir ainsi : vaincue ou non, elle s'enfuit au lieu de rester plantée au comptoir.
+                bool killed = won && fought != null && !fought.Type.immuneToBullets && customers.Shoot(fought, int.MaxValue / 2);
+                if (!killed) customers.SendAway(fought);
             }
             Action<bool> callback = onFinished;
             onFinished = null;

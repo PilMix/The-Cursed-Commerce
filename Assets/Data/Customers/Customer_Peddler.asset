@@ -61,7 +61,7 @@ MonoBehaviour:
   noShadowInShop: 0
   noReflection: 0
   ghostly: 0
-  immuneToBullets: 0
+  immuneToBullets: 1
   immuneMessage: "La balle le traverse\u2026"
   vanishingPayment: 0
   friendsNextDayIfServed: 0

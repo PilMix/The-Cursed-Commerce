@@ -566,6 +566,8 @@ Créatures, améliorations et histoire (choix de l'auteur, 2026-11-11)
 - **Thermomètre** (J29, 200 €) : température du mois (`SeasonDefinition.temperature`) moins le froid de l'entité.
   Chat / chien de la boutique : reporté (l'auteur veut le voir plus tard dans la partie).
 - **Carnet** : remplacé par le **Registre** (voir « Retours de l'auteur, 8e série »).
+- Le **Colporteur** est insensible aux balles (correctif du 2026-11-16 : on pouvait l'abattre sans pénalité).
+  Une créature insensible vaincue en combat s'enfuit (`CombatController.Finish`).
 - **8 lettres d'Armand** (`Data/Letters/`, `LetterDefinition`) : 5 % de chance dans un objet racheté, ou vendues par le
   **Colporteur** (créature pacifique, J4 puis tous les 6 jours, objet `Item_SealedLetter` marqué `isStoryLetter`).
 - **Maître Ferrand**, huissier de Vautrin (`Regular_Ferrand`, visites `noTrade` les jours de loyer, répliques de plus en
