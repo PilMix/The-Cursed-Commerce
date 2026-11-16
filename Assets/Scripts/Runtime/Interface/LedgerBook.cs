@@ -167,7 +167,7 @@ namespace CursedCommerce.Interface
             view.title.text = page?.title ?? string.Empty;
             view.subtitle.text = page?.subtitle ?? string.Empty;
             view.subtitle.gameObject.SetActive(!string.IsNullOrEmpty(page?.subtitle));
-            view.body.text = page?.body ?? string.Empty;
+            view.body.text = MoneyText.CleanSignedZeroes(page?.body ?? string.Empty);
             bool hasImage = page != null && page.image != null;
             view.image.gameObject.SetActive(hasImage);
             if (hasImage)

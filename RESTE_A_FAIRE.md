@@ -15,21 +15,17 @@ Légende : 🔴 bloquant / bug · 🟠 important · 🟢 confort ou idée · �
   `FastForwardController` (désactivé), ancien mode QTE clavier / cibles. À supprimer, ou à garder pour un futur mode.
 - 🟢 Les parties commencées avant le registre ont des pages vides pour les jours passés (normal, mais à savoir).
 
-## 2. Textes qui se superposent (à vérifier en jeu)
+## 2. Textes qui se superposent — ✅ passe faite le 2026-11-16
 
-Dans la scène `Game`, **65 textes sur 112** n'ont ni retour à la ligne forcé ni taille automatique : avec un texte
-long, ils débordent de leur cadre. Ceux qui risquent le plus :
-- 🟠 **Registre** (`Body`) : la page « Journée » a 15 lignes de stats + objectif + événement → peut dépasser du bas
-  de la page sur une grosse journée. Idem les pages « Clients » avec 3 notes d'habitué.
-- 🟠 **Vue vendeur** : `Dialogue` (répliques longues des habitués / boss), `Feedback` (« Confiance +2 (prix juste) ·
-  Réputation +1 (client content) »), `Clues`, `Price` (prix > 999 €), `Thermometer`.
-- 🟠 **HUD** : `money` (≥ 10 000 €), `day` (« Jour 84 — Fin d'automne »), `phase`, `EventMessage`.
-- 🟠 **Combat de boss** : `BossName`, `Dialogue` des répliques d'intro, `BossHealthText`.
-- 🟠 **Menu** (`MainMenu`) : 17 textes sur 21 dans le même cas (descriptions de difficulté, avertissement d'écrasement).
-- → Passe complète à faire : forcer le retour à la ligne + taille auto (min/max) sur tous les blocs de texte variables,
-  puis tester avec les textes les plus longs (noms de saison, montants à 5 chiffres, répliques de boss).
-- ⚠️ Je n'ai pas pu le vérifier visuellement aujourd'hui : **Unity n'est plus connecté à Claude (serveur MCP
-  « UnityMCP » injoignable)**. Relancer Unity / le serveur MCP pour la passe de vérification en jeu.
+- ✅ Les textes à cadre fixe dont le contenu varie passent à la ligne et **rétrécissent tout seuls** (taille auto,
+  jusqu'à ~60 % de leur taille, puis « … ») : réplique du client, légende de la photo, thermomètre, onglets et titre
+  du registre, combat de boss (nom, PV, répliques, consigne, résultat), écran d'histoire, boutons et emplacements du menu.
+- ✅ Les textes dans des groupes de mise en page (HUD, bilan, stock, colonne du comptoir) s'agrandissent avec leur
+  cadre : vérifiés en jeu avec des valeurs extrêmes (123 456 €, message d'effets sur 3 lignes, réplique de 4 lignes).
+- ✅ « -0 € » / « +0 € » affichés « 0 € » (bilan du soir et registre, `Interface/MoneyText`).
+- ✅ Registre : fond totalement opaque (le titre chevauchait l'objectif du jour vu par transparence).
+- ✅ Menu : l'emplacement sélectionné ne déborde plus sur le cadre (zoom 1,07 » 1,02).
+- À surveiller : l'écran d'histoire et les répliques de boss n'ont pas été vus en jeu avec tes textes définitifs.
 
 ## 3. Contenu de jeu manquant
 

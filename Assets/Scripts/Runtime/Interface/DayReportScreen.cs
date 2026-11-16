@@ -49,7 +49,7 @@ namespace CursedCommerce.Interface
             string color = ColorUtility.ToHtmlStringRGB(net >= 0 ? gainColor : lossColor);
             string signed = net > 0 ? "+" + net : net.ToString();
             body.Append($"<color=#{color}>{string.Format(texts.reportNetFormat, signed)}</color>");
-            bodyText.text = body.ToString();
+            bodyText.text = MoneyText.CleanSignedZeroes(body.ToString());
             gameObject.SetActive(true);
         }
 

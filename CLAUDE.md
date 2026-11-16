@@ -697,6 +697,12 @@ Retours de l'auteur, 8e série (2026-11-12)
   le registre affiche quand même une page par jour (texte `ledgerMissingDay`), du jour 1 au jour en cours.
 - `Editor/LedgerSceneBuilder.Build()` remonte le livre et la feuille dans la scène (utilisé par Claude via MCP).
 
+Passe sur les textes (2026-11-16)
+- Textes à cadre fixe et contenu variable : retour à la ligne + taille auto (max = taille d'origine, min ≈ 60 %) +
+  « … » ; les textes dans des groupes de mise en page agrandissent leur cadre. Un nouveau texte variable doit suivre
+  la même règle. `Interface/MoneyText.CleanSignedZeroes` : « -0 € » » « 0 € » (bilan, registre).
+- Liste de ce qu'il reste à faire : `RESTE_A_FAIRE.md` (à la racine du projet), tenue à jour.
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.
