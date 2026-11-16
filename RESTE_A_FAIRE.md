@@ -89,11 +89,15 @@ Les avis des jeux du même genre reprochent surtout la **répétition** : il en 
 - Rappel : écraser les PNG avec le même nom garde tous les liens. **Ne plus lancer `DetailedPlaceholderArt`**
   une fois tes dessins en place.
 
-## 5. Son et musique — rien pour l'instant
+## 5. Son et musique — sons temporaires en place (2026-11-16)
 
-- 🔴 **Aucun son dans le jeu** (retirés à ta demande). Le système est prêt (`Config/Audio.asset`). Le son est la
-  moitié de l'horreur : cloche de porte, pas, tir, rechargement, pièces, voix « blabla » du dialogue, hurlement,
-  battement de cœur à PV bas, grésillement de la panne, ambiance de boutique (horloge comtoise !).
+- ✅ **20 sons temporaires** synthétisés (`Assets/Audio/Sfx/`, rangés dans `Config/Audio.asset`) : cloche de porte,
+  tir, rechargement, barillet vide, blessure, pièces, voix du dialogue, combat réussi / raté, bip du détecteur,
+  hurlement, Polaroid, interrupteur, page du registre, clic des boutons, objectif atteint, fin de partie ; en boucle :
+  horloge comtoise (boutique ouverte), battement de cœur (PV < 30 %), grésillement (panne de courant).
+- 🎨 Remplacer ces sons par de vrais sons (même nom de fichier) quand tu veux.
+- 🟢 Pas encore de sons : pas des clients, porte qui se ferme, combat de boss (projectiles), sons propres à chaque
+  créature (grognement du zombie, rire du mimic…).
 - 🎨 Musiques : menu, journée, nuit, combat, boss (+ une par saison ?).
 
 ## 6. Interface et confort

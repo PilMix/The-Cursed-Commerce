@@ -149,7 +149,9 @@ namespace CursedCommerce.Interface
 
         private void Turn(int direction)
         {
+            int before = spread;
             spread = Mathf.Clamp(spread + direction, 0, SpreadCount - 1);
+            if (spread != before) CursedCommerce.Core.AudioManager.Play(a => a.pageTurn);
             Render();
         }
 

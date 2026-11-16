@@ -57,6 +57,7 @@ namespace CursedCommerce.Visuals
                 return;
             }
             game.State.films--;
+            CursedCommerce.Core.AudioManager.Play(a => a.cameraShutter);
             subject = customer;
             customer.Photographed = true;
             developSeconds = polaroid.developSeconds;

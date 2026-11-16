@@ -654,6 +654,7 @@ namespace CursedCommerce.Trading
             if (type.screamAfterSeconds > 0f && current.CounterSeconds >= type.screamAfterSeconds && game.IsShopActive && !game.InCombat)
             {
                 game.ShowMessage(type.screamMessage);
+                AudioManager.Play(a => a.scream);
                 game.RequestShake(0.6f);
                 int fled = customers.ScareAwayHumans(current);
                 State.ChangeReputation(-fled * type.screamReputationLossPerCustomer);

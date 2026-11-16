@@ -79,6 +79,7 @@ namespace CursedCommerce.Campaign
         private void Complete(RunState state)
         {
             state.objectiveDone = true;
+            CursedCommerce.Core.AudioManager.Play(a => a.objectiveDone);
             state.AddMoney(TodayObjective.rewardMoney);
             state.ChangeReputation(TodayObjective.rewardReputation);
             game.ShowMessage(string.Format(game.Config.texts.objectiveDoneFormat, ObjectiveRewardText(TodayObjective)));

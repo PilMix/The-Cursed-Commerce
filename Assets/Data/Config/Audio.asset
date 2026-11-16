@@ -16,13 +16,31 @@ MonoBehaviour:
   dayMusic: {fileID: 0}
   nightMusic: {fileID: 0}
   combatMusic: {fileID: 0}
+  bossMusic: {fileID: 0}
   musicFadeSeconds: 1
-  doorBell: {fileID: 0}
-  gunshot: {fileID: 0}
-  hurt: {fileID: 0}
-  coins: {fileID: 0}
-  dialogueBlip: {fileID: 0}
-  qteSuccess: {fileID: 0}
-  qteFail: {fileID: 0}
+  doorBell: {fileID: 8300000, guid: 3794ad890ad79d945a8c9e53d23e6b27, type: 3}
+  gunshot: {fileID: 8300000, guid: 9d18a58fe06c53c4b895ea4334f6283f, type: 3}
+  hurt: {fileID: 8300000, guid: 94b45523135cac84ab777367d1646c06, type: 3}
+  coins: {fileID: 8300000, guid: 235cbb6b1394bc747a48a7c6f98a86ad, type: 3}
+  dialogueBlip: {fileID: 8300000, guid: c5580b9a6599b604c84f654446aed35b, type: 3}
+  qteSuccess: {fileID: 8300000, guid: 19f48934c18b2d7488950029429f334b, type: 3}
+  qteFail: {fileID: 8300000, guid: c52c3b89eea79b24ba9d52971c27fdff, type: 3}
+  detectorBeep: {fileID: 8300000, guid: 5b449a0b503b0c44aad74fae9cd8f8c8, type: 3}
+  reload: {fileID: 8300000, guid: 24dcda551f28b504990e7bb3d0d89aa5, type: 3}
+  emptyClick: {fileID: 8300000, guid: 427479cb8db585048a32fac3641f4377, type: 3}
+  scream: {fileID: 8300000, guid: 59efbaa9bb051a94190e2bc4679053f8, type: 3}
+  cameraShutter: {fileID: 8300000, guid: f010fdb5e99221c45ab0a8225c9efa66, type: 3}
+  lightSwitch: {fileID: 8300000, guid: 5c63c2e5e1d096a4fa80d1f9d841d7c3, type: 3}
+  pageTurn: {fileID: 8300000, guid: f33a4228faeb77f45991ace7976d5bc5, type: 3}
+  uiClick: {fileID: 8300000, guid: 1446c178df31e924a8a37e649d6a68af, type: 3}
+  objectiveDone: {fileID: 8300000, guid: 99b8f17e150d41842b476e17eba1d4db, type: 3}
+  endSting: {fileID: 8300000, guid: 1f75e35a676551c4b8ddb0c9f72bd066, type: 3}
+  shopAmbience: {fileID: 8300000, guid: 6bb27c05131d6c64ca1891a9fb8a6bd4, type: 3}
+  shopAmbienceVolume: 0.35
+  heartbeat: {fileID: 8300000, guid: f41be1738ce87334d84d62afdabd88b5, type: 3}
+  heartbeatBelowHealthPercent: 30
+  heartbeatVolume: 0.8
+  powerHum: {fileID: 8300000, guid: 7afc8edb88521f0408e8c3ab48242231, type: 3}
+  powerHumVolume: 0.3
   blipEveryCharacters: 3
   blipPitchVariation: 0.15

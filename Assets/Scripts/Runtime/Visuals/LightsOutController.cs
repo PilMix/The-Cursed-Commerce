@@ -57,6 +57,7 @@ namespace CursedCommerce.Visuals
             }
             game.State.lightsOutDay = game.State.day;
             timeLeft = upgrade.lightsOutSeconds;
+            CursedCommerce.Core.AudioManager.Play(a => a.lightSwitch);
             if (upgrade.redEyesSprite != null) eyesTemplate.sprite = upgrade.redEyesSprite;
             darkness.gameObject.SetActive(true);
         }
@@ -102,6 +103,7 @@ namespace CursedCommerce.Visuals
 
         private void TurnOn()
         {
+            if (timeLeft > 0f || darkness.gameObject.activeSelf) CursedCommerce.Core.AudioManager.Play(a => a.lightSwitch);
             timeLeft = 0f;
             PlaceEyes(false);
             darkness.gameObject.SetActive(false);

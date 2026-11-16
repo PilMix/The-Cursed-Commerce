@@ -85,6 +85,7 @@ namespace CursedCommerce.Core
 
         private void Update()
         {
+            UpdateAmbience();
             if (runEnded) return;
 
             if (!InCombat && !ClockPaused && !waitingForStory) Clock.Tick(Time.deltaTime * debugClockSpeed, IsShopEmpty());
@@ -260,6 +261,27 @@ namespace CursedCommerce.Core
             }
             RefreshMusic();
             DayStarted?.Invoke();
+        }
+
+        /// <summary>
+        /// Ambiances en boucle : horloge de la boutique ouverte, grésillement pendant une panne, battement de cœur
+        /// quand les PV sont bas. Tout s'arrête en pause (menu), à la fin de la partie et hors des heures d'ouverture.
+        /// </summary>
+        private void UpdateAmbience()
+        {
+            AudioManager audio = AudioManager.Instance;
+            if (audio == null || audio.Config == null) return;
+            AudioConfig sounds = audio.Config;
+            bool running = !runEnded && Time.timeScale > 0f && State != null;
+            bool shopOpen = running && IsShopActive;
+            bool outage = shopOpen && campaignDirector != null && campaignDirector.TodayEvent != null &&
+                          campaignDirector.TodayEvent.kind == Campaign.DayEventKind.PowerOutage;
+            bool lowHealth = running && State.maxHealth > 0 && State.health > 0 && (IsShopActive || InCombat) &&
+                             State.health * 100 < State.maxHealth * sounds.heartbeatBelowHealthPercent;
+
+            AudioManager.Loop(a => a.shopAmbience, shopOpen && !InCombat, sounds.shopAmbienceVolume);
+            AudioManager.Loop(a => a.powerHum, outage, sounds.powerHumVolume);
+            AudioManager.Loop(a => a.heartbeat, lowHealth, sounds.heartbeatVolume);
         }
 
         /// <summary>Musique selon le moment de la journée (boutique ouverte = jour, pause et nuit = nuit).</summary>

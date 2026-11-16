@@ -36,6 +36,7 @@ namespace CursedCommerce.Interface
             bool hasSecondary = !string.IsNullOrEmpty(secondaryText);
             secondaryButton.gameObject.SetActive(hasSecondary);
             if (hasSecondary) secondaryLabel.text = secondaryText;
+            if (!gameObject.activeSelf) CursedCommerce.Core.AudioManager.Play(a => a.endSting);
             gameObject.SetActive(true);
         }
 

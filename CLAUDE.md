@@ -317,9 +317,13 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
 ## Audio (feuille de route, point 2 — fait le 2026-11-10)
 - `Config/Audio.asset` (`AudioConfig`) : **musiques vides** (menu, journée, nuit, combat) que l'auteur remplira avec
   ses morceaux ; effets : cloche de porte, tir, blessure, pièces, voix du dialogue, QTE réussi / raté.
-- **Sons temporaires retirés à la demande de l'auteur (2026-11-10)** : `Audio.asset` n'a plus aucun effet assigné
-  et `Assets/Audio/` est supprimé. Le système reste en place ; pour remettre des sons : glisser des clips dans
-  `Audio.asset` (ou menu `Cursed Commerce > Générer les sons temporaires manquants`, puis les réassigner).
+- Sons retirés le 2026-11-10, puis **remis le 2026-11-16 à la demande de l'auteur** (synthèse plus soignée) :
+  menu `Cursed Commerce > Générer les sons temporaires manquants` (`Editor/PlaceholderSoundGenerator`) crée les .wav
+  absents dans `Assets/Audio/Sfx/` et remplit les champs vides des `AudioConfig` (n'écrase rien). 20 sons : effets
+  (+ `reload`, `emptyClick`, `scream`, `cameraShutter`, `lightSwitch`, `pageTurn`, `uiClick`, `objectiveDone`,
+  `endSting`) et boucles (`shopAmbience` horloge, `heartbeat` sous `heartbeatBelowHealthPercent`, `powerHum` en panne)
+  gérées par `GameController.UpdateAmbience` via `AudioManager.Loop` (coupées en pause / fin de partie).
+  Le clic des boutons est joué par `AudioManager` pour tout bouton ou case interactif sous la souris.
 - `Core/AudioManager` (objet `Audio` dans chaque scène) : musique avec fondu, effets, volumes de `GameSettings`.
   API : `AudioManager.Play(a => a.gunshot)`, `AudioManager.Music(a => a.dayMusic)`. Musique de jour pendant
   l'ouverture, de nuit en pause et la nuit, de combat pendant les QTE.

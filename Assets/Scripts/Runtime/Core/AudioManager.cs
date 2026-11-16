@@ -31,7 +31,20 @@ namespace CursedCommerce.Core
             Instance.PlayMusic(pick(Instance.audioConfig));
         }
 
+        /// <summary>
+        /// Démarre ou arrête une ambiance en boucle choisie dans la config (une source par son).
+        /// À appeler chaque image avec l'état voulu : ne fait rien si l'état ne change pas.
+        /// </summary>
+        public static void Loop(System.Func<AudioConfig, AudioClip> pick, bool playing, float volume = 1f)
+        {
+            if (Instance == null || Instance.audioConfig == null) return;
+            Instance.SetLoop(pick(Instance.audioConfig), playing, volume);
+        }
+
         public AudioConfig Config => audioConfig;
+
+        private readonly System.Collections.Generic.Dictionary<AudioClip, AudioSource> loops =
+            new System.Collections.Generic.Dictionary<AudioClip, AudioSource>();
 
         private AudioSource musicSource;
         private AudioSource sfxSource;
@@ -88,8 +101,48 @@ namespace CursedCommerce.Core
             PlaySfx(audioConfig.dialogueBlip, 1f + Random.Range(-variation, variation));
         }
 
+        private void SetLoop(AudioClip clip, bool playing, float volume)
+        {
+            if (clip == null) return;
+            if (!loops.TryGetValue(clip, out AudioSource source))
+            {
+                if (!playing) return;
+                source = gameObject.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.loop = true;
+                source.clip = clip;
+                loops[clip] = source;
+            }
+            source.volume = GameSettings.SfxVolume * volume;
+            if (playing && !source.isPlaying) source.Play();
+            else if (!playing && source.isPlaying) source.Stop();
+        }
+
+        /// <summary>Clic sur un bouton ou une case de l'interface (tous les écrans, même construits en code).</summary>
+        private void PlayUiClickIfNeeded()
+        {
+            if (audioConfig == null || audioConfig.uiClick == null) return;
+            UnityEngine.InputSystem.Mouse mouse = UnityEngine.InputSystem.Mouse.current;
+            UnityEngine.EventSystems.EventSystem events = UnityEngine.EventSystems.EventSystem.current;
+            if (mouse == null || events == null || !mouse.leftButton.wasPressedThisFrame) return;
+
+            var pointer = new UnityEngine.EventSystems.PointerEventData(events) { position = mouse.position.ReadValue() };
+            uiHits.Clear();
+            events.RaycastAll(pointer, uiHits);
+            if (uiHits.Count == 0) return;
+            var selectable = uiHits[0].gameObject.GetComponentInParent<UnityEngine.UI.Selectable>();
+            if (selectable != null && selectable.IsInteractable() &&
+                (selectable is UnityEngine.UI.Button || selectable is UnityEngine.UI.Toggle))
+                PlaySfx(audioConfig.uiClick, 1f + Random.Range(-0.05f, 0.05f));
+        }
+
+        private readonly System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult> uiHits =
+            new System.Collections.Generic.List<UnityEngine.EventSystems.RaycastResult>();
+
         private void Update()
         {
+            PlayUiClickIfNeeded();
+
             float speed = audioConfig != null && audioConfig.musicFadeSeconds > 0f ? Time.unscaledDeltaTime / audioConfig.musicFadeSeconds : 1f;
             if (musicSource.clip != targetMusic)
             {

@@ -40,6 +40,7 @@ namespace CursedCommerce.Combat
             RunState state = game.State;
             if (!CombatRules.TryConsumeBullet(state))
             {
+                AudioManager.Play(a => a.emptyClick);
                 game.ShowMessage(state.reserveAmmo > 0 ? game.Config.texts.noAmmo : game.Config.texts.noReserve);
                 return false;
             }
@@ -58,6 +59,7 @@ namespace CursedCommerce.Combat
                 return;
             }
             reloadTimer = Weapon.reloadSeconds;
+            AudioManager.Play(a => a.reload);
             game.ShowMessage(game.Config.texts.reloading);
         }
 
