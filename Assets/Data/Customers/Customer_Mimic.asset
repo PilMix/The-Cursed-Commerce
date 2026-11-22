@@ -61,6 +61,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
   - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
   walkSpeed: 4
+  walkSpeedVariation: 0.15
   sellerChancePercent: 40
   browseSeconds: {x: 2, y: 5}
   queuePatienceSeconds: 60
@@ -87,6 +88,10 @@ MonoBehaviour:
   photoReaction: "Pourquoi\u2026 voulez-vous\u2026 garder mon visage ?"
   photoAttackChancePercent: 25
   photoMoodLoss: 10
+  firstEncounterHint: 'Sueur, tic, yeux jaunes : ce client est un MIMIC. Si tu conclus
+    avec lui, il attaque. Appuie sur TIRER avant !'
+  introVisitOnFirstDay: 1
+  introVisitHour: 9
   bestiaryName: Mimic
   bestiaryText: "Imite un client. Sueur, tics, yeux jaunes qui apparaissent peu \xE0
     peu ; humeur impr\xE9visible ; une ombre griffue sur le mur. Conclure une vente
@@ -96,6 +101,7 @@ MonoBehaviour:
   stareChancePercent: 20
   stareSeconds: 3
   stareSprite: {fileID: 21300000, guid: fd616e5927171e14fbc8b82a80378174, type: 3}
+  deathFromBustLook: 1
   circlingChancePercent: 10
   circlingLaps: 3
   oddShadowChancePercent: 20

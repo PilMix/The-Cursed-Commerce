@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Letter_03
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
   id: 8d316a65a1b8b264a93112c05a59a0ff
-  title: Ce qui entre
+  title: Edmond
   order: 3
-  text: "Chaque objet maudit qui passe la porte est un repas pour elle. Plus tu en
-    gardes, plus elle attire de cr\xE9atures. Plus tu en vends, plus tu nourris quelqu'un
-    d'autre. Je n'ai jamais su lequel des deux \xE9tait le pire."
+  text: "En 1998, j'ai manqu\xE9 un loyer. Un seul. Le bail avait une caution : Edmond
+    Lenoir, mon meilleur client, qui avait sign\xE9 pour m'aider. La boutique l'a
+    pris \xE0 ma place. Sa montre s'est arr\xEAt\xE9e ce soir-l\xE0. Odette ne sait
+    pas. Sois doux avec elle."

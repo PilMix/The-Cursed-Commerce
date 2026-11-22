@@ -10,15 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
-  m_Name: Boss_4_SnowThing
+  m_Name: Boss_05_SnowThing
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
   displayName: La Chose sous la Neige
   portrait: {fileID: 21300000, guid: 50b7a56265fe3fb46866035068196988, type: 3}
+  ledgerText: 
   accentColor: {r: 0.95, g: 0.95, b: 1, a: 1}
   disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
   shopSprite: {fileID: 21300000, guid: b146f8f2473a9c643a885637b7918777, type: 3}
   disguisePortrait: {fileID: 0}
   greetingLine: "\u2026"
+  music: {fileID: 0}
+  finalFormMusic: {fileID: 0}
   introLines:
   - "(La chose se d\xE9plie. Bien trop grande pour \xEAtre entr\xE9e par la porte.)"
   - (Elle a faim.)
@@ -26,7 +29,7 @@ MonoBehaviour:
   - "(Elle a mang\xE9 tout le mois pour devenir aussi grosse.)"
   - "(Autour de son cou pend une \xE9charpe grise. Celle d'Armand.)"
   defeatLine: (La chose se disperse en flocons sales.)
-  maxHealth: 100
+  maxHealth: 80
   playerDamage: {x: 8, y: 20}
   projectileSprite: {fileID: 21300000, guid: 0fd68cae2cd9252438ffd98501607d72, type: 3}
   projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -70,12 +73,12 @@ MonoBehaviour:
     turnDegrees: 18
     projectileSprite: {fileID: 0}
     finalFormOnly: 1
-  healthPercentPerWeek: 20
+  healthPercentPerWeek: 15
   speedPercentPerWeek: 8
   damagePercentPerWeek: 10
   finalHealthBonusPercent: 30
   finalSpeedBonusPercent: 10
-  moneyReward: 240
+  moneyReward: 205
   rewardPercentPerWeek: 25
   finalRewardBonusPercent: 100
   reputationReward: 5

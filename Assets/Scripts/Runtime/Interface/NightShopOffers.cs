@@ -142,8 +142,8 @@ namespace CursedCommerce.Interface
                 string key = "upgrade:" + upgrade.Id;
                 if (state.day < upgrade.minDay)
                 {
-                    int week = (upgrade.minDay - 1) / 7 + 1;
-                    int month = (upgrade.minDay - 1) / Mathf.Max(1, config.economy.daysPerMonth) + 1;
+                    int week = Core.ShopServices.WeekInMonth(upgrade.minDay, config.economy);
+                    int month = Core.ShopServices.MonthOf(upgrade.minDay, config.economy);
                     offer.locked = true;
                     offer.lockText = string.Format(texts.lockedCardFormat, week, month);
                 }

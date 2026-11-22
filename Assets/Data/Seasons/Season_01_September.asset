@@ -10,23 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18d4b6eea02a53d4ab472d8f8717255f, type: 3}
-  m_Name: Season_1_Autumn
+  m_Name: Season_01_September
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
-  displayName: Automne
+  displayName: Septembre
   introText: 
   storyPages:
-  - text: Les feuilles mortes s'entassent contre la vitrine. Les clients sont polis,
-      presque trop. Certains te fixent un peu longtemps avant de sourire.
+  - text: "Les feuilles mortes s'entassent contre la vitrine. Les premiers clients
+      sont polis, presque trop. Mme Lenoir t'apporte des madeleines\u2026 et insiste
+      pour te les vendre un euro : \xAB C'\xE9tait la r\xE8gle d'Armand. Ici, rien
+      ne se donne. \xBB"
     image: {fileID: 0}
-  - text: "Dans le carnet de l'oncle, une page corn\xE9e : \xAB Le Collecteur passe
-      le septi\xE8me jour. Il ne vient jamais pour acheter. Il vient pour ce qu'on
-      lui doit. \xBB"
+  - text: "Ma\xEEtre Ferrand, l'huissier du Propri\xE9taire, passera \xE0 chaque
+      fin de mois. Et un soir, une silhouette vo\xFBt\xE9e, sans visage, frappera
+      \xE0 la vitre avec une enveloppe scell\xE9e. L'\xE9criture est celle d'Armand."
     image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: aecc0eb92d9d18a49b4a2f69b7863536, type: 2}
   wallTile: {fileID: 11400000, guid: 3ed94865ed16e81428eacd4d472d3d2b, type: 2}
   ambientLight: {r: 1, g: 0.93, b: 0.84, a: 1}
+  dayMusic: {fileID: 0}
+  nightMusic: {fileID: 0}
   boss: {fileID: 11400000, guid: 40b173b79bf688c4cb53ab9f7f0db841, type: 2}
-  temperature: 17
+  temperature: 18
   customerMultiplier: 1
   entityPercentBonus: 0
   extraMoodLossPerSecond: 0

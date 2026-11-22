@@ -19,7 +19,7 @@ MonoBehaviour:
   zombiePercentLastDay: 15
   mimicPercentFirstDay: 6
   mimicPercentLastDay: 12
-  zombieFromDay: 4
+  zombieFromDay: 6
   zombieIntroMessage: "Rumeur : des gens au teint verd\xE2tre tra\xEEnent dans le
     quartier. M\xE9fie-toi de ceux qui ont les yeux vitreux."
   mimicFromDay: 2
@@ -29,32 +29,32 @@ MonoBehaviour:
     endroits \xE0 la fois\u2026"
   extraEntities:
   - type: {fileID: 11400000, guid: b16219798e4e9124387de5e7f0fef3ae, type: 2}
-    fromDay: 10
+    fromDay: 25
     percentFirstDay: 3
     percentLastDay: 6
     introMessage: "Rumeur : une \xE9trange maladie se r\xE9pand. Les malades transpirent\u2026
       puis changent."
   - type: {fileID: 11400000, guid: 43aef808b3c253d449098ded8f7f3128, type: 2}
-    fromDay: 15
+    fromDay: 47
     percentFirstDay: 3
     percentLastDay: 5
     introMessage: "Rumeur : un hurlement a vid\xE9 la boulangerie d'en face. Ne fais
       pas attendre ceux qui ont la bouche trop grande."
   - type: {fileID: 11400000, guid: 79e9d8bb1bf25294bac5707d0fe2ae9d, type: 2}
-    fromDay: 18
+    fromDay: 66
     percentFirstDay: 3
     percentLastDay: 5
     introMessage: 'Rumeur : de riches clients du soir paient sans compter. On dit
       qu''ils n''ont pas d''ombre.'
   - type: {fileID: 11400000, guid: 92bd60fbf2e97104d99f9870a5b2b55c, type: 2}
-    fromDay: 29
+    fromDay: 114
     percentFirstDay: 2
     percentLastDay: 4
     introMessage: "Rumeur : des pi\xE8ces anciennes circulent en ville\u2026 et tombent
       en poussi\xE8re la nuit."
   doubleCustomer: {fileID: 11400000, guid: d04d29bc2a0b8094e894f018e47cf16c, type: 2}
   doubleChancePercent: 12
-  doubleFromDay: 22
+  doubleFromDay: 74
   zombiePercentBonusPerKill: 5
   waveChancePercent: 25
   waveSizeFirstDay: {x: 2, y: 3}

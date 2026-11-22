@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b95609d2775e854fa32542e8dfaefeb, type: 3}
+  m_Name: Letter_11
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
+  id: 3450169de51346446893873fe6b4ee72
+  title: Le premier locataire
+  order: 11
+  text: "J'ai retrouv\xE9 le registre de 1891. Le premier preneur s'appelait Vautrin.
+    Il nourrissait la boutique mieux que personne, et elle l'a fait Propri\xE9taire.
+    Il n'a jamais \xE9t\xE9 autre chose que sa bouche."

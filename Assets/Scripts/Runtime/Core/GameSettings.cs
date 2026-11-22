@@ -14,6 +14,19 @@ namespace CursedCommerce.Core
         private const string FullscreenKey = "settings.fullscreen";
         private const string TextSpeedKey = "settings.textSpeed";
         private const string InfiniteKey = "progress.infiniteUnlocked";
+        private const string HintsKey = "settings.hints";
+
+        /// <summary>Bulles de conseil à la première rencontre (créature, outil, événement, boss).</summary>
+        public static bool ShowHints
+        {
+            get => PlayerPrefs.GetInt(HintsKey, 1) == 1;
+            set
+            {
+                PlayerPrefs.SetInt(HintsKey, value ? 1 : 0);
+                PlayerPrefs.Save();
+                Changed?.Invoke();
+            }
+        }
 
         /// <summary>Mode infini débloqué (campagne terminée au moins une fois sur ce PC).</summary>
         public static bool InfiniteUnlocked

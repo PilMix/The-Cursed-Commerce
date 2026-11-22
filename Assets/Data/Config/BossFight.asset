@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 841ea94361eeb21478f35c6d222f2c68, type: 3}
   m_Name: BossFight
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.BossFightConfig
-  bossEveryDays: 7
+  bossEveryDays: 10
   arrivalHour: 19
   boxSize: {x: 220, y: 110}
   heartSpeed: 120

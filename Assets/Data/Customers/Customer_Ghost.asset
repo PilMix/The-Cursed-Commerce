@@ -59,6 +59,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
   - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
   walkSpeed: 4
+  walkSpeedVariation: 0.15
   sellerChancePercent: 0
   browseSeconds: {x: 2, y: 5}
   queuePatienceSeconds: 60
@@ -85,6 +86,10 @@ MonoBehaviour:
   photoReaction: "\u2026"
   photoAttackChancePercent: 0
   photoMoodLoss: 0
+  firstEncounterHint: "Translucide, haleine glac\xE9e : un FANT\xD4ME. Les balles
+    le traversent et ses pi\xE8ces tombent en poussi\xE8re. Renvoie-le."
+  introVisitOnFirstDay: 1
+  introVisitHour: 9
   bestiaryName: "Fant\xF4me"
   bestiaryText: "Un peu transparent, une haleine glac\xE9e. Les balles le traversent.
     Il paie avec des pi\xE8ces anciennes qui tombent en poussi\xE8re la nuit : le
@@ -94,6 +99,7 @@ MonoBehaviour:
   stareChancePercent: 0
   stareSeconds: 3
   stareSprite: {fileID: 0}
+  deathFromBustLook: 1
   circlingChancePercent: 0
   circlingLaps: 3
   oddShadowChancePercent: 0

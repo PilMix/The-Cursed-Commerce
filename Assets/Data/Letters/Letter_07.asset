@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Letter_07
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
   id: db4bbe3cb7a77b24c8ec91caef956912
-  title: L'hiver
+  title: Rien ne se donne
   order: 7
-  text: "J'ai essay\xE9 de rompre le bail. Il a envoy\xE9 l'hiver. La Chose sous
-    la neige a pris ma voix d'abord, puis le reste. Si tu me croises, ne t'arr\xEAte
-    pas."
+  text: "Ici, rien ne se donne : tout se vend. M\xEAme un cadeau. M\xEAme une lettre.
+    Pardonne-moi de te faire payer les miennes. C'est le seul moyen que j'ai trouv\xE9
+    pour qu'elles t'arrivent."

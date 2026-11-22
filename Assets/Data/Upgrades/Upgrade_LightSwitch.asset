@@ -18,7 +18,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 670c9f4e33fa0fa48a6200795cac2d7f, type: 3}
   kind: 5
   price: 250
-  minDay: 8
+  minDay: 16
+  firstUseHint: "Interrupteur : une fois par jour, coupe la lumi\xE8re 10 s. Seuls
+    les yeux des cr\xE9atures brillent dans le noir."
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60

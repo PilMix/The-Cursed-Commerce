@@ -18,6 +18,6 @@ MonoBehaviour:
   target: 1
   rewardMoney: 50
   rewardReputation: 1
-  minDay: 5
+  minDay: 7
   requiredUpgrade: {fileID: 0}
   weight: 1.5

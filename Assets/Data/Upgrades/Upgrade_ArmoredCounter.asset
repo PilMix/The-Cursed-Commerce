@@ -18,7 +18,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 01d62337ba4cfe94fb5d3bcabce32ccd, type: 3}
   kind: 3
   price: 400
-  minDay: 20
+  minDay: 83
+  firstUseHint: "Comptoir blind\xE9 : les attaques te font 25 % de d\xE9g\xE2ts en
+    moins."
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60

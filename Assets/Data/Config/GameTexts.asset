@@ -47,7 +47,7 @@ MonoBehaviour:
   filmCardDescFormat: Tu en as {0}.
   repairCardDescFormat: "{0} \xD7{1} \xBB Authentique"
   rivalCardTitle: Givre & Fils
-  lockedCardFormat: Semaine {0} (mois {1})
+  lockedCardFormat: Mois {1}, semaine {0}
   ownedBadge: "Install\xE9"
   inCartBadge: Au panier
   inCartCountBadge: +{0} au panier
@@ -68,7 +68,7 @@ MonoBehaviour:
   cartRepairFormat: "R\xE9paration : {0}"
   inCartFormat: '  <color=#e8c46a>(+{0} au panier)</color>'
   inCartTag: '  <color=#e8c46a>(au panier)</color>'
-  upgradeLockedFormat: "{0} \u2014 d\xE8s la semaine {1} (mois {2})"
+  upgradeLockedFormat: "{0} \u2014 mois {2}, semaine {1}"
   curseNightFormat: "Les objets maudits du stock t'ont tourment\xE9 : -{0} PV."
   curseEntitiesFormat: "Les objets maudits du stock attirent les cr\xE9atures : +{0}
     % d'entit\xE9s demain."
@@ -155,11 +155,11 @@ MonoBehaviour:
   searchDoneFormat: "{0} : fouille termin\xE9e."
   searchStartFormat: '{0} : clique de nouveau sur l''outil pour fouiller l''objet.'
   searchNothing: "Rien trouv\xE9\u2026 pour l'instant."
-  tipDay: Jour et saison de la campagne.
+  tipDay: "Jour et mois de la campagne (un an : de septembre \xE0 ao\xFBt)."
   tipClock: "Heure : la boutique ouvre de 8 h \xE0 12 h et de 14 h \xE0 20 h."
   tipPhase: "Moment de la journ\xE9e."
-  tipMoney: "Argent : paie le loyer chaque semaine, le stock, les munitions et les
-    am\xE9liorations. \xC0 0 avec un loyer d\xFB : faillite."
+  tipMoney: "Argent : paie le loyer \xE0 la fin de chaque semaine (tous les 5 jours),
+    le stock, les munitions et les soins."
   tipTrust: "Confiance (0\u2013100) : monte quand tes prix sont justes. Plus elle
     est haute, plus les acheteurs acceptent de payer cher."
   tipReputation: "R\xE9putation (0\u2013100) : fait venir les clients. Elle baisse
@@ -236,6 +236,56 @@ MonoBehaviour:
   journalEmptyBestiary: "Aucune cr\xE9ature identifi\xE9e. Abats-en une, ou photographie-la,
     pour la noter ici."
   journalEmptyRegulars: "Tu ne connais encore aucun habitu\xE9."
+  ledgerTitle: Registre de la boutique
+  ledgerDaysTab: "Journ\xE9es"
+  ledgerClientsTab: Clients
+  ledgerStatsTab: Bilan
+  ledgerLettersTab: Lettres
+  ledgerClose: Fermer (J)
+  ledgerTooltip: "Registre (J) : journ\xE9es, clients rencontr\xE9s, bilan, lettres"
+  ledgerPageFormat: '{0} / {1}'
+  ledgerDayTitleFormat: Jour {0}
+  ledgerToday: aujourd'hui, en cours
+  ledgerEventFormat: "\xC9v\xE9nement : {0}"
+  ledgerNoObjective: "Pas d'objectif ce jour-l\xE0."
+  ledgerObjectiveFormat: 'Objectif : {0}'
+  ledgerObjectiveDone: "R\xE9ussi ! ({0})"
+  ledgerObjectiveFailed: "Manqu\xE9."
+  ledgerObjectivePending: "En cours. R\xE9compense : {0}"
+  ledgerDayStatsFormat: "Ventes : {0} ({1} \u20AC, marge {2} \u20AC)\nRachats : {3}
+    (-{4} \u20AC)\nPrimes : +{5} \u20AC   Amendes : -{6} \u20AC\nCr\xE9atures abattues
+    : {7}   Innocents : {8}\nClients perdus : {9}\nLoyer et charges : -{10} \u20AC\nConfiance
+    : {11} \xBB {12}   R\xE9putation : {13} \xBB {14}"
+  ledgerNetFormat: "Bilan de la journ\xE9e : {0} \u20AC"
+  ledgerBlankPage: Page blanche.
+  ledgerMissingDay: "Rien n'a \xE9t\xE9 not\xE9 ce jour-l\xE0 : cette partie a commenc\xE9
+    avant que tu tiennes ce registre."
+  ledgerUnknownName: ???
+  ledgerUnknownCreature: "Une cr\xE9ature que tu n'as pas encore identifi\xE9e. Abats-la
+    ou photographie-la pour la noter ici."
+  ledgerUnknownRegular: "Un habitu\xE9 que tu n'as pas encore rencontr\xE9."
+  ledgerUnknownBoss: "Quelque chose viendra, un soir\u2026"
+  ledgerVisitsFormat: 'Visites : {0}'
+  ledgerKillsFormat: 'Abattus : {0}'
+  ledgerBossDefeatedFormat: Vaincu {0} fois
+  ledgerRegularGone: Ne reviendra plus jamais.
+  ledgerNormalTitle: Les clients ordinaires
+  ledgerNormalText: "Des gens normaux, la plupart du temps. Les abattre co\xFBte
+    cher : amende de la police, confiance et r\xE9putation en baisse."
+  ledgerInnocentsFormat: 'Innocents abattus : {0}'
+  ledgerStatsShopTitle: La boutique
+  ledgerStatsHuntTitle: La chasse
+  ledgerStatsFormat: "Jours tenus : {0}\nVentes : {1} ({2} \u20AC)\nMarge totale
+    : {3} \u20AC\nRachats : {4} ({5} \u20AC)\nClients perdus : {6}\nObjectifs r\xE9ussis
+    : {7} / {8}\nMeilleure journ\xE9e : {9}\nLettres d'Armand : {10} / {11}"
+  ledgerBestDayFormat: "jour {0} (+{1} \u20AC)"
+  ledgerNone: aucune
+  ledgerHuntFormat: "Primes gagn\xE9es : {0} \u20AC\nAmendes pay\xE9es : {1} \u20AC\nInnocents
+    abattus : {2}\n"
+  ledgerHuntEmpty: "Aucune cr\xE9ature abattue pour l'instant."
+  ledgerLetterLocked: "Lettre scell\xE9e"
+  ledgerLetterLockedText: "Une lettre d'Armand reste \xE0 trouver. Il les cachait
+    dans ses objets\u2026 et quelqu'un d'\xE9trange en vend."
   rivalHeader: Rachat des objets maudits
   rivalOfferFormat: "Ils rach\xE8tent tes {0} objet(s) maudit(s)"
   rivalButtonFormat: "+{0} \u20AC"
@@ -251,7 +301,7 @@ MonoBehaviour:
     ce soir, avant la fermeture."
   bossFinalAnnouncement: "Ce soir, la chose qui hante ce mois viendra pour de bon.
     Pr\xE9pare-toi."
-  bossWeekFormat: semaine {0}
+  bossWeekFormat: rencontre {0}
   bossFinalForm: forme finale
   bossHealthFormat: '{0} / {1}'
   bossPlayerHealthFormat: PV {0} / {1}
@@ -264,6 +314,11 @@ MonoBehaviour:
   bossVictoryFormat: "{0} est vaincu ! +{1} \u20AC"
   tutorialOk: OK
   tutorialSkip: Passer le tutoriel
+  hintsOff: Plus de conseils
+  bossFirstHint: "Un boss viendra ce soir, d\xE9guis\xE9 en client. Fais-le passer
+    au comptoir : le combat commence. Esquive avec les fl\xE8ches, frappe avec Espace."
+  rentFirstHint: "Le loyer tombe ce soir (chaque fin de semaine). S'il te manque
+    de l'argent, la partie s'arr\xEAte : vends avant la fermeture !"
   noMoneyLeft:
     title: NO MONEY LEFT
     message: Tu n'as plus de quoi payer. La boutique ferme ses portes.
@@ -278,7 +333,7 @@ MonoBehaviour:
     message: "Plus personne n'ose entrer. La journ\xE9e est perdue."
   victory:
     title: LE BAIL EST ROMPU
-    message: "Tu as tenu la boutique six mois et vaincu le Propri\xE9taire. Le mode
+    message: "Tu as tenu la boutique un an et vaincu le Propri\xE9taire. Le mode
       infini est d\xE9bloqu\xE9."
   retryDayFormat: "Reprendre au d\xE9but du jour {0}"
   backToMenu: Menu principal
@@ -308,5 +363,6 @@ MonoBehaviour:
   musicVolume: Musique
   sfxVolume: Effets sonores
   fullscreen: "Plein \xE9cran"
+  hintsSetting: Conseils
   textSpeed: Vitesse du texte
   savedDifficultyFormat: "Difficult\xE9 : {0}"

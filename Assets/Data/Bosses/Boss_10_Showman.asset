@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
+  m_Name: Boss_10_Showman
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
+  displayName: Le Forain
+  portrait: {fileID: 21300000, guid: 07d96d789aaaa6647a60b18d90fad833, type: 3}
+  ledgerText: "Il promet de rendre ce qu'on a perdu. Son man\xE8ge ne rend jamais
+    personne."
+  accentColor: {r: 0.85, g: 0.25, b: 0.4, a: 1}
+  disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+  shopSprite: {fileID: 21300000, guid: 8901984c223f7cb46a4821d00d341a23, type: 3}
+  disguisePortrait: {fileID: 0}
+  greetingLine: Approchez ! Approchez ! Un tour gratuit pour le marchand !
+  music: {fileID: 0}
+  finalFormMusic: {fileID: 0}
+  introLines:
+  - "La f\xEAte de la Saint-Jean est finie, mais mon man\xE8ge tourne encore."
+  - "Je peux vous rendre votre oncle. Un tour de man\xE8ge, c'est tout."
+  - Le prix ? Oh, presque rien. Votre place.
+  finalIntroLines:
+  - Dernier tour ! Personne ne descend en marche !
+  - "Les tickets ne sont jamais rembours\xE9s."
+  defeatLine: "Le man\xE8ge\u2026 s'arr\xEAte\u2026 tout le monde descend\u2026"
+  maxHealth: 105
+  playerDamage: {x: 8, y: 20}
+  projectileSprite: {fileID: 21300000, guid: 3a5c7161a3e595a4b9ba38b018b7bc89, type: 3}
+  projectileColor: {r: 1, g: 1, b: 1, a: 1}
+  patterns:
+  - name: "Man\xE8ge"
+    kind: 4
+    flavorText: "Le man\xE8ge tourne de plus en plus vite !"
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.2
+    countPerSpawn: 3
+    speed: 75
+    projectileSize: 7
+    damage: 6
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Confettis
+    kind: 2
+    flavorText: Une gerbe de tickets tranchants !
+    durationSeconds: 6
+    spawnIntervalSeconds: 1.1
+    countPerSpawn: 6
+    speed: 70
+    projectileSize: 7
+    damage: 6
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Tir forain
+    kind: 1
+    flavorText: Tu es la cible du stand de tir !
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.55
+    countPerSpawn: 2
+    speed: 100
+    projectileSize: 8
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 1
+  healthPercentPerWeek: 15
+  speedPercentPerWeek: 8
+  damagePercentPerWeek: 10
+  finalHealthBonusPercent: 30
+  finalSpeedBonusPercent: 10
+  moneyReward: 290
+  rewardPercentPerWeek: 25
+  finalRewardBonusPercent: 100
+  reputationReward: 5

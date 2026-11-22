@@ -10,23 +10,24 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18d4b6eea02a53d4ab472d8f8717255f, type: 3}
-  m_Name: Season_4_DeepWinter
+  m_Name: Season_05_January
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
-  displayName: Plein hiver
+  displayName: Janvier
   introText: 
   storyPages:
   - text: "La neige a tout recouvert. Les clients se font rares, et press\xE9s de
-      repartir."
+      repartir. Quelque chose bouge sous la neige, au bout de la rue."
     image: {fileID: 0}
-  - text: "Devant la porte, des traces de pas s'arr\xEAtent net au milieu de la rue.
-      \xC0 c\xF4t\xE9, \xE0 moiti\xE9 enfouie, l'\xE9charpe grise de l'oncle Armand.
-      Tu comprends qu'il n'est jamais vraiment parti."
+  - text: "Garnier a pris sa d\xE9cision : il ira chercher Armand l\xE0 o\xF9 la
+      Chose l'a emmen\xE9. Tu n'arriveras pas \xE0 l'en emp\xEAcher."
     image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: b196272ed9b6e5d448220764d3ce680b, type: 2}
   wallTile: {fileID: 11400000, guid: 88f75fbe8fad6b444ae34014b16a1001, type: 2}
   ambientLight: {r: 0.78, g: 0.85, b: 0.97, a: 1}
+  dayMusic: {fileID: 0}
+  nightMusic: {fileID: 0}
   boss: {fileID: 11400000, guid: a0b9be58ad5a1b949ac76dc1b637e894, type: 2}
-  temperature: 6
+  temperature: 3
   customerMultiplier: 0.85
   entityPercentBonus: 5
   extraMoodLossPerSecond: 1

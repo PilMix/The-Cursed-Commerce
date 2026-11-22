@@ -2495,6 +2495,177 @@ namespace CursedCommerce.EditorTools
             c.Rect(57, 57, 14, 2, Shade(skin, 0.85f));
         }
 
+        // ================================================================ Boss de la campagne en 12 mois (2026-11-22)
+
+        /// <summary>
+        /// Dessine les images des 6 boss ajoutés pour la campagne en 12 mois (portrait 256×256, silhouette en boutique
+        /// 32×64, projectile 16×16). N'écrase JAMAIS un fichier existant : sans danger pour les dessins de l'auteur.
+        /// </summary>
+        public static void DrawNewBossArtIfMissing()
+        {
+            SaveIfMissing("Portraits/boss_clockmaker.png", 256, 256, 2, Clockmaker);
+            SaveIfMissing("Portraits/boss_mirror_bride.png", 256, 256, 2, MirrorBride);
+            SaveIfMissing("Portraits/boss_rat_king.png", 256, 256, 2, RatKing);
+            SaveIfMissing("Portraits/boss_bailiff.png", 256, 256, 2, Bailiff);
+            SaveIfMissing("Portraits/boss_showman.png", 256, 256, 2, Showman);
+            SaveIfMissing("Portraits/boss_future_you.png", 256, 256, 2, FutureYou);
+
+            SaveIfMissing("Characters/boss_clockmaker_shop.png", 32, 64, 1, c => NewBossShop(c, 0));
+            SaveIfMissing("Characters/boss_mirror_bride_shop.png", 32, 64, 1, c => NewBossShop(c, 1));
+            SaveIfMissing("Characters/boss_rat_king_shop.png", 32, 64, 1, c => NewBossShop(c, 2));
+            SaveIfMissing("Characters/boss_bailiff_shop.png", 32, 64, 1, c => NewBossShop(c, 3));
+            SaveIfMissing("Characters/boss_showman_shop.png", 32, 64, 1, c => NewBossShop(c, 4));
+            SaveIfMissing("Characters/boss_future_you_shop.png", 32, 64, 1, c => NewBossShop(c, 5));
+
+            SaveIfMissing("UI/proj_gear.png", 16, 16, 1, c => { c.Ellipse(8, 8, 6, 6, Rgb(190, 160, 90)); for (int i = 0; i < 8; i++) { float a = i * Mathf.PI / 4f; c.Rect(8 + Mathf.RoundToInt(Mathf.Cos(a) * 6.5f) - 1, 8 + Mathf.RoundToInt(Mathf.Sin(a) * 6.5f) - 1, 2, 2, Rgb(170, 140, 70)); } c.Ellipse(8, 8, 2, 2, Ink); c.Outline(Ink); });
+            SaveIfMissing("UI/proj_shard.png", 16, 16, 1, c => { for (int y = 2; y < 15; y++) { int w = Mathf.Max(1, (y - 1) / 3); c.Rect(6, y, w, 1, Rgb(200, 220, 235)); } c.Line(7, 4, 8, 12, White); c.Outline(Rgb(60, 70, 90)); });
+            SaveIfMissing("UI/proj_rat.png", 16, 16, 1, c => { c.Ellipse(8, 8, 5, 3, Rgb(110, 100, 95)); c.Ellipse(12, 9, 2, 2, Rgb(130, 120, 115)); c.Set(13, 10, Rgb(220, 40, 40)); c.Line(3, 8, 1, 5, Rgb(200, 150, 150)); c.Outline(Ink); });
+            SaveIfMissing("UI/proj_seal.png", 16, 16, 1, c => { c.Ellipse(8, 8, 6, 6, Rgb(170, 25, 35)); c.Ellipse(8, 8, 3.5f, 3.5f, Rgb(200, 45, 55)); c.Rect(7, 6, 2, 5, Rgb(120, 15, 25)); c.Outline(Ink); });
+            SaveIfMissing("UI/proj_ticket.png", 16, 16, 1, c => { c.Rect(2, 5, 12, 7, Rgb(240, 200, 90)); c.Rect(4, 7, 8, 3, Rgb(200, 50, 50)); c.Set(2, 8, Clear); c.Set(13, 8, Clear); c.Outline(Ink); });
+            SaveIfMissing("UI/proj_key.png", 16, 16, 1, c => { c.Ring(5, 10, 3, 3, 1.2f, Gold); c.Rect(7, 9, 7, 2, Gold); c.Rect(11, 6, 2, 3, Gold); c.Rect(13, 7, 1, 2, Gold); c.Outline(Ink); });
+            AssetDatabase.SaveAssets();
+        }
+
+        private static void SaveIfMissing(string relative, int width, int height, int scale, Action<Pix> paint)
+        {
+            if (File.Exists(Path.GetFullPath(Root + relative))) return;
+            Save(relative, width, height, scale, paint);
+        }
+
+        /// <summary>L'Horloger : tablier de cuir, loupe vissée à l'œil, cadrans à la place des pupilles, engrenages.</summary>
+        private static void Clockmaker(Pix c)
+        {
+            Color32 skin = Rgb(205, 190, 170), apron = Rgb(110, 75, 45), brass = Rgb(200, 165, 80);
+            BossFace(c, skin, Rgb(60, 55, 70), White);
+            c.Rect(34, 4, 60, 34, apron); c.Rect(34, 34, 60, 3, Shade(apron, 0.7f));
+            c.Ring(51, 85, 4, 4, 1f, Ink); c.Line(51, 85, 51, 88, Ink);
+            c.Ring(77, 85, 9, 9, 2f, brass); c.Ellipse(77, 85, 6, 6, Rgb(200, 225, 235)); c.Line(77, 85, 80, 88, Ink); c.Line(77, 85, 77, 90, Ink);
+            c.Rect(54, 58, 20, 2, Ink);
+            c.Rect(36, 108, 56, 6, Rgb(60, 55, 70));
+            for (int i = 0; i < 3; i++) { int x = 18 + i * 46, y = 110 - (i % 2) * 70; c.Ring(x, y, 9, 9, 3f, brass); c.Ellipse(x, y, 3, 3, brass); }
+            for (int i = 0; i < 12; i++) c.Rect(60 + (i % 4) * 3, 14 + (i / 4) * 5, 2, 2, Shade(brass, 0.8f));
+            c.Outline(Ink);
+        }
+
+        /// <summary>Celle du Miroir : mariée au voile blanc, dans un cadre de miroir fêlé, yeux d'argent.</summary>
+        private static void MirrorBride(Pix c)
+        {
+            Color32 frame = Rgb(190, 160, 90), glass = Rgb(150, 170, 190), skin = Rgb(225, 228, 235), veil = Rgb(240, 240, 245);
+            c.Ellipse(64, 70, 58, 62, frame);
+            c.Ellipse(64, 70, 52, 56, glass);
+            c.Ellipse(64, 84, 36, 42, veil);
+            BossFace(c, skin, Rgb(235, 235, 240), Rgb(190, 200, 210));
+            c.Rect(56, 58, 16, 2, Rgb(150, 120, 140));
+            c.Line(20, 110, 50, 70, White); c.Line(50, 70, 44, 40, White); c.Line(50, 70, 70, 58, White);
+            c.Line(100, 30, 84, 52, White); c.Line(84, 52, 108, 64, White);
+            for (int i = 0; i < 5; i++) c.Ellipse(44 + i * 10, 18, 3, 3, Rgb(250, 250, 255));
+            c.Outline(Ink);
+        }
+
+        /// <summary>Le Roi des Rats : une masse de rats aux queues nouées, une couronne rouillée, des dizaines d'yeux.</summary>
+        private static void RatKing(Pix c)
+        {
+            Color32 fur = Rgb(105, 95, 90), dark = Rgb(75, 68, 66), crown = Rgb(170, 140, 60);
+            c.Ellipse(64, 56, 54, 44, fur);
+            c.ShadeEllipse(64, 56, 54, 44, fur, 6);
+            for (int i = 0; i < 9; i++)
+            {
+                int x = 22 + (i % 3) * 42 + (i / 3 % 2) * 10, y = 30 + (i / 3) * 26;
+                c.Ellipse(x, y, 11, 8, i % 2 == 0 ? fur : dark);
+                c.Ellipse(x + 9, y + 2, 5, 4, Shade(fur, 1.1f));
+                c.Rect(x + 11, y + 3, 2, 2, Rgb(220, 30, 40));
+                c.Ellipse(x + 2, y + 8, 3, 3, Rgb(200, 150, 150));
+            }
+            for (int i = 0; i < 6; i++) c.Line(40 + i * 9, 8, 64 + (i - 3) * 3, 20, Rgb(200, 150, 150));
+            c.Rect(40, 96, 48, 12, crown);
+            for (int i = 0; i < 5; i++) c.Rect(40 + i * 11, 106, 5, 10, crown);
+            for (int i = 0; i < 3; i++) c.Ellipse(50 + i * 14, 101, 2.5f, 2.5f, Rgb(120, 30, 40));
+            c.Outline(Ink);
+        }
+
+        /// <summary>L'Huissier : Maître Ferrand, chapeau melon, lunettes, teint gris de fantôme, liasse de papiers.</summary>
+        private static void Bailiff(Pix c)
+        {
+            Color32 skin = Rgb(185, 195, 205), coat = Rgb(35, 35, 45);
+            BossFace(c, skin, coat, Rgb(240, 240, 250));
+            c.Ring(51, 85, 8, 6, 1.5f, Ink); c.Ring(77, 85, 8, 6, 1.5f, Ink); c.Rect(59, 86, 10, 1, Ink);
+            c.Rect(54, 58, 20, 2, Ink);
+            c.Ellipse(64, 112, 30, 12, coat); c.Rect(26, 104, 76, 5, coat);
+            for (int y = 2; y < 28; y++) c.Rect(64 - (28 - y) / 5, y, (28 - y) / 3 + 1, 1, White);
+            c.Rect(94, 6, 22, 28, Rgb(235, 228, 210));
+            for (int y = 10; y < 30; y += 3) c.Rect(97, y, 16, 1, Rgb(140, 130, 120));
+            c.Ellipse(110, 10, 4, 4, Rgb(170, 25, 35));
+            for (int i = 0; i < 4; i++) c.Rect(8 + i * 4, 40 + i * 12, 2, 8, Rgba(200, 210, 230, 120));
+            c.Outline(Ink);
+        }
+
+        /// <summary>Le Forain : veste rayée rouge et blanc, haut-de-forme, sourire trop large aux dents d'or.</summary>
+        private static void Showman(Pix c)
+        {
+            Color32 skin = Rgb(235, 200, 170), red = Rgb(190, 40, 45);
+            BossFace(c, skin, red, Rgb(30, 25, 30));
+            for (int x = 20; x < 108; x += 8) c.Rect(x, 0, 4, 34, White);
+            c.Ellipse(64, 60, 18, 6, Rgb(60, 20, 30));
+            for (int i = 0; i < 7; i++) c.Rect(48 + i * 5, 60, 3, 4, i % 2 == 0 ? Gold : White);
+            c.Rect(46, 86, 4, 4, White); c.Rect(78, 86, 4, 4, White);
+            c.Rect(30, 108, 68, 6, Rgb(30, 25, 30)); c.Rect(42, 113, 44, 15, Rgb(30, 25, 30)); c.Rect(42, 113, 44, 3, red);
+            for (int i = 0; i < 4; i++) { c.Rect(6 + i * 3, 20 + i * 20, 12, 7, Rgb(240, 200, 90)); c.Rect(9 + i * 3, 22 + i * 20, 6, 3, red); }
+            c.Outline(Ink);
+        }
+
+        /// <summary>Celui que tu deviens : le vendeur en costume noir, cravate rouge, yeux blancs, sans ombre.</summary>
+        private static void FutureYou(Pix c)
+        {
+            Color32 skin = Rgb(220, 190, 160), suit = Rgb(25, 25, 32), hair = Rgb(80, 50, 30);
+            BossFace(c, skin, suit, White);
+            c.Ellipse(64, 108, 30, 14, hair); c.Rect(36, 98, 56, 10, hair);
+            c.Rect(46, 84, 10, 4, Rgb(255, 255, 255)); c.Rect(72, 84, 10, 4, Rgb(255, 255, 255));
+            c.Rect(52, 58, 24, 2, Ink); c.Rect(52, 60, 3, 2, Ink); c.Rect(73, 60, 3, 2, Ink);
+            for (int y = 2; y < 30; y++) c.Rect(64 - (30 - y) / 4, y, (30 - y) / 2 + 1, 1, White);
+            c.Rect(61, 4, 6, 26, Rgb(170, 20, 30));
+            c.Ring(104, 20, 6, 6, 2f, Gold); c.Rect(108, 18, 12, 3, Gold);
+            c.Outline(Ink);
+        }
+
+        /// <summary>Silhouettes en boutique des 6 nouveaux boss.</summary>
+        private static void NewBossShop(Pix c, int boss)
+        {
+            switch (boss)
+            {
+                case 0: // Horloger : tablier, loupe dorée
+                    Person(c, Rgb(60, 55, 70), Rgb(50, 45, 55), Rgb(205, 190, 170), Rgb(200, 200, 205), 0, true, false);
+                    c.Set(19, 50, Rgb(200, 165, 80)); c.Set(20, 50, Rgb(200, 165, 80));
+                    break;
+                case 1: // Mariée du miroir : longue robe blanche, voile
+                    Person(c, Rgb(235, 235, 240), Rgb(235, 235, 240), Rgb(225, 228, 235), Rgb(240, 240, 245), 0, false, false);
+                    c.Rect(8, 0, 17, 20, Rgb(235, 235, 240));
+                    c.Ellipse(16, 52, 10, 11, Rgba(245, 245, 250, 150));
+                    break;
+                case 2: // Roi des Rats : manteau gris trop large, couronne rouillée
+                    Person(c, Rgb(105, 95, 90), Rgb(75, 68, 66), Rgb(190, 175, 165), Rgb(105, 95, 90), 0, false, false);
+                    c.Rect(5, 18, 22, 22, Rgb(105, 95, 90));
+                    c.Rect(11, 57, 10, 3, Rgb(170, 140, 60)); c.Set(11, 60, Rgb(170, 140, 60)); c.Set(16, 60, Rgb(170, 140, 60)); c.Set(20, 60, Rgb(170, 140, 60));
+                    c.Set(7, 26, Rgb(220, 30, 40)); c.Set(24, 30, Rgb(220, 30, 40));
+                    break;
+                case 3: // Huissier : manteau noir, chapeau melon, teint gris
+                    Person(c, Rgb(35, 35, 45), Rgb(30, 30, 38), Rgb(185, 195, 205), Rgb(35, 35, 45), 0, false, false);
+                    c.Ellipse(16, 58, 6, 4, Rgb(30, 30, 38)); c.Rect(9, 56, 14, 1, Rgb(30, 30, 38));
+                    c.Rect(23, 30, 5, 7, Rgb(235, 228, 210));
+                    break;
+                case 4: // Forain : veste rayée, haut-de-forme
+                    Person(c, Rgb(190, 40, 45), Rgb(30, 25, 30), Rgb(235, 200, 170), Rgb(30, 25, 30), 0, false, false);
+                    for (int y = 22; y < 40; y += 3) c.Rect(10, y, 13, 1, White);
+                    c.Rect(9, 56, 14, 2, Rgb(30, 25, 30)); c.Rect(11, 57, 10, 7, Rgb(30, 25, 30)); c.Rect(11, 58, 10, 1, Rgb(190, 40, 45));
+                    break;
+                default: // Celui que tu deviens : costume noir, cravate rouge, cheveux du vendeur
+                    Person(c, Rgb(25, 25, 32), Rgb(25, 25, 32), Rgb(220, 190, 160), Rgb(80, 50, 30), 0, false, false);
+                    c.Rect(15, 22, 3, 16, Rgb(170, 20, 30));
+                    c.Rect(12, 49, 2, 2, White); c.Rect(18, 49, 2, 2, White);
+                    break;
+            }
+            c.Outline(Ink);
+        }
+
         // ================================================================ Boss
 
         private static void BossFace(Pix c, Color32 skin, Color32 clothes, Color32 eyes)

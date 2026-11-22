@@ -22,46 +22,63 @@ MonoBehaviour:
       Elle s'est arr\xEAt\xE9e le jour de sa mort. Vous m'en donneriez {1} \u20AC
       ?"
     thanks: "Merci. Prenez-en soin, elle a compt\xE9 beaucoup d'heures heureuses."
+    noTrade: 0
     isSeller: 1
     item: {fileID: 11400000, guid: c3ab9b5de66629945b38edfbc54b73d7, type: 2}
     condition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 9.5
-  - day: 12
+  - day: 24
     greeting: "Edmond \xE9coutait cette radio tous les soirs. Depuis quelques nuits,
       elle s'allume toute seule\u2026 Je pr\xE9f\xE8re m'en s\xE9parer."
     thanks: "Si elle se rallume, ne r\xE9pondez pas."
+    noTrade: 0
     isSeller: 1
     item: {fileID: 11400000, guid: e582f850d1d8e034287f65f6c152dbd6, type: 2}
     condition: {fileID: 11400000, guid: 994ea9efaefa867409d75f01bbe745a1, type: 2}
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 10
-  - day: 26
+  - day: 47
     greeting: "Celle-l\xE0, je n'en veux plus. Elle joue la nuit\u2026 et j'entends
       Edmond fredonner avec elle. Prenez-la, je vous en prie."
     thanks: "Vous \xEAtes bien bon. Moi, je vais enfin pouvoir dormir."
+    noTrade: 0
     isSeller: 1
     item: {fileID: 11400000, guid: e450a9ee25c2d064c8cfb3904e88c653, type: 2}
     condition: {fileID: 11400000, guid: f6d7feaaf9c35ad42a10bf5ad7b7dfe5, type: 2}
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 15
-  - day: 40
+  - day: 58
     greeting: "Je cherche un miroir. Dans le mien, il y a quelqu'un derri\xE8re moi.
       Toujours."
     thanks: Celui-ci est vide. Merci, mon petit.
+    noTrade: 0
     isSeller: 0
     item: {fileID: 11400000, guid: eec39c495e87d8d42aefb6d6c3ec7633, type: 2}
     condition: {fileID: 0}
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 11
-  - day: 55
+  - day: 85
+    greeting: "Une bague, mon petit. Edmond m'en avait promis une, l'hiver o\xF9
+      il est parti. On m'a dit qu'il avait pay\xE9 pour quelqu'un\u2026 Vous savez
+      quelque chose ?"
+    thanks: Vous avez les yeux d'Armand quand vous mentez. Ce n'est pas grave.
+    noTrade: 0
+    isSeller: 0
+    item: {fileID: 11400000, guid: f88718324bcabc44f9e94c2a6b4c3934, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 10
+  - day: 96
     greeting: "Bonsoir, mon petit\u2026 Je voudrais racheter la montre d'Edmond.
       Il me la r\xE9clame, vous comprenez. Il me la r\xE9clame toutes les nuits."
     thanks: 
+    noTrade: 0
     isSeller: 0
     item: {fileID: 11400000, guid: c3ab9b5de66629945b38edfbc54b73d7, type: 2}
     condition: {fileID: 0}

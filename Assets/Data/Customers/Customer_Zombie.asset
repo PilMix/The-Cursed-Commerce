@@ -61,6 +61,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
   - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
   walkSpeed: 4
+  walkSpeedVariation: 0.15
   sellerChancePercent: 0
   browseSeconds: {x: 2, y: 5}
   queuePatienceSeconds: 90
@@ -87,6 +88,10 @@ MonoBehaviour:
   photoReaction: "Grrr\u2026 Pas\u2026 de\u2026 photo\u2026"
   photoAttackChancePercent: 30
   photoMoodLoss: 10
+  firstEncounterHint: "Peau verd\xE2tre, yeux vitreux, plaies : c'est un ZOMBIE.
+    Plus tu discutes, plus il risque de mordre. TIRER !"
+  introVisitOnFirstDay: 1
+  introVisitHour: 9
   bestiaryName: "Zombie d\xE9guis\xE9"
   bestiaryText: "Peau verd\xE2tre, yeux vitreux, plaies. Il fait la queue comme tout
     le monde. En abattre un en attire d'autres jusqu'au soir."

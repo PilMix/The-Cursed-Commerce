@@ -19,7 +19,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 7aaf883c135b0594bad10881e0efae07, type: 3}
   kind: 6
   price: 250
-  minDay: 12
+  minDay: 28
+  firstUseHint: "Polaroid : au comptoir, PHOTO montre la vraie forme du client au
+    bout de 5 s. Les pellicules s'ach\xE8tent \xE0 l'atelier."
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60

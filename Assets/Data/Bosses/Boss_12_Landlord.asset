@@ -10,15 +10,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
-  m_Name: Boss_6_Landlord
+  m_Name: Boss_12_Landlord
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
   displayName: "Le Propri\xE9taire"
   portrait: {fileID: 21300000, guid: a79e603eb3e9a5d46b2961bc5417fae1, type: 3}
+  ledgerText: 
   accentColor: {r: 0.9, g: 0.15, b: 0.2, a: 1}
   disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
   shopSprite: {fileID: 21300000, guid: 63804aadb1e8d9343850878382779ada, type: 3}
   disguisePortrait: {fileID: 0}
   greetingLine: Bonsoir, locataire. Simple visite d'inspection.
+  music: {fileID: 0}
+  finalFormMusic: {fileID: 0}
   introLines:
   - Tu te demandais pourquoi le loyer augmente chaque mois ?
   - "Cette boutique m'appartient. Ses mal\xE9dictions aussi. Et toi, tu fais partie
@@ -96,12 +99,12 @@ MonoBehaviour:
     turnDegrees: 18
     projectileSprite: {fileID: 0}
     finalFormOnly: 1
-  healthPercentPerWeek: 20
+  healthPercentPerWeek: 15
   speedPercentPerWeek: 8
   damagePercentPerWeek: 10
   finalHealthBonusPercent: 30
   finalSpeedBonusPercent: 10
-  moneyReward: 300
+  moneyReward: 330
   rewardPercentPerWeek: 25
   finalRewardBonusPercent: 100
   reputationReward: 5

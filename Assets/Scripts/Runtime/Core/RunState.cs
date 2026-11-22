@@ -154,6 +154,9 @@ namespace CursedCommerce.Core
         public List<string> knownCreatureIds = new List<string>();
         public List<string> regularNotes = new List<string>();
 
+        /// <summary>Conseils de première rencontre déjà montrés (identifiants des créatures, outils, événements…).</summary>
+        public List<string> seenHintIds = new List<string>();
+
         /// <summary>Objets maudits vendus à Givre & Fils (fins multiples).</summary>
         public int soldToRival;
 

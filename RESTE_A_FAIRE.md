@@ -1,5 +1,11 @@
 # The Cursed Commerce — ce qu'il reste à faire (bilan du 2026-11-16)
 
+> **2026-11-22** : campagne passée à **12 mois de 20 jours** (240 jours, ≈ 28 h), 12 boss, histoire complète
+> (`LORE.md`), tutoriel court, conseils de première rencontre. À faire ensuite : **rumeur du jour** et **bestiaire /
+> aide dans le registre** (`AMELIORATIONS.md`, point 3 de l'ordre conseillé). 🎨 Les 6 nouveaux boss ont des dessins
+> temporaires (`Art/Portraits/boss_{clockmaker,mirror_bride,rat_king,bailiff,showman,future_you}.png` et leurs
+> silhouettes `Art/Characters/boss_*_shop.png`). 🟠 Économie à rééquilibrer sur 240 jours après un test.
+
 Légende : 🔴 bloquant / bug · 🟠 important · 🟢 confort ou idée · 🎨 travail de l'auteur (dessin, musique, écriture)
 
 ---

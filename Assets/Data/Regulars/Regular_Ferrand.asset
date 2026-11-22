@@ -17,10 +17,10 @@ MonoBehaviour:
   portrait: {fileID: 21300000, guid: c078615f3ca89804dacb487e2f2615d2, type: 3}
   personality: {fileID: 0}
   visits:
-  - day: 7
+  - day: 5
     greeting: "Ma\xEEtre Ferrand, huissier de M. Vautrin. Simple visite de courtoisie
-      : le loyer sera pr\xE9lev\xE9 ce soir. Ne soyez jamais en retard. Votre oncle
-      l'\xE9tait."
+      : le loyer sera pr\xE9lev\xE9 ce soir, et chaque fin de semaine. Ne soyez jamais
+      en retard. Votre oncle l'a \xE9t\xE9, une fois."
     thanks: 
     noTrade: 1
     isSeller: 0
@@ -29,7 +29,7 @@ MonoBehaviour:
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 17
-  - day: 14
+  - day: 20
     greeting: "Le mois s'ach\xE8ve. M. Vautrin est satisfait\u2026 pour l'instant.
       Le loyer augmentera, comme le pr\xE9voit le bail."
     thanks: 
@@ -40,9 +40,9 @@ MonoBehaviour:
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 17
-  - day: 21
-    greeting: Belle boutique. Pleine de choses qui ont faim. Le loyer, ce soir, comme
-      d'habitude.
+  - day: 40
+    greeting: "Belle boutique. Pleine de choses qui ont faim. Prenez garde \xE0 qui
+      vous donnez votre nom."
     thanks: 
     noTrade: 1
     isSeller: 0
@@ -51,9 +51,20 @@ MonoBehaviour:
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 17
-  - day: 28
+  - day: 60
+    greeting: "Une horloge arr\xEAt\xE9e, deux horloges arr\xEAt\xE9es\u2026 M. Vautrin
+      collectionne les heures des autres. Le loyer, ce soir."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 17
+  - day: 80
     greeting: "On m'a dit que vous lisiez le courrier d'Armand. F\xE2cheuse habitude.
-      Le loyer, ce soir."
+      Moi aussi, j'avais un oncle, autrefois."
     thanks: 
     noTrade: 1
     isSeller: 0
@@ -62,7 +73,7 @@ MonoBehaviour:
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 17
-  - day: 35
+  - day: 100
     greeting: "Il fait froid, n'est-ce pas ? M. Vautrin aime l'hiver. Il dit que
       les gens y deviennent\u2026 plus honn\xEAtes."
     thanks: 
@@ -73,7 +84,7 @@ MonoBehaviour:
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 17
-  - day: 42
+  - day: 120
     greeting: "Votre oncle a voulu rompre le bail, un hiver. Demandez donc \xE0 la
       neige ce qu'elle en pense."
     thanks: 
@@ -84,9 +95,9 @@ MonoBehaviour:
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 17
-  - day: 49
+  - day: 130
     greeting: "Mes condol\xE9ances pour vos habitu\xE9s. Ils finissent tous par changer.
-      Le loyer, ce soir."
+      Moi aussi, j'ai chang\xE9."
     thanks: 
     noTrade: 1
     isSeller: 0
@@ -95,9 +106,9 @@ MonoBehaviour:
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 17
-  - day: 56
-    greeting: "La boutique prend racine, \xE0 ce qu'on dit. M. Vautrin s'en r\xE9jouit
-      : bient\xF4t, elle ne pourra plus partir. Vous non plus."
+  - day: 140
+    greeting: "La boutique prend racine, \xE0 ce qu'on dit. Bient\xF4t, elle ne pourra
+      plus partir. Vous non plus. Croyez-moi : je sais de quoi je parle."
     thanks: 
     noTrade: 1
     isSeller: 0
@@ -106,42 +117,9 @@ MonoBehaviour:
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 17
-  - day: 63
-    greeting: Givre & Fils vous ont fait une offre ? Acceptez. Tout le monde y gagne.
-      Surtout M. Vautrin.
-    thanks: 
-    noTrade: 1
-    isSeller: 0
-    item: {fileID: 0}
-    condition: {fileID: 0}
-    becomes: {fileID: 0}
-    tells: []
-    arrivalHour: 17
-  - day: 70
-    greeting: Plus que deux semaines avant la fin du bail. Avez-vous lu la clause
-      ? Personne ne lit jamais la clause.
-    thanks: 
-    noTrade: 1
-    isSeller: 0
-    item: {fileID: 0}
-    condition: {fileID: 0}
-    becomes: {fileID: 0}
-    tells: []
-    arrivalHour: 17
-  - day: 77
-    greeting: "M. Vautrin viendra en personne, \xE0 la fin de l'\xE9t\xE9. Mettez
-      une cravate."
-    thanks: 
-    noTrade: 1
-    isSeller: 0
-    item: {fileID: 0}
-    condition: {fileID: 0}
-    becomes: {fileID: 0}
-    tells: []
-    arrivalHour: 17
-  - day: 84
-    greeting: "C'est le dernier jour. Je ne reviendrai pas, quoi qu'il arrive ce
-      soir. Bonne chance\u2026 sinc\xE8rement."
+  - day: 160
+    greeting: "M. Vautrin m'a confi\xE9 votre expulsion. Le mois prochain, je ne
+      viendrai pas en ami. Lisez la clause d'ici l\xE0. Je vous en prie, lisez-la."
     thanks: 
     noTrade: 1
     isSeller: 0

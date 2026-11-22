@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b95609d2775e854fa32542e8dfaefeb, type: 3}
+  m_Name: Letter_12
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
+  id: 69fce117929424e4d973925cd8901662
+  title: La clause
+  order: 12
+  text: "Le bail se rompt d'une seule mani\xE8re : que le preneur tienne douze mois
+    sans nourrir Vautrin. Pas un objet maudit vendu \xE0 ses collecteurs. Pas une
+    \xE2me innocente prise. Et qu'il connaisse toute l'histoire. Alors le contrat
+    br\xFBle, et ceux qu'il retient sont libres. Moi y compris."

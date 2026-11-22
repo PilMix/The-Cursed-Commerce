@@ -41,6 +41,9 @@ namespace CursedCommerce.Campaign
         [Tooltip("Premier jour où il peut arriver.")]
         [Min(1)] public int minDay = 3;
 
+        [Tooltip("Bulle de conseil la première fois qu'il arrive (vide = aucune). Deux lignes au plus.")]
+        [TextArea(1, 3)] public string firstTimeHint = "";
+
         [Header("Visite de la police")]
         [Tooltip("Amende (€) par exemplaire faux ou maudit trouvé en stock le soir.")]
         [Min(0)] public int finePerSuspiciousItem = 60;

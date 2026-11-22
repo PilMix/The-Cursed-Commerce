@@ -18,7 +18,9 @@ MonoBehaviour:
     faux et des objets maudits !"
   kind: 0
   chancePercent: 7
-  minDay: 10
+  minDay: 33
+  firstTimeHint: "La police amende chaque objet faux ou maudit trouv\xE9 en stock
+    ce soir. Vends-les ou ne les ach\xE8te pas."
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40
   cursedCondition: {fileID: 0}

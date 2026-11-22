@@ -57,6 +57,9 @@ namespace CursedCommerce.Upgrades
         [Tooltip("Premier jour où elle est proposée.")]
         [Min(1)] public int minDay = 1;
 
+        [Tooltip("Bulle de conseil le premier matin où on la possède (vide = aucune). Deux lignes au plus.")]
+        [TextArea(1, 3)] public string firstUseHint = "";
+
         [Header("Valeurs selon l'effet")]
         [Tooltip("Caméra : chance qu'une entité soit repérée par la caméra (%).")]
         [Range(0, 100)] public int cameraRevealChancePercent = 40;

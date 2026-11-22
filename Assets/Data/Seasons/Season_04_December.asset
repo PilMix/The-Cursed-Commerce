@@ -10,23 +10,26 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18d4b6eea02a53d4ab472d8f8717255f, type: 3}
-  m_Name: Season_3_EarlyWinter
+  m_Name: Season_04_December
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
-  displayName: "D\xE9but d'hiver"
+  displayName: "D\xE9cembre"
   introText: 
   storyPages:
   - text: "Le premier gel a fig\xE9 la serrure. En face, une \xE9choppe a ouvert,
-      qui ne s'\xE9claire que la nuit. Son enseigne dit : \xAB Givre & Fils, depuis
-      toujours \xBB."
+      qui ne s'\xE9claire qu'\xE0 la nuit tomb\xE9e : Givre & Fils, \xAB rachat d'objets
+      de caract\xE8re \xBB."
     image: {fileID: 0}
-  - text: "Armand avait soulign\xE9 ce nom trois fois dans son carnet, avec un seul
-      mot \xE0 c\xF4t\xE9 : \xAB rival \xBB."
+  - text: "Les f\xEAtes approchent. Les clients sont press\xE9s, les vitrines brillent.
+      Th\xE9o a enfin r\xE9par\xE9 son vieil ordinateur ; il dit qu'il a \xAB trouv\xE9
+      un truc \xBB et qu'il passera te le montrer."
     image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: b196272ed9b6e5d448220764d3ce680b, type: 2}
   wallTile: {fileID: 11400000, guid: d792956c576f09d43a9314a595d54d49, type: 2}
   ambientLight: {r: 0.86, g: 0.92, b: 1, a: 1}
+  dayMusic: {fileID: 0}
+  nightMusic: {fileID: 0}
   boss: {fileID: 11400000, guid: 80f09dfbf9406c348886c9df2d88259d, type: 2}
-  temperature: 9
-  customerMultiplier: 1
+  temperature: 6
+  customerMultiplier: 1.1
   entityPercentBonus: 0
   extraMoodLossPerSecond: 0.5

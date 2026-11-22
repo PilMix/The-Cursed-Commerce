@@ -18,7 +18,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 2d15b618cbf577f45a503657d96960bc, type: 3}
   kind: 2
   price: 300
-  minDay: 25
+  minDay: 104
+  firstUseHint: "Outils d'expert : l'examen r\xE9v\xE8le parfois directement l'\xE9tat
+    r\xE9el de l'objet."
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 0}
   verdictChancePercent: 60

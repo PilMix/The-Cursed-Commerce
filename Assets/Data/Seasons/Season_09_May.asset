@@ -10,21 +10,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18d4b6eea02a53d4ab472d8f8717255f, type: 3}
-  m_Name: Season_5_Spring
+  m_Name: Season_09_May
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
-  displayName: Printemps
+  displayName: Mai
   introText: 
   storyPages:
-  - text: "Le d\xE9gel fait remonter une odeur de terre. Sous le parquet de l'arri\xE8re-boutique,
-      des racines ont pouss\xE9 autour des objets maudits que tu as gard\xE9s."
+  - text: "Mai. Une enveloppe de Ma\xEEtre Ferrand : \xAB M. Vautrin m'ordonne de
+      proc\xE9der \xE0 votre expulsion. Pardonnez-moi d'avance. \xBB"
     image: {fileID: 0}
-  - text: "La boutique grandit. Elle a faim, mais elle te reconna\xEEt maintenant."
+  - text: "Th\xE9o et Lucie ont fouill\xE9 les archives : en 1952, le bail \xE9tait
+      au nom d'un certain Ferrand. Il l'a perdu en 1974, le jour o\xF9 Armand l'a
+      sign\xE9. Depuis, il sert."
     image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: e01b7ee5da4483b45a1a03ebf1a48e29, type: 2}
   wallTile: {fileID: 11400000, guid: 6d3f4343e50df0044b2a5b70e66367c9, type: 2}
-  ambientLight: {r: 0.96, g: 1, b: 0.93, a: 1}
-  boss: {fileID: 11400000, guid: a3e58fe941789d548b6ab37ff94e2cd7, type: 2}
-  temperature: 15
-  customerMultiplier: 1.1
-  entityPercentBonus: 0
+  ambientLight: {r: 1, g: 1, b: 0.92, a: 1}
+  dayMusic: {fileID: 0}
+  nightMusic: {fileID: 0}
+  boss: {fileID: 11400000, guid: 6e72a75df26733f47947fca78d43845f, type: 2}
+  temperature: 17
+  customerMultiplier: 1
+  entityPercentBonus: 5
   extraMoodLossPerSecond: 0

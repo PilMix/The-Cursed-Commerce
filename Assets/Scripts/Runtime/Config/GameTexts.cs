@@ -69,7 +69,7 @@ namespace CursedCommerce.Config
         [Tooltip("{0} = pellicules en stock.")] public string filmCardDescFormat = "Tu en as {0}.";
         [Tooltip("{0} = état, {1} = quantité.")] public string repairCardDescFormat = "{0} ×{1} » Authentique";
         public string rivalCardTitle = "Givre & Fils";
-        [Tooltip("{0} = semaine, {1} = mois.")] public string lockedCardFormat = "Semaine {0} (mois {1})";
+        [Tooltip("{0} = semaine du mois, {1} = mois.")] public string lockedCardFormat = "Mois {1}, semaine {0}";
         public string ownedBadge = "Installé";
         public string inCartBadge = "Au panier";
         [Tooltip("{0} = quantité au panier.")] public string inCartCountBadge = "+{0} au panier";
@@ -384,6 +384,16 @@ namespace CursedCommerce.Config
         public string tutorialOk = "OK";
         public string tutorialSkip = "Passer le tutoriel";
 
+        [Header("Conseils de première rencontre")]
+        [Tooltip("Bouton de la bulle de conseil qui désactive tous les conseils (réactivables dans les paramètres).")]
+        public string hintsOff = "Plus de conseils";
+
+        [Tooltip("Conseil le matin du premier jour de boss.")]
+        [TextArea(1, 3)] public string bossFirstHint = "Un boss viendra ce soir, déguisé en client. Fais-le passer au comptoir : le combat commence. Esquive avec les flèches, frappe avec Espace.";
+
+        [Tooltip("Conseil le premier jour où le loyer tombe ce soir.")]
+        [TextArea(1, 3)] public string rentFirstHint = "Le loyer tombe ce soir. S'il te manque de l'argent, la partie s'arrête : vends avant la fermeture !";
+
         [Header("Fins")]
         public EndingText noMoneyLeft = new EndingText("NO MONEY LEFT", "Tu n'as plus de quoi payer. La boutique ferme ses portes.");
         public EndingText died = new EndingText("YOU DIED", "Une entité a eu raison de toi.");
@@ -421,6 +431,7 @@ namespace CursedCommerce.Config
         public string musicVolume = "Musique";
         public string sfxVolume = "Effets sonores";
         public string fullscreen = "Plein écran";
+        public string hintsSetting = "Conseils";
         public string textSpeed = "Vitesse du texte";
         [Tooltip("{0} = difficulté de la partie sauvegardée.")] public string savedDifficultyFormat = "Difficulté : {0}";
     }

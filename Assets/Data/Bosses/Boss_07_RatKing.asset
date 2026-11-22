@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
+  m_Name: Boss_07_RatKing
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
+  displayName: Le Roi des Rats
+  portrait: {fileID: 21300000, guid: 2ce20b4003411f240a2941f36bd3ed45, type: 3}
+  ledgerText: "Une couronne de rats nou\xE9s par la queue. Il vit dans les caves,
+    sur les racines de la boutique."
+  accentColor: {r: 0.55, g: 0.45, b: 0.35, a: 1}
+  disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+  shopSprite: {fileID: 21300000, guid: ea0de0de0089cb74dbe1643f593b0eda, type: 3}
+  disguisePortrait: {fileID: 0}
+  greetingLine: Belle cave. Bien grasse. Mes sujets l'aiment beaucoup.
+  music: {fileID: 0}
+  finalFormMusic: {fileID: 0}
+  introLines:
+  - "Le d\xE9gel a ouvert les caves."
+  - Sous ta boutique, il y a des racines. Et sur les racines, il y a nous.
+  - Nous mangeons ce que la boutique laisse. Aujourd'hui, elle te laisse, toi.
+  finalIntroLines:
+  - Mes sujets ont faim. Moi aussi.
+  - Mille queues, une seule couronne !
+  defeatLine: "La couronne\u2026 se d\xE9fait\u2026 couic."
+  maxHealth: 90
+  playerDamage: {x: 8, y: 20}
+  projectileSprite: {fileID: 21300000, guid: 0a1687ade3379574eb76cc40ab40ed59, type: 3}
+  projectileColor: {r: 1, g: 1, b: 1, a: 1}
+  patterns:
+  - name: "Ru\xE9e"
+    kind: 1
+    flavorText: Les rats foncent sur toi !
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.6
+    countPerSpawn: 2
+    speed: 105
+    projectileSize: 9
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Galerie
+    kind: 3
+    flavorText: Un mur de rats traverse la cave. Passe dans le trou !
+    durationSeconds: 6
+    spawnIntervalSeconds: 1
+    countPerSpawn: 1
+    speed: 85
+    projectileSize: 10
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Invasion
+    kind: 0
+    flavorText: Ils tombent de partout !
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.3
+    countPerSpawn: 3
+    speed: 120
+    projectileSize: 7
+    damage: 7
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 1
+  healthPercentPerWeek: 15
+  speedPercentPerWeek: 8
+  damagePercentPerWeek: 10
+  finalHealthBonusPercent: 30
+  finalSpeedBonusPercent: 10
+  moneyReward: 235
+  rewardPercentPerWeek: 25
+  finalRewardBonusPercent: 100
+  reputationReward: 5

@@ -10,30 +10,36 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
-  m_Name: Boss_2_MistLady
+  m_Name: Boss_06_MirrorBride
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
-  displayName: La Dame des Brumes
-  portrait: {fileID: 21300000, guid: a85880e11430779428902daa33f3412e, type: 3}
-  accentColor: {r: 0.7, g: 0.65, b: 0.85, a: 1}
+  displayName: Celle du Miroir
+  portrait: {fileID: 21300000, guid: 2d5f30389dd925342888488fcad2d0ac, type: 3}
+  ledgerText: "Elle vole les reflets et met des Doubles \xE0 leur place. La vraie
+    Lucie \xE9tait prisonni\xE8re de son miroir."
+  accentColor: {r: 0.7, g: 0.8, b: 0.95, a: 1}
   disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
-  shopSprite: {fileID: 21300000, guid: 27a2858b9ecfc1f40adb801788460eb9, type: 3}
+  shopSprite: {fileID: 21300000, guid: 6709b819cbfc47748bfa390bcd0832b0, type: 3}
   disguisePortrait: {fileID: 0}
-  greetingLine: "Il fait si froid dehors\u2026 Puis-je attendre ici que la brume
-    se l\xE8ve ?"
+  greetingLine: "Vous avez un tr\xE8s joli reflet. Je peux le voir de plus pr\xE8s
+    ?"
+  music: {fileID: 0}
+  finalFormMusic: {fileID: 0}
   introLines:
-  - "Personne ne remarque ce qui dispara\xEEt dans la brume."
-  - "Tes clients, ton stock\u2026 toi, bient\xF4t."
+  - "Lucie est tr\xE8s bien chez moi, vous savez."
+  - Elle ne vieillira plus. Elle ne partira plus.
+  - "Venez la rejoindre. Il y a de la place derri\xE8re la glace."
   finalIntroLines:
-  - "Cette nuit, la brume ne se l\xE8vera pas."
-  defeatLine: "La brume\u2026 reviendra\u2026"
-  maxHealth: 80
+  - Mille reflets, et aucun ne vous ressemble assez.
+  - Brisez-moi, et vous la briserez avec moi !
+  defeatLine: "Ma glace\u2026 se fend\u2026 prends-la\u2026 ta Lucie\u2026"
+  maxHealth: 85
   playerDamage: {x: 8, y: 20}
-  projectileSprite: {fileID: 21300000, guid: 4ada521fba22dfb4280b747577e7bc91, type: 3}
+  projectileSprite: {fileID: 21300000, guid: 3a18477567d60c843a40c84ad693a0ac, type: 3}
   projectileColor: {r: 1, g: 1, b: 1, a: 1}
   patterns:
-  - name: Mur de brume
+  - name: "Cadre dor\xE9"
     kind: 3
-    flavorText: "Un mur de brume avance. Trouve la trou\xE9e !"
+    flavorText: Le cadre se referme. Trouve la faille !
     durationSeconds: 6
     spawnIntervalSeconds: 1.1
     countPerSpawn: 1
@@ -44,9 +50,9 @@ MonoBehaviour:
     turnDegrees: 18
     projectileSprite: {fileID: 0}
     finalFormOnly: 0
-  - name: Larmes
+  - name: "\xC9clats"
     kind: 2
-    flavorText: "Elle pleure des \xE9clats glac\xE9s."
+    flavorText: "Une gerbe d'\xE9clats de verre !"
     durationSeconds: 6
     spawnIntervalSeconds: 0.9
     countPerSpawn: 4
@@ -57,9 +63,9 @@ MonoBehaviour:
     turnDegrees: 18
     projectileSprite: {fileID: 0}
     finalFormOnly: 0
-  - name: Tourbillon
+  - name: "Kal\xE9idoscope"
     kind: 4
-    flavorText: "La brume tourbillonne\u2026"
+    flavorText: "Le monde tourne en reflets\u2026"
     durationSeconds: 6
     spawnIntervalSeconds: 0.18
     countPerSpawn: 2
@@ -70,12 +76,12 @@ MonoBehaviour:
     turnDegrees: 18
     projectileSprite: {fileID: 0}
     finalFormOnly: 1
-  healthPercentPerWeek: 20
+  healthPercentPerWeek: 15
   speedPercentPerWeek: 8
   damagePercentPerWeek: 10
   finalHealthBonusPercent: 30
   finalSpeedBonusPercent: 10
-  moneyReward: 180
+  moneyReward: 220
   rewardPercentPerWeek: 25
   finalRewardBonusPercent: 100
   reputationReward: 5

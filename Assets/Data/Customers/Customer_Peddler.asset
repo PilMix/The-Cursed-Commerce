@@ -49,6 +49,7 @@ MonoBehaviour:
   portraits:
   - {fileID: 21300000, guid: 6054937fc1406f54d9a097415f6ca354, type: 3}
   walkSpeed: 4
+  walkSpeedVariation: 0.15
   sellerChancePercent: 100
   browseSeconds: {x: 2, y: 5}
   queuePatienceSeconds: 60
@@ -75,6 +76,10 @@ MonoBehaviour:
   photoReaction: "H\xE9 h\xE9. Une photo co\xFBte plus cher qu'une lettre, vous savez."
   photoAttackChancePercent: 0
   photoMoodLoss: 15
+  firstEncounterHint: "Le COLPORTEUR vend des lettres scell\xE9es. Il est inoffensif,
+    et les balles ne lui font rien. Ses lettres racontent l'histoire de la boutique."
+  introVisitOnFirstDay: 1
+  introVisitHour: 9
   bestiaryName: Colporteur
   bestiaryText: "Une silhouette encapuchonn\xE9e aux yeux d'ambre. Il vend les lettres
     perdues d'Armand. Il n'attaque jamais. Si on l'abat, la lettre dispara\xEEt avec
@@ -84,6 +89,7 @@ MonoBehaviour:
   stareChancePercent: 0
   stareSeconds: 3
   stareSprite: {fileID: 0}
+  deathFromBustLook: 1
   circlingChancePercent: 0
   circlingLaps: 3
   oddShadowChancePercent: 0

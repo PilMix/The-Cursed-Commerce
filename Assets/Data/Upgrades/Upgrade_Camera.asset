@@ -18,7 +18,9 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 5cae0bbe19e4ba347b3e53d0fcf1efa6, type: 3}
   kind: 0
   price: 350
-  minDay: 22
+  minDay: 87
+  firstUseHint: "Cam\xE9ra : un \u0153il rouge appara\xEEt parfois au-dessus d'une
+    cr\xE9ature en boutique."
   cameraRevealChancePercent: 40
   cameraMarkSprite: {fileID: 21300000, guid: 56aaf19d89e5f1948aefb925554737e1, type: 3}
   verdictChancePercent: 60

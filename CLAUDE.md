@@ -713,6 +713,29 @@ Passe sur les textes (2026-11-16)
   « une nouveauté par jour », tutoriel court + bulles de première rencontre, rumeur du jour, menu, UI). En attente
   des choix de l'auteur.
 
+Campagne de 12 mois, histoire et conseils (2026-11-22) — **PRIORITAIRE sur les chiffres et le calendrier précédents**
+- **Lore complet dans `LORE.md`** (personnages, 8 retournements, 12 lettres, 3 fins, calendrier) : à relire avant
+  d'écrire un texte d'histoire. Les textes eux-mêmes sont dans les assets.
+- **12 mois de 20 jours** (semaines de 5 jours, 240 jours, ≈ 28 h) : `Economy.daysPerMonth` 20, `rentIntervalDays` 5
+  (loyer chaque fin de semaine, 180 € +30 €/mois, charges +3 €/mois). Mois `Data/Seasons/Season_01_September` …
+  `Season_12_August` (décors réutilisés : 6 jeux de tuiles). `ShopServices.WeekInMonth` (semaine = loyer).
+- **Boss** : `BossFight.bossEveryDays` 10 → 2 par mois (J10, J20 = forme finale) ; 5 donnerait un boss par semaine.
+  12 boss `Data/Bosses/Boss_01..12_*` ; nouveaux : L'Horloger, Celle du Miroir, Le Roi des Rats, L'Huissier (Ferrand),
+  Le Forain, Celui que tu deviens (dessins temporaires `DrawNewBossArtIfMissing`, qui n'écrase rien). PV 60 → 120.
+- **Calendrier** : une nouveauté par jour au plus, jamais un jour de boss (tableau dans `LORE.md`). Un événement est
+  **forcé à son `minDay`** ; aucun événement aléatoire un jour de boss ou de nouveauté (`CampaignDirector.IsBossDay /
+  IsNoveltyDay`). Le premier jour d'une créature, une **visite de démonstration** arrive avec tous ses indices et
+  n'attaque pas pendant la discussion (`CustomerTypeDefinition.introVisitOnFirstDay / introVisitHour`).
+- **Tutoriel court** (9 étapes : achat, rachat d'une radio abîmée à l'œil nu, conclusion). Plus de loupe ni de mimic,
+  et le tutoriel ne prête plus d'outils.
+- **Conseils de première rencontre** dans la bulle du tutoriel (étiquette « CONSEIL », horloge arrêtée, une fois par
+  partie, `RunState.seenHintIds`) : `CustomerTypeDefinition.firstEncounterHint` (au comptoir),
+  `ShopUpgradeDefinition.firstUseHint`, `DayEventDefinition.firstTimeHint`, `GameTexts.bossFirstHint / rentFirstHint`.
+  Case « Conseils » dans les paramètres (`GameSettings.ShowHints`) ; bouton « Plus de conseils » dans la bulle.
+- Habitués replanifiés sur 240 jours (Lenoir, Théo, Garnier, Lucie, Ferrand tous les 20 jours jusqu'à J160) ;
+  la fausse Lucie (J108) est un Double. Fin « ARMAND EST LIBRE » : 9 lettres sur 12.
+- Prochaine étape conseillée : rumeur du jour et bestiaire dans le registre (`AMELIORATIONS.md`).
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.

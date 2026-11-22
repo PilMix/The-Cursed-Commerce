@@ -17,56 +17,95 @@ MonoBehaviour:
   portrait: {fileID: 21300000, guid: bc1507173ca67d34691b8df862d572df, type: 3}
   personality: {fileID: 11400000, guid: ff2a8586c4868f04cbdae322d02dceae, type: 2}
   visits:
-  - day: 10
+  - day: 27
     greeting: "Bonjour ! J'\xE9cris un article sur les vieux commerces du quartier.
       Cet appareil photo, il est \xE0 vendre ?"
     thanks: "Parfait ! Je peux photographier la vitrine ? \u2026 Tiens. Il y a une
       silhouette sur l'image."
+    noTrade: 0
     isSeller: 0
     item: {fileID: 11400000, guid: 954b551b9ff160844a38d81d0715ebf4, type: 2}
     condition: {fileID: 0}
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 13
-  - day: 23
+  - day: 44
     greeting: Mes photos de votre boutique sont toutes floues. Sauf dans les miroirs.
       Prenez celui-ci, je n'ose plus le garder chez moi.
     thanks: "Merci. Mon article avance\u2026 mais mon r\xE9dacteur refuse de le publier."
+    noTrade: 0
     isSeller: 1
     item: {fileID: 11400000, guid: eec39c495e87d8d42aefb6d6c3ec7633, type: 2}
     condition: {fileID: 11400000, guid: e38ca85240d2e1045bddbe79fff7f3eb, type: 2}
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 16
-  - day: 37
+  - day: 67
     greeting: "Ma radio capte une \xE9mission bizarre : une voix qui r\xE9cite les
       clauses d'un bail. Vous en auriez une autre ?"
     thanks: "Je vous raconterai si la nouvelle capte la m\xEAme chose."
+    noTrade: 0
     isSeller: 0
     item: {fileID: 11400000, guid: e582f850d1d8e034287f65f6c152dbd6, type: 2}
     condition: {fileID: 0}
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 10
-  - day: 52
+  - day: 83
     greeting: "On dit que M. Vautrin poss\xE8de tout le quartier, et que personne
       ne l'a jamais vu de jour. Je cherche une bague\u2026 pour me prot\xE9ger, para\xEEt-il."
     thanks: Si je ne reviens pas, mon article est dans le tiroir de mon bureau.
+    noTrade: 0
     isSeller: 0
     item: {fileID: 11400000, guid: f88718324bcabc44f9e94c2a6b4c3934, type: 2}
     condition: {fileID: 0}
     becomes: {fileID: 0}
     tells: []
     arrivalHour: 14.5
-  - day: 68
+  - day: 108
     greeting: "Je\u2026 je vous rapporte l'appareil. Les photos me regardent. Rachetez-le,
       je vous en supplie. Rachetez-le."
     thanks: 
+    noTrade: 0
     isSeller: 1
     item: {fileID: 11400000, guid: 954b551b9ff160844a38d81d0715ebf4, type: 2}
     condition: {fileID: 11400000, guid: f6d7feaaf9c35ad42a10bf5ad7b7dfe5, type: 2}
-    becomes: {fileID: 11400000, guid: 394db22a92c2e3c4bb6432ced471bd23, type: 2}
+    becomes: {fileID: 11400000, guid: d04d29bc2a0b8094e894f018e47cf16c, type: 2}
     tells:
-    - {fileID: 11400000, guid: bf29f794721d74f46a9b922c3ba48b8a, type: 2}
-    - {fileID: 11400000, guid: f56919fb33f1c8247bae94938ae40b92, type: 2}
+    - {fileID: 11400000, guid: ce81fabbada7b3e4ab16c333e4cb8ad0, type: 2}
     arrivalHour: 17.5
+  - day: 126
+    greeting: "C'est moi. La vraie, je crois. J'\xE9tais derri\xE8re la glace, tout
+      ce temps\u2026 Il faisait froid, et quelqu'un me chantait une berceuse que
+      je connaissais. Merci de l'avoir bris\xE9e."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 11
+  - day: 145
+    greeting: "J'ai retrouv\xE9 mon acte de naissance. P\xE8re : non nomm\xE9. Mais
+      l'\xE9criture sur l'enveloppe est celle de ton oncle. On est cousins, je crois.
+      Tu aurais une bo\xEEte \xE0 musique ? Pour la berceuse."
+    thanks: "Cousin. \xC7a sonne bizarre. \xC7a sonne bien."
+    noTrade: 0
+    isSeller: 0
+    item: {fileID: 11400000, guid: e450a9ee25c2d064c8cfb3904e88c653, type: 2}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 15
+  - day: 214
+    greeting: "Le 31 ao\xFBt approche. Je reste avec toi jusqu'au bout. Ne discute
+      pas : c'est un peu ma boutique aussi, maintenant."
+    thanks: 
+    noTrade: 1
+    isSeller: 0
+    item: {fileID: 0}
+    condition: {fileID: 0}
+    becomes: {fileID: 0}
+    tells: []
+    arrivalHour: 16

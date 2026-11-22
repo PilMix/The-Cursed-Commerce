@@ -59,6 +59,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
   - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
   walkSpeed: 4
+  walkSpeedVariation: 0.15
   sellerChancePercent: 0
   browseSeconds: {x: 2, y: 5}
   queuePatienceSeconds: 60
@@ -85,6 +86,10 @@ MonoBehaviour:
   photoReaction: "\u2026Charmante attention. Mais vous ne me verrez pas dessus."
   photoAttackChancePercent: 0
   photoMoodLoss: 0
+  firstEncounterHint: "Pas d'ombre, pas de reflet, teint cadav\xE9rique : un VAMPIRE.
+    Il paie bien, mais si tu le sers, il reviendra avec des amis."
+  introVisitOnFirstDay: 1
+  introVisitHour: 9
   bestiaryName: Vampire
   bestiaryText: "\xC9l\xE9gant, riche, paie sans discuter. Pas d'ombre au sol, pas
     de reflet sur les photos, teint cadav\xE9rique. Si on le sert, il revient le
@@ -94,6 +99,7 @@ MonoBehaviour:
   stareChancePercent: 0
   stareSeconds: 3
   stareSprite: {fileID: 0}
+  deathFromBustLook: 1
   circlingChancePercent: 0
   circlingLaps: 3
   oddShadowChancePercent: 0

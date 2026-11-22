@@ -14,10 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.CampaignDefinition
   months:
   - {fileID: 11400000, guid: 7293946908a49c441a3b836422e34415, type: 2}
+  - {fileID: 11400000, guid: 7056423aed28f464aa21fd1752407e91, type: 2}
   - {fileID: 11400000, guid: 9e98146db5dcd0e4890f65900caa0578, type: 2}
   - {fileID: 11400000, guid: fbf9d26f1bb19244084a5e60247791e7, type: 2}
   - {fileID: 11400000, guid: e6e805efbffe6f94da5dbec5f3478031, type: 2}
+  - {fileID: 11400000, guid: e6444f6a9fa1cba4ebb6742c891efbfb, type: 2}
+  - {fileID: 11400000, guid: 1641d22b4e651264a91440d2e29686a4, type: 2}
   - {fileID: 11400000, guid: 7dcf33cf91d9e8045982e2a9fd9c89df, type: 2}
+  - {fileID: 11400000, guid: a069f77df0d84c1458a24a8c0fc339b2, type: 2}
+  - {fileID: 11400000, guid: c1a845603ff977b448def43103a7a82a, type: 2}
+  - {fileID: 11400000, guid: e24a1e7bae37c1343aee6ffc4f4905cd, type: 2}
   - {fileID: 11400000, guid: de7eb48976bf8754f922bafe0c4a9e5e, type: 2}
   events:
   - {fileID: 11400000, guid: b108dca9c75e71d4b93b65322c7d326a, type: 2}
@@ -33,19 +39,20 @@ MonoBehaviour:
       la porte ouverte apr\xE8s vingt heures. Regarde-les dans les yeux avant de
       vendre. Et paie le loyer. Quoi qu'il arrive, paie le loyer. \xBB"
     image: {fileID: 0}
-  - text: "Le bail ne porte qu'un seul nom : M. Vautrin, propri\xE9taire. Le premier
-      loyer tombe dans une semaine.\n\nTu retournes la pancarte de la porte. OUVERT."
+  - text: "Le bail ne porte qu'un seul nom : M. Vautrin, propri\xE9taire. Il court
+      jusqu'au 31 ao\xFBt. Le premier loyer tombe dans cinq jours.\n\nTu retournes
+      la pancarte de la porte. OUVERT."
     image: {fileID: 0}
   endingPages:
   - text: "Le contrat du Propri\xE9taire se consume sans flamme sur le comptoir.
-      Pour la premi\xE8re fois depuis six mois, la boutique se tait."
+      Pour la premi\xE8re fois depuis un an, la boutique se tait."
     image: {fileID: 0}
-  - text: "Au matin, la porte de l'arri\xE8re-boutique est grande ouverte. Dans la
-      poussi\xE8re, une seule paire d'empreintes s'\xE9loigne vers la rue : celles
-      de l'oncle Armand. Il est libre."
+  - text: "Au matin, l'arri\xE8re-boutique est grande ouverte. Trois paires d'empreintes
+      s'\xE9loignent dans la poussi\xE8re : Armand, Ma\xEEtre Ferrand, et un homme
+      qui porte la montre d'Edmond."
     image: {fileID: 0}
-  - text: "Toi, tu restes. Quelqu'un doit tenir le comptoir\u2026 et les choses qui
-      attendent dehors n'ont pas fini de venir acheter."
+  - text: "Lucie pousse la porte avec deux caf\xE9s. \xAB Alors, cousin, on ouvre
+      ? \xBB La boutique ne mord plus. Elle ronronne, presque."
     image: {fileID: 0}
   letters:
   - {fileID: 11400000, guid: f297d13816f752d4bb05950592865771, type: 2}
@@ -59,10 +66,10 @@ MonoBehaviour:
   letterInBuybackChancePercent: 5
   peddler: {fileID: 11400000, guid: 7eb82705492aeb44a93cc2117b6c41ff, type: 2}
   letterItem: {fileID: 11400000, guid: d00158ae4a1825f4893b67a22e3284cd, type: 2}
-  peddlerEveryDays: 6
-  peddlerFromDay: 6
+  peddlerEveryDays: 18
+  peddlerFromDay: 8
   peddlerHour: 11
-  rivalFromDay: 29
+  rivalFromDay: 62
   rivalPricePercent: 70
   objectives:
   - {fileID: 11400000, guid: 8a06d81141f7d63459e13bbda9b2296d, type: 2}

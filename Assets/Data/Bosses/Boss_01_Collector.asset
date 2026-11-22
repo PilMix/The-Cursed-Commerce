@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
+  m_Name: Boss_01_Collector
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
+  displayName: Le Collecteur
+  portrait: {fileID: 21300000, guid: e935fe5d79e944c45897d6f644265cad, type: 3}
+  ledgerText: 
+  accentColor: {r: 0.95, g: 0.78, b: 0.25, a: 1}
+  disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+  shopSprite: {fileID: 21300000, guid: b4827b3ebaf6f6d45b8fb3f3c39919b8, type: 3}
+  disguisePortrait: {fileID: 0}
+  greetingLine: "Bonsoir. Je ne suis pas l\xE0 pour acheter."
+  music: {fileID: 0}
+  finalFormMusic: {fileID: 0}
+  introLines:
+  - Je viens pour la dette.
+  - "Pas la tienne : celle que cette boutique a contract\xE9e bien avant toi."
+  - Paie en sang, si tu n'as pas d'or.
+  finalIntroLines:
+  - "Dernier rappel. Apr\xE8s, j'emporte tout."
+  defeatLine: "La dette\u2026 n'est que\u2026 report\xE9e\u2026"
+  maxHealth: 60
+  playerDamage: {x: 8, y: 20}
+  projectileSprite: {fileID: 21300000, guid: 86f08a577dcad5b44b79b755e5fd02a9, type: 3}
+  projectileColor: {r: 1, g: 1, b: 1, a: 1}
+  patterns:
+  - name: "Pluie de pi\xE8ces"
+    kind: 0
+    flavorText: "Une pluie de pi\xE8ces br\xFBlantes s'abat !"
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.45
+    countPerSpawn: 2
+    speed: 80
+    projectileSize: 8
+    damage: 6
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Recouvrement
+    kind: 1
+    flavorText: Le Collecteur te vise personnellement.
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.7
+    countPerSpawn: 1
+    speed: 100
+    projectileSize: 8
+    damage: 7
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: "Int\xE9r\xEAts"
+    kind: 2
+    flavorText: "Les int\xE9r\xEAts s'accumulent\u2026"
+    durationSeconds: 6
+    spawnIntervalSeconds: 1
+    countPerSpawn: 5
+    speed: 85
+    projectileSize: 7
+    damage: 7
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 1
+  healthPercentPerWeek: 15
+  speedPercentPerWeek: 8
+  damagePercentPerWeek: 10
+  finalHealthBonusPercent: 30
+  finalSpeedBonusPercent: 10
+  moneyReward: 150
+  rewardPercentPerWeek: 25
+  finalRewardBonusPercent: 100
+  reputationReward: 5

@@ -245,6 +245,18 @@ namespace CursedCommerce.Customers
         [Tooltip("Humeur perdue quand on le photographie.")]
         [Range(0, 50)] public int photoMoodLoss = 10;
 
+        [Header("Première rencontre")]
+        [Tooltip("Bulle de conseil affichée la première fois qu'on parle à cette créature au comptoir (vide = aucune). " +
+                 "Deux lignes au plus, en commençant par un verbe d'action.")]
+        [TextArea(2, 3)] public string firstEncounterHint = "";
+
+        [Tooltip("Le jour de sa première apparition, une créature « de démonstration » entre le matin, avec tous ses " +
+                 "indices et sans attaquer pendant la discussion, pour apprendre à la reconnaître.")]
+        public bool introVisitOnFirstDay = true;
+
+        [Tooltip("Heure d'arrivée de la créature de démonstration (heure de jeu).")]
+        [Range(8f, 19f)] public float introVisitHour = 9f;
+
         [Header("Bestiaire (carnet)")]
         [Tooltip("Nom dans le bestiaire du carnet (vide = pas dans le bestiaire).")]
         public string bestiaryName = "";

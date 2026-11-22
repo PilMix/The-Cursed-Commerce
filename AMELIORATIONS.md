@@ -290,8 +290,8 @@ Neighbor*.
 
 ## Ordre conseillé
 
-1. **Recalage du calendrier** (1.1 + 1.2 + section 3). C'est du réglage, avec le plus gros effet sur la répétition.
-2. **Tutoriel court + bulles de première rencontre** (2.1, 2.2), et retrait de la loupe du jour 1.
+1. ✅ **Recalage du calendrier** (1.1 + 1.2 + section 3) — fait le 2026-11-22, sur 12 mois de 20 jours (voir `LORE.md`).
+2. ✅ **Tutoriel court + bulles de première rencontre** (2.1, 2.2), et retrait de la loupe du jour 1 — fait le 2026-11-22.
 3. **Rumeur du jour** (1.3) et **bestiaire / aide dans le registre** (2.4).
 4. **Conseils du soir**, raccourcis, TIRER sécurisé, horloge visible (5.2, 5.3, 5.5).
 5. **Menu** : aperçu « Continuer », vitrine vivante, paramètres complets (4.1, 4.3, 4.4).

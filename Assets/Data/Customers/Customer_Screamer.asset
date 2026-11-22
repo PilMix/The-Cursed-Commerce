@@ -59,6 +59,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
   - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
   walkSpeed: 4
+  walkSpeedVariation: 0.15
   sellerChancePercent: 35
   browseSeconds: {x: 2, y: 5}
   queuePatienceSeconds: 60
@@ -85,6 +86,10 @@ MonoBehaviour:
   photoReaction: "Mmmh\u2026 mmmh\u2026"
   photoAttackChancePercent: 0
   photoMoodLoss: 15
+  firstEncounterHint: 'Une bouche bien trop grande : un HURLEUR. Si tu le fais attendre,
+    il hurle et tous les clients s''enfuient.'
+  introVisitOnFirstDay: 1
+  introVisitHour: 9
   bestiaryName: Hurleur
   bestiaryText: "Bouche un peu trop grande. S'il reste trop longtemps au comptoir
     (environ 14 s), il hurle : tous les clients humains s'enfuient et ta r\xE9putation
@@ -94,6 +99,7 @@ MonoBehaviour:
   stareChancePercent: 0
   stareSeconds: 3
   stareSprite: {fileID: 0}
+  deathFromBustLook: 1
   circlingChancePercent: 0
   circlingLaps: 3
   oddShadowChancePercent: 0

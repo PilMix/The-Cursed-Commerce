@@ -222,7 +222,9 @@ namespace CursedCommerce.Customers
 
         // ------------------------------------------------------------ Apparition
 
-        private void Spawn(CustomerTypeDefinition type)
+        /// <param name="demo">Créature « de démonstration » (premier jour de son apparition) : tous ses indices,
+        /// pas d'attaque pendant la discussion, indices fixes.</param>
+        private void Spawn(CustomerTypeDefinition type, bool demo = false)
         {
             if (type == null) return;
             if (type.behaviour == CustomerBehaviour.CounterRusher)
@@ -259,10 +261,15 @@ namespace CursedCommerce.Customers
             Sprite portrait = type.portraits.Count > 0 ? type.portraits[Random.Range(0, type.portraits.Count)] : null;
             Customer customer = CreateCustomer(type, portrait, isSeller ? TradeKind.CustomerSells : TradeKind.CustomerBuys,
                 item, brought, personalPercent);
-            customer.SetTells(RollTells(type));
+            customer.SetTells(demo ? type.tellPool : RollTells(type));
             RollShopTells(customer);
-            customer.TellsAlwaysBlink = TrafficConfig.Progress(game.State.day, game.TotalDays) >= type.allTellsBlinkFromProgress
+            customer.TellsAlwaysBlink = !demo && TrafficConfig.Progress(game.State.day, game.TotalDays) >= type.allTellsBlinkFromProgress
                                         && type.allTellsBlinkFromProgress < 1f;
+            if (demo)
+            {
+                customer.NoTalkAttack = true;
+                customer.name = "Demo_" + type.name;
+            }
             customer.Personality = personality;
             if (!isSeller) game.Report.RecordDemand(item.Id);
             OnVisitorEntered(customer);
@@ -343,6 +350,7 @@ namespace CursedCommerce.Customers
         {
             public float hour;
             public CustomerTypeDefinition type;          // visiteur imposé (vampire revenu avec ses amis)
+            public bool demo;                            // créature de démonstration (premier jour de son apparition)
             public RegularCustomerDefinition doubleOf;   // Double d'un client régulier
             public bool peddler;                         // le Colporteur et sa lettre
             public CustomerOrder order;
@@ -376,6 +384,12 @@ namespace CursedCommerce.Customers
                 plannedVisits.Add(new PlannedVisit { hour = campaign.peddlerHour, peddler = true });
             }
 
+            // Première apparition d'une créature : une « démonstration » entre le matin, avec tous ses indices.
+            foreach (CustomerTypeDefinition type in TypesIntroducedToday())
+            {
+                if (type.introVisitOnFirstDay) plannedVisits.Add(new PlannedVisit { hour = type.introVisitHour, type = type, demo = true });
+            }
+
             // Vampires servis hier : ils reviennent avec leurs amis.
             ExtraEntity vampire = Config.traffic.extraEntities.Find(e => e != null && e.type != null && e.type.friendsNextDayIfServed > 0);
             for (int i = 0; i < game.State.vampireGuestsTomorrow && vampire != null; i++)
@@ -407,6 +421,22 @@ namespace CursedCommerce.Customers
             }
         }
 
+        /// <summary>Créatures dont c'est le premier jour d'apparition (selon la difficulté).</summary>
+        public List<CustomerTypeDefinition> TypesIntroducedToday()
+        {
+            var result = new List<CustomerTypeDefinition>();
+            TrafficConfig traffic = Config.traffic;
+            int day = game.State.day;
+            int delay = game.Difficulty != null ? game.Difficulty.creatureDelayDays : 0;
+            if (traffic.mimicCustomer != null && day == traffic.mimicFromDay + delay) result.Add(traffic.mimicCustomer);
+            if (traffic.zombieCustomer != null && day == traffic.zombieFromDay + delay) result.Add(traffic.zombieCustomer);
+            foreach (ExtraEntity extra in traffic.extraEntities)
+            {
+                if (extra != null && extra.type != null && day == extra.fromDay + delay) result.Add(extra.type);
+            }
+            return result;
+        }
+
         private void SpawnPlannedVisits()
         {
             if (plannedVisits.Count == 0 || game.ClockPaused) return;
@@ -418,7 +448,7 @@ namespace CursedCommerce.Customers
                 if (clock.Hour < planned.hour) continue;
                 plannedVisits.RemoveAt(i);
                 if (planned.order != null) SpawnOrderPickup(planned.order);
-                else if (planned.type != null) Spawn(planned.type);
+                else if (planned.type != null) Spawn(planned.type, planned.demo);
                 else if (planned.doubleOf != null) SpawnDouble(planned.doubleOf);
                 else if (planned.peddler) SpawnPeddler();
                 else SpawnRegular(planned.regular, planned.visit);

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18d4b6eea02a53d4ab472d8f8717255f, type: 3}
+  m_Name: Season_10_June
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
+  displayName: Juin
+  introText: 
+  storyPages:
+  - text: "Juin. La f\xEAte de la Saint-Jean remplit la rue. Un man\xE8ge s'est install\xE9
+      sur la place. Il tourne m\xEAme quand personne n'y monte."
+    image: {fileID: 0}
+  - text: "Th\xE9o part bient\xF4t faire ses \xE9tudes loin d'ici. Toi, tu ne peux
+      pas partir : le bail ne te laisse pas quitter la ville avant le 31 ao\xFBt."
+    image: {fileID: 0}
+  floorTile: {fileID: 11400000, guid: 81d9408d7067a8d43b1bdbc0d6a847ab, type: 2}
+  wallTile: {fileID: 11400000, guid: 6936c4b5b5a3c574d8f8d6fd926766fb, type: 2}
+  ambientLight: {r: 1, g: 0.98, b: 0.88, a: 1}
+  dayMusic: {fileID: 0}
+  nightMusic: {fileID: 0}
+  boss: {fileID: 11400000, guid: a4f072c95d3fa474991bc712e89e5092, type: 2}
+  temperature: 22
+  customerMultiplier: 1.2
+  entityPercentBonus: 0
+  extraMoodLossPerSecond: 0

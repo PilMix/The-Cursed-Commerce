@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
+  m_Name: Boss_09_Bailiff
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
+  displayName: L'Huissier
+  portrait: {fileID: 21300000, guid: 5e934b2568794474e8e3affafcfbc815, type: 3}
+  ledgerText: "Ma\xEEtre Ferrand, ancien locataire devenu huissier de Vautrin. Vaincu,
+    il a enfin \xE9t\xE9 lib\xE9r\xE9."
+  accentColor: {r: 0.35, g: 0.4, b: 0.55, a: 1}
+  disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
+  shopSprite: {fileID: 21300000, guid: 6da47fce0ef9ae94785eec1f54d27bcd, type: 3}
+  disguisePortrait: {fileID: 0}
+  greetingLine: "Ma\xEEtre Ferrand, huissier de justice. Je suis navr\xE9. Vraiment."
+  music: {fileID: 0}
+  finalFormMusic: {fileID: 0}
+  introLines:
+  - "M. Vautrin m'a confi\xE9 votre expulsion."
+  - J'ai tenu cette boutique avant votre oncle. J'ai perdu en 1974.
+  - "Depuis, je sers. Ne me rendez pas la t\xE2che facile, je vous en prie."
+  finalIntroLines:
+  - Il me regarde. Je dois aller jusqu'au bout.
+  - "Battez-moi. C'est la seule fa\xE7on de me lib\xE9rer."
+  defeatLine: "Merci\u2026 Lisez la clause. La derni\xE8re. Lisez-la\u2026"
+  maxHealth: 100
+  playerDamage: {x: 8, y: 20}
+  projectileSprite: {fileID: 21300000, guid: 452b323d7fbfc544b977279ce68cd2b1, type: 3}
+  projectileColor: {r: 1, g: 1, b: 1, a: 1}
+  patterns:
+  - name: Sommation
+    kind: 1
+    flavorText: Une sommation te vise !
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.5
+    countPerSpawn: 2
+    speed: 110
+    projectileSize: 8
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: "Proc\xE8s-verbal"
+    kind: 3
+    flavorText: "Le proc\xE8s-verbal se referme. Trouve l'alin\xE9a libre !"
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.85
+    countPerSpawn: 1
+    speed: 95
+    projectileSize: 9
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Tampons
+    kind: 4
+    flavorText: Les tampons tombent en spirale.
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.14
+    countPerSpawn: 2
+    speed: 100
+    projectileSize: 7
+    damage: 7
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 0
+  - name: Saisie-vente
+    kind: 2
+    flavorText: Saisie de tous les biens !
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.9
+    countPerSpawn: 7
+    speed: 95
+    projectileSize: 7
+    damage: 9
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 1
+  - name: Pluie d'actes
+    kind: 0
+    flavorText: Une pluie d'actes officiels.
+    durationSeconds: 6
+    spawnIntervalSeconds: 0.3
+    countPerSpawn: 3
+    speed: 120
+    projectileSize: 7
+    damage: 8
+    gapPercent: 30
+    turnDegrees: 18
+    projectileSprite: {fileID: 0}
+    finalFormOnly: 1
+  healthPercentPerWeek: 15
+  speedPercentPerWeek: 8
+  damagePercentPerWeek: 10
+  finalHealthBonusPercent: 30
+  finalSpeedBonusPercent: 10
+  moneyReward: 270
+  rewardPercentPerWeek: 25
+  finalRewardBonusPercent: 100
+  reputationReward: 5

@@ -18,7 +18,9 @@ MonoBehaviour:
     mais les primes sont doubl\xE9es."
   kind: 3
   chancePercent: 4
-  minDay: 22
+  minDay: 94
+  firstTimeHint: "Nuit sanglante : beaucoup de cr\xE9atures aujourd'hui, mais chaque
+    prime est doubl\xE9e."
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40
   cursedCondition: {fileID: 0}

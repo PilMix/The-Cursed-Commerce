@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Economy
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.EconomyConfig
   startingMoney: 400
-  rentAmount: 250
-  rentIntervalDays: 7
+  rentAmount: 180
+  rentIntervalDays: 5
   startingTrust: 50
   startingReputation: 50
   lowReputationLosesDay: 0
   reputationDefeatThreshold: 0
-  rentIncreasePerMonth: 100
-  daysPerMonth: 14
+  rentIncreasePerMonth: 30
+  daysPerMonth: 20
   maxHealth: 100
   healAmount: 25
   healPrice: 25
@@ -41,4 +41,4 @@ MonoBehaviour:
   - item: {fileID: 11400000, guid: 351f5698449a57c488fc29f2d0d1a649, type: 2}
     quantity: 1
   dailyCharges: 10
-  dailyChargesIncreasePerMonth: 5
+  dailyChargesIncreasePerMonth: 3

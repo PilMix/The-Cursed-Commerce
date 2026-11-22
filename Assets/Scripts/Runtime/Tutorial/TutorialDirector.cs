@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using CursedCommerce.Config;
 using CursedCommerce.Core;
 using CursedCommerce.Customers;
 using CursedCommerce.Interface;
@@ -12,6 +14,8 @@ namespace CursedCommerce.Tutorial
     /// <summary>
     /// Déroule le tutoriel du jour 1 d'une nouvelle partie : bulle d'aide, visiteurs préparés, attente des actions
     /// du joueur. L'horloge reste arrêtée jusqu'à la fin (ou « Passer le tutoriel »).
+    /// Montre aussi les conseils de première rencontre (créature au comptoir, outil acheté, premier événement,
+    /// premier boss, premier loyer) dans la même bulle, une seule fois chacun, horloge arrêtée le temps de lire.
     /// </summary>
     public class TutorialDirector : MonoBehaviour
     {
@@ -29,6 +33,15 @@ namespace CursedCommerce.Tutorial
         [SerializeField] private Button skipButton;
         [SerializeField] private TMP_Text skipLabel;
 
+        [Tooltip("Étiquette en haut de la bulle (« TUTORIEL » / « CONSEIL »). Facultatif.")]
+        [SerializeField] private TMP_Text titleLabel;
+
+        [Tooltip("Texte de l'étiquette pendant un conseil de première rencontre.")]
+        [SerializeField] private string hintTitle = "CONSEIL";
+
+        [Tooltip("Texte de l'étiquette pendant le tutoriel.")]
+        [SerializeField] private string tutorialTitle = "TUTORIEL";
+
         [Tooltip("HUD : ses messages passent sous la bulle pendant le tutoriel.")]
         [SerializeField] private HudView hud;
 
@@ -45,6 +58,16 @@ namespace CursedCommerce.Tutorial
             }
         }
 
+        private struct Hint
+        {
+            public string id;
+            public string text;
+        }
+
+        private readonly Queue<Hint> hints = new Queue<Hint>();
+        private bool showingHint;
+        private bool clockWasPaused;
+
         private TutorialDefinition tutorial;
         private int stepIndex = -1;
         private Customer visitor;
@@ -55,8 +78,22 @@ namespace CursedCommerce.Tutorial
         private void Start()
         {
             ShowBubble(false);
-            okButton.onClick.AddListener(() => { if (CurrentStep != null && CurrentStep.waitFor == TutorialTrigger.ClickOk) NextStep(); });
-            skipButton.onClick.AddListener(Finish);
+            okButton.onClick.AddListener(() =>
+            {
+                if (showingHint) CloseHint();
+                else if (CurrentStep != null && CurrentStep.waitFor == TutorialTrigger.ClickOk) NextStep();
+            });
+            skipButton.onClick.AddListener(() =>
+            {
+                if (!showingHint)
+                {
+                    Finish();
+                    return;
+                }
+                GameSettings.ShowHints = false; // réactivable dans les paramètres
+                hints.Clear();
+                CloseHint();
+            });
             okLabel.text = game.Config.texts.tutorialOk;
             skipLabel.text = game.Config.texts.tutorialSkip;
             game.DayStarted += OnDayStarted;
@@ -73,13 +110,86 @@ namespace CursedCommerce.Tutorial
         private void OnDayStarted()
         {
             if (running) return;
+            QueueMorningHints();
             tutorial = game.Config.tutorial;
             if (tutorial == null || tutorial.steps.Count == 0 || game.State.day != 1 || game.State.tutorialDone) return;
             running = true;
             game.ClockPaused = true;
+            SetTitle(tutorialTitle);
+            skipLabel.text = game.Config.texts.tutorialSkip;
             ShowBubble(true);
             stepIndex = -1;
             NextStep();
+        }
+
+        // ------------------------------------------------------------ Conseils de première rencontre
+
+        /// <summary>Ajoute un conseil à montrer dès que possible (une seule fois par partie, si les conseils sont activés).</summary>
+        public void ShowHint(string id, string text)
+        {
+            if (string.IsNullOrEmpty(text) || game.State == null || !GameSettings.ShowHints) return;
+            if (game.State.seenHintIds.Contains(id)) return;
+            foreach (Hint queued in hints)
+            {
+                if (queued.id == id) return;
+            }
+            hints.Enqueue(new Hint { id = id, text = text });
+        }
+
+        /// <summary>Le matin : outils achetés, premier événement, premier boss, premier loyer.</summary>
+        private void QueueMorningHints()
+        {
+            GameConfig config = game.Config;
+            RunState state = game.State;
+            foreach (Upgrades.ShopUpgradeDefinition upgrade in config.shopUpgrades)
+            {
+                if (upgrade != null && state.upgradeIds.Contains(upgrade.Id)) ShowHint("upgrade:" + upgrade.Id, upgrade.firstUseHint);
+            }
+            Campaign.CampaignDirector campaign = game.CampaignDirector;
+            if (campaign != null && campaign.TodayEvent != null) ShowHint("event:" + campaign.TodayEvent.kind, campaign.TodayEvent.firstTimeHint);
+            if (campaign != null && campaign.TodayBoss != null) ShowHint("boss", config.texts.bossFirstHint);
+            if (ShopServices.IsRentDue(state.day, config.economy)) ShowHint("rent", config.texts.rentFirstHint);
+        }
+
+        /// <summary>Créature au comptoir, en vue vendeur : son conseil de première rencontre.</summary>
+        private void CheckCounterHint()
+        {
+            if (viewManager.CurrentView != ViewId.Counter) return;
+            Customer current = counter.CurrentCustomer;
+            if (current == null || current.Boss != null || current.Type == null) return;
+            ShowHint("type:" + current.Type.name, current.Type.firstEncounterHint);
+        }
+
+        private bool CanShowHint => game.State != null && !game.IsRunEnded && !game.InCombat && Time.timeScale > 0f
+                                    && (game.Clock.IsDoorOpen || viewManager.CurrentView == ViewId.Counter);
+
+        private void ShowNextHint()
+        {
+            Hint hint = hints.Dequeue();
+            if (game.State.seenHintIds.Contains(hint.id)) return;
+            game.State.seenHintIds.Add(hint.id);
+            showingHint = true;
+            clockWasPaused = game.ClockPaused;
+            game.ClockPaused = true;
+            SetTitle(hintTitle);
+            skipLabel.text = game.Config.texts.hintsOff;
+            okButton.gameObject.SetActive(true);
+            var typewriter = messageText.GetComponent<TypewriterText>();
+            if (typewriter != null) typewriter.Play(hint.text);
+            else messageText.text = hint.text;
+            ShowBubble(true);
+        }
+
+        private void CloseHint()
+        {
+            showingHint = false;
+            ShowBubble(false);
+            game.ClockPaused = clockWasPaused;
+        }
+
+        private void SetTitle(string title)
+        {
+            if (titleLabel != null) titleLabel.text = title;
         }
 
         private void NextStep()
@@ -106,7 +216,18 @@ namespace CursedCommerce.Tutorial
 
         private void Update()
         {
-            if (!running) return;
+            if (!running)
+            {
+                if (showingHint)
+                {
+                    if (game.IsRunEnded || game.InCombat) CloseHint(); // un combat ou une fin passe avant
+                    return;
+                }
+                if (game.State == null) return;
+                CheckCounterHint();
+                if (hints.Count > 0 && CanShowHint) ShowNextHint();
+                return;
+            }
             if (game.IsRunEnded)
             {
                 running = false;

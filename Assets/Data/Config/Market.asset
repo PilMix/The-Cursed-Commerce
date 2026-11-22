@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb894efc8fcedd44fa9974094601a398, type: 3}
   m_Name: Market
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Config.MarketConfig
-  trendsFromDay: 15
-  ordersFromDay: 6
+  trendsFromDay: 37
+  ordersFromDay: 22
   ordersIntroMessage: "Nouveau : si un objet manque, certains clients passeront commande
     et reviendront le chercher (mieux pay\xE9)."
-  trendEveryDays: 7
+  trendEveryDays: 5
   hotCount: 2
   coldCount: 2
   hotPricePercent: 25

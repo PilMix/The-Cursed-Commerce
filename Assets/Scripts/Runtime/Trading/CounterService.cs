@@ -750,13 +750,9 @@ namespace CursedCommerce.Trading
             }
         }
 
-        private Tutorial.TutorialDirector tutorial;
-
-        /// <summary>Outil utilisable : débloqué (acheté), ou prêté le temps du tutoriel.</summary>
+        /// <summary>Outil utilisable : débloqué (acheté). Le tutoriel n'en prête plus (il n'utilise que l'œil nu).</summary>
         private bool ToolAvailable(ExaminationToolDefinition tool)
         {
-            if (tutorial == null) tutorial = FindFirstObjectByType<Tutorial.TutorialDirector>();
-            if (tutorial != null && tutorial.IsRunning) return true;
             return Upgrades.UpgradeRules.IsToolUnlocked(State, Config.shopUpgrades, tool);
         }
 

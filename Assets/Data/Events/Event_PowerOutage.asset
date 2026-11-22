@@ -18,7 +18,9 @@ MonoBehaviour:
     : ouvre l'\u0153il."
   kind: 2
   chancePercent: 6
-  minDay: 15
+  minDay: 54
+  firstTimeHint: "Panne de courant : les indices sont plus durs \xE0 voir. Prends
+    le temps de bien regarder les visages."
   finePerSuspiciousItem: 60
   deliveryCursedChancePercent: 40
   cursedCondition: {fileID: 0}

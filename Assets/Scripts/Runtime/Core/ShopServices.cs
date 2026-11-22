@@ -110,6 +110,13 @@ namespace CursedCommerce.Core
             return (Mathf.Max(1, day) - 1) / Mathf.Max(1, economy.daysPerMonth) + 1;
         }
 
+        /// <summary>Semaine du mois (1 = première) : une semaine dure « Loyer > tous les N jours ».</summary>
+        public static int WeekInMonth(int day, EconomyConfig economy)
+        {
+            int dayInMonth = (Mathf.Max(1, day) - 1) % Mathf.Max(1, economy.daysPerMonth);
+            return dayInMonth / Mathf.Max(1, economy.rentIntervalDays) + 1;
+        }
+
         /// <summary>Loyer en vigueur ce jour-là : loyer de base + hausse par mois écoulé.</summary>
         public static int RentAmount(int day, EconomyConfig economy, float rentMultiplier = 1f)
         {

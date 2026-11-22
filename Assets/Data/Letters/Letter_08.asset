@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: Letter_08
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.LetterDefinition
   id: 24549a57564aad642a7ddc40fa312693
-  title: La clause
+  title: L'hiver
   order: 8
-  text: "Le bail se rompt d'une seule mani\xE8re : que le preneur tienne six saisons
-    sans nourrir Vautrin. Pas un objet maudit vendu \xE0 ses collecteurs. Pas une
-    \xE2me innocente prise. Alors le contrat br\xFBle, et ceux qu'il retient sont
-    libres. Moi y compris."
+  text: "J'ai essay\xE9 de rompre le bail. Il a envoy\xE9 l'hiver. La Chose sous
+    la neige a pris ma voix d'abord, puis mon visage. Si tu me croises, tu ne me
+    reconna\xEEtras pas. Ce n'est pas grave."

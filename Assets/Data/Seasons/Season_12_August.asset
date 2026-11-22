@@ -10,23 +10,26 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 18d4b6eea02a53d4ab472d8f8717255f, type: 3}
-  m_Name: Season_6_Summer
+  m_Name: Season_12_August
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.SeasonDefinition
-  displayName: "\xC9t\xE9"
+  displayName: "Ao\xFBt"
   introText: 
   storyPages:
   - text: "Une lettre recommand\xE9e t'attend sur le comptoir, scell\xE9e de cire
-      rouge : \xAB Fin de bail au terme de l'\xE9t\xE9. Le preneur remettra les lieux,
-      et sa personne, au propri\xE9taire. Sign\xE9 : Vautrin. \xBB"
+      rouge : \xAB Fin de bail au 31 ao\xFBt. Le preneur se remettra lui-m\xEAme
+      au Propri\xE9taire. \xBB"
     image: {fileID: 0}
-  - text: "Armand avait re\xE7u la m\xEAme lettre, il y a des ann\xE9es. Il avait
-      pay\xE9. Cette fois, personne ne paiera."
+  - text: "Vautrin n'a jamais \xE9t\xE9 qu'une bouche. Le vrai contrat est avec la
+      boutique. Ce qu'elle deviendra d\xE9pend de ce que tu lui as donn\xE9 \xE0
+      manger pendant un an."
     image: {fileID: 0}
   floorTile: {fileID: 11400000, guid: 81d9408d7067a8d43b1bdbc0d6a847ab, type: 2}
   wallTile: {fileID: 11400000, guid: 6936c4b5b5a3c574d8f8d6fd926766fb, type: 2}
   ambientLight: {r: 1, g: 0.97, b: 0.86, a: 1}
+  dayMusic: {fileID: 0}
+  nightMusic: {fileID: 0}
   boss: {fileID: 11400000, guid: c0acd2f207cbf684286a3e811b37029c, type: 2}
-  temperature: 24
-  customerMultiplier: 1.2
-  entityPercentBonus: 5
+  temperature: 26
+  customerMultiplier: 0.8
+  entityPercentBonus: 10
   extraMoodLossPerSecond: 0

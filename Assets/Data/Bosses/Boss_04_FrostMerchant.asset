@@ -10,23 +10,26 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 04c40eb82418b5344a1c1e16e80bfda7, type: 3}
-  m_Name: Boss_3_FrostMerchant
+  m_Name: Boss_04_FrostMerchant
   m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Combat.BossDefinition
   displayName: Le Marchand de Givre
   portrait: {fileID: 21300000, guid: feb11f8e3c5e72b438630ef722fcf8a8, type: 3}
+  ledgerText: 
   accentColor: {r: 0.6, g: 0.85, b: 1, a: 1}
   disguise: {fileID: 11400000, guid: 696506be5b724504481aedb97c6c6ecc, type: 2}
   shopSprite: {fileID: 21300000, guid: 8591f4c9d0384894fa306d01486ae616, type: 3}
   disguisePortrait: {fileID: 0}
   greetingLine: "J'ai de la marchandise rare. Elle ne fond jamais. Enfin\u2026 presque
     jamais."
+  music: {fileID: 0}
+  finalFormMusic: {fileID: 0}
   introLines:
   - Mes affaires marchent mal depuis que tu vends ici.
   - "Je vais geler la concurrence. D\xE9finitivement."
   finalIntroLines:
   - L'hiver ne fait que commencer.
   defeatLine: "Tu\u2026 me fends\u2026 le c\u0153ur\u2026"
-  maxHealth: 90
+  maxHealth: 75
   playerDamage: {x: 8, y: 20}
   projectileSprite: {fileID: 21300000, guid: 48833e2c99607de408c19ef118f28655, type: 3}
   projectileColor: {r: 1, g: 1, b: 1, a: 1}
@@ -70,12 +73,12 @@ MonoBehaviour:
     turnDegrees: 18
     projectileSprite: {fileID: 0}
     finalFormOnly: 1
-  healthPercentPerWeek: 20
+  healthPercentPerWeek: 15
   speedPercentPerWeek: 8
   damagePercentPerWeek: 10
   finalHealthBonusPercent: 30
   finalSpeedBonusPercent: 10
-  moneyReward: 210
+  moneyReward: 190
   rewardPercentPerWeek: 25
   finalRewardBonusPercent: 100
   reputationReward: 5

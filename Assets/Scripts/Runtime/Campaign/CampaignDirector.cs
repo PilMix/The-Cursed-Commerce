@@ -157,7 +157,10 @@ namespace CursedCommerce.Campaign
 
             if (state.eventDay != state.day)
             {
-                DayEventDefinition rolled = Campaign.RollEvent(state.day, () => Random.value);
+                // Un événement arrive toujours pour la première fois à son « premier jour » (c'est la nouveauté du jour) ;
+                // sinon, pas d'événement un jour de boss ni un jour de nouveauté : une seule chose nouvelle à la fois.
+                DayEventDefinition rolled = Campaign.events.Find(e => e != null && e.minDay == state.day && !IsBossDay(state.day));
+                if (rolled == null && !IsBossDay(state.day) && !IsNoveltyDay(state.day)) rolled = Campaign.RollEvent(state.day, () => Random.value);
                 state.eventId = rolled != null ? rolled.Id : null;
                 state.eventDay = state.day;
                 state.eventDeliveryDone = false;
@@ -253,6 +256,42 @@ namespace CursedCommerce.Campaign
             {
                 if (upgrade != null && state.day == upgrade.minDay) Say(string.Format(config.texts.newInWorkshopFormat, upgrade.displayName));
             }
+        }
+
+        /// <summary>Un boss vient-il ce jour-là ?</summary>
+        public bool IsBossDay(int day)
+        {
+            BossFightConfig settings = game.Config.bossFight;
+            if (Campaign == null || settings == null) return false;
+            SeasonDefinition season = Campaign.SeasonFor(day, DaysPerMonth);
+            return season != null && season.boss != null && Combat.BossRules.BossWeek(day, DaysPerMonth, settings.bossEveryDays) > 0;
+        }
+
+        /// <summary>
+        /// Jour de nouveauté : première apparition d'une créature, d'une amélioration, d'un événement, des commandes,
+        /// des tendances, du Colporteur ou de Givre &amp; Fils (selon la difficulté pour les créatures).
+        /// </summary>
+        public bool IsNoveltyDay(int day)
+        {
+            GameConfig config = game.Config;
+            int delay = game.Difficulty != null ? game.Difficulty.creatureDelayDays : 0;
+            TrafficConfig traffic = config.traffic;
+            if (day == traffic.mimicFromDay + delay || day == traffic.zombieFromDay + delay || day == traffic.doubleFromDay + delay) return true;
+            foreach (ExtraEntity extra in traffic.extraEntities)
+            {
+                if (extra != null && day == extra.fromDay + delay) return true;
+            }
+            if (config.market != null && (day == config.market.ordersFromDay || day == config.market.trendsFromDay)) return true;
+            foreach (Upgrades.ShopUpgradeDefinition upgrade in config.shopUpgrades)
+            {
+                if (upgrade != null && day == upgrade.minDay) return true;
+            }
+            if (Campaign == null) return false;
+            foreach (DayEventDefinition dayEvent in Campaign.events)
+            {
+                if (dayEvent != null && day == dayEvent.minDay) return true;
+            }
+            return day == Campaign.peddlerFromDay || day == Campaign.rivalFromDay;
         }
 
         private void Say(string message)

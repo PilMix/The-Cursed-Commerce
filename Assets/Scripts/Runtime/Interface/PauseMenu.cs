@@ -42,6 +42,10 @@ namespace CursedCommerce.Interface
         [SerializeField] private Slider textSpeedSlider;
         [SerializeField] private TMP_Text fullscreenLabel;
         [SerializeField] private Toggle fullscreenToggle;
+
+        [Tooltip("Case « Conseils » (bulles de première rencontre). Facultatif.")]
+        [SerializeField] private TMP_Text hintsLabel;
+        [SerializeField] private Toggle hintsToggle;
         [SerializeField] private Button settingsBackButton;
         [SerializeField] private TMP_Text settingsBackLabel;
 
@@ -60,6 +64,7 @@ namespace CursedCommerce.Interface
             sfxLabel.text = texts.sfxVolume;
             textSpeedLabel.text = texts.textSpeed;
             fullscreenLabel.text = texts.fullscreen;
+            if (hintsLabel != null) hintsLabel.text = texts.hintsSetting;
             settingsBackLabel.text = texts.back;
 
             resumeButton.onClick.AddListener(Resume);
@@ -73,6 +78,7 @@ namespace CursedCommerce.Interface
             sfxSlider.onValueChanged.AddListener(v => GameSettings.SfxVolume = v);
             textSpeedSlider.onValueChanged.AddListener(v => GameSettings.TextSpeed = v);
             fullscreenToggle.onValueChanged.AddListener(v => GameSettings.Fullscreen = v);
+            if (hintsToggle != null) hintsToggle.onValueChanged.AddListener(v => GameSettings.ShowHints = v);
 
             root.SetActive(false);
         }
@@ -93,6 +99,7 @@ namespace CursedCommerce.Interface
             sfxSlider.SetValueWithoutNotify(GameSettings.SfxVolume);
             textSpeedSlider.SetValueWithoutNotify(GameSettings.TextSpeed);
             fullscreenToggle.SetIsOnWithoutNotify(GameSettings.Fullscreen);
+            if (hintsToggle != null) hintsToggle.SetIsOnWithoutNotify(GameSettings.ShowHints);
             ShowSettings(false);
             root.SetActive(true);
         }

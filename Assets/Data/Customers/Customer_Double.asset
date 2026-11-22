@@ -59,6 +59,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6b0b1c323294da548bbe741b2dfd28e4, type: 3}
   - {fileID: 21300000, guid: b53072f06987c8247be435553c7c2d96, type: 3}
   walkSpeed: 4
+  walkSpeedVariation: 0.15
   sellerChancePercent: 40
   browseSeconds: {x: 2, y: 5}
   queuePatienceSeconds: 60
@@ -85,6 +86,10 @@ MonoBehaviour:
   photoReaction: "Vous ne me reconnaissez pas ? C'est bien moi\u2026 voyons."
   photoAttackChancePercent: 25
   photoMoodLoss: 10
+  firstEncounterHint: "Ton habitu\xE9 n'avait pas les yeux de deux couleurs\u2026
+    C'est un DOUBLE. Il attaque si tu conclus la vente."
+  introVisitOnFirstDay: 1
+  introVisitHour: 9
   bestiaryName: Double
   bestiaryText: "Copie le visage et le nom d'un habitu\xE9\u2026 un jour o\xF9 celui-ci
     n'est pas cens\xE9 venir. Un d\xE9tail cloche (un \u0153il, la bouche). Il attaque
@@ -94,6 +99,7 @@ MonoBehaviour:
   stareChancePercent: 20
   stareSeconds: 3
   stareSprite: {fileID: 21300000, guid: fd616e5927171e14fbc8b82a80378174, type: 3}
+  deathFromBustLook: 1
   circlingChancePercent: 10
   circlingLaps: 3
   oddShadowChancePercent: 20
