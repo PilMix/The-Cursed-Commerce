@@ -709,6 +709,9 @@ Passe sur les textes (2026-11-16)
   « … » ; les textes dans des groupes de mise en page agrandissent leur cadre. Un nouveau texte variable doit suivre
   la même règle. `Interface/MoneyText.CleanSignedZeroes` : « -0 € » » « 0 € » (bilan, registre).
 - Liste de ce qu'il reste à faire : `RESTE_A_FAIRE.md` (à la racine du projet), tenue à jour.
+- Pistes d'amélioration tirées des critiques de jeux proches (2026-11-22) : `AMELIORATIONS.md` (rythme, calendrier
+  « une nouveauté par jour », tutoriel court + bulles de première rencontre, rumeur du jour, menu, UI). En attente
+  des choix de l'auteur.
 
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
