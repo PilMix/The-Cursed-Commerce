@@ -119,13 +119,28 @@ namespace CursedCommerce.Core
         }
 
         /// <summary>Ajoute une créature au bestiaire du carnet (première rencontre).</summary>
-        public void LearnCreature(Customers.CustomerTypeDefinition type)
+        public void LearnCreature(Customers.CustomerTypeDefinition type, System.Collections.Generic.IEnumerable<Customers.TellDefinition> tells = null)
         {
             if (type == null || string.IsNullOrEmpty(type.bestiaryName)) return;
+            ConfirmTells(type, tells);
             string id = type.name;
             if (State.knownCreatureIds.Contains(id)) return;
             State.knownCreatureIds.Add(id);
             ShowMessage(string.Format(config.texts.journalNewCreatureFormat, type.bestiaryName));
+        }
+
+        /// <summary>
+        /// Bestiaire : les indices vus sur une créature identifiée (abattue, photographiée) sont confirmés et notés.
+        /// </summary>
+        public void ConfirmTells(Customers.CustomerTypeDefinition type, System.Collections.Generic.IEnumerable<Customers.TellDefinition> tells)
+        {
+            if (type == null || tells == null) return;
+            foreach (Customers.TellDefinition tell in tells)
+            {
+                if (tell == null) continue;
+                string key = type.name + "|" + tell.name;
+                if (!State.confirmedTells.Contains(key)) State.confirmedTells.Add(key);
+            }
         }
 
         /// <summary>Ajoute la prochaine lettre d'Armand au carnet (renvoie false s'il n'en reste plus).</summary>
@@ -146,6 +161,8 @@ namespace CursedCommerce.Core
             {
                 record.seasonName = campaignDirector.CurrentSeason != null ? campaignDirector.CurrentSeason.displayName : null;
                 record.eventName = campaignDirector.TodayEvent != null ? campaignDirector.TodayEvent.displayName : null;
+                record.rumorName = campaignDirector.TodayRumor != null ? campaignDirector.TodayRumor.displayName : null;
+                record.rumorText = campaignDirector.TodayRumor != null ? campaignDirector.TodayRumor.text : null;
                 record.objectiveText = campaignDirector.TodayObjective != null ? campaignDirector.TodayObjective.Text : null;
             }
             record.objectiveDone = State.objectiveDone;

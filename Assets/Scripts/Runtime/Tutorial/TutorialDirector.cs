@@ -147,6 +147,7 @@ namespace CursedCommerce.Tutorial
             }
             Campaign.CampaignDirector campaign = game.CampaignDirector;
             if (campaign != null && campaign.TodayEvent != null) ShowHint("event:" + campaign.TodayEvent.kind, campaign.TodayEvent.firstTimeHint);
+            if (campaign != null && campaign.TodayRumor != null) ShowHint("rumor", config.texts.rumorFirstHint);
             if (campaign != null && campaign.TodayBoss != null) ShowHint("boss", config.texts.bossFirstHint);
             if (ShopServices.IsRentDue(state.day, config.economy)) ShowHint("rent", config.texts.rentFirstHint);
         }

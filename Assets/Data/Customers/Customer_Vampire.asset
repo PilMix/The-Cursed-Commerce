@@ -91,9 +91,9 @@ MonoBehaviour:
   introVisitOnFirstDay: 1
   introVisitHour: 9
   bestiaryName: Vampire
-  bestiaryText: "\xC9l\xE9gant, riche, paie sans discuter. Pas d'ombre au sol, pas
-    de reflet sur les photos, teint cadav\xE9rique. Si on le sert, il revient le
-    lendemain avec deux amis. Le refuser le f\xE2che ; il faut deux balles."
+  bestiaryText: "\xC9l\xE9gant, riche, il paie sans discuter. Pas d'ombre au sol, pas de reflet sur les photos."
+  bestiaryDanger: "Le servir : il revient demain avec deux amis. Le refuser le f\xE2che."
+  bestiaryHowTo: "L'abattre (il faut deux balles), ou accepter de le revoir\u2026 accompagn\xE9."
   oddPauseIntervalSeconds: {x: 0, y: 0}
   oddPauseDurationSeconds: 0.8
   stareChancePercent: 0

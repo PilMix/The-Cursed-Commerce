@@ -61,12 +61,12 @@ namespace CursedCommerce.EditorTools
             root.GetComponent<Image>().color = new Color(0.02f, 0.01f, 0.02f, 0.88f);
 
             Vector2 center = new Vector2(0f, -6f);
-            var tabs = new Button[4];
-            var tabLabels = new TMP_Text[4];
-            for (int i = 0; i < 4; i++)
+            var tabs = new Button[5];
+            var tabLabels = new TMP_Text[5];
+            for (int i = 0; i < 5; i++)
             {
                 TextMeshProUGUI label;
-                tabs[i] = MakeButton(root.transform, "Tab" + i, center + new Vector2(-46f + i * 64f, 166f), new Vector2(62f, 22f),
+                tabs[i] = MakeButton(root.transform, "Tab" + i, center + new Vector2(-44f + i * 55f, 166f), new Vector2(53f, 22f),
                     new Color(0.36f, 0.25f, 0.18f), tabSprite, out label);
                 ((RectTransform)label.transform).offsetMin = new Vector2(2f, 8f);
                 tabLabels[i] = label;
@@ -79,7 +79,7 @@ namespace CursedCommerce.EditorTools
             Place(title, center + new Vector2(-170f, 170f), new Vector2(190f, 18f));
 
             TextMeshProUGUI closeLabel;
-            var close = MakeButton(root.transform, "Close", center + new Vector2(222f, 171f), new Vector2(84f, 18f),
+            var close = MakeButton(root.transform, "Close", center + new Vector2(235f, 171f), new Vector2(58f, 18f),
                 new Color(0.45f, 0.2f, 0.18f), buttonSprite, out closeLabel);
 
             var so = new SerializedObject(book);
@@ -103,9 +103,9 @@ namespace CursedCommerce.EditorTools
             so.FindProperty("closeLabel").objectReferenceValue = closeLabel;
             var tabButtons = so.FindProperty("tabButtons");
             var tabTexts = so.FindProperty("tabLabels");
-            tabButtons.arraySize = 4;
-            tabTexts.arraySize = 4;
-            for (int i = 0; i < 4; i++)
+            tabButtons.arraySize = 5;
+            tabTexts.arraySize = 5;
+            for (int i = 0; i < 5; i++)
             {
                 tabButtons.GetArrayElementAtIndex(i).objectReferenceValue = tabs[i];
                 tabTexts.GetArrayElementAtIndex(i).objectReferenceValue = tabLabels[i];

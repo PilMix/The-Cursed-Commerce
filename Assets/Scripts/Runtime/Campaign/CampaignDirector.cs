@@ -46,6 +46,9 @@ namespace CursedCommerce.Campaign
         /// <summary>Événement du jour, ou null.</summary>
         public DayEventDefinition TodayEvent { get; private set; }
 
+        /// <summary>Rumeur du jour (règle temporaire), ou null.</summary>
+        public DailyRumorDefinition TodayRumor { get; private set; }
+
         /// <summary>Objectif du jour, ou null.</summary>
         public DailyObjectiveDefinition TodayObjective { get; private set; }
 
@@ -117,6 +120,7 @@ namespace CursedCommerce.Campaign
             {
                 int bonus = CurrentSeason != null ? CurrentSeason.entityPercentBonus : 0;
                 if (TodayEvent != null && TodayEvent.kind == DayEventKind.BloodyNight) bonus += TodayEvent.entityPercentBonus;
+                if (TodayRumor != null && TodayRumor.entityBonusOnlyFor == null) bonus += TodayRumor.entityPercentBonus;
                 if (Campaign != null && game.State != null && game.State.infinite)
                 {
                     bonus += Campaign.Loop(game.State.day, DaysPerMonth) * Campaign.infiniteEntityBonusPerLoop;
@@ -125,11 +129,58 @@ namespace CursedCommerce.Campaign
             }
         }
 
-        public float CustomerMultiplier => CurrentSeason != null ? CurrentSeason.customerMultiplier : 1f;
+        public float CustomerMultiplier => (CurrentSeason != null ? CurrentSeason.customerMultiplier : 1f)
+                                           * (TodayRumor != null ? TodayRumor.customerMultiplier : 1f);
 
-        public float ExtraMoodLossPerSecond => CurrentSeason != null ? CurrentSeason.extraMoodLossPerSecond : 0f;
+        public float ExtraMoodLossPerSecond => (CurrentSeason != null ? CurrentSeason.extraMoodLossPerSecond : 0f)
+                                               + (TodayRumor != null ? TodayRumor.extraMoodLossPerSecond : 0f);
 
-        public float BountyMultiplier => TodayEvent != null && TodayEvent.kind == DayEventKind.BloodyNight ? TodayEvent.bountyMultiplier : 1f;
+        public float BountyMultiplier => (TodayEvent != null && TodayEvent.kind == DayEventKind.BloodyNight ? TodayEvent.bountyMultiplier : 1f)
+                                         * (TodayRumor != null ? TodayRumor.bountyMultiplier : 1f);
+
+        /// <summary>Points de % en plus pour une créature précise (rumeur du jour ciblée), 0 sinon.</summary>
+        public float CreatureBonusPercent(Customers.CustomerTypeDefinition type)
+        {
+            return TodayRumor != null && TodayRumor.entityBonusOnlyFor != null && TodayRumor.entityBonusOnlyFor == type
+                ? TodayRumor.entityPercentBonus : 0f;
+        }
+
+        /// <summary>Cet indice de visage est-il masqué aujourd'hui par la rumeur (ex. pas de sueur par grand froid) ?</summary>
+        public bool IsTellHidden(Customers.CustomerTypeDefinition type, Customers.TellDefinition tell)
+        {
+            if (TodayRumor == null || TodayRumor.hiddenTell == null || tell != TodayRumor.hiddenTell) return false;
+            return TodayRumor.hiddenTellOnlyFor == null || TodayRumor.hiddenTellOnlyFor == type;
+        }
+
+        /// <summary>État imposé par la rumeur à un objet apporté (« une fausse GameBoy circule »), ou null.</summary>
+        public ItemConditionDefinition RumorCondition(ItemDefinition item, float random01)
+        {
+            if (TodayRumor == null || TodayRumor.rumorItem == null || TodayRumor.rumorItem != item) return null;
+            return random01 * 100f < TodayRumor.rumorItemChancePercent ? TodayRumor.rumorItemCondition : null;
+        }
+
+        /// <summary>Amende pour une vente trop chère (contrôle des prix de la rumeur), 0 sinon.</summary>
+        public int OverpriceFine(int price, int advisedPrice)
+        {
+            if (TodayRumor == null || TodayRumor.priceCapPercent <= 0 || advisedPrice <= 0) return 0;
+            return price * 100 > advisedPrice * TodayRumor.priceCapPercent ? TodayRumor.overpriceFine : 0;
+        }
+
+        /// <summary>Premier jour d'apparition d'une créature (selon la difficulté), ou 0 si elle n'est pas dans le trafic.</summary>
+        public int CreatureFirstDay(Customers.CustomerTypeDefinition type)
+        {
+            if (type == null) return 0;
+            int delay = game.Difficulty != null ? game.Difficulty.creatureDelayDays : 0;
+            TrafficConfig traffic = game.Config.traffic;
+            if (type == traffic.mimicCustomer) return traffic.mimicFromDay + delay;
+            if (type == traffic.zombieCustomer) return traffic.zombieFromDay + delay;
+            if (type == traffic.doubleCustomer) return traffic.doubleFromDay + delay;
+            foreach (ExtraEntity extra in traffic.extraEntities)
+            {
+                if (extra != null && extra.type == type) return extra.fromDay + delay;
+            }
+            return 0;
+        }
 
         private void Awake()
         {
@@ -166,6 +217,18 @@ namespace CursedCommerce.Campaign
                 state.eventDeliveryDone = false;
             }
 
+            // Rumeur du jour : seulement un jour « calme » (sans boss, nouveauté ni événement) pour ne pas tout empiler.
+            if (state.rumorDay != state.day)
+            {
+                DailyRumorDefinition rumor = null;
+                if (string.IsNullOrEmpty(state.eventId) && !IsBossDay(state.day) && !IsNoveltyDay(state.day))
+                {
+                    rumor = Campaign.RollRumor(state.day, t => state.day >= CreatureFirstDay(t), () => Random.value, state.rumorId);
+                }
+                state.rumorId = rumor != null ? rumor.Id : null;
+                state.rumorDay = state.day;
+            }
+
             DayEventDefinition today = Campaign.FindEvent(state.eventId);
             if (today != null && today.kind == DayEventKind.MysteryDelivery && !state.eventDeliveryDone)
             {
@@ -191,6 +254,7 @@ namespace CursedCommerce.Campaign
         {
             CurrentSeason = Campaign != null ? Campaign.SeasonFor(state.day, DaysPerMonth) : null;
             TodayEvent = Campaign != null ? Campaign.FindEvent(state.eventId) : null;
+            TodayRumor = Campaign != null && state.rumorDay == state.day ? Campaign.FindRumor(state.rumorId) : null;
 
             PlanBoss(state);
             ApplyTiles(CurrentSeason);
@@ -211,6 +275,7 @@ namespace CursedCommerce.Campaign
                 game.ShowMessage(intro);
             }
             if (TodayEvent != null) game.ShowMessage(TodayEvent.announcement);
+            if (TodayRumor != null) game.ShowMessage(string.Format(texts.rumorFormat, TodayRumor.text));
             if (TodayBoss != null) game.ShowMessage(TodayBossStrength.finalForm ? texts.bossFinalAnnouncement : texts.bossDayAnnouncement);
             if (!string.IsNullOrEmpty(pendingDeliveryMessage)) game.ShowMessage(pendingDeliveryMessage);
             if (trendsChanged) game.ShowMessage(TrendsLine(state));

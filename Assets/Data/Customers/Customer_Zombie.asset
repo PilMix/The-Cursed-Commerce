@@ -93,8 +93,9 @@ MonoBehaviour:
   introVisitOnFirstDay: 1
   introVisitHour: 9
   bestiaryName: "Zombie d\xE9guis\xE9"
-  bestiaryText: "Peau verd\xE2tre, yeux vitreux, plaies. Il fait la queue comme tout
-    le monde. En abattre un en attire d'autres jusqu'au soir."
+  bestiaryText: "Un mort qui fait la queue comme tout le monde, sans jamais s'impatienter. En boutique, il s'arr\xEAte parfois net."
+  bestiaryDanger: "Morsures pendant la discussion, et il attaque souvent quand l'\xE9change se termine."
+  bestiaryHowTo: "Tirer d\xE8s que tu es s\xFBr. En abattre un en attire d'autres jusqu'au soir."
   oddPauseIntervalSeconds: {x: 3, y: 6}
   oddPauseDurationSeconds: 0.8
   stareChancePercent: 30

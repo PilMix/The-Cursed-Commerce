@@ -13,6 +13,12 @@ namespace CursedCommerce.Customers
         [Tooltip("Nom de l'indice (pour l'éditeur).")]
         public string displayName = "Sueur";
 
+        [Tooltip("Comment le bestiaire décrit cet indice (vide = son nom). Ex. « sueur froide sur le front ».")]
+        public string bestiaryNote = "";
+
+        /// <summary>Texte de l'indice dans le bestiaire.</summary>
+        public string BestiaryText => string.IsNullOrEmpty(bestiaryNote) ? displayName : bestiaryNote;
+
         [Tooltip("Calque 128×128 superposé au buste (même cadrage que les bustes).")]
         public Sprite overlay;
 

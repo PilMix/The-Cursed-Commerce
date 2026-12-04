@@ -86,3 +86,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c9c10d6dbba9e2e41af11ed7f038b14e, type: 2}
   - {fileID: 11400000, guid: 10ff7f5acc8a01748bb7c7583fd2966c, type: 2}
   infiniteEntityBonusPerLoop: 5
+  rumors:
+  - {fileID: 11400000, guid: cef270a9c97b470084c57fc6fa93d9b8, type: 2}
+  - {fileID: 11400000, guid: 6197ff6d82fc483080b94ca293887471, type: 2}
+  - {fileID: 11400000, guid: a8a8ac4066d54895b1bb4a1227eb9474, type: 2}
+  - {fileID: 11400000, guid: ecb72cff07f04a909f7d71fd5e5d23c6, type: 2}
+  - {fileID: 11400000, guid: 2d5705bcaa0a45d7b9ee79a81bb69137, type: 2}
+  - {fileID: 11400000, guid: f8449aeb34b643579fefba70cad9f1ce, type: 2}
+  - {fileID: 11400000, guid: 181b27d1249046f9acfc20a4a4ec878c, type: 2}
+  - {fileID: 11400000, guid: 1ca3fa1e39e844a4af129b082dfff7c7, type: 2}
+  - {fileID: 11400000, guid: 6b39de985026400fb9f0fb21e2529215, type: 2}
+  - {fileID: 11400000, guid: ade78f0fa6174f18bd167db2dd0ef33a, type: 2}
+  - {fileID: 11400000, guid: caca70d3346648059e58922ed45d4a45, type: 2}
+  rumorChancePercent: 40
+  rumorsFromDay: 11

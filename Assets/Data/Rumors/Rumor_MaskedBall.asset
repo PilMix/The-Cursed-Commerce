@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ef80a235b345a98542d74f9d143160, type: 3}
+  m_Name: Rumor_MaskedBall
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.DailyRumorDefinition
+  id: caca70d3346648059e58922ed45d4a45
+  displayName: "Bal masqu\xE9"
+  text: "Un bal masqu\xE9 se tient ce soir au manoir : les vampires sortent faire leurs emplettes."
+  minDay: 20
+  maxDay: 0
+  weight: 1
+  requiresCreature: {fileID: 11400000, guid: 79e9d8bb1bf25294bac5707d0fe2ae9d, type: 2}
+  hiddenTell: {fileID: 0}
+  hiddenTellOnlyFor: {fileID: 0}
+  rumorItem: {fileID: 0}
+  rumorItemCondition: {fileID: 0}
+  rumorItemChancePercent: 70
+  priceCapPercent: 0
+  overpriceFine: 40
+  entityPercentBonus: 6
+  entityBonusOnlyFor: {fileID: 11400000, guid: 79e9d8bb1bf25294bac5707d0fe2ae9d, type: 2}
+  customerMultiplier: 1
+  extraMoodLossPerSecond: 0
+  bountyMultiplier: 1

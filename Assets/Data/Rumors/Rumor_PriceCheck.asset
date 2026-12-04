@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ef80a235b345a98542d74f9d143160, type: 3}
+  m_Name: Rumor_PriceCheck
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.DailyRumorDefinition
+  id: ecb72cff07f04a909f7d71fd5e5d23c6
+  displayName: "Contr\xF4le des prix"
+  text: "La police contr\xF4le les prix : au-dessus de 120 % du prix conseill\xE9, c'est l'amende."
+  minDay: 6
+  maxDay: 0
+  weight: 1
+  requiresCreature: {fileID: 0}
+  hiddenTell: {fileID: 0}
+  hiddenTellOnlyFor: {fileID: 0}
+  rumorItem: {fileID: 0}
+  rumorItemCondition: {fileID: 0}
+  rumorItemChancePercent: 70
+  priceCapPercent: 120
+  overpriceFine: 40
+  entityPercentBonus: 0
+  entityBonusOnlyFor: {fileID: 0}
+  customerMultiplier: 1
+  extraMoodLossPerSecond: 0
+  bountyMultiplier: 1

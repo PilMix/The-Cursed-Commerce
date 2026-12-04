@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ef80a235b345a98542d74f9d143160, type: 3}
+  m_Name: Rumor_StreetLights
+  m_EditorClassIdentifier: CursedCommerce::CursedCommerce.Campaign.DailyRumorDefinition
+  id: 2d5705bcaa0a45d7b9ee79a81bb69137
+  displayName: "Lampadaires neufs"
+  text: "La mairie a pos\xE9 des lampadaires neufs : les zombies \xE9vitent la rue aujourd'hui."
+  minDay: 5
+  maxDay: 0
+  weight: 1
+  requiresCreature: {fileID: 11400000, guid: f0dae06d7d520be45b4ed28e129fe26b, type: 2}
+  hiddenTell: {fileID: 0}
+  hiddenTellOnlyFor: {fileID: 0}
+  rumorItem: {fileID: 0}
+  rumorItemCondition: {fileID: 0}
+  rumorItemChancePercent: 70
+  priceCapPercent: 0
+  overpriceFine: 40
+  entityPercentBonus: -5
+  entityBonusOnlyFor: {fileID: 11400000, guid: f0dae06d7d520be45b4ed28e129fe26b, type: 2}
+  customerMultiplier: 1
+  extraMoodLossPerSecond: 0
+  bountyMultiplier: 1

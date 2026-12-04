@@ -113,7 +113,7 @@ namespace CursedCommerce.Visuals
             GameTextsCaption();
             if (!uncertain && subject != null && subject.Type.isEntity)
             {
-                game.LearnCreature(subject.Type);
+                game.LearnCreature(subject.Type, subject.SeenTells);
                 if (game.CampaignDirector != null) game.CampaignDirector.Progress(Campaign.ObjectiveKind.PhotographEntities);
             }
         }

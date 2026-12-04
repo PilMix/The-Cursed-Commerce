@@ -91,9 +91,9 @@ MonoBehaviour:
   introVisitOnFirstDay: 1
   introVisitHour: 9
   bestiaryName: Hurleur
-  bestiaryText: "Bouche un peu trop grande. S'il reste trop longtemps au comptoir
-    (environ 14 s), il hurle : tous les clients humains s'enfuient et ta r\xE9putation
-    en p\xE2tit. Le servir vite, ou l'abattre."
+  bestiaryText: "Un client trop silencieux. S'il reste trop longtemps au comptoir (environ 14 s), il hurle."
+  bestiaryDanger: "Son hurlement fait fuir tous les clients humains, et ta r\xE9putation en p\xE2tit."
+  bestiaryHowTo: "Le servir vite, ou l'abattre."
   oddPauseIntervalSeconds: {x: 0, y: 0}
   oddPauseDurationSeconds: 0.8
   stareChancePercent: 0

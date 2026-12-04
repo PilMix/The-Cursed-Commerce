@@ -264,6 +264,12 @@ namespace CursedCommerce.Customers
         [Tooltip("Ce que le vendeur a noté sur cette créature.")]
         [TextArea(2, 5)] public string bestiaryText = "";
 
+        [Tooltip("Bestiaire : à quel point elle est dangereuse (ex. « morsure, 20 PV si on la sert »).")]
+        [TextArea(1, 3)] public string bestiaryDanger = "";
+
+        [Tooltip("Bestiaire : comment s'en occuper (ex. « tirer avant de conclure la vente »).")]
+        [TextArea(1, 3)] public string bestiaryHowTo = "";
+
         [Header("Indices légers en vue boutique")]
         [Tooltip("Temps entre deux arrêts brusques pendant qu'il marche (secondes réelles, min / max). " +
                  "0 / 0 = jamais (client normal). Un léger indice pour les entités.")]

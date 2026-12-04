@@ -89,6 +89,53 @@ namespace CursedCommerce.Campaign
             return pool.Count > 0 ? pool[pool.Count - 1] : null;
         }
 
+        [Header("Rumeurs du jour")]
+        [Tooltip("Rumeurs possibles (règles temporaires annoncées le matin). Une au plus par jour, jamais un jour de boss, " +
+                 "de nouveauté ou d'événement.")]
+        public List<DailyRumorDefinition> rumors = new List<DailyRumorDefinition>();
+
+        [Tooltip("Chance qu'une rumeur coure un jour sans boss, sans nouveauté et sans événement (%).")]
+        [Range(0, 100)] public int rumorChancePercent = 40;
+
+        [Tooltip("Premier jour où des rumeurs peuvent courir (avant : on apprend les bases).")]
+        [Min(1)] public int rumorsFromDay = 11;
+
+        public DailyRumorDefinition FindRumor(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return null;
+            foreach (DailyRumorDefinition rumor in rumors)
+            {
+                if (rumor != null && rumor.Id == id) return rumor;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Tire la rumeur du jour parmi celles disponibles (jour, créature déjà apparue), selon leur poids.
+        /// <paramref name="creatureArrived"/> dit si une créature est déjà apparue ce jour-là.
+        /// </summary>
+        public DailyRumorDefinition RollRumor(int day, System.Func<Customers.CustomerTypeDefinition, bool> creatureArrived,
+            System.Func<float> random01, string yesterdayRumorId = null)
+        {
+            if (day < rumorsFromDay || random01() * 100f >= rumorChancePercent) return null;
+            var pool = new List<DailyRumorDefinition>();
+            float total = 0f;
+            foreach (DailyRumorDefinition rumor in rumors)
+            {
+                if (rumor == null || !rumor.AvailableOn(day) || (!string.IsNullOrEmpty(yesterdayRumorId) && rumor.Id == yesterdayRumorId)) continue;
+                if (rumor.requiresCreature != null && creatureArrived != null && !creatureArrived(rumor.requiresCreature)) continue;
+                pool.Add(rumor);
+                total += rumor.weight;
+            }
+            float roll = random01() * total;
+            foreach (DailyRumorDefinition rumor in pool)
+            {
+                roll -= rumor.weight;
+                if (roll < 0f) return rumor;
+            }
+            return pool.Count > 0 ? pool[pool.Count - 1] : null;
+        }
+
         [Header("Fins")]
         [Tooltip("Fins possibles, essayées dans l'ordre : la première dont les conditions sont remplies est jouée.")]
         public List<EndingDefinition> endings = new List<EndingDefinition>();

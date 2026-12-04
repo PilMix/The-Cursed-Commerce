@@ -267,7 +267,8 @@ namespace CursedCommerce.Trading
             presenter.ShowCustomer(customer.Portrait, item.icon, customer.Tells, customer.TellsAlwaysBlink);
             if (customer.Type.tellRevealSeconds > 0f && !customer.NoTalkAttack)
             {
-                presenter.SetVisibleTellCount(Mathf.FloorToInt(customer.CounterSeconds / (customer.Type.tellRevealSeconds * TellRevealScale)));
+                customer.VisibleTellCount = Mathf.FloorToInt(customer.CounterSeconds / (customer.Type.tellRevealSeconds * TellRevealScale));
+                presenter.SetVisibleTellCount(customer.VisibleTellCount);
             }
             SetPrice(price);
             RefreshPanel();
@@ -452,6 +453,15 @@ namespace CursedCommerce.Trading
             {
                 game.Report.RecordSale(agreedPrice, State.StockUnitCost(current.Item.Id, saleCondition.Id));
                 StockService.ApplySale(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied);
+                // Rumeur « la police contrôle les prix » : amende si on vend trop au-dessus du prix conseillé du jour.
+                int overpriceFine = director != null && current.Order == null
+                    ? director.OverpriceFine(agreedPrice, MarketRules.TrendPrice(State, Config.market, current.Item)) : 0;
+                if (overpriceFine > 0)
+                {
+                    State.AddMoney(-overpriceFine);
+                    game.Report.RecordFine(overpriceFine);
+                    game.ShowMessage(string.Format(Texts.rumorOverpriceFineFormat, overpriceFine));
+                }
             }
             else if (StockService.ApplyPurchase(State, current.Item, saleCondition, agreedPrice, rules, negotiation.IsSatisfied))
             {
@@ -664,7 +674,8 @@ namespace CursedCommerce.Trading
             }
             if (type.tellRevealSeconds > 0f && !current.NoTalkAttack && !examining)
             {
-                presenter.SetVisibleTellCount(Mathf.FloorToInt(current.CounterSeconds / (type.tellRevealSeconds * TellRevealScale)));
+                current.VisibleTellCount = Mathf.FloorToInt(current.CounterSeconds / (type.tellRevealSeconds * TellRevealScale));
+                presenter.SetVisibleTellCount(current.VisibleTellCount);
             }
             if (type.wallShadow != null)
             {

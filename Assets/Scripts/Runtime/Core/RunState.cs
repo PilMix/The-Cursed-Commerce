@@ -62,6 +62,10 @@ namespace CursedCommerce.Core
         public string seasonName;
         public string eventName;
 
+        /// <summary>Rumeur du jour (titre et texte), vide s'il n'y en avait pas.</summary>
+        public string rumorName;
+        public string rumorText;
+
         /// <summary>Texte de l'objectif du jour (vide = aucun) et résultat.</summary>
         public string objectiveText;
         public bool objectiveDone;
@@ -178,6 +182,13 @@ namespace CursedCommerce.Core
         /// <summary>Événement du jour (identifiant) et jour pour lequel il a été tiré (pour ne pas le retirer en rejouant).</summary>
         public string eventId;
         public int eventDay;
+
+        /// <summary>Rumeur du jour (identifiant, vide = aucune) et jour pour lequel elle a été tirée.</summary>
+        public string rumorId;
+        public int rumorDay;
+
+        /// <summary>Bestiaire : indices confirmés sur chaque créature (« créature|indice », noms des assets).</summary>
+        public List<string> confirmedTells = new List<string>();
 
         /// <summary>La livraison mystère du jour a-t-elle déjà été ajoutée au stock ?</summary>
         public bool eventDeliveryDone;

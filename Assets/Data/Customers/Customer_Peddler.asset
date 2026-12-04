@@ -84,6 +84,8 @@ MonoBehaviour:
   bestiaryText: "Une silhouette encapuchonn\xE9e aux yeux d'ambre. Il vend les lettres
     perdues d'Armand. Il n'attaque jamais. Si on l'abat, la lettre dispara\xEEt avec
     lui (il reviendra)."
+  bestiaryDanger: "Aucun : il n'attaque jamais."
+  bestiaryHowTo: "Lui acheter ses lettres. L'abattre ne sert \xE0 rien : la lettre dispara\xEEt avec lui."
   oddPauseIntervalSeconds: {x: 0, y: 0}
   oddPauseDurationSeconds: 0.8
   stareChancePercent: 0

@@ -239,6 +239,18 @@ namespace CursedCommerce.Customers
         /// <summary>Indices visibles sur son visage au comptoir (vrais ou faux).</summary>
         public IReadOnlyList<TellDefinition> Tells => tells;
 
+        /// <summary>Nombre d'indices déjà apparus au comptoir (ils se révèlent un par un chez certains types).</summary>
+        public int VisibleTellCount { get; set; } = int.MaxValue;
+
+        /// <summary>Indices que le joueur a pu voir (pour le bestiaire).</summary>
+        public IEnumerable<TellDefinition> SeenTells
+        {
+            get
+            {
+                for (int i = 0; i < tells.Count && i < VisibleTellCount; i++) yield return tells[i];
+            }
+        }
+
         /// <summary>Temps restant avant la prochaine attaque (fonceur au comptoir).</summary>
         public float AttackTimer { get; set; }
 

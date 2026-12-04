@@ -147,7 +147,8 @@ namespace CursedCommerce.Customers
                 DifficultyProfile difficulty = game.Difficulty;
                 Spawn(CombatRules.PickArrivalType(Config.traffic, game.State.day, game.TotalDays, Random.value, zombieBonusPercent,
                     game.State.entityBonusPercent + campaignBonus,
-                    difficulty != null ? difficulty.entityPercentMultiplier : 1f, difficulty != null ? difficulty.creatureDelayDays : 0));
+                    difficulty != null ? difficulty.entityPercentMultiplier : 1f, difficulty != null ? difficulty.creatureDelayDays : 0,
+                    game.CampaignDirector != null ? (System.Func<CustomerTypeDefinition, float>)game.CampaignDirector.CreatureBonusPercent : null));
             }
         }
 
@@ -249,7 +250,10 @@ namespace CursedCommerce.Customers
             int personalPercent;
             if (isSeller)
             {
-                brought = type.forcedBroughtCondition != null ? type.forcedBroughtCondition : item.RollCondition(Random.value);
+                // État imposé par le type (mimic : maudit), puis par la rumeur du jour (« une fausse GameBoy circule »).
+                ItemConditionDefinition rumored = game.CampaignDirector != null ? game.CampaignDirector.RumorCondition(item, Random.value) : null;
+                brought = type.forcedBroughtCondition != null ? type.forcedBroughtCondition
+                    : rumored != null ? rumored : item.RollCondition(Random.value);
                 personalPercent = Random.Range(item.sellerAskPercent.x, item.sellerAskPercent.y + 1) + offset;
             }
             else
@@ -261,7 +265,7 @@ namespace CursedCommerce.Customers
             Sprite portrait = type.portraits.Count > 0 ? type.portraits[Random.Range(0, type.portraits.Count)] : null;
             Customer customer = CreateCustomer(type, portrait, isSeller ? TradeKind.CustomerSells : TradeKind.CustomerBuys,
                 item, brought, personalPercent);
-            customer.SetTells(demo ? type.tellPool : RollTells(type));
+            customer.SetTells(demo ? VisibleTells(type, type.tellPool) : RollTells(type));
             RollShopTells(customer);
             customer.TellsAlwaysBlink = !demo && TrafficConfig.Progress(game.State.day, game.TotalDays) >= type.allTellsBlinkFromProgress
                                         && type.allTellsBlinkFromProgress < 1f;
@@ -534,7 +538,7 @@ namespace CursedCommerce.Customers
             var result = new List<TellDefinition>();
             float progress = TrafficConfig.Progress(game.State.day, game.TotalDays);
             int count = type.RollTellCount(progress, Random.value);
-            var pool = new List<TellDefinition>(type.tellPool);
+            var pool = VisibleTells(type, type.tellPool);
             for (int i = 0; i < count && pool.Count > 0; i++)
             {
                 int index = Random.Range(0, pool.Count);
@@ -543,12 +547,22 @@ namespace CursedCommerce.Customers
             }
 
             DifficultyProfile difficulty = game.Difficulty;
-            if (result.Count == 0 && difficulty != null && type.falseTellPool.Count > 0
+            List<TellDefinition> falsePool = VisibleTells(type, type.falseTellPool);
+            if (result.Count == 0 && difficulty != null && falsePool.Count > 0
                 && CombatRules.Roll(difficulty.falseTellChancePercent, Random.value))
             {
-                result.Add(type.falseTellPool[Random.Range(0, type.falseTellPool.Count)]);
+                result.Add(falsePool[Random.Range(0, falsePool.Count)]);
             }
             return result;
+        }
+
+        /// <summary>Indices qui peuvent se montrer aujourd'hui (la rumeur du jour peut en masquer un).</summary>
+        private List<TellDefinition> VisibleTells(CustomerTypeDefinition type, List<TellDefinition> tells)
+        {
+            var visible = new List<TellDefinition>(tells);
+            Campaign.CampaignDirector director = game.CampaignDirector;
+            if (director != null) visible.RemoveAll(t => director.IsTellHidden(type, t));
+            return visible;
         }
 
         // ------------------------------------------------------------ Comportements
@@ -712,7 +726,7 @@ namespace CursedCommerce.Customers
             else
             {
                 game.CountKill(type.name);
-                game.LearnCreature(type);
+                game.LearnCreature(type, customer.SeenTells);
                 if (game.CampaignDirector != null) game.CampaignDirector.Progress(Campaign.ObjectiveKind.KillEntities);
             }
             CombatRules.ApplyKill(game.State, type, game.CampaignDirector != null ? game.CampaignDirector.BountyMultiplier : 1f);

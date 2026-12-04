@@ -91,9 +91,9 @@ MonoBehaviour:
   introVisitOnFirstDay: 1
   introVisitHour: 9
   bestiaryName: Double
-  bestiaryText: "Copie le visage et le nom d'un habitu\xE9\u2026 un jour o\xF9 celui-ci
-    n'est pas cens\xE9 venir. Un d\xE9tail cloche (un \u0153il, la bouche). Il attaque
-    quand la vente est conclue. V\xE9rifie ton registre."
+  bestiaryText: "Il copie le visage et le nom d'un habitu\xE9, un jour o\xF9 celui-ci n'est pas cens\xE9 venir."
+  bestiaryDanger: "Il attaque quand la vente est conclue."
+  bestiaryHowTo: "V\xE9rifier dans le registre si l'habitu\xE9 est attendu ; au moindre doute, tirer."
   oddPauseIntervalSeconds: {x: 5, y: 9}
   oddPauseDurationSeconds: 0.6
   stareChancePercent: 20

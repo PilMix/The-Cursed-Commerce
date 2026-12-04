@@ -1,5 +1,9 @@
 # The Cursed Commerce — ce qu'il reste à faire (bilan du 2026-11-16)
 
+> **2026-12-04** : **rumeur du jour** (11 rumeurs, dès le jour 11), **bestiaire** (indices confirmés, danger, que
+> faire) et onglet **Aide** dans le registre. Suite conseillée : conseils du soir, raccourcis, TIRER sécurisé, horloge
+> visible (`AMELIORATIONS.md`, point 4).
+>
 > **2026-11-22** : campagne passée à **12 mois de 20 jours** (240 jours, ≈ 28 h), 12 boss, histoire complète
 > (`LORE.md`), tutoriel court, conseils de première rencontre. À faire ensuite : **rumeur du jour** et **bestiaire /
 > aide dans le registre** (`AMELIORATIONS.md`, point 3 de l'ordre conseillé). 🎨 Les 6 nouveaux boss ont des dessins
@@ -47,7 +51,7 @@ Les avis des jeux du même genre reprochent surtout la **répétition** : il en 
 - 🟢 **Éclipse / heure maudite** : 1 h de jeu où tous les clients ont des indices (vrais ou faux).
 - 🟢 **Fuite / inondation** : un rayon inutilisable, réparation à payer.
 - 🟢 **Visite d'Armand ?** (rêve, nuit) — moment d'histoire.
-- 🟢 **Rumeur du jour** (façon « bulletin » de Papers, Please) : « Les mimics transpirent moins par temps froid »,
+- ✅ **Rumeur du jour** (façon « bulletin » de Papers, Please) : « Les mimics transpirent moins par temps froid »,
   « Un faux GameBoy circule » → une règle qui change chaque jour, garde le joueur attentif.
 
 ### Créatures

@@ -91,9 +91,9 @@ MonoBehaviour:
   introVisitOnFirstDay: 1
   introVisitHour: 9
   bestiaryName: "Fant\xF4me"
-  bestiaryText: "Un peu transparent, une haleine glac\xE9e. Les balles le traversent.
-    Il paie avec des pi\xE8ces anciennes qui tombent en poussi\xE8re la nuit : le
-    servir, c'est perdre l'objet ET l'argent. Il suffit de le renvoyer."
+  bestiaryText: "Il paie en pi\xE8ces anciennes qui tombent en poussi\xE8re la nuit."
+  bestiaryDanger: "Le servir, c'est perdre l'objet ET l'argent. Les balles le traversent."
+  bestiaryHowTo: "Le renvoyer, tout simplement. Inutile de tirer."
   oddPauseIntervalSeconds: {x: 0, y: 0}
   oddPauseDurationSeconds: 0.8
   stareChancePercent: 0

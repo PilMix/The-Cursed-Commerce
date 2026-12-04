@@ -93,9 +93,9 @@ MonoBehaviour:
   introVisitOnFirstDay: 1
   introVisitHour: 9
   bestiaryName: Mimic
-  bestiaryText: "Imite un client. Sueur, tics, yeux jaunes qui apparaissent peu \xE0
-    peu ; humeur impr\xE9visible ; une ombre griffue sur le mur. Conclure une vente
-    avec lui : il attaque."
+  bestiaryText: "Il imite un client \xE0 la perfection. Au comptoir, ses indices apparaissent peu \xE0 peu, son humeur fait des bonds et une ombre griffue se dessine sur le mur. Il apporte toujours un objet maudit."
+  bestiaryDanger: "Il attaque \xE0 coup s\xFBr si tu conclus une vente avec lui (COMMISSION FAILED si c'est mortel)."
+  bestiaryHowTo: "Prendre le temps de l'observer, puis tirer avant de conclure."
   oddPauseIntervalSeconds: {x: 5, y: 9}
   oddPauseDurationSeconds: 0.6
   stareChancePercent: 20

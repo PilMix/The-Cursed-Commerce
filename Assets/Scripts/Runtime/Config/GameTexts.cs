@@ -3,6 +3,20 @@ using UnityEngine;
 
 namespace CursedCommerce.Config
 {
+    /// <summary>Page d'aide du registre (titre + texte), modifiable dans l'Inspector.</summary>
+    [Serializable]
+    public class HelpPage
+    {
+        public string title;
+        [TextArea(4, 14)] public string body;
+
+        public HelpPage(string title, string body)
+        {
+            this.title = title;
+            this.body = body;
+        }
+    }
+
     /// <summary>Titre et message d'un écran de fin.</summary>
     [Serializable]
     public class EndingText
@@ -299,6 +313,7 @@ namespace CursedCommerce.Config
         public string ledgerClientsTab = "Clients";
         public string ledgerStatsTab = "Bilan";
         public string ledgerLettersTab = "Lettres";
+        public string ledgerHelpTab = "Aide";
         public string ledgerClose = "Fermer (J)";
         [Tooltip("Infobulle de la feuille posée sur le comptoir.")]
         public string ledgerTooltip = "Registre (J) : journées, clients rencontrés, bilan, lettres";
@@ -344,6 +359,50 @@ namespace CursedCommerce.Config
         [Tooltip("{0} primes, {1} amendes, {2} innocents.")]
         [TextArea(2, 6)] public string ledgerHuntFormat = "Primes gagnées : {0} €\nAmendes payées : {1} €\nInnocents abattus : {2}\n";
         public string ledgerHuntEmpty = "Aucune créature abattue pour l'instant.";
+        [Tooltip("{0} = titre de la rumeur, {1} = texte.")] public string ledgerRumorFormat = "Rumeur : {0}\n<i>{1}</i>";
+        [Tooltip("Titre de la partie « indices confirmés » d'une créature du bestiaire.")]
+        public string ledgerTellsHeader = "Indices confirmés :";
+        public string ledgerNoTellsYet = "aucun pour l'instant (identifie-la au comptoir après avoir vu ses indices).";
+        [Tooltip("{0} = danger.")] public string ledgerDangerFormat = "Danger : {0}";
+        [Tooltip("{0} = conduite à tenir.")] public string ledgerHowToFormat = "Que faire : {0}";
+        [Tooltip("Page d'aide générée : {0} = loyer, {1} = jours avant le loyer, {2} = charges du soir, {3} = confiance, {4} = réputation.")]
+        [TextArea(2, 6)] public string ledgerHelpNowFormat =
+            "Prochain loyer : {0} €, {1}.\nCharges de ce soir : {2} €.\n\nConfiance : {3} / 100\nRéputation : {4} / 100";
+        [Tooltip("Échéance du loyer : le soir même.")]
+        public string ledgerRentTonight = "ce soir";
+        [Tooltip("Échéance du loyer : dans {0} jours.")]
+        public string ledgerRentInDaysFormat = "dans {0} jour(s)";
+        public string ledgerHelpNowTitle = "Aujourd'hui";
+        [Tooltip("Pages de l'onglet Aide, dans l'ordre (règles du jeu).")]
+        public HelpPage[] ledgerHelpPages =
+        {
+            new HelpPage("Négocier",
+                "Chaque client a un prix secret. Un acheteur paie au plus son prix ; un vendeur accepte au moins le sien.\n\n" +
+                "Un prix refusé lui fait perdre de l'humeur (la barre à droite du buste). Plus l'écart est grand, plus il " +
+                "s'agace ; à zéro, il s'en va.\n\nLe « prix conseillé » est le prix juste d'occasion du jour. Les tendances " +
+                "du marché le font monter ou baisser."),
+            new HelpPage("Confiance",
+                "La confiance (0 à 100) mesure ton honnêteté.\n\nVendre au prix conseillé ou moins la fait monter ; vendre " +
+                "trop cher, revendre un faux ou abattre un innocent la fait baisser.\n\nUne confiance élevée permet de " +
+                "vendre jusqu'à 20 % plus cher : les clients paient plus volontiers une boutique honnête."),
+            new HelpPage("Réputation",
+                "La réputation (0 à 100) fait venir les clients.\n\nUn client content (humeur haute à la fin) la fait " +
+                "monter ; un refus, une rupture de stock, un client lassé d'attendre ou renvoyé la fait baisser.\n\n" +
+                "À réputation nulle, il ne vient presque plus personne."),
+            new HelpPage("Loyer et charges",
+                "Le loyer tombe le soir du dernier jour de chaque semaine. Il augmente chaque mois.\n\nDes charges sont " +
+                "prélevées chaque soir.\n\nS'il te manque de quoi payer le loyer, c'est la fin : NO MONEY LEFT. Garde " +
+                "toujours une réserve pour la fin de semaine."),
+            new HelpPage("Créatures",
+                "Dans la boutique, tout le monde a l'air normal. Observe : arrêts brusques, regards fixes, ombres " +
+                "bizarres.\n\nAu comptoir, regarde le visage. Si tu es sûr de toi, TIRE. Abattre une créature rapporte " +
+                "une prime ; abattre un innocent coûte une amende, de la confiance et de la réputation.\n\nLe bestiaire " +
+                "(onglet Clients) note les indices que tu as confirmés."),
+            new HelpPage("Rumeurs",
+                "Certains matins, une rumeur court en ville : une règle change pour la journée (un indice qui ne se " +
+                "voit pas, un faux objet qui circule, la police qui contrôle les prix…).\n\nElle est notée sur la page du " +
+                "jour, dans l'onglet Journées."),
+        };
         public string ledgerLetterLocked = "Lettre scellée";
         public string ledgerLetterLockedText = "Une lettre d'Armand reste à trouver. Il les cachait dans ses objets… et quelqu'un d'étrange en vend.";
         public string rivalHeader = "— Givre & Fils —";
@@ -390,6 +449,15 @@ namespace CursedCommerce.Config
 
         [Tooltip("Conseil le matin du premier jour de boss.")]
         [TextArea(1, 3)] public string bossFirstHint = "Un boss viendra ce soir, déguisé en client. Fais-le passer au comptoir : le combat commence. Esquive avec les flèches, frappe avec Espace.";
+
+        [Tooltip("{0} = texte de la rumeur (annonce du matin).")]
+        [TextArea(1, 3)] public string rumorFormat = "Rumeur du jour : {0}";
+
+        [Tooltip("{0} = montant de l'amende (vente au-dessus du plafond de la rumeur).")]
+        public string rumorOverpriceFineFormat = "La police a vu ce prix : amende de {0} €.";
+
+        [Tooltip("Conseil la première fois qu'une rumeur court.")]
+        [TextArea(1, 3)] public string rumorFirstHint = "Une rumeur court ce matin : la règle annoncée ne vaut que pour aujourd'hui. Tu la retrouves sur la page du jour du registre (J).";
 
         [Tooltip("Conseil le premier jour où le loyer tombe ce soir.")]
         [TextArea(1, 3)] public string rentFirstHint = "Le loyer tombe ce soir. S'il te manque de l'argent, la partie s'arrête : vends avant la fermeture !";

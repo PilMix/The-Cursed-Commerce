@@ -736,6 +736,27 @@ Campagne de 12 mois, histoire et conseils (2026-11-22) — **PRIORITAIRE sur les
   la fausse Lucie (J108) est un Double. Fin « ARMAND EST LIBRE » : 9 lettres sur 12.
 - Prochaine étape conseillée : rumeur du jour et bestiaire dans le registre (`AMELIORATIONS.md`).
 
+Rumeur du jour, bestiaire et aide (2026-12-04, AMELIORATIONS 1.3 et 2.4)
+- **Rumeurs** (`Campaign/DailyRumorDefinition`, `Data/Rumors/Rumor_*`, `Create > Cursed Commerce > Rumeur du jour`,
+  liste `Campaign.rumors`) : une règle temporaire annoncée le matin, **variante des règles existantes** (effets
+  facultatifs : indice de visage masqué, éventuellement pour une seule créature ; objet qui arrive souvent dans un
+  état imposé — « fausses GameBoy » ; plafond de prix avec amende ; % d'entités en plus / en moins, pour toutes ou une
+  créature ; multiplicateur de clients ; humeur perdue par seconde ; multiplicateur de primes). Tirée au matin avant la
+  sauvegarde (`RunState.rumorId/rumorDay`), **dès `Campaign.rumorsFromDay` (11)**, `rumorChancePercent` 40 %, seulement
+  un jour sans boss, nouveauté ni événement, jamais deux jours de suite la même ; `requiresCreature` = seulement si la
+  créature est déjà apparue. Notée sur la page du jour du registre (`DayRecord.rumorName/rumorText`), conseil
+  `GameTexts.rumorFirstHint` la première fois. 11 exemples (froid sec, fausses GameBoy, faux bijoux, contrôle des prix,
+  lampadaires, jour de marché, pluie, primes +50 %, regards baissés, brume, bal masqué).
+- **Bestiaire** (onglet Clients du registre) : chaque créature identifiée affiche sa description, ses **indices
+  confirmés** (seulement ceux vus au comptoir sur une créature abattue ou photographiée : `RunState.confirmedTells`,
+  `Customer.SeenTells`), son **danger** et **que faire** (`CustomerTypeDefinition.bestiaryDanger/bestiaryHowTo`).
+  Texte d'un indice : `TellDefinition.bestiaryNote` (vide = son nom). Les descriptions ne listent plus les indices.
+- **Onglet Aide** du registre (5e onglet ; s'il manque dans la scène, `LedgerBook` copie le dernier onglet et resserre
+  les onglets avant « Fermer ») : page
+  « Aujourd'hui » (loyer à venir, charges, confiance, réputation) + pages `GameTexts.ledgerHelpPages` (Négocier,
+  Confiance, Réputation, Loyer et charges, Créatures, Rumeurs), modifiables dans l'Inspector.
+- `CombatRules.PickArrivalType` accepte un bonus par créature (jamais sous 0 %).
+
 Ordre de travail convenu le 2026-11-11 : **A** règles (fait) → **B** interface (menu pause, police pixel, icônes HUD,
 5 sauvegardes, QTE à cibles) → **C** structure (campagne 6 mois / saisons / mode infini, événements) →
 **D** boss hebdomadaires + combat Undertale → **E** build Windows. L'histoire et les boss demandent l'avis de l'auteur.
