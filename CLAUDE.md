@@ -465,6 +465,9 @@ Build — **bloc E FAIT le 2026-11-11**
 - Build Windows 64 bits (Mono, non « development ») : `Builds/Windows/TheCursedCommerce.exe` (dossier ignoré par Git,
   ≈ 105 Mo, ≈ 2 min 30). Scènes : MainMenu (0), Game (1). Société « PilMix », version 0.1, plein écran fenêtré.
 - Refaire un build : menu `File > Build Profiles` (Windows) ou via MCP `manage_build` (action build, target windows64).
+- **V1 publiée le 2026-12-25** : release GitHub `v1.0` (zip Windows, `bundleVersion` 1.0). Pour la suivante : augmenter
+  `bundleVersion`, refaire le build, zipper sans le dossier `*_DoNotShip` (garder la licence de la police), `gh release create`.
+  Sans MCP : copier le projet ailleurs et lancer `Unity.exe -batchmode -quit -buildWindows64Player <exe>` sur la copie.
 - Les sauvegardes du build sont dans `%USERPROFILE%\AppData\LocalLow\PilMix\The Cursed Commerce\`.
 
 Animations des personnages (2026-11-11)
