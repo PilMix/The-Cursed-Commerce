@@ -36,11 +36,11 @@ MonoBehaviour:
   objectiveDone: {fileID: 8300000, guid: 99b8f17e150d41842b476e17eba1d4db, type: 3}
   endSting: {fileID: 8300000, guid: 1f75e35a676551c4b8ddb0c9f72bd066, type: 3}
   shopAmbience: {fileID: 8300000, guid: 6bb27c05131d6c64ca1891a9fb8a6bd4, type: 3}
-  shopAmbienceVolume: 0.35
+  shopAmbienceVolume: 0.15
   heartbeat: {fileID: 8300000, guid: f41be1738ce87334d84d62afdabd88b5, type: 3}
   heartbeatBelowHealthPercent: 30
   heartbeatVolume: 0.8
   powerHum: {fileID: 8300000, guid: 7afc8edb88521f0408e8c3ab48242231, type: 3}
-  powerHumVolume: 0.3
+  powerHumVolume: 0.1
   blipEveryCharacters: 3
   blipPitchVariation: 0.15

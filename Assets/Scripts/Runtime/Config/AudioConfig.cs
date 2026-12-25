@@ -42,7 +42,7 @@ namespace CursedCommerce.Config
         [Tooltip("Fond sonore de la boutique ouverte (tic-tac de l'horloge comtoise). Vide = rien.")]
         public AudioClip shopAmbience;
         [Tooltip("Volume de l'ambiance de boutique (× volume des effets).")]
-        [Range(0f, 1f)] public float shopAmbienceVolume = 0.35f;
+        [Range(0f, 1f)] public float shopAmbienceVolume = 0.15f;
 
         [Tooltip("Battement de cœur quand le vendeur a peu de PV.")] public AudioClip heartbeat;
         [Tooltip("Le battement de cœur commence sous ce pourcentage de PV.")]
@@ -50,9 +50,9 @@ namespace CursedCommerce.Config
         [Tooltip("Volume du battement de cœur (× volume des effets).")]
         [Range(0f, 1f)] public float heartbeatVolume = 0.8f;
 
-        [Tooltip("Grésillement électrique pendant une panne de courant.")] public AudioClip powerHum;
-        [Tooltip("Volume du grésillement (× volume des effets).")]
-        [Range(0f, 1f)] public float powerHumVolume = 0.3f;
+        [Tooltip("Ronronnement électrique pendant une panne de courant.")] public AudioClip powerHum;
+        [Tooltip("Volume du ronronnement (× volume des effets).")]
+        [Range(0f, 1f)] public float powerHumVolume = 0.1f;
 
         [Header("Voix du dialogue")]
         [Tooltip("Un son de voix toutes les N lettres écrites.")]

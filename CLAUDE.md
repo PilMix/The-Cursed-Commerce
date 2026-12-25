@@ -323,6 +323,8 @@ l'alerte zombie restent dans le code mais ne sont plus utilisés par les assets.
   (+ `reload`, `emptyClick`, `scream`, `cameraShutter`, `lightSwitch`, `pageTurn`, `uiClick`, `objectiveDone`,
   `endSting`) et boucles (`shopAmbience` horloge, `heartbeat` sous `heartbeatBelowHealthPercent`, `powerHum` en panne)
   gérées par `GameController.UpdateAmbience` via `AudioManager.Loop` (coupées en pause / fin de partie).
+  Ambiances adoucies le 2026-12-25 (retour de l'auteur : tic-tac et crépitement stressants) : sons graves, sans bruit ni
+  grésillement, `shopAmbienceVolume` 0,15 et `powerHumVolume` 0,1. Garder toute boucle d'ambiance discrète.
   Le clic des boutons est joué par `AudioManager` pour tout bouton ou case interactif sous la souris.
 - **Musiques de l'auteur** dans `Assets/Audio/Music/` (mode d'emploi : `LISEZ-MOI.txt` du dossier). Priorités :
   `SeasonDefinition.dayMusic/nightMusic` » `AudioConfig.dayMusic/nightMusic` (`GameController.RefreshMusic`) ;

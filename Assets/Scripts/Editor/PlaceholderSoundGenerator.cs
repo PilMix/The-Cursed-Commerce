@@ -52,6 +52,8 @@ namespace CursedCommerce.EditorTools
             { "ui_click.wav", 0.5f },
             { "qte_success.wav", 0.7f },
             { "page_turn.wav", 0.6f },
+            { "loop_clock.wav", 0.5f },
+            { "loop_power_hum.wav", 0.5f },
         };
 
         private static System.Random random;
@@ -345,10 +347,10 @@ namespace CursedCommerce.EditorTools
 
         private static float[] ClockLoop()
         {
-            // Horloge comtoise : tic à 0 s, tac à 1 s (boucle de 2 s).
+            // Horloge comtoise feutrée : tic à 0 s, tac à 1 s (boucle de 2 s). Grave et sans bruit, pour ne pas fatiguer.
             float[] s = Buffer(2f);
-            Click(s, 0f, 0.5f, 2200f, wood: true);
-            Click(s, 1f, 0.42f, 1700f, wood: true);
+            SoftKnock(s, 0f, 0.5f, 620f);
+            SoftKnock(s, 1f, 0.42f, 480f);
             return s;
         }
 
@@ -363,17 +365,15 @@ namespace CursedCommerce.EditorTools
 
         private static float[] PowerHumLoop()
         {
-            // Bourdonnement électrique (50 Hz et harmoniques) + grésillements ; boucle sans raccord de 2 s.
+            // Ronronnement électrique grave (50 et 100 Hz), sans grésillement ; ondule lentement ; boucle sans raccord de 2 s.
             float[] s = Buffer(2f);
             for (int i = 0; i < s.Length; i++)
             {
                 float t = T(i);
-                float hum = Mathf.Sin(2f * Mathf.PI * 50f * t) * 0.5f + Mathf.Sin(2f * Mathf.PI * 100f * t) * 0.3f +
-                            Mathf.Sin(2f * Mathf.PI * 150f * t) * 0.15f;
-                float crackle = random.NextDouble() < 0.002 ? Noise() * 2f : 0f;
-                s[i] = hum * 0.4f + crackle;
+                float hum = Mathf.Sin(2f * Mathf.PI * 50f * t) * 0.6f + Mathf.Sin(2f * Mathf.PI * 100f * t) * 0.4f;
+                s[i] = hum * (0.85f + 0.15f * Mathf.Sin(2f * Mathf.PI * 0.5f * t));
             }
-            return Smooth(s, 0.6f);
+            return s;
         }
 
         // ───────────────────────────── Outils de synthèse ─────────────────────────────
@@ -440,6 +440,19 @@ namespace CursedCommerce.EditorTools
                 float ring = Mathf.Sin(2f * Mathf.PI * resonance * t) * Mathf.Exp(-t * decay);
                 float body = wood ? Mathf.Sin(2f * Mathf.PI * resonance * 0.31f * t) * Mathf.Exp(-t * 60f) * 0.6f : 0f;
                 s[i] += (noise * 0.8f + ring + body) * gain;
+            }
+        }
+
+        /// <summary>Petit choc de bois étouffé : attaque adoucie, aucun bruit blanc.</summary>
+        private static void SoftKnock(float[] s, float start, float gain, float f)
+        {
+            int from = Mathf.RoundToInt(start * Rate);
+            for (int i = from; i < s.Length; i++)
+            {
+                float t = T(i - from);
+                if (t > 0.2f) break;
+                float v = Mathf.Sin(2f * Mathf.PI * f * t) * Mathf.Exp(-t * 55f) + 0.6f * Mathf.Sin(2f * Mathf.PI * f * 0.4f * t) * Mathf.Exp(-t * 35f);
+                s[i] += v * Mathf.Min(1f, t / 0.004f) * gain;
             }
         }
 
